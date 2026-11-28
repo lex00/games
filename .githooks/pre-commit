@@ -116,7 +116,7 @@ if [ -n "$packages" ]; then
   git checkout-index -a --prefix="$staged/"
   while IFS= read -r package; do
     dir="$(dirname "$package")"
-    if ! scanned="$("$gp" package scan "$staged/$dir" 2>&1)"; then
+    if ! scanned="$("$gp" package scan "$staged/$dir" --game-roms 2>&1)"; then
       printf '%s\n' "$scanned" >&2
       echo "pre-commit: refusing $dir: gp package scan failed" >&2
       exit 1

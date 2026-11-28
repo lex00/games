@@ -31,12 +31,13 @@ _in-game:
     @[ -f {{quote(game / "package.toml")}} ] || { echo "run this from a game's folder (one with package.toml), not {{game}}" >&2; exit 1; }
 
 # Every package folder through gp package scan. With no ROM here it says
-# nothing was compared; with ROMs it compares them.
+# nothing was compared; with ROMs it compares them, a theme with the ROMs
+# of the game it is for (--game-roms, gp 0.1.10 on).
 _scan-packages:
     #!/usr/bin/env bash
     set -euo pipefail
     git ls-files -- 'package.toml' '*/package.toml' | while IFS= read -r p; do
-        {{quote(gp)}} package scan "$(dirname "$p")"
+        {{quote(gp)}} package scan "$(dirname "$p")" --game-roms
     done
 
 # Every game's model: gp model check and gp model fmt --check (no ROM).

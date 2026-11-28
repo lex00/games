@@ -1,0 +1,7 @@
+# Matches of `gp package scan --game-roms` that a person reviewed and kept.
+# Only these exact keys are excused; any new match still fails the scan, and
+# a key that stops matching fails it too.
+
+[[reviewed]]
+key = "theme/art.txt|exact|false|93308|5"
+why = "A comment line listing the tile numbers of one room's cart (`#+ room_cells cart tile=...`): three of the numbers in a row equal five bytes of a graphics ROM, chance 5e-3. They are tile numbers of the room, written by the theme's own commands, and no picture data. The owner looked at it on 2026-11-28 and said it is fine."

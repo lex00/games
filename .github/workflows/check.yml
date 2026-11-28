@@ -135,4 +135,4 @@ jobs:
       - name: No ROM bytes written as text
         run: git ls-files -z | xargs -0 python3 -I -B scripts/romguard/rom_text.py --root . files
       - name: The package scan, with the ROMs and the built module
-        run: git ls-files -- 'package.toml' '*/package.toml' | while IFS= read -r p; do /Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp package scan "$(dirname "$p")" --wasm "$RUNNER_TEMP/module/module.wasm" || exit 1; done
+        run: git ls-files -- 'package.toml' '*/package.toml' | while IFS= read -r p; do /Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp package scan "$(dirname "$p")" --game-roms --wasm "$RUNNER_TEMP/module/module.wasm" || exit 1; done
