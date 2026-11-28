@@ -65,7 +65,9 @@ check-hosted:
 
 # check-game in every game's folder, then `just check`. A check that can't
 # run (no ROM, no capture, no gameprinter checkout) is one line; it fails
-# only when a check that ran failed.
+# only when a check that ran failed. A game with a bench.toml has its
+# benches run too (`just bench`, slow, so it isn't in check-game): until
+# 2026-11-28 they ran nowhere and had been failing unseen.
 check-all: check
     #!/usr/bin/env bash
     set -uo pipefail
@@ -73,6 +75,9 @@ check-all: check
     for p in $(git ls-files -- '*/package.toml'); do
         d="$(dirname "$p")"
         (cd "$d" && just check-game) || failed+=("$d")
+        if [ -f "$d/bench.toml" ]; then
+            (cd "$d" && just bench) || failed+=("$d (bench)")
+        fi
     done
     [ "${#failed[@]}" -eq 0 ] || { echo "check-all: failed on ${failed[*]}" >&2; exit 1; }
     echo "check-all: passed"
@@ -344,6 +349,18 @@ page-deploy-old *args:
     case "{{args}}" in ""|upload) ;; *) echo "page-deploy-old: give nothing or upload" >&2; exit 2 ;; esac
     flag=""; [ "{{args}}" = upload ] && flag="--upload"
     page/deploy-old.sh $flag
+
+# The page check on the live address, as the deploy runs it on a preview:
+# what the address serves now against the newest release check that passed
+# (`just page-release`). Run it after a game's publish, which changes what
+# the live page plays with no deploy. `just page-live arcade` runs the
+# arcade game's sections in under a minute; with nothing, every section,
+# about nine minutes. Uploads nothing.
+page-live only="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export GP={{quote(gp)}}
+    if [ -n {{quote(only)}} ]; then page/live.sh {{quote(only)}}; else page/live.sh; fi
 
 # deploy.sh's flags and guards and deploy-old.sh's dry run against a
 # wrangler stand-in: nothing uploaded, no account.
