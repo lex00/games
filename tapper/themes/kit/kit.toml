@@ -7,7 +7,7 @@ game = "tapper"
 model = "tapper"
 screen = [512, 480]
 pixel_aspect = "1"
-slots = "06c824d5b99c8498e44a5e9b91e4ba88d8cf8019a927f8ba2305a2f92f496b50"
+slots = "eecee157ebb4d9c9870b8d66ecdae6ded286df587b2a991885e4804c880dd23d"
 sound = []
 
 [[art]]
@@ -33,7 +33,7 @@ frame_names = []
 timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
 colors = "any colors: drawn whole over the board's picture"
 anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
-description = "the hero's lower half while walking, standing and running, the drink dispenser at each counter's end, and the foam of a glass being filled; 32 by 32 pixels each"
+description = "the hero's lower half (loose trousers and sturdy shoes) while walking, standing and dashing, the drink dispenser at each counter's end, its handle, and a glass being filled; 32 by 32 pixels each"
 label = "server's lower half and dispenser parts"
 
 [[art]]
@@ -46,7 +46,7 @@ frame_names = []
 timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
 colors = "any colors: drawn whole over the board's picture"
 anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
-description = "the game between rounds: six sealed drink cans on the counter, a trickster who shakes one and shuffles them, the can that sprays when opened, and the server seen close up, larger than in play; 32 by 32 pixels each, the close-up server made of several pieces"
+description = "the game between rounds and the pieces of a level's end: six sealed drink cans on the counter; a trickster, a small dark-furred figure with a mask over his eyes, pointed ears and a wide toothy grin, who shakes one can and shuffles them; the can that sprays when opened; the server seen close up, larger than in play, drawn as a lower, a middle and a top piece; the glass the server slides and catches at a level's end; and a cheering figure with two pom-poms beside the best scores; 32 by 32 pixels each"
 label = "between-rounds game pieces"
 
 [[art]]
@@ -59,7 +59,7 @@ frame_names = []
 timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
 colors = "any colors: drawn whole over the board's picture"
 anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
-description = "a guest who comes in at a counter's far end and walks toward the server, wanting a drink; four kinds of guest in each room, a set for each room; 32 by 32 pixels, head and shoulders over the counter"
+description = "a guest who comes in at a counter's far end and walks toward the server, wanting a drink, catches a full glass, drinks and throws the empty one back; head and shoulders over the counter, facing the server; 32 by 32 pixels. Four guests a room, each one figure the same in all its poses and plainly unlike the other three. The first room's: an old lanky man with a long nose, a battered wide-brimmed hat and a neckerchief; a heavy-set man with a full beard and a big wide-brimmed hat pulled low; a thin scowling man with a long narrow face and a narrow-brimmed hat; a woman with long curly hair under a wide curled-brim hat, smiling broadly. The second room's, sports players: a ball player in a peaked cap and striped jersey with a bat on his shoulder; a player in a round padded helmet with a face guard and big shoulder pads; a tall thin player in a sleeveless jersey who spins a ball on one finger; a woman with long hair holding a racket and a small ball. The third room's, loud young club-goers: a lanky one with a tall flat-top of hair and dark glasses; one with a long pin worn across his hair and a striped shirt; one with short spiky hair, black sunglasses and a jacket with the collar up; one with a huge round mop of hair over the eyes. The fourth room's, creatures from other worlds: a small one with a long thin neck and eyes on short stalks; a round one with huge round eyes and stubby arms; a wide one with a huge grinning mouth full of teeth and thick lips; a crested one with a long beak"
 label = "guest"
 
 [[art]]
@@ -72,7 +72,7 @@ frame_names = []
 timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
 colors = "any colors: drawn whole over the board's picture"
 anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
-description = "a dancer who appears on the wall between the counters to distract the guests, drawn in two halves, upper and lower; 32 by 32 pixels each"
+description = "a dancer who appears on the wall between the counters to put on a show that turns the guests away, drawn in an upper and a lower half that move apart as she dances; in most rooms a woman with shoulder-length curly hair in a short striped dress and heeled shoes, and in the fourth room a creature with two antennae, a wide grin and a long curled tail; 32 by 32 pixels each"
 label = "dancer"
 
 [[art]]
@@ -85,7 +85,7 @@ frame_names = []
 timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
 colors = "any colors: drawn whole over the board's picture"
 anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
-description = "the pictures of the how-to-play screen, each beside a line of its text: a glass, a coin and one guest of each of four kinds; 32 by 32 pixels"
+description = "the pictures of the how-to-play screen, each beside a line of its text: a glass, a coin and one guest from each of the four rooms, each drawn as that guest is drawn in play; 32 by 32 pixels"
 label = "how-to-play pictures"
 
 [[art]]
@@ -111,8 +111,21 @@ frame_names = []
 timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
 colors = "any colors: drawn whole over the board's picture"
 anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
-description = "the hero who works behind the counters: fills a glass at the dispenser at a counter's end, slides it along the counter to a waiting guest, catches empty glasses sliding back and picks up coins; drawn from the waist up, 32 by 32 pixels, the legs a separate picture below"
+description = "the hero who works behind the counters: fills a glass at the dispenser at a counter's end, slides it along the counter to a waiting guest, catches empty glasses sliding back and picks up coins; a stocky, round-faced, balding man with dark hair at the sides, a white shirt with the sleeves rolled up and a buttoned vest; drawn from the waist up, 32 by 32 pixels, the legs a separate picture below"
 label = "server"
+
+[[art]]
+id = "entity.npc_737"
+kind = "board-sprite"
+role = "npc"
+size = [32, 32]
+frames = 0
+frame_names = []
+timing = "a picture for each code its sprite entry draws, the code in hex: the codes the model fixes are listed here, and `gp theme kit GAME --rom ROM` adds the codes your romset's recorded plays show (from `gp theme look sheet`) in the local part"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+description = "the one guest of the how-to-play screen, who catches a glass, drinks and throws the empty one back: the first room's first guest, an old lanky man with a long nose, a battered wide-brimmed hat and a neckerchief, head and shoulders over the counter, facing the server; 32 by 32 pixels"
+label = "how-to-play guest"
 
 [[art]]
 id = "entity.tap"
@@ -179,6 +192,19 @@ colors = "any colors: drawn whole over the board's picture"
 anchor = "the board's picture's top left"
 description = "the how-to-play screen: the frontier tavern's two lower counters with an empty dark frame above them where the instructions appear; 512 by 480 pixels"
 label = "how-to-play screen"
+
+[[art]]
+id = "screen.screen_bonus_card"
+kind = "board-screen"
+role = "background"
+size = [512, 480]
+frames = 1
+frame_names = ["base"]
+timing = "one picture, while a level's look shows this screen"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "the board's picture's top left"
+description = "a whole screen the board draws, 512 by 480: the room the play happens in (screen 4 of 14), its floors, counters, walls and doors where the game's own are, since the bodies stand and walk on them; no bodies and no score in it"
+label = "room"
 
 [[art]]
 id = "screen.screen_bonus"
@@ -311,6 +337,706 @@ description = "the frontier tavern again, as it returns a second time: plank wal
 label = "first room, frontier tavern, third look"
 
 [[art]]
+id = "digits.table_1_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_1_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_1_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_1_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_1_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_2_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_2_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_2_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_2_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_2_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_3_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_3_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_3_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_3_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_3_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_4_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_4_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_4_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_4_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_4_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_5_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_5_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_5_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_5_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_5_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_6_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_6_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_6_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_6_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_6_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_7_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_7_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_7_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_7_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_7_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_8_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_8_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_8_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_8_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_8_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_9_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_9_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_9_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_9_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_9_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_10_place"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_10_a"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_10_b"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_10_c"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.table_10_score"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
 id = "digits.score"
 kind = "board-counter"
 role = "hud"
@@ -339,6 +1065,48 @@ label = "digits"
 poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
 
 [[art]]
+id = "digits.extra_first"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.extra_every"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
+id = "digits.cleared_shown"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 10
+frame_names = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+timing = "one glyph a digit, in the counter's cells"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "the digits 0 to 9 of a number the game shows, 16 by 16 each"
+label = "digits"
+poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
+
+[[art]]
 id = "digits.cleared"
 kind = "board-counter"
 role = "hud"
@@ -353,7 +1121,7 @@ label = "digits"
 poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 4", "the digit 5", "the digit 6", "the digit 7", "the digit 8", "the digit 9"]
 
 [[art]]
-id = "digits.credits"
+id = "digits.credits_shown"
 kind = "board-counter"
 role = "hud"
 size = [16, 16]
@@ -368,6 +1136,20 @@ poses = ["the digit 0", "the digit 1", "the digit 2", "the digit 3", "the digit 
 
 [[art]]
 id = "tile.lives_shown"
+kind = "board-counter"
+role = "hud"
+size = [16, 16]
+frames = 1
+frame_names = ["base"]
+timing = "one picture, repeated once for each the counter holds"
+colors = "any colors: drawn whole over the board's picture"
+anchor = "a cell of the board's tile layer"
+description = "a small mark the game repeats to count something, such as a life, 16 by 16"
+label = "counter mark"
+poses = ["one mark"]
+
+[[art]]
+id = "tile.boot_bars"
 kind = "board-counter"
 role = "hud"
 size = [16, 16]
