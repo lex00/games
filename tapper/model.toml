@@ -2419,6 +2419,246 @@ word = 3
 byte = 1
 word = 0
 
+[[entities.bartender_part.board_sprite.poses]]
+column = 79
+name = "head, standing, first of two"
+rows = "bartender_idle"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 95
+name = "head, standing, second of two"
+rows = "bartender_idle"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 231
+name = "arms, walking, step 1"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 232
+name = "head, walking, step 1"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 235
+name = "arms, walking, step 2"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 236
+name = "head, walking, step 2"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 239
+name = "arms, walking, step 3"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 240
+name = "head, walking, step 3"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 243
+name = "arms, walking, step 4"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 244
+name = "head, walking, step 4"
+rows = "bartender_walk_left"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 83
+name = "arm on the tap, pouring"
+rows = "bartender_pour"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 117
+name = "the mug filling under the tap"
+rows = "bartender_pour"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 121
+name = "head, pouring"
+rows = "bartender_pour"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 7
+name = "arm, the pour let go early"
+rows = "bartender_wait"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 15
+name = "the mug, the pour let go early"
+rows = "bartender_wait"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 126
+name = "head, sending a mug"
+rows = "bartender_send"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 133
+name = "arm, sending a mug"
+rows = "bartender_send"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 56
+name = "head, moving to another bar"
+rows = "bartender_switch"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 133
+name = "head, landing at the next bar's tap"
+rows = "bartender_land"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 41
+name = "head, at the tap as a level starts"
+rows = "bartender_setup"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 63
+name = "the tap's handle, pulled"
+rows = "bartender_tap"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 135
+name = "a full mug at the tap"
+rows = "bartender_tap"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 7
+name = "head, grabbed and slid along the bar"
+rows = "slide_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 11
+name = "arm, grabbed and slid along the bar"
+rows = "slide_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 143
+name = "head, after the slide"
+rows = "slide_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 11
+name = "head, a life lost: a customer reached the end"
+rows = "lost_pose_slide"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 11
+name = "head, a life lost: a mug fell"
+rows = "lost_pose_fall"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 49
+name = "head, a level's end: standing"
+rows = "end_pose_a"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 236
+name = "the tap's handle, a level's end"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 390
+name = "a full glass, a level's end"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 446
+name = "arm with the glass, a level's end"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 148
+name = "head, a level's end: his arm out"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 152
+name = "arm out, a level's end"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 556
+name = "head, a level's end: his arm up"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 560
+name = "arm up, a level's end"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 665
+name = "head, a level's end: catching the glass"
+rows = "end_pose_b"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 100
+name = "head, a level's end: hopping"
+rows = "end_hops"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 286
+name = "head, a level's end: hopping, the other way"
+rows = "end_hops"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 71
+name = "head, a level's end: lifting"
+rows = "end_lift"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 133
+name = "head, a level's end: holding it up"
+rows = "end_lift"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 28
+name = "head, a level's end: dropping it"
+rows = "end_drop"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 120
+name = "head, a level's end: after the drop"
+rows = "end_drop"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 15
+name = "arm on the tap, get ready"
+rows = "intro_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 23
+name = "the mug at the tap, get ready"
+rows = "intro_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 39
+name = "head, get ready: at the tap"
+rows = "intro_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 119
+name = "arm, get ready: ready to serve"
+rows = "intro_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 141
+name = "the mug, get ready: ready to serve"
+rows = "intro_pose"
+
+[[entities.bartender_part.board_sprite.poses]]
+column = 145
+name = "head, get ready: ready to serve"
+rows = "intro_pose"
+
 [entities.bartender_part.hitbox]
 h = 1
 w = 1
@@ -2446,6 +2686,259 @@ word = 3
 [entities.bonus_object.board_sprite.picture]
 byte = 1
 word = 0
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 2
+name = "the cans and the server at the round's start"
+rows = "bonus_objects"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the trickster's top as he comes in"
+rows = "bandit_pic_top"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the trickster's lower half as he comes in"
+rows = "bandit_pic_bottom"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the trickster's top, shaking and blinking"
+rows = "bandit_pic_shake"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the trickster's lower half, walking off"
+rows = "bandit_pic_walk"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the trickster's hand on a can"
+rows = "hand_pic"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the trickster's hand, shaking a can"
+rows = "hand_pic_shake"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server at a can, top"
+rows = "bartender_pic_wait_1"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server at a can, middle"
+rows = "bartender_pic_wait_2"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server at a can, lower"
+rows = "bartender_pic_wait_3"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server opening a can, top"
+rows = "bartender_pic_open_1"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server opening a can, middle"
+rows = "bartender_pic_open_2"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server opening a can, lower"
+rows = "bartender_pic_open_3"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server winning, top"
+rows = "bartender_pic_win_1"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server winning, middle"
+rows = "bartender_pic_win_2"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server winning, lower"
+rows = "bartender_pic_win_3"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server sprayed, top"
+rows = "bartender_pic_lose_1"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server sprayed, middle"
+rows = "bartender_pic_lose_2"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the server sprayed, lower"
+rows = "bartender_pic_lose_3"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the opened can"
+rows = "beer_pic"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "the sprayed can's top"
+rows = "beer_pic_spray"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 2
+name = "the spray's burst"
+rows = "bonus_burst"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "a drop from the spray"
+rows = "bonus_drop_pic"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 226
+name = "the beer's top layer as a mug fills"
+rows = "bartender_tap"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 211
+name = "a layer of beer as a mug fills"
+rows = "bartender_tap"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 323
+name = "a drinker's bubble"
+rows = "bartender_tap"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 317
+name = "a level's end: the beer's top layer"
+rows = "end_pose_b"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 312
+name = "a level's end: a layer of beer"
+rows = "end_pose_b"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 31
+name = "a level's end: the empty glass beside the server"
+rows = "end_pose_b"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 88
+name = "a level's end: the glass kicked"
+rows = "end_pose_b"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 129
+name = "a level's end: the glass flying"
+rows = "end_pose_b"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 28
+name = "a level's end: the glass at the server's feet"
+rows = "glass_down"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 75
+name = "a level's end: the glass landed after the hops"
+rows = "end_hops"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 261
+name = "a level's end: the glass on the server's head"
+rows = "end_hops"
+
+[[entities.bonus_object.board_sprite.poses]]
+name = "a level's end: the glass breaking, frame 1"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 1
+name = "a level's end: the glass breaking, frame 2"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 2
+name = "a level's end: the glass breaking, frame 3"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 3
+name = "a level's end: the glass breaking, frame 4"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 4
+name = "a level's end: the glass breaking, frame 5"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 5
+name = "a level's end: the glass breaking, frame 6"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 6
+name = "a level's end: the glass breaking, frame 7"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 7
+name = "a level's end: the glass breaking, frame 8"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 8
+name = "a level's end: the glass breaking, frame 9"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 9
+name = "a level's end: the glass breaking, frame 10"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 10
+name = "a level's end: the glass breaking, frame 11"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 11
+name = "a level's end: the glass breaking, frame 12"
+rows = "glass_crash"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 14
+name = "the high score table's marker, left"
+rows = "initials"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 18
+name = "the high score table's marker, right"
+rows = "initials"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 22
+name = "the high score table's marker, top"
+rows = "initials"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 299
+name = "how to play: the mug sent"
+rows = "demo_screen"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 959
+name = "how to play: the empty mug thrown back"
+rows = "demo_screen"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 558
+name = "how to play: the tip"
+rows = "demo_screen"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 123
+name = "how to play: the beer's top layer"
+rows = "demo_screen"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 118
+name = "how to play: a layer of beer"
+rows = "demo_screen"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 901
+name = "how to play: a drinker's bubble"
+rows = "demo_screen"
 
 [entities.bonus_object.hitbox]
 h = 1
@@ -2518,6 +3011,156 @@ word = 3
 byte = 3
 word = 0
 
+[[entities.customer.board_sprite.poses]]
+column = 16
+name = "walking toward the tap"
+rows = "record_blocks"
+toggle = 1
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 18
+name = "waiting"
+rows = "record_blocks"
+toggle = 1
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 20
+name = "pushed back by a caught mug, then throwing it back"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 21
+name = "drinking"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 22
+name = "after the throw"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 27
+name = "turned to watch the show"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 26
+extra = 0
+name = "a mug held to drink, facing right"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 26
+extra = 1
+name = "a mug held to drink, facing left"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 24
+extra = 0
+name = "an empty mug as it is thrown, facing right"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 24
+extra = 1
+name = "an empty mug as it is thrown, facing left"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 25
+extra = 2
+name = "a mug just caught, facing right"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 25
+extra = 3
+name = "a mug just caught, facing left"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 25
+extra = 0
+name = "a mug just caught, level, facing right"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
+[[entities.customer.board_sprite.poses]]
+column = 25
+extra = 1
+name = "a mug just caught, level, facing left"
+rows = "record_blocks"
+
+[[entities.customer.board_sprite.poses.groups]]
+every = 16
+name = "room"
+of = 4
+
 [entities.customer.hitbox]
 h = 16
 w = 16
@@ -2542,6 +3185,10 @@ word = 3
 
 [entities.dancer.board_sprite.picture]
 word = 2
+
+[[entities.dancer.board_sprite.poses]]
+name = "dancing in the show"
+rows = "show_pictures"
 
 [entities.dancer.hitbox]
 h = 16
@@ -2610,6 +3257,36 @@ word = 1
 [entities.legend.board_sprite.picture]
 word = 2
 
+[[entities.legend.board_sprite.poses]]
+column = 2
+name = "how to play, picture 1"
+rows = "instr_objects"
+
+[[entities.legend.board_sprite.poses]]
+column = 6
+name = "how to play, picture 2"
+rows = "instr_objects"
+
+[[entities.legend.board_sprite.poses]]
+column = 10
+name = "how to play, picture 3"
+rows = "instr_objects"
+
+[[entities.legend.board_sprite.poses]]
+column = 14
+name = "how to play, picture 4"
+rows = "instr_objects"
+
+[[entities.legend.board_sprite.poses]]
+column = 18
+name = "how to play, picture 5"
+rows = "instr_objects"
+
+[[entities.legend.board_sprite.poses]]
+column = 22
+name = "how to play, picture 6"
+rows = "instr_objects"
+
 [entities.legend.hitbox]
 h = 16
 w = 16
@@ -2668,6 +3345,180 @@ word = 3
 [entities.player.board_sprite.picture]
 byte = 3
 word = 2
+
+[[entities.player.board_sprite.poses]]
+column = 77
+name = "standing, first of two"
+rows = "bartender_idle"
+
+[[entities.player.board_sprite.poses]]
+column = 93
+name = "standing, second of two"
+rows = "bartender_idle"
+
+[[entities.player.board_sprite.poses]]
+column = 230
+name = "walking"
+rows = "bartender_walk_left"
+
+[[entities.player.board_sprite.poses]]
+column = 26
+name = "pouring at the tap"
+rows = "bartender_pour"
+
+[[entities.player.board_sprite.poses]]
+column = 3
+name = "at the tap, the pour let go early"
+rows = "bartender_wait"
+
+[[entities.player.board_sprite.poses]]
+column = 128
+name = "sending a mug down the bar"
+rows = "bartender_send"
+
+[[entities.player.board_sprite.poses]]
+column = 45
+name = "at the tap as a level starts"
+rows = "bartender_setup"
+
+[[entities.player.board_sprite.poses]]
+name = "moving to another bar, step 1"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 1
+name = "moving to another bar, step 2"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 2
+name = "moving to another bar, step 3"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 3
+name = "moving to another bar, step 4"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 4
+name = "moving to another bar, step 5"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 5
+name = "moving to another bar, step 6"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 6
+name = "landing at the next bar's tap"
+rows = "bartender_switch_pictures"
+
+[[entities.player.board_sprite.poses]]
+column = 3
+name = "grabbed and slid along the bar"
+rows = "slide_pose"
+
+[[entities.player.board_sprite.poses]]
+column = 139
+name = "after the slide"
+rows = "slide_pose"
+
+[[entities.player.board_sprite.poses]]
+column = 7
+name = "a life lost: a customer reached the end"
+rows = "lost_pose_slide"
+
+[[entities.player.board_sprite.poses]]
+column = 7
+name = "a life lost: a mug fell"
+rows = "lost_pose_fall"
+
+[[entities.player.board_sprite.poses]]
+column = 41
+name = "a level's end: standing"
+rows = "end_pose_a"
+
+[[entities.player.board_sprite.poses]]
+column = 19
+name = "a level's end: sliding the glass along"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 84
+name = "a level's end: watching the glass, first"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 111
+name = "a level's end: watching the glass, second"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 144
+name = "a level's end: his arm out"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 423
+name = "a level's end: drinking"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 552
+name = "a level's end: his arm up"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 661
+name = "a level's end: catching the glass"
+rows = "end_pose_b"
+
+[[entities.player.board_sprite.poses]]
+column = 3
+name = "a level's end: after the catch"
+rows = "end_pose_c"
+
+[[entities.player.board_sprite.poses]]
+column = 88
+name = "a level's end: hopping"
+rows = "end_hops"
+
+[[entities.player.board_sprite.poses]]
+column = 274
+name = "a level's end: hopping, the other way"
+rows = "end_hops"
+
+[[entities.player.board_sprite.poses]]
+column = 67
+name = "a level's end: lifting"
+rows = "end_lift"
+
+[[entities.player.board_sprite.poses]]
+column = 129
+name = "a level's end: holding it up"
+rows = "end_lift"
+
+[[entities.player.board_sprite.poses]]
+column = 24
+name = "a level's end: dropping it"
+rows = "end_drop"
+
+[[entities.player.board_sprite.poses]]
+column = 116
+name = "a level's end: after the drop"
+rows = "end_drop"
+
+[[entities.player.board_sprite.poses]]
+column = 7
+name = "get ready: at the tap"
+rows = "intro_pose"
+
+[[entities.player.board_sprite.poses]]
+column = 88
+name = "get ready: ready to serve"
+rows = "intro_pose"
 
 [entities.player.ext_params]
 bob_frames = 3
@@ -2749,6 +3600,41 @@ word = 0
 [entities.scene_customer.board_sprite.picture]
 byte = 1
 word = 0
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 1134
+name = "waiting at the bar"
+rows = "demo_screen"
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 1138
+name = "a mug held, waiting"
+rows = "demo_screen"
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 344
+name = "a mug just caught"
+rows = "demo_screen"
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 870
+name = "drinking"
+rows = "demo_screen"
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 880
+name = "a mug held to drink"
+rows = "demo_screen"
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 929
+name = "throwing the empty mug back"
+rows = "demo_screen"
+
+[[entities.scene_customer.board_sprite.poses]]
+column = 933
+name = "the empty mug as it is thrown"
+rows = "demo_screen"
 
 [entities.scene_customer.hitbox]
 h = 1
