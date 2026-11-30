@@ -1,15 +1,25 @@
 """The guests' drinking pictures with our glass mug in place of the board's.
 
-    python3 runway/drinkmug.py THEME_DIR SHEET_PNG
-    python3 runway/drinkmug.py THEME_DIR SHEET_PNG --glass --player PLAYER_41_PNG
+    python3 runway/drinkmug.py THEME_DIR SHEET_PNG --pieces PIECES_DIR [--approved COPY_THEME_DIR]
+    python3 runway/drinkmug.py THEME_DIR SHEET_PNG --glass --pieces PIECES_DIR [--approved COPY_THEME_DIR]
 
-    python3 runway/drinkmug.py THEME_DIR SHEET_PNG --glass --approved COPY_THEME_DIR
+PIECES_DIR holds each board picture it reads, drawn from the person's own romset at the
+game's size, one file a picture, outside any repo:
 
-With --glass it writes only the three glass pictures (glass-1f, glass-24, glass-player-41),
-the bands (band, band-left) and SHEET_PNG with the cowboy and the bartender holding theirs,
-and leaves art.txt as it is: the kit's contact sheets have changed since the rules were written, and a
-whole run would write the guests' cuts again from them. With --approved, the hand cut out of
-each glass is the approved picture's in that copy of the theme (the person's, under
+    gp theme look piece --game tapper sprite-customer-CODE --scale 1 -o PIECES_DIR/sprite-customer-CODE.png
+    gp theme look piece --game tapper sprite-player-41 --scale 1 -o PIECES_DIR/sprite-player-41.png
+
+for every CODE of DRINK (runway/drinkers.py). It reads no contact sheet: the kit's sheets now
+draw each pose as its whole figure with its words above it, so a cell's top left 64 pixels are
+no longer the picture (the bartender's mug corner came out 10 rows low, and seven guests failed
+the corner check, which would have dropped their cuts from art.txt).
+
+A whole run writes the rules in art.txt, the bands, and the glass pictures art.txt names
+(glass-1f for the attract demo's guest, glass-24 for every guest in play, glass-player-41);
+the other guests' glasses are drawn on SHEET_PNG only. With --glass it writes only the three
+glass pictures, the bands and SHEET_PNG with the cowboy and the bartender holding theirs, and
+leaves art.txt as it is. With --approved (either way), the hand cut out of each of the three
+glasses is the approved picture's in that copy of the theme (the person's, under
 ~/.gameprinter/work/themes/last-call/theme), which the page draws in place of the board's.
 
 How the board draws a guest drinking: his picture holds the mug's left part in its corner
@@ -40,7 +50,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from drinkers import DRINK, SHEET, cell, codes  # noqa: E402
+from drinkers import DRINK  # noqa: E402
 
 BOX = (22, 3, 31, 11)
 HAND_ROW = 12                      # from this row down his own pixels stay in front
@@ -279,22 +289,38 @@ def shared_glass(base, fig):
 PLAYER_GLASS_DY = -4
 
 
+def piece(name):
+    """A board picture from PIECES_DIR (`--pieces`), PIECES_DIR/NAME.png, at the game's size
+    with its magenta backdrop (or clear pixels) as BACK; None when the folder has no such file."""
+    if '--pieces' not in sys.argv:
+        sys.exit('drinkmug.py: --pieces PIECES_DIR is needed (see the top of this file)')
+    p = os.path.join(sys.argv[sys.argv.index('--pieces') + 1], f'{name}.png')
+    if not os.path.exists(p):
+        return None
+    a = np.asarray(Image.open(p).convert('RGBA')).copy()
+    if a.shape[:2] != (32, 32):
+        sys.exit(f"drinkmug.py: {p} is {a.shape[1]}x{a.shape[0]}, not the game's 32x32 (draw it with --scale 1)")
+    back = (a[..., :3] == (255, 0, 255)).all(axis=-1) | (a[..., 3] == 0)
+    a = a[..., :3].copy()
+    a[back] = BACK
+    return Image.fromarray(a, 'RGB')
+
+
+def needed(name):
+    im = piece(name)
+    if im is None:
+        sys.exit(f'drinkmug.py: PIECES_DIR has no {name}.png')
+    return im
+
+
+def guests():
+    """Each drinking guest of DRINK that PIECES_DIR has, by code."""
+    return {c: im for c in DRINK if (im := piece(f'sprite-customer-{c}')) is not None}
+
+
 def player_cell():
-    """The bartender's drinking picture (player 41), at the game's size on BACK. From the piece
-    `--player FILE` names, which `gp theme look piece --game tapper sprite-player-41 --scale 1
-    -o FILE` draws from the person's own romset: the kit's player sheet now draws each pose as
-    its whole figure with its words above it, so a cell's top left 32 pixels are no longer
-    picture 41 (his mug's corner came out 10 rows low). Without it, the sheet's cell as before."""
-    if '--player' in sys.argv:
-        im = Image.open(sys.argv[sys.argv.index('--player') + 1]).convert('RGB')
-        a = np.asarray(im).copy()
-        a[(a == (255, 0, 255)).all(axis=-1)] = BACK
-        return Image.fromarray(a, 'RGB')
-    names_p = open(os.path.expanduser('~/.gameprinter/work/theme-kits/tapper/board/names.toml')).read()
-    order_p = sorted(set(re.findall(r'sprite-player-([0-9a-f]{2})', names_p)))
-    psheet = Image.open(os.path.expanduser('~/.gameprinter/work/theme-kits/tapper/board/sprites-player.png')).convert('RGB')
-    k = order_p.index('41')
-    return psheet.crop(((k % 8) * 80 + 8, (k // 8) * 92 + 4, (k % 8) * 80 + 72, (k // 8) * 92 + 68)).resize((32, 32), Image.NEAREST)
+    """The bartender's drinking picture (player 41), at the game's size on BACK."""
+    return needed('sprite-player-41')
 
 
 def player_glass(base, fig):
@@ -329,18 +355,16 @@ def board_picture(him, box, extra=()):
     return im.resize((64, 64), Image.NEAREST)
 
 
-def glass_only():
-    """Write the three glass pictures, check their handles, and draw SHEET_PNG: the cowboy (1f)
-    with glass-1f and with the shared glass-24, and the bartender with glass-player-41, each
-    as the approved pictures of --approved draw them (else as the board does)."""
-    theme, sheet_out = sys.argv[1], sys.argv[2]
-    copy = sys.argv[sys.argv.index('--approved') + 1] if '--approved' in sys.argv else None
-    sheet = Image.open(SHEET).convert('RGB')
-    order = codes()
-    base = glass_art(Image.open(f'{theme}/art/obj/mug-23.png').convert('RGBA'))
+def approved_copy():
+    return sys.argv[sys.argv.index('--approved') + 1] if '--approved' in sys.argv else None
+
+
+def glasses(theme, base, cow, him, copy):
+    """Write the three glass pictures art.txt names (glass-1f, glass-24, glass-player-41), each
+    cut for the approved pictures of the copy (else for the board's: the cowboy cow, the
+    bartender him), and check their handles. Gives the arts, his pictures under each and
+    whether every handle passed."""
     hanging = hangs_below(with_handle(base))
-    cow = cell(sheet, order, '1f')
-    him = player_cell()
     cp = cow.load()
     blues = {(x, y) for y in range(13, 17) for x in range(23, 28) if cp[x, y] in ((0, 0x92, 0xff), (0x24, 0x92, 0xff))}
     board = {'glass-1f': ([(board_picture(cow, BOX, blues), 0)], board_figure(cp)),
@@ -362,10 +386,19 @@ def glass_only():
             'glass-player-41': player_glass(base, figs['glass-player-41'])}
     for g, art in arts.items():
         art.save(f'{theme}/art/drink/{g}.png')
-    write_bands(theme)
-    band = Image.open(f'{theme}/art/drink/band.png').convert('RGBA')
     ok = [handle_check(g, arts[g], figs[g], *((PLAYER_HANDLE, PLAYER_HAND_ROW) if g == 'glass-player-41' else (HANDLE, HAND_ROW)), hanging)
           for g in arts]
+    return arts, pictures, all(ok)
+
+
+def glass_only():
+    """Write the three glass pictures (glasses) and the bands, and draw SHEET_PNG: the cowboy
+    (1f) with glass-1f and with the shared glass-24, and the bartender with glass-player-41."""
+    theme, sheet_out = sys.argv[1], sys.argv[2]
+    base = glass_art(Image.open(f'{theme}/art/obj/mug-23.png').convert('RGBA'))
+    arts, pictures, ok = glasses(theme, base, needed('sprite-customer-1f'), player_cell(), approved_copy())
+    write_bands(theme)
+    band = Image.open(f'{theme}/art/drink/band.png').convert('RGBA')
     # glass-24 hangs on picture 24, 32 to his right: drawn 32 to its left, as at his own place
     shots = [held(pictures[g], arts[g], band if g != 'glass-player-41' else None) for g in arts]
     out = Image.new('RGB', (sum(s.size[0] + 6 for s in shots), shots[0].size[1]), (70, 110, 60))
@@ -374,7 +407,7 @@ def glass_only():
         out.paste(s.convert('RGB'), (x, 0))
         x += s.size[0] + 6
     out.save(sheet_out)
-    sys.exit(0 if all(ok) else 1)
+    sys.exit(0 if ok else 1)
 
 
 def write_bands(theme):
@@ -401,32 +434,32 @@ def write_bands(theme):
 
 def main():
     theme, sheet_out = sys.argv[1], sys.argv[2]
-    sheet = Image.open(SHEET).convert('RGB')
-    order = codes()
+    pics = guests()
+    him = player_cell()
     mug23 = Image.open(f'{theme}/art/obj/mug-23.png').convert('RGBA')
+    os.makedirs(f'{theme}/art/drink', exist_ok=True)
     write_bands(theme)
     band = Image.open(f'{theme}/art/drink/band.png').convert('RGBA')
-    os.makedirs(f'{theme}/art/drink', exist_ok=True)
     for f in os.listdir(f'{theme}/art/drink'):
         if f.startswith('mug-'):
             os.unlink(f'{theme}/art/drink/{f}')
     base = glass_art(mug23)
     passed, failed = [], []
     for c in DRINK:
-        if c not in order:
+        if c not in pics:
             failed.append((c, -1))
             continue
-        im = cell(sheet, order, c).load()
+        im = pics[c].load()
         own = sum(1 for y in range(BOX[1], BOX[3] + 1) for x in range(BOX[0], BOX[2] + 1) if im[x, y] != BACK and im[x, y] not in MUG)
         (failed if own > 2 else passed).append((c, own))
     print('pass:', ' '.join(c for c, _ in passed))
-    print("fail (his own pixels in the mug's corner, -1 not on the sheet):", ' '.join(f'{c}:{n}' for c, n in failed) or 'none')
-    # each guest's glass: the hole where his own pixels are, from the hand's rows down
+    print("fail (his own pixels in the mug's corner, -1 not in PIECES_DIR):", ' '.join(f'{c}:{n}' for c, n in failed) or 'none')
+    # each guest's glass, for SHEET_PNG: the hole where his own pixels are, from the hand's rows
+    # down. A guest in play takes the shared glass on picture 24 and the attract demo's guest
+    # glass-1f, which glasses() writes below; no other guest's glass is a file.
     arts = {}
     for c, _ in passed:
-        art = holed(with_handle(base), board_figure(cell(sheet, order, c).load()), HAND_ROW)
-        art.save(f'{theme}/art/drink/glass-{c}.png')
-        arts[c] = art
+        arts[c] = holed(with_handle(base), board_figure(pics[c].load()), HAND_ROW)
     # the rules
     p = f'{theme}/art.txt'
     a = open(p).read()
@@ -455,9 +488,9 @@ def main():
     # every guest alike, is then drawn over the arm where they cross, as a mug held in front.
     a = re.sub(r'^#\+ recolor sprite-customer-(?:' + '|'.join(ARM) + r') .*\n', '', a, flags=re.M)
     for c, (x0, y0, x1, y1) in ARM.items():
-        if c not in order:
+        if c not in pics:
             continue
-        im = cell(sheet, order, c).load()
+        im = pics[c].load()
         his = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and im[x, y] != BACK and im[x, y] not in MUG
         kept = lambda x, y: his(x, y) or (im[x, y] == (0, 0, 0) and any(his(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))))
         runs = 0
@@ -474,14 +507,16 @@ def main():
                 runs += 1
                 x = e + 1
         print(f'{c}: the mug left out in {runs} runs, his arm kept')
-    # The glass of a guest in play, on picture 24, which the board draws 32 pixels to his
-    # right: the same art 32 to its left.
-    shared_glass(base, board_figure(cell(sheet, order, '1f').load())).save(f'{theme}/art/drink/glass-24.png')
+    # The three glasses held in a fist (glass-1f, glass-24 and glass-player-41), cut for the
+    # approved pictures of --approved. glass-24 is the glass of a guest in play, on picture 24,
+    # which the board draws 32 pixels to his right: the same art 32 to its left.
+    if '1f' not in pics:
+        sys.exit('drinkmug.py: PIECES_DIR has no sprite-customer-1f.png')
+    _, _, ok = glasses(theme, base, pics['1f'], him, approved_copy())
     a = re.sub(r'^also sprite-customer-24 .*\n', '', a, flags=re.M)
     lines += f'also sprite-customer-24 art/drink/glass-24.png {ART_W} 32 -32 0\n'
     # The bartender's own drink when a level is cleared (player 41): the same mug two pixels
-    # higher, its right part his picture 24, the same bands.
-    player_glass(base, board_figure(player_cell().load())).save(f'{theme}/art/drink/glass-player-41.png')
+    # higher, its right part his picture 24, the same bands (its glass written above).
     a = re.sub(r'^(?:#\+ recolor|also) sprite-player-41 .*\n', '', a, flags=re.M)
     a = re.sub(r'^(?:#\+ recolor|pic) sprite-bartender_part-24 .*\n', '', a, flags=re.M)
     b = PLAYER_BOX
@@ -510,9 +545,9 @@ def main():
     s = 5
     out = Image.new('RGB', (4 * (ART_W * s + 6), ((len(DRINK) + 3) // 4) * 2 * (32 * s + 6)), (70, 110, 60))
     for r, c in enumerate(DRINK):
-        if c not in order:
+        if c not in pics:
             continue
-        im = cell(sheet, order, c).convert('RGBA')
+        im = pics[c].convert('RGBA')
         px = im.load()
         for y in range(32):
             for x in range(32):
@@ -542,6 +577,7 @@ def main():
             big.alpha_composite(band, (12 * 2, (-10 + 2 * k) * 2))
         out.paste(big.resize((ART_W * s, 32 * s), Image.NEAREST).convert('RGB'), (x0, y0 + 32 * s + 6))
     out.save(sheet_out)
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == '__main__':
