@@ -1,6 +1,16 @@
 """The guests' drinking pictures with our glass mug in place of the board's.
 
     python3 runway/drinkmug.py THEME_DIR SHEET_PNG
+    python3 runway/drinkmug.py THEME_DIR SHEET_PNG --glass --player PLAYER_41_PNG
+
+    python3 runway/drinkmug.py THEME_DIR SHEET_PNG --glass --approved COPY_THEME_DIR
+
+With --glass it writes only the three glass pictures (glass-1f, glass-24, glass-player-41),
+the bands (band, band-left) and SHEET_PNG with the cowboy and the bartender holding theirs,
+and leaves art.txt as it is: the kit's contact sheets have changed since the rules were written, and a
+whole run would write the guests' cuts again from them. With --approved, the hand cut out of
+each glass is the approved picture's in that copy of the theme (the person's, under
+~/.gameprinter/work/themes/last-call/theme), which the page draws in place of the board's.
 
 How the board draws a guest drinking: his picture holds the mug's left part in its corner
 (its own pixels x 22 to 31, y 3 to 11: BOX), a second picture beside him (code 24) is the
@@ -11,8 +21,8 @@ drinks. So the drink going down is the game's own, in step on every level.
 Ours: the board's mug is left out of his picture (`#+ recolor`, every colour number as
 nothing in BOX, and the handle's two blues under his hand), picture 24 is drawn as nothing,
 and an empty glass (mug-23 with its drink taken out, at the board's mug's size) is drawn
-over him (`also`) where the board's mug was: its handle at his hand, its body round the
-bands. The bands are drawn as our amber (beer-15.png, and beer-15-left.png in the ballpark
+over him (`also`) where the board's mug was, its body round the bands and its handle on the
+face toward us, in his fist. The bands are drawn as our amber (beer-15.png, and beer-15-left.png in the ballpark
 where the board draws them on his other side), after him, so they fill the glass and
 drain as the game takes them away. The glass has a hole wherever his own picture has a
 pixel from the hand's rows down, so his hand holds it in front.
@@ -44,14 +54,46 @@ ART_W = 48                         # game pixels of the art's width: 16 past the
 # The glass's box in the guest's own pixels. The board's mug lies on its side, its mouth at
 # his face and its base to the right (the owner, 2026-11-24: 'the original mug was sideways
 # while they drink', of a first try that stood it upright): ours is mug-23 turned a quarter
-# left, mouth at the box's left, handle under it at his hand.
+# left, mouth at the box's left, base at its right.
 GLASS = (22, 2, 45, 24)
+# Its handle. The board's mug has its handle on the face toward the viewer, a loop his fist
+# closes round (the corner of his picture, x 23 to 31 and y 3 to 12, his fist below it). A
+# turned mug-23 put its side handle under the glass at the far end (the owner, 2026-11-30, of
+# the cowboy: 'the original has the handle facing us / the update has our mug with handle
+# facing down / that is the problem'). So mug-23's handle is taken off before it is turned, and
+# a loop of glass is drawn on the body's near face, round his fist: his knuckles sit in its
+# opening and his fingers, drawn in front of it, wrap its bars (the person, 2026-11-30, of a
+# try whose loop sat above the fist: 'his hand holds nothing ... put the loop where his fist
+# is'). The fists are read from the approved pictures of the person's copy of the theme
+# (gp theme's pose editor, GENERATE and APPROVE), not from the board's box: the cowboy's
+# (customer 1f with 24 beside it, bank 3) covers his own pixels x 25 to 34, y 12 to 18, the
+# bartender's (player 41) x 24 to 31, y 9 to 15. Each loop is the fist's box and a game pixel
+# more on every side, in the guest's own pixels.
+FIST = (25, 12, 34, 18)
+PLAYER_FIST = (24, 9, 31, 15)
+HANDLE = (FIST[0] - 1, FIST[1] - 1, FIST[2] + 1, FIST[3] + 1)
+PLAYER_HANDLE = (PLAYER_FIST[0] - 1, PLAYER_FIST[1] - 1, PLAYER_FIST[2] + 1, PLAYER_FIST[3] + 1)
+# The approved pictures in a copy of the theme (--approved DIR, DIR/art/NAME.png, 32 game
+# pixels a side at 2 art pixels each), with where each lies in the glass's art: his own and
+# the one the board draws 32 to his right.
+APPROVED = {
+    'glass-1f': (('sprite-scene_customer-1f-bank3', 0), ('sprite-scene_customer-24-bank3', 64)),
+    'glass-24': (('sprite-customer-1f-bank3', 0), ('sprite-customer-24-bank3', 64)),
+    'glass-player-41': (('sprite-player-41', 0), ('sprite-bartender_part-24', 64)),
+}
+HANDLE_BAR = 2                     # game pixels: the loop's thickness
+HANDLE_EDGE = (58, 74, 100, 255)   # the glass's dark rim
+HANDLE_LIT = (226, 236, 248)       # its lit glass, top left
+HANDLE_SHADE = (138, 158, 186)     # its shaded glass, bottom right
 # The drink's bands inside it: each a strip 2 game pixels high, as far apart as the board
 # stacks them, so six fill the glass's inside and the top one goes first. In a band's own
 # cell (which the board puts 12 right of the guest, or 22 left of him where it mirrors him).
 BAND_ROWS = (30, 34)               # art pixels: a game pixel inside the glass's top wall
-BAND_X = (26, 60)                  # art pixels, the guest unmirrored: between the mouth's rim and the base
-BAND_X_LEFT = (22, 56)             # art pixels, the guest mirrored
+# Across, the drink lies between the loop and the base, as the original's lies between his
+# fist and the mug's far end: the bands are drawn after him and the glass, so a band from the
+# mouth's rim lay over the loop and his fist (2026-11-30, power-on frames 726 and 740).
+BAND_X = ((HANDLE[2] + 1 - 12) * 2, 60)          # art pixels, the guest unmirrored
+BAND_X_LEFT = (22, 22 + 60 - BAND_X[0])          # art pixels, the guest mirrored: the same span
 
 
 def emptied(mug):
@@ -85,8 +127,121 @@ def fitted(img, w, h):
     return Image.fromarray(o, 'RGBA')
 
 
+def handleless(mug):
+    """The mug with its side handle taken off: every column left of its body's wall (the first
+    column solid over three quarters of its height) made clear. The picture keeps its size, so
+    the body is fitted and placed as it was."""
+    a = np.asarray(mug).copy()
+    solid = a[..., 3] > 0
+    wall = int(np.argmax(solid.sum(axis=0) >= 0.75 * a.shape[0]))
+    a[:, :wall, 3] = 0
+    return Image.fromarray(a, 'RGBA')
+
+
+def ring_mask(box, dy=0):
+    """The loop's pixels in the glass's art (two a game pixel) for a box in the guest's own
+    pixels moved dy art pixels down: a rounded ring HANDLE_BAR thick. Gives the ring and its
+    opening, each a mask the art's size."""
+    x0, y0, x1, y1 = box[0] * 2, box[1] * 2 + dy, box[2] * 2 + 1, box[3] * 2 + 1 + dy
+    t = HANDLE_BAR * 2
+    ys, xs = np.mgrid[0:64, 0:ART_W * 2]
+
+    def rounded(a0, b0, a1, b1, r):
+        m = (xs >= a0) & (xs <= a1) & (ys >= b0) & (ys <= b1)
+        for cx, cy, sx, sy in ((a0 + r, b0 + r, -1, -1), (a1 - r, b0 + r, 1, -1), (a0 + r, b1 - r, -1, 1), (a1 - r, b1 - r, 1, 1)):
+            m &= ~(((xs - cx) ** 2 + (ys - cy) ** 2 > r * r) & (sx * (xs - cx) > 0) & (sy * (ys - cy) > 0))
+        return m
+    opening = rounded(x0 + t, y0 + t, x1 - t, y1 - t, 2)
+    return rounded(x0, y0, x1, y1, 4) & ~opening, opening
+
+
+def draw_handle(art, box, dy=0):
+    """The loop on the glass's near face: the ring of ring_mask, lit at its top left and shaded
+    at its bottom right, with the dark rim on its outside and its inside, the glass seen
+    through its opening."""
+    ring, _ = ring_mask(box, dy)
+    x0, y0, x1, y1 = box[0] * 2, box[1] * 2 + dy, box[2] * 2 + 1, box[3] * 2 + 1 + dy
+    pad = np.pad(ring, 1)
+    edge = ring & ~(pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:])
+    px = art.load()
+    for y, x in zip(*np.nonzero(ring)):
+        if edge[y, x]:
+            px[int(x), int(y)] = HANDLE_EDGE
+            continue
+        k = ((x - x0) / (x1 - x0) + (y - y0) / (y1 - y0)) / 2
+        px[int(x), int(y)] = tuple(int(l + (s - l) * k) for l, s in zip(HANDLE_LIT, HANDLE_SHADE)) + (255,)
+
+
+def hangs_below(base):
+    """Art pixels of the whole glass (before any hole) more than a game pixel below its body's
+    bottom wall, the lowest row solid over two fifths of the glass's width: where mug-23's side
+    handle hung once it was turned."""
+    a = np.asarray(base)[..., 3] > 0
+    wide = np.nonzero(a.sum(axis=1) >= 0.4 * (GLASS[2] - GLASS[0]) * 2)[0]
+    return int(a[int(wide.max()) + 3:].sum()) if len(wide) else int(a.sum())
+
+
+def board_figure(him):
+    """His own pixels in the glass's art (two a game pixel), from a board picture at the
+    game's size on BACK: a mask the art's size."""
+    m = np.zeros((64, ART_W * 2), bool)
+    for y in range(32):
+        for x in range(32):
+            if him[x, y] != BACK:
+                m[y * 2:y * 2 + 2, x * 2:x * 2 + 2] = True
+    return m
+
+
+def approved_figure(copy, glass):
+    """His own pixels in the glass's art from the approved pictures of a copy of the theme
+    (APPROVED), a mask the art's size; None when the copy has none of them."""
+    m = np.zeros((64, ART_W * 2), bool)
+    found = False
+    for name, x in APPROVED[glass]:
+        p = f'{copy}/art/{name}.png'
+        if not os.path.exists(p):
+            continue
+        a = np.asarray(Image.open(p).convert('RGBA'))[..., 3] > 0
+        w = min(a.shape[1], ART_W * 2 - x)
+        m[:, x:x + w] |= a[:64, :w]
+        found = True
+    return m if found else None
+
+
+def holed(art, fig, hand_row):
+    """The glass made clear wherever his own picture (a mask of board_figure or
+    approved_figure) has a pixel from the hand's rows down, so his hand holds it in front:
+    his fingers over the loop's bars."""
+    a = np.asarray(art).copy()
+    cut = fig.copy()
+    cut[:hand_row * 2] = False
+    a[cut] = 0
+    return Image.fromarray(a, 'RGBA')
+
+
+def handle_check(name, art, fig, box, hand_row, hanging, dy=0):
+    """The row's measure, on a glass as written and the figure it was cut for: his knuckles
+    fill at least three fifths of the loop's opening, the loop still shows on at least a
+    quarter of its ring, above his fist and to its right (so it reads as round his hand), and
+    nothing of the glass hangs below its body. Prints the result and gives it."""
+    ring, opening = ring_mask(box, dy)
+    a = np.asarray(art)[..., 3] > 0
+    knuckles = (opening & fig).sum() / max(1, opening.sum())
+    shown = ring & a
+    share = shown.sum() / max(1, ring.sum())
+    top, right = box[1] * 2 + dy + HANDLE_BAR * 2, box[2] * 2 + 1 - HANDLE_BAR * 2
+    above = int(shown[:top].sum())
+    beside = int(shown[:, right:].sum())
+    ok = knuckles >= 0.6 and share >= 0.25 and above > 0 and beside > 0 and hanging == 0
+    print(f"{name}: {'handle at the fist' if ok else 'handle NOT at the fist'} "
+          f"(his knuckles fill {knuckles:.0%} of the loop's opening, the loop shows on {share:.0%} of its ring, "
+          f"{above} pixels of it above his fist and {beside} right of it, "
+          f"glass pixels hanging below its body {hanging})")
+    return ok
+
+
 def glass_art(mug23):
-    g = fitted(emptied(mug23).transpose(Image.ROTATE_90), (GLASS[2] - GLASS[0]) * 2, (GLASS[3] - GLASS[1]) * 2)
+    g = fitted(handleless(emptied(mug23)).transpose(Image.ROTATE_90), (GLASS[2] - GLASS[0]) * 2, (GLASS[3] - GLASS[1]) * 2)
     # A dark rim one pixel wide round the glass's outline, so it shows on any room's backdrop.
     a = np.asarray(g).copy()
     solid = a[..., 3] > 0
@@ -100,14 +255,132 @@ def glass_art(mug23):
     return art
 
 
-def main():
+def with_handle(base):
+    art = base.copy()
+    draw_handle(art, HANDLE)
+    return art
+
+
+def shared_glass(base, fig):
+    """The glass of a guest in play, on picture 24, which the board draws 32 pixels to his
+    right: one glass for every guest alike. Its body is clear from the hand's rows down where it
+    would lie over his own picture, so any guest's body stays in front; its loop is kept there,
+    round the fist, cut where the figure it is made for (the cowboy's) has his hand."""
+    shared = base.copy()
+    sp = shared.load()
+    for y in range(HAND_ROW * 2, 64):
+        for x in range(64):
+            sp[x, y] = (0, 0, 0, 0)
+    draw_handle(shared, HANDLE)
+    return holed(shared, fig, HAND_ROW)
+
+
+# The bartender's glass lies two game pixels higher than a guest's.
+PLAYER_GLASS_DY = -4
+
+
+def player_cell():
+    """The bartender's drinking picture (player 41), at the game's size on BACK. From the piece
+    `--player FILE` names, which `gp theme look piece --game tapper sprite-player-41 --scale 1
+    -o FILE` draws from the person's own romset: the kit's player sheet now draws each pose as
+    its whole figure with its words above it, so a cell's top left 32 pixels are no longer
+    picture 41 (his mug's corner came out 10 rows low). Without it, the sheet's cell as before."""
+    if '--player' in sys.argv:
+        im = Image.open(sys.argv[sys.argv.index('--player') + 1]).convert('RGB')
+        a = np.asarray(im).copy()
+        a[(a == (255, 0, 255)).all(axis=-1)] = BACK
+        return Image.fromarray(a, 'RGB')
+    names_p = open(os.path.expanduser('~/.gameprinter/work/theme-kits/tapper/board/names.toml')).read()
+    order_p = sorted(set(re.findall(r'sprite-player-([0-9a-f]{2})', names_p)))
+    psheet = Image.open(os.path.expanduser('~/.gameprinter/work/theme-kits/tapper/board/sprites-player.png')).convert('RGB')
+    k = order_p.index('41')
+    return psheet.crop(((k % 8) * 80 + 8, (k // 8) * 92 + 4, (k % 8) * 80 + 72, (k // 8) * 92 + 68)).resize((32, 32), Image.NEAREST)
+
+
+def player_glass(base, fig):
+    art = Image.new('RGBA', (ART_W * 2, 64), (0, 0, 0, 0))
+    art.alpha_composite(base, (0, PLAYER_GLASS_DY))
+    draw_handle(art, PLAYER_HANDLE)
+    return holed(art, fig, PLAYER_HAND_ROW)
+
+
+def held(pictures, art, band=None):
+    """A preview of him holding the art: his pictures (each an RGBA image 64 art pixels a side
+    and its x in the art) under it, and four bands of drink over it where the board stacks
+    them, 5 times the game's size on the theme's grey."""
+    big = Image.new('RGBA', (ART_W * 2, 64), (96, 96, 104, 255))
+    for im, x in pictures:
+        big.alpha_composite(im, (x, 0))
+    big.alpha_composite(art)
+    for k in range(2, 6) if band else ():
+        big.alpha_composite(band.crop((0, max(0, (10 - 2 * k) * 2), 64, 64)), (12 * 2, max(0, (-10 + 2 * k) * 2)))
+    return big.resize((ART_W * 2 * 5 // 2, 32 * 5), Image.NEAREST)
+
+
+def board_picture(him, box, extra=()):
+    """A board picture at the game's size as the theme draws it: BACK clear, the mug's corner
+    (box) and the extra pixels left out, at the art's scale."""
+    im = him.convert('RGBA')
+    px = im.load()
+    for y in range(32):
+        for x in range(32):
+            if px[x, y][:3] == BACK or (box[0] <= x <= box[2] and box[1] <= y <= box[3]) or (x, y) in extra:
+                px[x, y] = (0, 0, 0, 0)
+    return im.resize((64, 64), Image.NEAREST)
+
+
+def glass_only():
+    """Write the three glass pictures, check their handles, and draw SHEET_PNG: the cowboy (1f)
+    with glass-1f and with the shared glass-24, and the bartender with glass-player-41, each
+    as the approved pictures of --approved draw them (else as the board does)."""
     theme, sheet_out = sys.argv[1], sys.argv[2]
+    copy = sys.argv[sys.argv.index('--approved') + 1] if '--approved' in sys.argv else None
     sheet = Image.open(SHEET).convert('RGB')
     order = codes()
-    mug23 = Image.open(f'{theme}/art/obj/mug-23.png').convert('RGBA')
-    # The bands' pictures: an amber strip, darker at its ends and toward the mug's base, with a
-    # lighter line along its top (the drink's surface on the top band, a faint layer below it)
-    # and a bubble or two, the same in every band.
+    base = glass_art(Image.open(f'{theme}/art/obj/mug-23.png').convert('RGBA'))
+    hanging = hangs_below(with_handle(base))
+    cow = cell(sheet, order, '1f')
+    him = player_cell()
+    cp = cow.load()
+    blues = {(x, y) for y in range(13, 17) for x in range(23, 28) if cp[x, y] in ((0, 0x92, 0xff), (0x24, 0x92, 0xff))}
+    board = {'glass-1f': ([(board_picture(cow, BOX, blues), 0)], board_figure(cp)),
+             'glass-24': ([(board_picture(cow, BOX, blues), 0)], board_figure(cp)),
+             'glass-player-41': ([(board_picture(him, PLAYER_BOX), 0)], board_figure(him.load()))}
+    figs, pictures = {}, {}
+    for g, (pics, fig) in board.items():
+        mine = approved_figure(copy, g) if copy else None
+        if mine is None:
+            figs[g], pictures[g] = fig, pics
+            print(f'{g}: cut for the board\'s picture')
+        else:
+            figs[g] = mine
+            pictures[g] = [(Image.open(f'{copy}/art/{n}.png').convert('RGBA'), x)
+                           for n, x in APPROVED[g] if os.path.exists(f'{copy}/art/{n}.png')]
+            print(f'{g}: cut for the approved pictures in {copy}')
+    arts = {'glass-1f': holed(with_handle(base), figs['glass-1f'], HAND_ROW),
+            'glass-24': shared_glass(base, figs['glass-24']),
+            'glass-player-41': player_glass(base, figs['glass-player-41'])}
+    for g, art in arts.items():
+        art.save(f'{theme}/art/drink/{g}.png')
+    write_bands(theme)
+    band = Image.open(f'{theme}/art/drink/band.png').convert('RGBA')
+    ok = [handle_check(g, arts[g], figs[g], *((PLAYER_HANDLE, PLAYER_HAND_ROW) if g == 'glass-player-41' else (HANDLE, HAND_ROW)), hanging)
+          for g in arts]
+    # glass-24 hangs on picture 24, 32 to his right: drawn 32 to its left, as at his own place
+    shots = [held(pictures[g], arts[g], band if g != 'glass-player-41' else None) for g in arts]
+    out = Image.new('RGB', (sum(s.size[0] + 6 for s in shots), shots[0].size[1]), (70, 110, 60))
+    x = 0
+    for s in shots:
+        out.paste(s.convert('RGB'), (x, 0))
+        x += s.size[0] + 6
+    out.save(sheet_out)
+    sys.exit(0 if all(ok) else 1)
+
+
+def write_bands(theme):
+    """The bands' pictures: an amber strip, darker at its ends and toward the mug's base, with a
+    lighter line along its top (the drink's surface on the top band, a faint layer below it)
+    and a bubble or two, the same in every band."""
     for name, (x0, x1), base_right in (('band', BAND_X, True), ('band-left', BAND_X_LEFT, False)):
         strip = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
         sp = strip.load()
@@ -124,6 +397,14 @@ def main():
                     c = (255, 214, 120, 255)
                 sp[x, y] = c
         strip.save(f'{theme}/art/drink/{name}.png')
+
+
+def main():
+    theme, sheet_out = sys.argv[1], sys.argv[2]
+    sheet = Image.open(SHEET).convert('RGB')
+    order = codes()
+    mug23 = Image.open(f'{theme}/art/obj/mug-23.png').convert('RGBA')
+    write_bands(theme)
     band = Image.open(f'{theme}/art/drink/band.png').convert('RGBA')
     os.makedirs(f'{theme}/art/drink', exist_ok=True)
     for f in os.listdir(f'{theme}/art/drink'):
@@ -143,15 +424,7 @@ def main():
     # each guest's glass: the hole where his own pixels are, from the hand's rows down
     arts = {}
     for c, _ in passed:
-        im = cell(sheet, order, c).load()
-        art = base.copy()
-        px = art.load()
-        for y in range(HAND_ROW, 32):
-            for x in range(32):
-                if im[x, y] != BACK:
-                    for dy in range(2):
-                        for dx in range(2):
-                            px[x * 2 + dx, y * 2 + dy] = (0, 0, 0, 0)
+        art = holed(with_handle(base), board_figure(cell(sheet, order, c).load()), HAND_ROW)
         art.save(f'{theme}/art/drink/glass-{c}.png')
         arts[c] = art
     # the rules
@@ -202,33 +475,13 @@ def main():
                 x = e + 1
         print(f'{c}: the mug left out in {runs} runs, his arm kept')
     # The glass of a guest in play, on picture 24, which the board draws 32 pixels to his
-    # right: the same art 32 to its left. One glass for every guest, clear from the hand's
-    # rows down where it would lie over his own picture, so his hand stays in front.
-    shared = base.copy()
-    sp = shared.load()
-    for y in range(HAND_ROW * 2, 64):
-        for x in range(64):
-            sp[x, y] = (0, 0, 0, 0)
-    shared.save(f'{theme}/art/drink/glass-24.png')
+    # right: the same art 32 to its left.
+    shared_glass(base, board_figure(cell(sheet, order, '1f').load())).save(f'{theme}/art/drink/glass-24.png')
     a = re.sub(r'^also sprite-customer-24 .*\n', '', a, flags=re.M)
     lines += f'also sprite-customer-24 art/drink/glass-24.png {ART_W} 32 -32 0\n'
     # The bartender's own drink when a level is cleared (player 41): the same mug two pixels
     # higher, its right part his picture 24, the same bands.
-    names_p = open(os.path.expanduser('~/.gameprinter/work/theme-kits/tapper/board/names.toml')).read()
-    order_p = sorted(set(re.findall(r'sprite-player-([0-9a-f]{2})', names_p)))
-    psheet = Image.open(os.path.expanduser('~/.gameprinter/work/theme-kits/tapper/board/sprites-player.png')).convert('RGB')
-    k = order_p.index('41')
-    him = psheet.crop(((k % 8) * 80 + 8, (k // 8) * 92 + 4, (k % 8) * 80 + 72, (k // 8) * 92 + 68)).resize((32, 32), Image.NEAREST).load()
-    art = Image.new('RGBA', (ART_W * 2, 64), (0, 0, 0, 0))
-    art.alpha_composite(base, (0, -4))
-    px = art.load()
-    for y in range(PLAYER_HAND_ROW, 32):
-        for x in range(32):
-            if him[x, y] != BACK:
-                for dy in range(2):
-                    for dx in range(2):
-                        px[x * 2 + dx, y * 2 + dy] = (0, 0, 0, 0)
-    art.save(f'{theme}/art/drink/glass-player-41.png')
+    player_glass(base, board_figure(player_cell().load())).save(f'{theme}/art/drink/glass-player-41.png')
     a = re.sub(r'^(?:#\+ recolor|also) sprite-player-41 .*\n', '', a, flags=re.M)
     a = re.sub(r'^(?:#\+ recolor|pic) sprite-bartender_part-24 .*\n', '', a, flags=re.M)
     b = PLAYER_BOX
@@ -292,4 +545,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--glass' in sys.argv[3:]:
+        glass_only()
     main()
