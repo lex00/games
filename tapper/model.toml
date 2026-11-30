@@ -40786,8 +40786,8 @@ at = "rom:1da6316bba47 frames 321-645: gp model blind, how far x steps back when
 
 [evidence."entities.player.ext_params.stand_left"]
 source = "inferred"
-confidence = 30
-note = "16 right of a tap on the bar's left end, mirrored from stand_right: no capture shows it yet"
+confidence = 0
+note = "16 right of a tap on the bar's left end, mirrored from stand_right: no capture shows it yet, so it holds no confidence until one does"
 
 [evidence."entities.player.ext_params.stand_right"]
 source = "observed"
@@ -40900,3 +40900,6 @@ note = "A placeholder from gp game new: nothing here is measured yet"
 source = "inferred"
 confidence = 90
 note = "From the board, not this game: MAME 0.276's mcr.cpp: Midway MCR's screen is 512 by 480 at 30 frames a second, and gp-arcade's frames match MAME's"
+
+[[evidence."present.screen".refs]]
+at = "mame-0.276:mcr.cpp"
