@@ -15,7 +15,7 @@ def main():
     theme = sys.argv[1]
     p = f'{theme}/art.txt'
     a = open(p).read()
-    for head, dx in (('#+ room screen_saloon screen_a5a1\n', 8), ('#+ room screen_9e21\n', 24)):
+    for head, dx in (('#+ room screen_saloon screen_a5a1 sets=tapper,tapperg,tappera\n', 8), ('#+ room screen_9e21 sets=tapper,tapperg,tappera\n', 24)):
         start = a.index(head)
         end = a.index('#+ room ', start + 10)
         block = a[start:end]

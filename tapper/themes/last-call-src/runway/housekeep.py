@@ -20,7 +20,7 @@ def main():
     root = sys.argv[1]
     p = f'{root}/theme/art.txt'
     a = open(p).read()
-    start = a.index('#+ room screen_attract_demo\n')
+    start = a.index('#+ room screen_attract_demo sets=tapper,tapperg,tappera\n')
     end = a.index('#+ room ', start + 10)
     block = a[start:end]
     n = 0

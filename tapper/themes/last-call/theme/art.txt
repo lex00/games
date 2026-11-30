@@ -849,7 +849,11 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # The saloon, as all three of its screens draw it (the second mirrored):
 # a tile for each of its tile codes, and each door, cask, the sign, the
 # picture and the hanging figure placed whole where the original draws it.
-#+ room screen_saloon screen_a5a1
+# Every room of this theme is drawn on the background tile codes of tapper,
+# tapperg and tappera, which share one pair of background chips; rbtapper and
+# sutapper lay their screens out in codes of their own, so each room names its
+# sets and those two show the board's own screens.
+#+ room screen_saloon screen_a5a1 sets=tapper,tapperg,tappera
 #+ room_cells t007 tile=0x007
 #+ room_cells t008 tile=0x008 tile=0x016 tile=0x01c tile=0x090
 #+ room_cells t015 tile=0x015
@@ -960,7 +964,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_front 0 22 0 23
 # The second look (mirrored, with a figure hanging on the wall): the same
 # rules, and the figure.
-#+ room screen_9e21
+#+ room screen_9e21 sets=tapper,tapperg,tappera
 #+ room_cells t007 tile=0x007
 #+ room_cells t008 tile=0x008 tile=0x016 tile=0x01c tile=0x090
 #+ room_cells t015 tile=0x015
@@ -1074,7 +1078,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_react_when moose_hearts dancers_on == 1
 # The how-to-play screen: the saloon's two lower counters, and a wooden
 # frame round the dark panel the instructions are written on.
-#+ room screen_attract_demo
+#+ room screen_attract_demo sets=tapper,tapperg,tappera
 #+ room_cells t007 tile=0x007
 #+ room_cells t008 tile=0x008 tile=0x016 tile=0x01c tile=0x090
 #+ room_cells t015 tile=0x015
@@ -1171,7 +1175,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # The bonus round's room: the saloon's walls and floor, one of its paintings
 # front on, on the back wall, the sign on the left wall, and the round's one
 # wide counter built from the bar's pieces.
-#+ room screen_bonus
+#+ room screen_bonus sets=tapper,tapperg,tappera
 #+ room_cells w7 tile=0x007
 #+ room_cells w8 tile=0x008
 #+ room_cells logo tile=0x135-0x17a tile=0x00e
@@ -1233,7 +1237,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_at logo_top bside_r 336 304
 # The ballpark bar (levels 3 to 5), built back to front. So far: the sky with its clouds as one painting across the
 # top, the mown field as one painting, and the airship. Everything else is still the board's own.
-#+ room screen_69a1
+#+ room screen_69a1 sets=tapper,tapperg,tappera
 #+ room_cells sky tile=0x006 tile=0x349 tile=0x34e tile=0x2c8 tile=0x2c9 tile=0x36d-0x36f tile=0x371-0x373 tile=0x376 tile=0x378-0x37a tile=0x37c-0x383 tile=0x385-0x386
 #+ room_cells turf tile=0x00a
 #+ room_cells blimp_top tile=0x37a
@@ -1330,7 +1334,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # floor: corrugated steel on the side walls, painted blocks on the back wall, worn concrete underfoot. What is not
 # redrawn yet keeps the board's own colours on its own pixels, with the walls and floor carried on round it; the
 # barrels keep their flat greys for now.
-#+ room screen_7121 screen_78a1
+#+ room screen_7121 screen_78a1 sets=tapper,tapperg,tappera
 #+ room_cells pside tile=0x200
 #+ room_cells pback tile=0x008
 #+ room_cells pfl tile=0x004
@@ -1459,7 +1463,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # A small round hover craft carries the bartender on the space screens: drawn under him wherever he stands, pours or
 # walks, its deck at his feet, its jets flickering all the time.
 #+ on screen_8021 screen_87a1 screen_8f21 screen_96a1 under player 0 26 craft0:4 craft1:4 craft2:4 craft1:4
-#+ room screen_8021 screen_87a1 screen_8f21 screen_96a1
+#+ room screen_8021 screen_87a1 screen_8f21 screen_96a1 sets=tapper,tapperg,tappera
 #+ room_cells svoid tile=0x000
 #+ room_cells sship tile=0x377 tile=0x375 tile=0x38d tile=0x38e tile=0x2e8 tile=0x320 tile=0x36a tile=0x36b tile=0x38b tile=0x394 tile=0x300 tile=0x374 tile=0x370 tile=0x36c tile=0x38f tile=0x395 tile=0x388 tile=0x387 tile=0x390 tile=0x391
 #+ room_cells sship_at tile=0x377
@@ -1587,7 +1591,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
 #+ room_react skeg_at -2 -26 hoverkeg0:4 hoverkeg1:4 hoverkeg2:4 hoverkeg1:4
 # The bonus round's card: a navy card with the Last Call sign in its middle, where the board shows its logo.
-#+ room screen_bonus_card
+#+ room screen_bonus_card sets=tapper,tapperg,tappera
 #+ room_cells call tile=0x000-0x3ff
 #+ room_cells card_at tile=0x179
 #+ room_fill call cardnavy
@@ -1611,7 +1615,7 @@ stage_piece logo11 pieces/logo/fill-11.png 832 320
 stage_piece logo12 pieces/logo/fill-12.png 832 320
 stage_piece logo13 pieces/logo/fill-13.png 832 320
 stage_piece logo14 pieces/logo/fill-14.png 832 320
-#+ room screen_attract_logo
+#+ room screen_attract_logo sets=tapper,tapperg,tappera
 #+ room_cells lnight tile=0x000-0x3ff
 #+ room_cells logo_at tile=0x18f
 #+ room_fill lnight logoblack

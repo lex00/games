@@ -46,7 +46,7 @@ def main():
         a = a[:k] + 'stage_piece cardnavy pieces/card/navy.png 32 32\n' + a[k:]
         a = a.rstrip('\n') + f"""
 # The bonus round's card: a navy card with the Last Call sign in its middle, where the board shows its logo.
-#+ room screen_bonus_card
+#+ room screen_bonus_card sets=tapper,tapperg,tappera
 #+ room_cells call tile=0x000-0x3ff
 #+ room_cells card_at tile=0x{tile}
 #+ room_fill call cardnavy
