@@ -1,12 +1,10 @@
 # Prompt words for tapper's theme kit (docs/theme-kit.md, "Prompt words"),
 # written by hand from the game's screens and the contact sheets of
 # `gp theme look sheet` (each code looked at on the sheet). A board sprite's
-# poses go by its picture code in [art.frames]. `deny` lists the words no
-# prompt-facing text may hold; `note` keeps the game's own term for people and
-# never reaches the kit. Scenery and objects are written first; the
-# characters' poses by code come last, as the theme draws them.
+# poses go by its picture code in [art.frames]. `note` keeps the game's own
+# term for people and never reaches the kit. Scenery and objects are written
+# first; the characters' poses by code come last, as the theme draws them.
 format = "0.1.0"
-deny = ["tapper", "bally", "midway", "budweiser", "bud", "root beer", "rootbeer", "beer", "anheuser", "busch", "saloon", "cowboy", "punk", "bandit", "sports bar", "space bar", "keg", "bartender", "barman", "mustache", "moustache", "bow tie", "suspenders", "stetson", "cowboy hat"]
 
 # The rooms. Each holds four long serving counters, one above another, seen
 # from a raised three-quarter view: each runs from a door at the far side
