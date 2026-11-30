@@ -3,23 +3,6 @@ gp-art 1
 # Each picture the game's theme kit lists is below, marked TO DRAW. Draw it into art/,
 # then write its `pic` lines (`gp theme look check` names the game's pictures for each pose).
 scale 2
-# --- title (runway/title.py) ---
-pic screen_attract_logo art/title/title-14.png 512 480 0 0
-pic screen_attract_logo-1 art/title/title-01.png 512 480 0 0
-pic screen_attract_logo-2 art/title/title-02.png 512 480 0 0
-pic screen_attract_logo-3 art/title/title-03.png 512 480 0 0
-pic screen_attract_logo-4 art/title/title-04.png 512 480 0 0
-pic screen_attract_logo-5 art/title/title-05.png 512 480 0 0
-pic screen_attract_logo-6 art/title/title-06.png 512 480 0 0
-pic screen_attract_logo-7 art/title/title-07.png 512 480 0 0
-pic screen_attract_logo-8 art/title/title-08.png 512 480 0 0
-pic screen_attract_logo-9 art/title/title-09.png 512 480 0 0
-pic screen_attract_logo-10 art/title/title-10.png 512 480 0 0
-pic screen_attract_logo-11 art/title/title-11.png 512 480 0 0
-pic screen_attract_logo-12 art/title/title-12.png 512 480 0 0
-pic screen_attract_logo-13 art/title/title-13.png 512 480 0 0
-pic screen_attract_logo-14 art/title/title-14.png 512 480 0 0
-# --- end title ---
 # The idle panel's lines, centred in its frame; the bonus round's win
 # line in the theme's own words. Rows 4 and 7 are left where the game puts them: on the extra life screen those
 # rows are a number and two short texts side by side (20000 PTS), and centring each piece by itself laid one over
@@ -1609,3 +1592,40 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_cells card_at tile=0x179
 #+ room_fill call cardnavy
 #+ room_at card_at sign 32 16
+# The title card: the Last Call sign on black, where the board draws its logo (cells 3 to 28 across, 7 to 16 down),
+# placed by the logo's top left letter cell (tile 0x18f, once on the screen). Its letters fill with drink one stage at
+# a time as the board lights its own logo's letters: the stage changes on the attract counter's frames where the
+# board's looks change (17, 23, ... 89), and from 89 on the sign is full.
+stage_piece logoblack pieces/logo/black.png 32 32
+stage_piece logo01 pieces/logo/fill-01.png 832 320
+stage_piece logo02 pieces/logo/fill-02.png 832 320
+stage_piece logo03 pieces/logo/fill-03.png 832 320
+stage_piece logo04 pieces/logo/fill-04.png 832 320
+stage_piece logo05 pieces/logo/fill-05.png 832 320
+stage_piece logo06 pieces/logo/fill-06.png 832 320
+stage_piece logo07 pieces/logo/fill-07.png 832 320
+stage_piece logo08 pieces/logo/fill-08.png 832 320
+stage_piece logo09 pieces/logo/fill-09.png 832 320
+stage_piece logo10 pieces/logo/fill-10.png 832 320
+stage_piece logo11 pieces/logo/fill-11.png 832 320
+stage_piece logo12 pieces/logo/fill-12.png 832 320
+stage_piece logo13 pieces/logo/fill-13.png 832 320
+stage_piece logo14 pieces/logo/fill-14.png 832 320
+#+ room screen_attract_logo
+#+ room_cells lnight tile=0x000-0x3ff
+#+ room_cells logo_at tile=0x18f
+#+ room_fill lnight logoblack
+#+ room_react logo_at -16 -16 logo14:1
+#+ room_react_when logo01 attract_frames < 17
+#+ room_react_when logo02 attract_frames < 23
+#+ room_react_when logo03 attract_frames < 29
+#+ room_react_when logo04 attract_frames < 35
+#+ room_react_when logo05 attract_frames < 41
+#+ room_react_when logo06 attract_frames < 47
+#+ room_react_when logo07 attract_frames < 53
+#+ room_react_when logo08 attract_frames < 59
+#+ room_react_when logo09 attract_frames < 65
+#+ room_react_when logo10 attract_frames < 71
+#+ room_react_when logo11 attract_frames < 77
+#+ room_react_when logo12 attract_frames < 83
+#+ room_react_when logo13 attract_frames < 89
