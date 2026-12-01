@@ -1658,7 +1658,6 @@ pic sprite-scene_customer-1b@3 art/sprite-scene_customer-1b-bank3.png 32 32 0 0
 pic sprite-scene_customer-1c@3 art/sprite-scene_customer-1c-bank3.png 32 32 0 0
 pic sprite-scene_customer-1d@3 art/sprite-scene_customer-1d-bank3.png 32 32 0 0
 pic sprite-scene_customer-20@3 art/sprite-scene_customer-20-bank3.png 32 32 0 0
-also sprite-scene_customer-1f@3 art/drink/glass-1f.png 48 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -1765,7 +1764,8 @@ also sprite-scene_customer-1f@3 art/drink/glass-1f.png 48 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-24@3 art/drink/glass-24.png 48 32 -32 0
+# The cowboy (bank 3) holds his own mug, drawn in his picture (runway/drinkmug.py's glass is not laid over him:
+# the owner, 2026-11-30, 'ok on glass yes'; tapper/themes/last-call-src/test_held_mug.py).
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
