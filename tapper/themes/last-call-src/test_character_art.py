@@ -22,7 +22,8 @@ COPY = os.path.join(HOME, 'work', 'themes', 'last-call', 'theme')
 
 # The working copy drew 65 game pictures from fitted character sprites on 2026-11-30;
 # 64 since bonus_object 4e, fitted as the trickster's (empty) lower half, is drawn as
-# the counter top instead (art/obj/counter-4e.png, test_counter_mask.py).
+# the counter top instead (art/obj/counter-4e.png, test_counter_mask.py). A picture drawn only
+# beside another (`#+ with HEAD pic ...`, the bank-3 hands) counts as drawn.
 FITTED_AT_LEAST = 64
 # 30 poses were approved when the run first came in; the owner reopens a pose to make it again (the
 # trickster's A02 and A03 that evening), so the floor leaves room for a few open at once.
@@ -49,6 +50,8 @@ class CharacterArt(unittest.TestCase):
         drawn = []
         for line in art_lines():
             words = line.split()
+            if words[:2] == ['#+', 'with'] and len(words) >= 4:
+                words = words[3:]
             if len(words) >= 3 and words[0] in ('pic', 'also') and words[2].startswith('art/sprite-'):
                 drawn.append(words[2])
                 self.assertTrue(os.path.exists(os.path.join(THEME, words[2])), f'{line}: no such file')

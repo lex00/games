@@ -51,6 +51,10 @@ pic counter-table_2_b-0 art/font/letter-0.png 16 16 0 0
 pic letter-Z art/font/letter-Z.png 16 16 0 0
 pic letter-x000 pieces/card/none.png 16 16 0 0
 # A held mug keeps the board's hand on its handle (runway/heldmug.py).
+# In colour bank 3, 22 and 23 (the open hand and the hand round a glass) are shared by every guest, and in
+# the attract demo guests the theme has no pictures of (heads 30, 3c, b8, 84) catch glasses in bank 3. The
+# fitted bank-3 hands were cut from the long-nosed guest's cells (1e), so they are drawn only beside his head
+# (`#+ with sprite-customer-1e@3 ...`); other guests keep the board's hand until they are drawn too.
 #+ recolor sprite-customer-23 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-23 box=0,0,5,14 9=- 12=-
@@ -1774,8 +1778,8 @@ also sprite-customer-24@3 art/drink/glass-24.png 48 32 -32 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-23@3 art/obj/mug-held.png 32 32 0 0
-also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
+#+ with sprite-customer-1e@3 also sprite-customer-23@3 art/obj/mug-held.png 32 32 0 0
+#+ with sprite-scene_customer-1e@3 also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2213,8 +2217,8 @@ pic sprite-customer-20@3 art/sprite-customer-20-bank3.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0
-pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0
+#+ with sprite-customer-1e@3 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0
+#+ with sprite-scene_customer-1e@3 pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2232,9 +2236,9 @@ pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-1e@3 art/sprite-customer-1e-bank3.png 32 32 0 0
-pic sprite-customer-23@3 art/sprite-customer-23-bank3.png 32 32 0 0
+#+ with sprite-customer-1e@3 pic sprite-customer-23@3 art/sprite-customer-23-bank3.png 32 32 0 0
 pic sprite-scene_customer-1e@3 art/sprite-scene_customer-1e-bank3.png 32 32 0 0
-pic sprite-scene_customer-23@3 art/sprite-scene_customer-23-bank3.png 32 32 0 0
+#+ with sprite-scene_customer-1e@3 pic sprite-scene_customer-23@3 art/sprite-scene_customer-23-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
