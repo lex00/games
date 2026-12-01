@@ -6,12 +6,12 @@ He is a bartender: big eyes close together, black hair thin on top, a thick blac
 @outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
-Pose and expression, as in @orig: his head turned to look over his shoulder, a small smile; only his head and shoulders show, as in @orig.
+Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig.
 Only him in the picture: no counter, machine or furniture."""
-model = ""
-refs = []
-picked = ""
-approved = false
+model = "seedream5.5"
+refs = ["orig", "outline", "look", "face"]
+picked = "08c6b1a6688e4cb50521e84369add11119b0b41ec48902154d3f1101fc7009da"
+approved = true
 
 [recipe]
 placement = "height"

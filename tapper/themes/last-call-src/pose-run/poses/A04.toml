@@ -9,10 +9,10 @@ Match @look's rendering, shading and lighting exactly: take only his look from i
 
 Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
 
-@orig shows a magenta area in the center which is a can of beer. Leave this magenta in the final version as it is rendered in @orig. The very tips of his right hands first three fingers maybe barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
+@orig shows a magenta area in the center which is a can of beer. Leave this magenta in the final version as it is rendered in @orig, do not render a lid or tab on top of it. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "fc8f6414b5aceb4d430c89541e9f5c845bdea2f4ba032e53f210d49b6633caf2"
+picked = "88b490c7b8b5e31400718f0a133ad457fd38e3d182ad5293e2272d11a01a53f7"
 approved = true
 
 [recipe]

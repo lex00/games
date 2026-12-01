@@ -6,11 +6,13 @@ He is a bartender: big eyes close together, black hair thin on top, a thick blac
 @outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
-Pose and expression, as in @orig: facing straight out toward us, a wide happy open-mouthed smile. his right hand (the hand on the left side of the picture, on the arm with the red armband) is held out to the side at shoulder height, open with the palm up and the fingers gently curled, as if a can is standing in it: he is holding the can up to show it, not waving. his left hand (the hand on the right side of the picture) hangs down at his side. The game draws the can itself, so the open hand is empty.
-Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass."""
+Pose and expression, as in @orig: facing straight out toward us, a wide happy open-mouthed smile. his right hand (the hand on the left side of the picture, on the arm with the red armband) is held out to the side at shoulder height, where @orig has it, and grips an upright drink can from behind, the way a person holds a can to drink from. his left hand (the hand on the right side of the picture) is down at his side, as in @orig.
+Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
+
+@orig shows right hand open and a can of beer will be rendered inside later. """
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "37f461d4e391600a919956333c3d248955eede4334647439dc8c7cd76042f079"
+picked = "5e659cc32d934f6f709d0114eb2b90414242f01ff3f54cd01b483ab9238c57bf"
 approved = true
 
 [recipe]
