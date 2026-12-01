@@ -2393,7 +2393,7 @@ x = 0
 y = 0
 
 [entities.bartender_part]
-description = "The bartender's other five objects, E2EA to E2FD (y, flags, picture, x), 4 bytes each: his arms and the mug at the tap, the tap's handle and the full mug, his head. tapper_bartender sets them as the play routine's $06A4 does: standing ($2231), at the tap ($1206, $1351, $2085), the send ($13CC), the move to another bar ($214B, $0A8E) and the walk ($19EF, $1C02); a y of 0 hides one. Word 0 is the flags and 256 times the picture, word 1 the object's place plus 1. Drawn, never compared"
+description = "The bartender's other five objects, E2EA to E2FD (y, flags, picture, x), 4 bytes each: his arms and the mug at the tap, the tap's handle and the full mug, his legs (below him). tapper_bartender sets them as the play routine's $06A4 does: standing ($2231), at the tap ($1206, $1351, $2085), the send ($13CC), the move to another bar ($214B, $0A8E) and the walk ($19EF, $1C02); a y of 0 hides one. Word 0 is the flags and 256 times the picture, word 1 the object's place plus 1. Drawn, never compared"
 ext = "tapper_bartender_part"
 no_slot = true
 role = "npc"
@@ -2421,52 +2421,52 @@ word = 0
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 79
-name = "head, standing, first of two"
+name = "legs, standing, first of two"
 rows = "bartender_idle"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 95
-name = "head, standing, second of two"
+name = "legs, standing, second of two"
 rows = "bartender_idle"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 231
-name = "arms, walking, step 1"
+name = "a foot, walking, step 1"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 232
-name = "head, walking, step 1"
+name = "legs, walking, step 1"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 235
-name = "arms, walking, step 2"
+name = "a foot, walking, step 2"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 236
-name = "head, walking, step 2"
+name = "legs, walking, step 2"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 239
-name = "arms, walking, step 3"
+name = "a foot, walking, step 3"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 240
-name = "head, walking, step 3"
+name = "legs, walking, step 3"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 243
-name = "arms, walking, step 4"
+name = "a foot, walking, step 4"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 244
-name = "head, walking, step 4"
+name = "legs, walking, step 4"
 rows = "bartender_walk_left"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2481,7 +2481,7 @@ rows = "bartender_pour"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 121
-name = "head, pouring"
+name = "legs, pouring"
 rows = "bartender_pour"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2496,7 +2496,7 @@ rows = "bartender_wait"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 126
-name = "head, sending a mug"
+name = "legs, sending a mug"
 rows = "bartender_send"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2506,17 +2506,17 @@ rows = "bartender_send"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 56
-name = "head, moving to another bar"
+name = "legs, moving to another bar"
 rows = "bartender_switch"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 133
-name = "head, landing at the next bar's tap"
+name = "legs, landing at the next bar's tap"
 rows = "bartender_land"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 41
-name = "head, at the tap as a level starts"
+name = "legs, at the tap as a level starts"
 rows = "bartender_setup"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2531,7 +2531,7 @@ rows = "bartender_tap"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 7
-name = "head, grabbed and slid along the bar"
+name = "legs, grabbed and slid along the bar"
 rows = "slide_pose"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2541,22 +2541,22 @@ rows = "slide_pose"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 143
-name = "head, after the slide"
+name = "legs, after the slide"
 rows = "slide_pose"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 11
-name = "head, a life lost: a customer reached the end"
+name = "legs, a life lost: a customer reached the end"
 rows = "lost_pose_slide"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 11
-name = "head, a life lost: a mug fell"
+name = "legs, a life lost: a mug fell"
 rows = "lost_pose_fall"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 49
-name = "head, a level's end: standing"
+name = "legs, a level's end: standing"
 rows = "end_pose_a"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2576,7 +2576,7 @@ rows = "end_pose_b"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 148
-name = "head, a level's end: his arm out"
+name = "legs, a level's end: his arm out"
 rows = "end_pose_b"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2586,7 +2586,7 @@ rows = "end_pose_b"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 556
-name = "head, a level's end: his arm up"
+name = "legs, a level's end: his arm up"
 rows = "end_pose_b"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2596,37 +2596,37 @@ rows = "end_pose_b"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 665
-name = "head, a level's end: catching the glass"
+name = "legs, a level's end: catching the glass"
 rows = "end_pose_b"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 100
-name = "head, a level's end: hopping"
+name = "legs, a level's end: hopping"
 rows = "end_hops"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 286
-name = "head, a level's end: hopping, the other way"
+name = "legs, a level's end: hopping, the other way"
 rows = "end_hops"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 71
-name = "head, a level's end: lifting"
+name = "legs, a level's end: lifting"
 rows = "end_lift"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 133
-name = "head, a level's end: holding it up"
+name = "legs, a level's end: holding it up"
 rows = "end_lift"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 28
-name = "head, a level's end: dropping it"
+name = "legs, a level's end: dropping it"
 rows = "end_drop"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 120
-name = "head, a level's end: after the drop"
+name = "legs, a level's end: after the drop"
 rows = "end_drop"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2641,7 +2641,7 @@ rows = "intro_pose"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 39
-name = "head, get ready: at the tap"
+name = "legs, get ready: at the tap"
 rows = "intro_pose"
 
 [[entities.bartender_part.board_sprite.poses]]
@@ -2656,7 +2656,7 @@ rows = "intro_pose"
 
 [[entities.bartender_part.board_sprite.poses]]
 column = 145
-name = "head, get ready: ready to serve"
+name = "legs, get ready: ready to serve"
 rows = "intro_pose"
 
 [entities.bartender_part.hitbox]
@@ -2674,6 +2674,116 @@ size = [16, 16]
 
 [entities.bonus_object.board_sprite]
 slot = "board_sprites"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the trickster coming in"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the trickster's top as he comes in"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the trickster's lower half as he comes in"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the trickster with his hand on a can"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the trickster's top as he comes in"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the trickster's hand on a can"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the trickster's lower half as he comes in"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the trickster shaking a can"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the trickster's hand, shaking a can"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the trickster's top, shaking and blinking"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 64]
+pose = "the trickster's lower half as he comes in"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the server at a can"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the server at a can, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the server at a can, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the server at a can, his body's left half"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 32]
+pose = "the server at a can, his body's right half"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the server opening a can"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the server opening a can, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the server opening a can, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the server opening a can, his body's left half"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 32]
+pose = "the server opening a can, his body's right half"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the server winning"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the server winning, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the server winning, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the server winning, his body's left half"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 32]
+pose = "the server winning, his body's right half"
+
+[[entities.bonus_object.board_sprite.figures]]
+name = "the server sprayed"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the server sprayed, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the server sprayed, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the server sprayed, his body's left half"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [32, 32]
+pose = "the server sprayed, his body's right half"
 
 [entities.bonus_object.board_sprite.flags]
 word = 0
@@ -2717,51 +2827,51 @@ name = "the trickster's hand, shaking a can"
 rows = "hand_pic_shake"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server at a can, top"
+name = "the server at a can, his body's left half"
 rows = "bartender_pic_wait_1"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server at a can, middle"
+name = "the server at a can, his body's right half"
 rows = "bartender_pic_wait_2"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server at a can, lower"
+name = "the server at a can, his head"
 rows = "bartender_pic_wait_3"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server opening a can, top"
+name = "the server opening a can, his body's left half"
 rows = "bartender_pic_open_1"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server opening a can, middle"
+name = "the server opening a can, his body's right half"
 rows = "bartender_pic_open_2"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server opening a can, lower"
+name = "the server opening a can, his head"
 rows = "bartender_pic_open_3"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server winning, top"
+name = "the server winning, his body's left half"
 rows = "bartender_pic_win_1"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server winning, middle"
+name = "the server winning, his body's right half"
 rows = "bartender_pic_win_2"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server winning, lower"
+name = "the server winning, his head"
 rows = "bartender_pic_win_3"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server sprayed, top"
+name = "the server sprayed, his body's left half"
 rows = "bartender_pic_lose_1"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server sprayed, middle"
+name = "the server sprayed, his body's right half"
 rows = "bartender_pic_lose_2"
 
 [[entities.bonus_object.board_sprite.poses]]
-name = "the server sprayed, lower"
+name = "the server sprayed, his head"
 rows = "bartender_pic_lose_3"
 
 [[entities.bonus_object.board_sprite.poses]]
@@ -2998,6 +3108,36 @@ word = 0
 byte = 7
 word = 2
 
+[[entities.customer.board_sprite.figures]]
+name = "drinking"
+
+[[entities.customer.board_sprite.figures.parts]]
+pose = "drinking"
+
+[[entities.customer.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "a mug held to drink, facing right"
+
+[[entities.customer.board_sprite.figures]]
+name = "pushed back by a caught mug"
+
+[[entities.customer.board_sprite.figures.parts]]
+pose = "pushed back by a caught mug, then throwing it back"
+
+[[entities.customer.board_sprite.figures.parts]]
+at = [32, 8]
+pose = "a mug just caught, facing right"
+
+[[entities.customer.board_sprite.figures]]
+name = "throwing the empty mug back"
+
+[[entities.customer.board_sprite.figures.parts]]
+pose = "pushed back by a caught mug, then throwing it back"
+
+[[entities.customer.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "an empty mug as it is thrown, facing right"
+
 [entities.customer.board_sprite.flags]
 byte = 2
 word = 0
@@ -3175,6 +3315,132 @@ size = [16, 16]
 [entities.dancer.board_sprite]
 slot = "board_sprites"
 
+[[entities.dancer.board_sprite.figures]]
+name = "the first room's dancer, first picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the first room's dancer, first picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the first room's dancer, first picture: the piece beside her upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the first room's dancer, first picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the first room's dancer, second picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the first room's dancer, second picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the first room's dancer, second picture: lower half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [32, 32]
+pose = "the first room's dancer, second picture: the piece beside her lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the first room's dancer, third picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the first room's dancer, third picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the first room's dancer, third picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the second room's dancer, first picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the second room's dancer, first picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the second room's dancer, first picture: the piece beside her upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the second room's dancer, first picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the second room's dancer, second picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the second room's dancer, second picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the second room's dancer, second picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the second room's dancer, third picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the second room's dancer, third picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "the second room's dancer, third picture: the piece beside her upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the second room's dancer, third picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the third room's dancer, first picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the third room's dancer, first picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the third room's dancer, first picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the third room's dancer, second picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the third room's dancer, second picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the third room's dancer, second picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the third room's dancer, third picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the third room's dancer, third picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the third room's dancer, third picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the fourth room's dancer, first picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the fourth room's dancer, first picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the fourth room's dancer, first picture: lower half"
+
+[[entities.dancer.board_sprite.figures]]
+name = "the fourth room's dancer, second picture"
+
+[[entities.dancer.board_sprite.figures.parts]]
+pose = "the fourth room's dancer, second picture: upper half"
+
+[[entities.dancer.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the fourth room's dancer, second picture: lower half"
+
 [entities.dancer.board_sprite.flags]
 word = 1
 
@@ -3185,6 +3451,136 @@ word = 3
 
 [entities.dancer.board_sprite.picture]
 word = 2
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, first picture: upper half"
+row = 18
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, first picture: the piece beside her upper half"
+row = 22
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, first picture: lower half"
+row = 26
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, second picture: upper half"
+row = 54
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, second picture: lower half"
+row = 58
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, second picture: the piece beside her lower half"
+row = 62
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, third picture: upper half"
+row = 90
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the first room's dancer, third picture: lower half"
+row = 94
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, first picture: upper half"
+row = 250
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, first picture: the piece beside her upper half"
+row = 254
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, first picture: lower half"
+row = 258
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, second picture: upper half"
+row = 286
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, second picture: lower half"
+row = 290
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, third picture: upper half"
+row = 322
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, third picture: the piece beside her upper half"
+row = 326
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the second room's dancer, third picture: lower half"
+row = 330
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the third room's dancer, first picture: upper half"
+row = 482
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the third room's dancer, first picture: lower half"
+row = 490
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the third room's dancer, second picture: upper half"
+row = 518
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the third room's dancer, second picture: lower half"
+row = 522
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the third room's dancer, third picture: upper half"
+row = 554
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the third room's dancer, third picture: lower half"
+row = 558
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the fourth room's dancer, first picture: upper half"
+row = 714
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the fourth room's dancer, first picture: lower half"
+row = 722
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the fourth room's dancer, second picture: upper half"
+row = 750
+rows = "show_pictures"
+
+[[entities.dancer.board_sprite.poses]]
+name = "the fourth room's dancer, second picture: lower half"
+row = 758
+rows = "show_pictures"
 
 [[entities.dancer.board_sprite.poses]]
 name = "dancing in the show"
@@ -3327,6 +3723,292 @@ size = [16, 16]
 
 [entities.player.board_sprite]
 slot = "board_sprites"
+
+[[entities.player.board_sprite.figures]]
+name = "standing, first of two"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "standing, first of two"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, standing, first of two"
+
+[[entities.player.board_sprite.figures]]
+name = "standing, second of two"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "standing, second of two"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, standing, second of two"
+
+[[entities.player.board_sprite.figures]]
+name = "walking, step 1"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "walking"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "a foot, walking, step 1"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "legs, walking, step 1"
+
+[[entities.player.board_sprite.figures]]
+name = "walking, step 2"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "walking"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "a foot, walking, step 2"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "legs, walking, step 2"
+
+[[entities.player.board_sprite.figures]]
+name = "walking, step 3"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "walking"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "a foot, walking, step 3"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "legs, walking, step 3"
+
+[[entities.player.board_sprite.figures]]
+name = "walking, step 4"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+pose = "walking"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "a foot, walking, step 4"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "legs, walking, step 4"
+
+[[entities.player.board_sprite.figures]]
+name = "pouring at the tap"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "pouring at the tap"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "arm on the tap, pouring"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+entity = "bartender_part"
+pose = "the mug filling under the tap"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 64]
+entity = "bartender_part"
+pose = "legs, pouring"
+
+[[entities.player.board_sprite.figures]]
+name = "at the tap, the pour let go early"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "at the tap, the pour let go early"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "arm, the pour let go early"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+entity = "bartender_part"
+pose = "the mug, the pour let go early"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 64]
+entity = "bartender_part"
+pose = "legs, pouring"
+
+[[entities.player.board_sprite.figures]]
+name = "sending a mug down the bar"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "sending a mug down the bar"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+entity = "bartender_part"
+pose = "arm, sending a mug"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [10, 32]
+entity = "bartender_part"
+pose = "legs, sending a mug"
+
+[[entities.player.board_sprite.figures]]
+name = "moving to another bar"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "moving to another bar, step 1"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, moving to another bar"
+
+[[entities.player.board_sprite.figures]]
+name = "after the slide"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "after the slide"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 0]
+entity = "bartender_part"
+pose = "legs, after the slide"
+
+[[entities.player.board_sprite.figures]]
+name = "a life lost"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "a life lost: a customer reached the end"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, a life lost: a customer reached the end"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: standing"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [6, 0]
+pose = "a level's end: standing"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, a level's end: standing"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: drinking"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [4, 2]
+pose = "a level's end: drinking"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [36, 0]
+entity = "bartender_part"
+pose = "arm with the glass, a level's end"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 34]
+entity = "bartender_part"
+pose = "legs, pouring"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: sliding the glass along"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [6, 0]
+pose = "a level's end: sliding the glass along"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, pouring"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: watching the glass"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [6, 0]
+pose = "a level's end: watching the glass, first"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, pouring"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: his arm out"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [22, 0]
+pose = "a level's end: his arm out"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, a level's end: his arm out"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [32, 32]
+entity = "bartender_part"
+pose = "arm out, a level's end"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: hopping"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "a level's end: hopping"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, a level's end: hopping"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: lifting"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "a level's end: lifting"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, a level's end: lifting"
+
+[[entities.player.board_sprite.figures]]
+name = "a level's end: holding it up"
+
+[[entities.player.board_sprite.figures.parts]]
+pose = "a level's end: holding it up"
+
+[[entities.player.board_sprite.figures.parts]]
+at = [0, 32]
+entity = "bartender_part"
+pose = "legs, a level's end: holding it up"
 
 [entities.player.board_sprite.flags]
 byte = 2
@@ -3519,6 +4201,12 @@ rows = "intro_pose"
 column = 88
 name = "get ready: ready to serve"
 rows = "intro_pose"
+
+[[entities.player.board_sprite.poses]]
+column = 2
+name = "the bonus round: a puff of the sprayed can's burst, put in his object"
+row = 13
+rows = "bonus_burst"
 
 [entities.player.ext_params]
 bob_frames = 3

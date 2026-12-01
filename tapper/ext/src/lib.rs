@@ -8200,6 +8200,149 @@ mod difficulty_switches {
 }
 
 #[cfg(test)]
+mod figures_declared {
+    use std::collections::{BTreeMap, BTreeSet};
+
+    /// One `[[...]]` block of the model's board sprites: its header's
+    /// entity and kind (poses, figures or figures.parts) and its keys.
+    struct Block {
+        entity: String,
+        kind: String,
+        keys: BTreeMap<String, String>,
+    }
+
+    /// The model's poses, figures and figure parts, read line by line from
+    /// tapper/model.toml as the tools write it (one key a line). None in a
+    /// copy of the crate without its package (gp game test's kit tree),
+    /// where gp model check holds each part to a pose instead.
+    fn blocks() -> Option<Vec<Block>> {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../model.toml");
+        let text = std::fs::read_to_string(path).ok()?;
+        let mut out: Vec<Block> = Vec::new();
+        let mut open = false;
+        for line in text.lines() {
+            let line = line.trim();
+            if line.starts_with('[') {
+                open = false;
+                let head = line.trim_start_matches('[').trim_end_matches(']');
+                if let Some(rest) = head.strip_prefix("entities.")
+                    && let Some((entity, kind)) = rest.split_once(".board_sprite.")
+                    && line.starts_with("[[")
+                    && ["poses", "figures", "figures.parts"].contains(&kind)
+                {
+                    out.push(Block { entity: entity.into(), kind: kind.into(), keys: BTreeMap::new() });
+                    open = true;
+                }
+            } else if open && let Some((k, v)) = line.split_once(" = ") {
+                out.last_mut().expect("an open block").keys.insert(k.into(), v.trim_matches('"').into());
+            }
+        }
+        Some(out)
+    }
+
+    /// The row character-figures-declared: each figure of the bartender,
+    /// a customer, the bonus round and the show's dancers names its parts
+    /// by poses their entities have, and each figure the row asks for is
+    /// there.
+    #[test]
+    fn each_figure_is_made_of_declared_poses() {
+        let Some(bs) = blocks() else {
+            eprintln!("figures_declared: no model.toml beside this crate; gp model check holds the figures here");
+            return;
+        };
+        let mut poses: BTreeSet<(String, String)> = BTreeSet::new();
+        let mut figures: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for b in &bs {
+            let name = b.keys.get("name").cloned().unwrap_or_default();
+            match b.kind.as_str() {
+                "poses" => {
+                    poses.insert((b.entity.clone(), name));
+                }
+                "figures" => figures.entry(b.entity.clone()).or_default().push(name),
+                _ => {}
+            }
+        }
+        let mut parts = 0;
+        for b in bs.iter().filter(|b| b.kind == "figures.parts") {
+            let entity = b.keys.get("entity").unwrap_or(&b.entity);
+            let pose = b.keys.get("pose").expect("a part names its pose");
+            assert!(poses.contains(&(entity.clone(), pose.clone())), "{}: part {entity} / {pose} is no pose of {entity}", b.entity);
+            parts += 1;
+        }
+        let want: [(&str, &[&str]); 4] = [
+            (
+                "player",
+                &[
+                    "standing, first of two",
+                    "walking, step 1",
+                    "pouring at the tap",
+                    "at the tap, the pour let go early",
+                    "sending a mug down the bar",
+                    "moving to another bar",
+                    "after the slide",
+                    "a life lost",
+                    "a level's end: standing",
+                    "a level's end: drinking",
+                    "a level's end: his arm out",
+                    "a level's end: hopping",
+                    "a level's end: lifting",
+                ],
+            ),
+            ("customer", &["drinking", "pushed back by a caught mug", "throwing the empty mug back"]),
+            ("bonus_object", &["the trickster coming in", "the trickster shaking a can", "the server at a can", "the server sprayed"]),
+            (
+                "dancer",
+                &[
+                    "the first room's dancer, first picture",
+                    "the first room's dancer, second picture",
+                    "the first room's dancer, third picture",
+                    "the second room's dancer, third picture",
+                    "the third room's dancer, first picture",
+                    "the fourth room's dancer, second picture",
+                ],
+            ),
+        ];
+        for (entity, names) in want {
+            let have = figures.get(entity).cloned().unwrap_or_default();
+            for n in names {
+                assert!(have.iter().any(|h| h == n), "{entity} has no figure {n}");
+            }
+        }
+        assert_eq!(figures.values().map(Vec::len).sum::<usize>(), 41, "figures declared");
+        assert_eq!(parts, 107, "figure parts declared");
+    }
+
+    /// The row character-poses-on-other-sets: gp theme kit tapper --rom on
+    /// rbtapper, tappera, sutapper and tapper named every code the server's
+    /// slot showed but the blank and 68, a piece of the bonus round's burst.
+    /// $28AD puts bonus_burst's 27 rows in from E2B2 on, an object of 4
+    /// bytes each (y, flags, picture, x; the model's burst puts them at the
+    /// same places), so one row lands on his own object, E2E6
+    /// (s24fc-bonus002 frame 7255: E2E8 is 68, written from row 13). A pose
+    /// of his reads that row's picture, from bonus_burst's place in each
+    /// set's own lift.
+    #[test]
+    fn the_server_names_the_burst_piece_in_his_place() {
+        let Some(bs) = blocks() else {
+            eprintln!("figures_declared: no model.toml beside this crate; gp model check holds the poses here");
+            return;
+        };
+        const BURST_AT: i64 = 0xE2B2;
+        const SERVER_AT: i64 = 0xE2E6;
+        let row = (SERVER_AT - BURST_AT) / 4;
+        assert!((0..27).contains(&row) && (SERVER_AT - BURST_AT) % 4 == 0, "the burst reaches his object");
+        let burst: Vec<&Block> = bs
+            .iter()
+            .filter(|b| b.entity == "player" && b.kind == "poses" && b.keys.get("rows").map(String::as_str) == Some("bonus_burst"))
+            .collect();
+        assert_eq!(burst.len(), 1, "one pose of the server reads the burst");
+        let key = |k: &str| burst[0].keys.get(k).cloned().unwrap_or_default();
+        assert_eq!(key("row"), row.to_string(), "the burst's row in his place");
+        assert_eq!(key("column"), "2", "the picture byte of a burst object (y, flags, picture, x)");
+    }
+}
+
+#[cfg(test)]
 mod bits {
     /// The game-start flag, cleared every frame, never touches a field of
     /// the bonus round in the same word (the can being shaken lost its
