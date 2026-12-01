@@ -2250,7 +2250,7 @@ pic sprite-bar_end-4e art/sprite-bar_end-4e.png 32 32 0 0
 # 4e is not the trickster's lower half: the board draws it at the counter's top over him as he rises, and it
 # lets the counter show through, so he comes up from behind the counter. Ours is the counter top itself
 # (runway/counter_mask.py, from pieces/saloon/btop2.png at x 10 of a cell, where every 4e lands).
-pic sprite-bonus_object-4e art/sprite-bonus_object-4e.png 32 32 0 0
+pic sprite-bonus_object-4e art/obj/counter-4e.png 32 32 0 0
 pic sprite-bonus_object-6a art/sprite-bonus_object-6a.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.

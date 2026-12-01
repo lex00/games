@@ -139,6 +139,8 @@ fit model sprite-bartender_part-24 sprite-player-41 sprite-scene_customer-24
 cell sheet-01 A01 sprite-bonus_object-6a sprite-bonus_object-4e
 placed sprite-bar_end-4e
 fit model sprite-bar_end-4e sprite-bonus_object-4e sprite-bonus_object-6a
+# art.txt draws sprite-bonus_object-4e from art/obj/counter-4e.png, the counter top laid over the rising
+# trickster (runway/counter_mask.py), not from A01's fitted picture, which is empty.
 cell sheet-01 A03 sprite-bonus_object-6c
 fit model sprite-bonus_object-6c
 # Where each picture of this theme came from (`gp theme look check` reads it): a cell of
