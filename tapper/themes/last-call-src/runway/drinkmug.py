@@ -18,9 +18,10 @@ A whole run writes the rules in art.txt, the bands, and the glass pictures art.t
 (glass-1f for the attract demo's guest, glass-24 for every guest in play, glass-player-41);
 the other guests' glasses are drawn on SHEET_PNG only. With --glass it writes only the three
 glass pictures, the bands and SHEET_PNG with the cowboy and the bartender holding theirs, and
-leaves art.txt as it is. With --approved (either way), the hand cut out of each of the three
-glasses is the approved picture's in that copy of the theme (the person's, under
-~/.gameprinter/work/themes/last-call/theme), which the page draws in place of the board's.
+leaves art.txt as it is. With --approved (either way), the hand cut out of the bartender's
+glass is the approved picture's in that copy of the theme (the person's, under
+~/.gameprinter/work/themes/last-call/theme), which the page draws in place of the board's;
+glass-1f and glass-24 are cut for the board's cowboy, as only board bodies wear them (APPROVED).
 
 How the board draws a guest drinking: his picture holds the mug's left part in its corner
 (its own pixels x 22 to 31, y 3 to 11: BOX), a second picture beside him (code 24) is the
@@ -85,10 +86,11 @@ HANDLE = (FIST[0] - 1, FIST[1] - 1, FIST[2] + 1, FIST[3] + 1)
 PLAYER_HANDLE = (PLAYER_FIST[0] - 1, PLAYER_FIST[1] - 1, PLAYER_FIST[2] + 1, PLAYER_FIST[3] + 1)
 # The approved pictures in a copy of the theme (--approved DIR, DIR/art/NAME.png, 32 game
 # pixels a side at 2 art pixels each), with where each lies in the glass's art: his own and
-# the one the board draws 32 to his right.
+# the one the board draws 32 to his right. Only the glasses a fitted picture still wears: the
+# cowboy's (customer and scene_customer 1f and 24, bank 3) hold his own mug, drawn in them
+# (runway/own_mug.py, test_held_mug.py), and art.txt lays no glass over them, so glass-1f and
+# glass-24 are worn only by the board's own bodies and are cut for the board's picture.
 APPROVED = {
-    'glass-1f': (('sprite-scene_customer-1f-bank3', 0), ('sprite-scene_customer-24-bank3', 64)),
-    'glass-24': (('sprite-customer-1f-bank3', 0), ('sprite-customer-24-bank3', 64)),
     'glass-player-41': (('sprite-player-41', 0), ('sprite-bartender_part-24', 64)),
 }
 HANDLE_BAR = 2                     # game pixels: the loop's thickness
@@ -372,7 +374,7 @@ def glasses(theme, base, cow, him, copy):
              'glass-player-41': ([(board_picture(him, PLAYER_BOX), 0)], board_figure(him.load()))}
     figs, pictures = {}, {}
     for g, (pics, fig) in board.items():
-        mine = approved_figure(copy, g) if copy else None
+        mine = approved_figure(copy, g) if copy and g in APPROVED else None
         if mine is None:
             figs[g], pictures[g] = fig, pics
             print(f'{g}: cut for the board\'s picture')
