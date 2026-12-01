@@ -6,11 +6,13 @@ He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a da
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
 Match @look's rendering exactly: take only his look from it (his dark cowboy hat, his large dark collar, his sly eyes with their black pupils, grin and orange lips, and the way he is drawn); the pose and expression come from @orig.
 Pose and expression, as in @orig: his head and shoulders showing, a huge grin, one bare orange hand held out beside him, thumb up, as in @orig.
-Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background.
+
+reduce the size of his hat by 10% and ensure that both sides of his have ZERO straight edges"""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "0b30d2000d079ac73a35330c8a7121ce085c52493ad9a91c6123b3826ce19edc"
-approved = false
+picked = "26a51dff838d93ff0db94fa6a110a81994e2abe626317dab13eb04163460d31e"
+approved = true
 
 [recipe]
 placement = "height"
