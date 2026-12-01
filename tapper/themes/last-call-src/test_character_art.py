@@ -20,8 +20,10 @@ RUN = os.path.join(HERE, 'pose-run')
 HOME = os.environ.get('GP_HOME') or os.path.join(os.path.expanduser('~'), '.gameprinter')
 COPY = os.path.join(HOME, 'work', 'themes', 'last-call', 'theme')
 
-# The working copy drew 65 game pictures from fitted character sprites on 2026-11-30.
-FITTED_AT_LEAST = 65
+# The working copy drew 65 game pictures from fitted character sprites on 2026-11-30;
+# 64 since bonus_object 4e, fitted as the trickster's (empty) lower half, is drawn as
+# the counter top instead (art/obj/counter-4e.png, test_counter_mask.py).
+FITTED_AT_LEAST = 64
 # 30 poses were approved when the run first came in; the owner reopens a pose to make it again (the
 # trickster's A02 and A03 that evening), so the floor leaves room for a few open at once.
 APPROVED_AT_LEAST = 25
