@@ -1,0 +1,18 @@
+cell = "A07"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@face is his own face, from another picture of him: give him exactly this face (its shapes, eyes, nose, moustache, hair and skin). Take only the face from @face; the way his head is turned, and where he looks, come from @orig.
+@outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
+Pose and expression, as in @orig: facing straight out toward us, soaked by the spray and slumping: his shoulders dropped, his head sunk a little, dripping wet, his eyes wide in dismay, drops on his vest and shirt. his right hand (the hand on the left side of the picture, on the arm with the red armband) is still held out to the side, open with the palm up as if the can is still standing in it. his left hand (the hand on the right side of the picture) hangs down at his side. The game draws the can itself, so the open hand is empty.
+Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look", "face"]
+picked = "8234ce1a1b7177f1f677fc57c820a0c3ff67c4ee01be5a106ea0ada09daa150a"
+approved = true
+
+[recipe]
+placement = "height"
+edge = "model"
