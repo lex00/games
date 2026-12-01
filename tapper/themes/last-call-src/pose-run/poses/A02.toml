@@ -1,16 +1,16 @@
 cell = "A02"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a trickster: a small black figure who is almost all face, flatly coloured, as in @orig: two short points on top of his head like ears, big bright white eyes, a huge wide grin of white teeth inside orange lips, and a bare orange hand where @orig shows one. No hat, no mask, no coat and no skin-coloured face: his head and body are one flat black shape, with a thin dark blue edge so the shape reads on a dark room. Keep the shading simple: two or three flat tones, large shapes that read when the picture is very small.
+He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one. He is a person in a hat, not a creature. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand. Keep the shading simple: two or three flat tones, large shapes that read when the picture is very small, with a thin dark blue edge around his dark clothes.
 @outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-Match @look's rendering exactly: take only his look from it (his black shape, white eyes, grin and orange lips, and the way he is drawn); the pose and expression come from @orig.
+Match @look's rendering exactly: take only his look from it (his dark cowboy hat, his large dark collar, his sly eyes with their black pupils, grin and orange lips, and the way he is drawn); the pose and expression come from @orig.
 Pose and expression, as in @orig: his head and shoulders showing, a huge grin, one bare orange hand held out beside him, thumb up, as in @orig.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "72c15a799dadeec0e1d3979c95ba0b314b5c66fe2bce8e36dcad14d823c55672"
-approved = true
+picked = "0b30d2000d079ac73a35330c8a7121ce085c52493ad9a91c6123b3826ce19edc"
+approved = false
 
 [recipe]
 placement = "height"

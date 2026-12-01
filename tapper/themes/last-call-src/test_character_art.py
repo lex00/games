@@ -22,7 +22,9 @@ COPY = os.path.join(HOME, 'work', 'themes', 'last-call', 'theme')
 
 # The working copy drew 65 game pictures from fitted character sprites on 2026-11-30.
 FITTED_AT_LEAST = 65
-APPROVED_AT_LEAST = 30
+# 30 poses were approved when the run first came in; the owner reopens a pose to make it again (the
+# trickster's A02 and A03 that evening), so the floor leaves room for a few open at once.
+APPROVED_AT_LEAST = 25
 
 
 def content_sha(path):
