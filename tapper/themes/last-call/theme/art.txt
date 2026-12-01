@@ -17,9 +17,19 @@ pic sprite-mug-16 art/obj/mug-16.png 32 32 0 0
 pic sprite-mug-14 art/obj/mug-14.png 32 32 0 0
 pic sprite-mug-17 art/obj/mug-17.png 32 32 0 0
 pic sprite-mug-10 art/obj/mug-10.png 32 32 0 0
-pic sprite-mug-11 art/obj/mug-11.png 32 32 0 0
-pic sprite-mug-12 art/obj/mug-12.png 32 32 0 0
-pic sprite-mug-13 art/obj/mug-13.png 32 32 0 0
+# A dropped or missed glass breaks in our own pictures (gp theme generate --picture break-shatter, break-burst and
+# break-fall, our mug as the reference), bigger than the board's box: centred across it and standing on its bottom
+# row, where the board's own break stands, so the shards fly up from where the glass hits and land back there. The
+# board runs codes 13 12 11 12 13 (two frames each, 11 four), so the fall shows the rise's codes; a falling 12 or 13
+# is told by the picture before the last (after=). A glass tipped off the bar's end shows 11 for one frame before its
+# 13: that 11 is the shatter, and the burst is an 11 that follows the rise (13 before the last).
+pic sprite-mug-13 art/obj/break-shatter.png 44 44 -6 -12
+pic sprite-mug-12 art/obj/break-burst.png 56 56 -12 -24
+pic sprite-mug-11 art/obj/break-shatter.png 44 44 -6 -12
+timed sprite-mug-11 0 2 art/obj/break-burst.png 68 68 -18 -36 after=sprite-mug-13
+timed sprite-mug-11 2 99 art/obj/break-burst.png 76 76 -22 -44 after=sprite-mug-13
+timed sprite-mug-12 0 99 art/obj/break-fall.png 80 56 -24 -24 after=sprite-mug-12
+timed sprite-mug-13 0 99 art/obj/break-fall.png 72 50 -20 -18 after=sprite-mug-11
 pic sprite-tip-4d art/obj/tip-4d.png 32 32 0 0
 pic sprite-legend-4d art/obj/tip-4d.png 32 32 0 0
 # The same money wherever another kind of body shows it: the attract cycle's instruction scene lays its tip on the
@@ -486,9 +496,14 @@ timed sprite-bonus_object-69 50 53 art/obj/fountain-3.png 41 84 -6 -74
 timed sprite-bonus_object-69 53 56 art/obj/fountain-2.png 30 60 0 -50
 pic sprite-bartender_part-0a art/obj/stream-0a.png 32 32 0 0
 #+ on screen_69a1 pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
-pic sprite-bonus_object-11 art/obj/mug-11.png 32 32 0 0
-pic sprite-bonus_object-12 art/obj/mug-12.png 32 32 0 0
-pic sprite-bonus_object-13 art/obj/mug-13.png 32 32 0 0
+# The same break where a level's end throws the glass as one of its own objects.
+pic sprite-bonus_object-13 art/obj/break-shatter.png 44 44 -6 -12
+pic sprite-bonus_object-12 art/obj/break-burst.png 56 56 -12 -24
+pic sprite-bonus_object-11 art/obj/break-shatter.png 44 44 -6 -12
+timed sprite-bonus_object-11 0 2 art/obj/break-burst.png 68 68 -18 -36 after=sprite-bonus_object-13
+timed sprite-bonus_object-11 2 99 art/obj/break-burst.png 76 76 -22 -44 after=sprite-bonus_object-13
+timed sprite-bonus_object-12 0 99 art/obj/break-fall.png 80 56 -24 -24 after=sprite-bonus_object-12
+timed sprite-bonus_object-13 0 99 art/obj/break-fall.png 72 50 -20 -18 after=sprite-bonus_object-11
 # --- end objects ---
 limit off
 
