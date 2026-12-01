@@ -6,11 +6,13 @@ He is a bartender: big eyes close together, black hair thin on top, a thick blac
 @outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
-Pose and expression, as in @orig: facing straight out toward us, both eyes wide open. his right hand (the hand on the left side of the picture, on the arm with the red armband) is low in front of his belly, its fingers curled round the side of a can that stands in front of him, holding it steady. his left hand (the hand on the right side of the picture) is above it with the index finger stretched out and pressing down on the top of that can, about to open it. The game draws the can itself: draw his hands shaped round it, with empty magenta-free space between them where the can is, as in @orig.
-Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass."""
+
+Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
+
+@orig shows a magenta area in the center which is a can of beer. Leave this magenta in the final version as it is rendered in @orig. The very tips of his right hands first three fingers maybe barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "ec62feb0ed16382037d5ebf1261b13391a7b0c4018d5d60848cfda2989de03bb"
+picked = "fc8f6414b5aceb4d430c89541e9f5c845bdea2f4ba032e53f210d49b6633caf2"
 approved = true
 
 [recipe]
