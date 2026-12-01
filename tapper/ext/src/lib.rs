@@ -8289,7 +8289,10 @@ mod figures_declared {
                 ],
             ),
             ("customer", &["drinking", "pushed back by a caught mug", "throwing the empty mug back"]),
-            ("bonus_object", &["the trickster coming in", "the trickster shaking a can", "the server at a can", "the server sprayed"]),
+            (
+                "bonus_object",
+                &["the trickster coming in", "the trickster shaking a can", "the server at the round's start", "the server at a can", "the server sprayed"],
+            ),
             (
                 "dancer",
                 &[
@@ -8308,8 +8311,62 @@ mod figures_declared {
                 assert!(have.iter().any(|h| h == n), "{entity} has no figure {n}");
             }
         }
-        assert_eq!(figures.values().map(Vec::len).sum::<usize>(), 41, "figures declared");
-        assert_eq!(parts, 107, "figure parts declared");
+        assert_eq!(figures.values().map(Vec::len).sum::<usize>(), 42, "figures declared");
+        assert_eq!(parts, 109, "figure parts declared");
+    }
+
+    /// The row bonus-bartender-turned-is-one-figure: as the bonus round
+    /// starts, $255F copies bonus_objects' 16 rows (y, flags, picture, x)
+    /// to E262; rows 12 and 13 are the server, turned, picture 5a (his
+    /// head) at y A1 and 5b (his body) at y 91, the same x and flags, so
+    /// the head is drawn 16 units (32 pixels) above the body. Declared
+    /// apart, the kit made two 32 by 32 cells and the two halves were
+    /// drawn apart (crossed eyes, a line through his body). One figure,
+    /// head over body, gives the kit one 32 by 64 cell.
+    #[test]
+    fn the_server_at_the_rounds_start_is_one_figure() {
+        let Some(bs) = blocks() else {
+            eprintln!("figures_declared: no model.toml beside this crate; gp model check holds the figures here");
+            return;
+        };
+        let pose = |name: &str| {
+            let found: Vec<&Block> =
+                bs.iter().filter(|b| b.entity == "bonus_object" && b.kind == "poses" && b.keys.get("name").map(String::as_str) == Some(name)).collect();
+            assert_eq!(found.len(), 1, "one pose named {name}");
+            let key = |k: &str| found[0].keys.get(k).cloned().unwrap_or_default();
+            (key("rows"), key("column"), key("row"))
+        };
+        let head = "the server at the round's start, his head";
+        let body = "the server at the round's start, his body";
+        assert_eq!(pose(head), ("bonus_objects".into(), "2".into(), "12".into()), "his head: picture 5a, row 12's picture byte");
+        assert_eq!(pose(body), ("bonus_objects".into(), "2".into(), "13".into()), "his body: picture 5b, row 13's picture byte");
+        let mut parts: Option<Vec<(String, String, bool)>> = None;
+        for b in &bs {
+            match b.kind.as_str() {
+                "figures" if b.entity == "bonus_object" && b.keys.get("name").map(String::as_str) == Some("the server at the round's start") => {
+                    parts = Some(Vec::new());
+                }
+                "figures" => {
+                    if parts.as_ref().is_some_and(|p| !p.is_empty()) {
+                        break;
+                    }
+                }
+                "figures.parts" => {
+                    if let Some(p) = parts.as_mut() {
+                        let at = b.keys.get("at").cloned().unwrap_or_else(|| "[0, 0]".into());
+                        let flip = b.keys.get("flip").is_some_and(|v| v == "true");
+                        p.push((b.keys.get("pose").cloned().unwrap_or_default(), at, flip));
+                    }
+                }
+                _ => {}
+            }
+        }
+        let parts = parts.expect("bonus_object has a figure `the server at the round's start`");
+        assert_eq!(
+            parts,
+            [(head.to_string(), "[0, 0]".to_string(), false), (body.to_string(), "[0, 32]".to_string(), false)],
+            "his head over his body, neither flipped (both rows' flags are 03)"
+        );
     }
 
     /// The row character-poses-on-other-sets: gp theme kit tapper --rom on

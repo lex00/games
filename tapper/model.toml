@@ -2714,6 +2714,16 @@ at = [0, 64]
 pose = "the trickster's lower half as he comes in"
 
 [[entities.bonus_object.board_sprite.figures]]
+name = "the server at the round's start"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+pose = "the server at the round's start, his head"
+
+[[entities.bonus_object.board_sprite.figures.parts]]
+at = [0, 32]
+pose = "the server at the round's start, his body"
+
+[[entities.bonus_object.board_sprite.figures]]
 name = "the server at a can"
 
 [[entities.bonus_object.board_sprite.figures.parts]]
@@ -2804,6 +2814,18 @@ word = 0
 [[entities.bonus_object.board_sprite.poses]]
 column = 2
 name = "the cans and the server at the round's start"
+rows = "bonus_objects"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 2
+name = "the server at the round's start, his head"
+row = 12
+rows = "bonus_objects"
+
+[[entities.bonus_object.board_sprite.poses]]
+column = 2
+name = "the server at the round's start, his body"
+row = 13
 rows = "bonus_objects"
 
 [[entities.bonus_object.board_sprite.poses]]
