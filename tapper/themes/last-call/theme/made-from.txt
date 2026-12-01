@@ -1,16 +1,4 @@
 gp-made-from 1
-# Where each picture of Last Call came from (`gp theme look check` reads it).
-# The rooms, objects, letters and signs (the `placed` lines) were each made for the one game picture they stand
-# for and placed there by hand, at that picture's own box. They were painted by image models on Runway
-# (gpt_image_2, gen4_image) from our own words and our own earlier pictures, 2026-11-16 to 2026-11-24, or drawn
-# by the scripts kept with the work (runway/*.py). Five pieces of the punk and space rooms (the window, the
-# tunnel, the keg, the bar, the pad) were painted with a crop of the board's own drawing of that piece shown to
-# the model as a guide to its shape, on the owner's word in session, 2026-11-24; no pixel of the board's is in
-# any picture here.
-# The characters (the `cell` and `fit` lines) were made in gp serve's pose editor, 2026-11-30 and 2026-12-01:
-# each a cell of the sheets `gp theme sheet` wrote, enhanced by seedream5.5 on Runway, approved by the owner,
-# and fitted to the game pictures it stands for by `gp theme fit --large`. Each pose's words, every candidate
-# and the picked picture are kept in ../last-call-src/pose-run.
 made-with Runway gen4_image gen4_image_turbo gpt_image_2 seedream5.5
 sheets $GP_HOME/work/theme-runs/tapper/last-call/sheets/sheets.json
 placed screen_attract_logo screen_attract_logo-1 screen_attract_logo-2 screen_attract_logo-3 screen_attract_logo-4 screen_attract_logo-5 screen_attract_logo-6 screen_attract_logo-7
@@ -151,6 +139,9 @@ fit model sprite-bartender_part-24 sprite-player-41 sprite-scene_customer-24
 cell sheet-01 A01 sprite-bonus_object-6a sprite-bonus_object-4e
 placed sprite-bar_end-4e
 fit model sprite-bar_end-4e sprite-bonus_object-4e sprite-bonus_object-6a
-kept sprite-bonus_object-4e (A01's; A03 shares it)
 cell sheet-01 A03 sprite-bonus_object-6c
 fit model sprite-bonus_object-6c
+# Where each picture of this theme came from (`gp theme look check` reads it): a cell of
+# the sheets `gp theme sheet` wrote, and the game pictures it was fitted to by
+# `gp theme fit --large`; `placed NAME...` for a picture made for those another way;
+# `fit model|outline NAME...` how fit fitted each (--fit).

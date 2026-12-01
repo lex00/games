@@ -5,11 +5,13 @@ He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a da
 @outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
 Pose and expression, as in @orig: his head and shoulders showing, a huge grin, his white eyes looking straight out; no hand or arm shows in this pose, only his hat, face, collar and shoulders.
-Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background.
+
+reduce the size of his hat by 10% and ensure that both sides of his have ZERO straight edges"""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "b683dd9c6275d16c292eac948d2bb19536bf584fb3bc1675105a946100986f5e"
-approved = false
+picked = "4208996b255d2ee76dd6f30fa4cc41a1dbd35fe307929024fd1bd8e0648c5d38"
+approved = true
 
 [recipe]
 placement = "height"
