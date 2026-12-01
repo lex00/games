@@ -28,8 +28,11 @@ pic sprite-mug-12 art/obj/break-burst.png 56 56 -12 -24
 pic sprite-mug-11 art/obj/break-shatter.png 44 44 -6 -12
 timed sprite-mug-11 0 2 art/obj/break-burst.png 68 68 -18 -36 after=sprite-mug-13
 timed sprite-mug-11 2 99 art/obj/break-burst.png 76 76 -22 -44 after=sprite-mug-13
-timed sprite-mug-12 0 99 art/obj/break-fall.png 80 56 -24 -24 after=sprite-mug-12
-timed sprite-mug-13 0 99 art/obj/break-fall.png 72 50 -20 -18 after=sprite-mug-11
+# The fall's 12 and 13 are the rise's drawn flipped top to bottom, and the page flips our picture and its offset
+# across the box with them: the fall is break-fall.png stored turned over (runway/break_fall_flip.py) at DY 0, so
+# the flip stands it the right way up on the box's bottom row.
+timed sprite-mug-12 0 99 art/obj/break-fall-flipped.png 80 56 -24 0 after=sprite-mug-12
+timed sprite-mug-13 0 99 art/obj/break-fall-flipped.png 72 50 -20 0 after=sprite-mug-11
 pic sprite-tip-4d art/obj/tip-4d.png 32 32 0 0
 pic sprite-legend-4d art/obj/tip-4d.png 32 32 0 0
 # The same money wherever another kind of body shows it: the attract cycle's instruction scene lays its tip on the
@@ -503,10 +506,12 @@ pic sprite-bartender_part-0a art/obj/stream-0a.png 32 32 0 0
 pic sprite-bonus_object-13 art/obj/break-shatter.png 44 44 -6 -12
 pic sprite-bonus_object-12 art/obj/break-burst.png 56 56 -12 -24
 pic sprite-bonus_object-11 art/obj/break-shatter.png 44 44 -6 -12
-timed sprite-bonus_object-11 0 2 art/obj/break-burst.png 68 68 -18 -36 after=sprite-bonus_object-13
-timed sprite-bonus_object-11 2 99 art/obj/break-burst.png 76 76 -22 -44 after=sprite-bonus_object-13
-timed sprite-bonus_object-12 0 99 art/obj/break-fall.png 80 56 -24 -24 after=sprite-bonus_object-12
-timed sprite-bonus_object-13 0 99 art/obj/break-fall.png 72 50 -20 -18 after=sprite-bonus_object-11
+# Here the glass breaks beside the bartender and the board draws it after him, so the burst can't go behind him:
+# it is centred on the board's box and kept to 56 then 64 across, so it covers no more of him than it must.
+timed sprite-bonus_object-11 0 2 art/obj/break-burst.png 56 56 -12 -12 after=sprite-bonus_object-13
+timed sprite-bonus_object-11 2 99 art/obj/break-burst.png 64 64 -16 -16 after=sprite-bonus_object-13
+timed sprite-bonus_object-12 0 99 art/obj/break-fall-flipped.png 80 56 -24 0 after=sprite-bonus_object-12
+timed sprite-bonus_object-13 0 99 art/obj/break-fall-flipped.png 72 50 -20 0 after=sprite-bonus_object-11
 # --- end objects ---
 limit off
 
