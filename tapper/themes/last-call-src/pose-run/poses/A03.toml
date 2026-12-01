@@ -1,0 +1,17 @@
+cell = "A03"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a trickster: a small black figure who is almost all face, flatly coloured, as in @orig: two short points on top of his head like ears, big bright white eyes, a huge wide grin of white teeth inside orange lips, and a bare orange hand where @orig shows one. No hat, no mask, no coat and no skin-coloured face: his head and body are one flat black shape, with a thin dark blue edge so the shape reads on a dark room. Keep the shading simple: two or three flat tones, large shapes that read when the picture is very small.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+Match @look's rendering exactly: take only his look from it (his black shape, white eyes, grin and orange lips, and the way he is drawn); the pose and expression come from @orig.
+Pose and expression, as in @orig: one bare orange hand raised straight up above his head, his eyes closed, a big toothy smile.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background.
+In @orig the top third of the picture holds a drink can lying on its side. The game draws that can itself: leave the whole top third flat magenta, with nothing in it. He is only in the middle third, exactly where and as small as @orig has him, his raised hand at the top of the middle third. The bottom third stays flat magenta too."""
+model = "seedream5.5"
+refs = ["orig", "look"]
+picked = "1eb8c30bfafa12186d897d9ec63911804faef9892b2a5d33a929f375b20f1e28"
+approved = true
+
+[recipe]
+placement = "height"
+edge = "model"

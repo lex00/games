@@ -463,9 +463,13 @@ def main():
     # the rules
     p = f'{theme}/art.txt'
     a = open(p).read()
+    # A picture the pose editor fitted (`pic NAME art/sprite-...`, gp theme fit --large) is drawn
+    # whole from the theme's own art: it is left as it is, and the board's mug is not cut out
+    # of it (the fit turns such a cut into a `# fit-cut recolor` comment).
+    fitted = set(re.findall(r'^pic (\S+) art/sprite-', a, flags=re.M))
     a = re.sub(r'^# (?:A drinking guest|The drink.s bands).*\n', '', a, flags=re.M)
     a = re.sub(r'^(?:#\+ recolor|also) sprite-(?:customer|bonus_object|scene_customer)-(?:' + '|'.join(DRINK) + r') .*\n', '', a, flags=re.M)
-    a = re.sub(r'^pic sprite-(?:customer|bonus_object|scene_customer)-24 .*\n', '', a, flags=re.M)
+    a = re.sub(r'^pic sprite-(?:customer|bonus_object|scene_customer)-24 (?!art/sprite-).*\n', '', a, flags=re.M)
     a = re.sub(r'^(?:#\+ on screen_69a1 )?pic sprite-bonus_object-15 .*\n', '', a, flags=re.M)
     lines = "# A drinking guest holds our empty glass where the board's mug was (runway/drinkmug.py).\n"
     nums = ' '.join(f'{n}=-' for n in range(1, 16))
@@ -518,9 +522,10 @@ def main():
     # The bartender's own drink when a level is cleared (player 41): the same mug two pixels
     # higher, its right part his picture 24, the same bands (its glass written above).
     a = re.sub(r'^(?:#\+ recolor|also) sprite-player-41 .*\n', '', a, flags=re.M)
-    a = re.sub(r'^(?:#\+ recolor|pic) sprite-bartender_part-24 .*\n', '', a, flags=re.M)
+    a = re.sub(r'^(?:#\+ recolor sprite-bartender_part-24 |pic sprite-bartender_part-24 (?!art/sprite-)).*\n', '', a, flags=re.M)
     b = PLAYER_BOX
-    lines += f'#+ recolor sprite-player-41 box={b[0]},{b[1]},{b[2]},{b[3]} {nums}\n'
+    if 'sprite-player-41' not in fitted:
+        lines += f'#+ recolor sprite-player-41 box={b[0]},{b[1]},{b[2]},{b[3]} {nums}\n'
     lines += f'also sprite-player-41 art/drink/glass-player-41.png {ART_W} 32 0 0\n'
     # The mug's right part (24) is left out with `#+ recolor`, every colour number as nothing,
     # and never with a `pic` line: in play a guest and the pictures drawn with him are one
@@ -528,9 +533,10 @@ def main():
     # one, so the glass's `also` on the guest's own picture never ran (the owner, 2026-11-24:
     # 'the mug still VANISHES while he drinks'; the attract demo, whose pictures are bodies of
     # their own, showed it and hid the fault).
-    a = re.sub(r'^(?:#\+ recolor|pic) sprite-(?:customer|bonus_object|scene_customer|bartender_part)-24 .*\n', '', a, flags=re.M)
+    a = re.sub(r'^(?:#\+ recolor sprite-(?:customer|bonus_object|scene_customer|bartender_part)-24 |pic sprite-(?:customer|bonus_object|scene_customer|bartender_part)-24 (?!art/sprite-)).*\n', '', a, flags=re.M)
     for kind in ('customer', 'bonus_object', 'scene_customer', 'bartender_part'):
-        lines += f'#+ recolor sprite-{kind}-24 {nums}\n'
+        if f'sprite-{kind}-24' not in fitted:
+            lines += f'#+ recolor sprite-{kind}-24 {nums}\n'
     # The attract demo slides its empty mug back as a bonus_object: our empty mug there too.
     a = re.sub(r'^pic sprite-bonus_object-(?:10|14|17) art/obj/mug-.*\n', '', a, flags=re.M)
     for code in ('10', '14', '17'):

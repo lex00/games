@@ -1,0 +1,16 @@
+cell = "A01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a trickster: a small black figure who is almost all face, flatly coloured, as in @orig: two short points on top of his head like ears, big bright white eyes, a huge wide grin of white teeth inside orange lips, and a bare orange hand where @orig shows one. No hat, no mask, no coat and no skin-coloured face: his head and body are one flat black shape, with a thin dark blue edge so the shape reads on a dark room. Keep the shading simple: two or three flat tones, large shapes that read when the picture is very small.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+Pose and expression, as in @orig: his head and shoulders showing, a huge grin, his white eyes looking straight out.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "3d47c3106b3a88c07d3f4804cbd2c7a75e6acd9b97733fe3970f30b17932091d"
+approved = true
+
+[recipe]
+placement = "height"
+edge = "model"

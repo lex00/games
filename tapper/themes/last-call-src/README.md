@@ -15,6 +15,7 @@ Nothing here is from the ROM. A picture of the original game is never kept here;
 | `runway/spend.jsonl` | Each call: its name, model, credits and task id |
 | `runway/gen16.sh` | The twelve paintings' calls in a row |
 | `runway/po-moments.toml` | The play the theme's shots are taken from: power-on, then the presses of a run through the levels (`gp theme look play --moments`) |
+| `pose-run/` | The pose editor's run for the characters (gp serve's page, 2026-11-30 on), copied from `~/.gameprinter/work/theme-runs/tapper/last-call`: `poses/CELL.toml` (each pose's words, model, refs, the picked picture's sha256 and whether it is approved), `poses/CELL.candidates.jsonl` (every picture made for the cell, with its words and credits), `kept/SHA.png` (the picked pictures and the others kept), `refs/`, `free/` (the breaking glass as it came back), `ledger.jsonl` (every paid call), `sheets/sheets.json` (the sheets' plan) and `style/last-call.toml` (the style card). Left out, as they show the original's pictures: each cell's `original.png`, `pieces/`, `requests/` and the sheets' images |
 | `ISSUES.md` | The owner's reports on the theme, each with its status and how it was checked |
 
 `../last-call/theme/made-from.txt` says, for each picture of the theme, where it came from.
