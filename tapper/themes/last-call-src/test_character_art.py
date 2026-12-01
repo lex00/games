@@ -64,10 +64,15 @@ class CharacterArt(unittest.TestCase):
             approved += 1
             m = re.search(r'^picked = "([0-9a-f]{64})"$', text, re.M)
             self.assertIsNotNone(m, f'{path}: approved with no picked picture')
-            picture = os.path.join(RUN, 'kept', m.group(1) + '.png')
-            self.assertTrue(os.path.exists(picture), f'{path}: picked picture not kept')
-            self.assertEqual(content_sha(picture), m.group(1), f'{picture}: not the picture its name says')
             cell = os.path.basename(path)[:-len('.toml')]
+            # The run that first came in kept every candidate in kept/; the pose editor's
+            # APPROVE keeps only the picked one, beside the pose's frame in poses/CELL/.
+            places = [os.path.join(RUN, 'kept', m.group(1) + '.png'),
+                      os.path.join(RUN, 'poses', cell, m.group(1) + '.png')]
+            kept = [p for p in places if os.path.exists(p)]
+            self.assertTrue(kept, f'{path}: picked picture not kept')
+            for picture in kept:
+                self.assertEqual(content_sha(picture), m.group(1), f'{picture}: not the picture its name says')
             self.assertTrue(os.path.exists(os.path.join(RUN, 'poses', cell + '.candidates.jsonl')),
                             f'{cell}: its candidates are not kept')
         self.assertGreaterEqual(approved, APPROVED_AT_LEAST, 'the approved poses are kept')
