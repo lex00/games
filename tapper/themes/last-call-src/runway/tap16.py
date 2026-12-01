@@ -12,11 +12,19 @@ at twice the game's pixels, and cut for each of the others:
   art/obj/tap-09.png     the tap at rest, the whole picture
   art/obj/tap-06.png     the same tap 6 game pixels lower in its cell (03 and 06 sit 6 higher on the screen)
   art/obj/tap-03.png     the pulled tap, only where the original shows its tap and not his hand
-  art/obj/pour-02.png    the pour glass (art/obj/glass-pour-body.png) with the spout's end above it
+  art/obj/pour-02.png    the pour glass with its handle (art/obj/glass-pour.png) behind his fist, the spout's end above it,
+  art/obj/pour-05.png    one for each of the two pour sprites (bartender_part-02 and -05), whose fists differ
   pieces/saloon/idle_tap.png  the tap at rest, for the screens that draw the barrels with no tap sprite
 
 The rules that go with them (art.txt) hide the original's tap inside the
 same boxes and lay these over it, so his hand and arm stay the board's.
+
+The pour glass is laid over his approved picture (art/sprite-bartender_part-NN.png),
+whose fist is closed and empty, so it is cut by the owner's rule for a held mug
+(the handle never outside his hand, his hand always seen): the glass has a hole
+wherever his picture draws, so his whole fist and arm are in front of it, and in
+his fist's rows nothing of it is left of his knuckles. Only the handle's two ends
+show, above and below his fingers. test_pour_mug.py checks it.
 """
 import math
 import os
@@ -106,6 +114,24 @@ BOX_03 = [(0, 13, 7, 20), (12, 24, 31, 31)]
 BOX_02 = [(11, 0, 31, 5)]
 
 
+def behind(glass, his):
+    """The glass with a hole wherever his picture draws, and nothing left of his fist in its rows.
+
+    His fist is his picture's pixels below the last empty row under his raised arm."""
+    g = glass.copy()
+    gp, hp = g.load(), his.load()
+    w, h = his.size
+    drawn = [[hp[x, y][3] > 0 for x in range(w)] for y in range(h)]
+    rows = [y for y in range(h) if any(drawn[y])]
+    gap = max(y for y in range(rows[0], rows[-1]) if not any(drawn[y]))
+    for y in range(h):
+        left = drawn[y].index(True) if y > gap and any(drawn[y]) else 0
+        for x in range(w):
+            if drawn[y][x] or x < left:
+                gp[x, y] = (0, 0, 0, 0)
+    return g
+
+
 def main():
     t = sys.argv[1]
     up, pulled = tap(UP), tap(PULLED)
@@ -113,12 +139,14 @@ def main():
     up.save(f'{t}/pieces/saloon/idle_tap.png')
     keep(shifted(up, 12), BOX_06).save(f'{t}/art/obj/tap-06.png')
     keep(shifted(pulled, 12), BOX_03).save(f'{t}/art/obj/tap-03.png')
-    glass = Image.open(f'{t}/art/obj/glass-pour-body.png').convert('RGBA')
+    glass = Image.open(f'{t}/art/obj/glass-pour.png').convert('RGBA')
     end = keep(shifted(up, -52), BOX_02)
-    pour = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
-    pour.alpha_composite(glass)
-    pour.alpha_composite(end)
-    pour.save(f'{t}/art/obj/pour-02.png')
+    for part in ('02', '05'):
+        his = Image.open(f'{t}/art/sprite-bartender_part-{part}.png').convert('RGBA')
+        pour = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+        pour.alpha_composite(behind(glass, his))
+        pour.alpha_composite(end)
+        pour.save(f'{t}/art/obj/pour-{part}.png')
     print('tap pictures written; boxes', BOX_06, BOX_03, BOX_02)
 
 
