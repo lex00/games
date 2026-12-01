@@ -2259,3 +2259,21 @@ pic sprite-bonus_object-6a art/sprite-bonus_object-6a.png 32 32 0 0
 pic sprite-bonus_object-6c art/sprite-bonus_object-6c.png 32 32 0 0
 pic sprite-bonus_object-5b art/sprite-bonus_object-5b.png 32 32 0 0
 pic sprite-bonus_object-5a art/sprite-bonus_object-5a.png 32 32 0 0
+
+# The bonus round's close-up bartender (A04 at a can, A05 opening it, A06 cheering, A07 sprayed), one picture a pose
+# (runway/close_up.py, from the approved poses). The board draws him as a top piece at x 0 and again at x 32 flipped,
+# over a lower-left and a lower-right piece; a flipped copy can't have its own picture, so a head fitted as halves
+# showed his left half mirrored on his right and his neck stepped where it met the body. The whole figure hangs on
+# the lower-left piece (drawn once, never flipped, before the cans in the board's list), 32 up; the rest draw nothing.
+pic sprite-bonus_object-5d art/close/bartender-A04.png 64 64 0 -32
+pic sprite-bonus_object-5c art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-5e art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-60 art/close/bartender-A05.png 64 64 0 -32
+pic sprite-bonus_object-5f art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-61 art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-63 art/close/bartender-A06.png 64 64 0 -32
+pic sprite-bonus_object-62 art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-64 art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-66 art/close/bartender-A07.png 64 64 0 -32
+pic sprite-bonus_object-65 art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-67 art/obj/blank.png 32 32 0 0
