@@ -5,10 +5,12 @@ He is a bartender: big eyes close together, black hair thin on top, a thick blac
 @outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand.
-Only him in the picture: no counter, machine or furniture."""
+Only him in the picture: no counter, machine or furniture.
+
+keep the magenta background do not change it to white"""
 model = "gpt_image_2"
 refs = ["orig", "outline", "server"]
-picked = "fca3d6df62063efe6f221b77cd09e6788304ca425a0c310e15d907cd35eb6ac2"
+picked = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
 approved = true
 
 [recipe]
