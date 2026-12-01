@@ -8340,6 +8340,58 @@ mod figures_declared {
         assert_eq!(key("row"), row.to_string(), "the burst's row in his place");
         assert_eq!(key("column"), "2", "the picture byte of a burst object (y, flags, picture, x)");
     }
+
+    /// The row bonus-face-part-flipped (GitHub issue 76): the bonus
+    /// round's server shows his head as one sprite at x and the same
+    /// sprite flipped at x+32 (one symmetric face; gp theme look coverage
+    /// --shows sprite-bonus_object-5c on tapper.bonus.001 frames 420-935:
+    /// at 308,160 and at 340,160). Each of his four figures lists that
+    /// head twice, the one at [32, 0] with flip = true, and no figure of
+    /// the model lists one pose twice with neither flipped, or its
+    /// original shows two left halves.
+    #[test]
+    fn a_pose_drawn_twice_in_a_figure_is_flipped_once() {
+        let Some(bs) = blocks() else {
+            eprintln!("figures_declared: no model.toml beside this crate; gp theme look check names an unflipped twin here");
+            return;
+        };
+        // A part: its entity, pose, place and whether it is flipped.
+        type Part = (String, String, String, bool);
+        // Each figure: its entity, its name and its parts.
+        let mut figures: Vec<(String, String, Vec<Part>)> = Vec::new();
+        for b in &bs {
+            match b.kind.as_str() {
+                "figures" => figures.push((b.entity.clone(), b.keys.get("name").cloned().unwrap_or_default(), Vec::new())),
+                "figures.parts" => {
+                    let f = figures.last_mut().expect("a part follows its figure");
+                    assert_eq!(f.0, b.entity, "a part of {}'s figure under {}", f.0, b.entity);
+                    let entity = b.keys.get("entity").unwrap_or(&b.entity).clone();
+                    let pose = b.keys.get("pose").cloned().unwrap_or_default();
+                    let at = b.keys.get("at").cloned().unwrap_or_else(|| "[0, 0]".into());
+                    let flip = b.keys.get("flip").is_some_and(|v| v == "true");
+                    f.2.push((entity, pose, at, flip));
+                }
+                _ => {}
+            }
+        }
+        for (entity, name, parts) in &figures {
+            let unflipped: Vec<_> = parts.iter().filter(|p| !p.3).map(|p| (&p.0, &p.1)).collect();
+            for (i, key) in unflipped.iter().enumerate() {
+                assert!(!unflipped[..i].contains(key), "{entity} figure `{name}` lists {} / {} twice, neither flipped", key.0, key.1);
+            }
+        }
+        for name in ["the server at a can", "the server opening a can", "the server winning", "the server sprayed"] {
+            let (_, _, parts) = figures
+                .iter()
+                .find(|f| f.0 == "bonus_object" && f.1 == name)
+                .unwrap_or_else(|| panic!("bonus_object has no figure {name}"));
+            let head = format!("{name}, his head");
+            let heads: Vec<_> = parts.iter().filter(|p| p.0 == "bonus_object" && p.1 == head).collect();
+            assert_eq!(heads.len(), 2, "{name}: his head drawn twice");
+            assert!(heads.iter().any(|p| p.2 == "[0, 0]" && !p.3), "{name}: his head at [0, 0] as the board draws it");
+            assert!(heads.iter().any(|p| p.2 == "[32, 0]" && p.3), "{name}: his head at [32, 0] flipped");
+        }
+    }
 }
 
 #[cfg(test)]
