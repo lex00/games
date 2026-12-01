@@ -5,10 +5,9 @@
 # all), the static code map of `gp code listing` (routine entries only) and
 # the level kit's rules. Not from what the detectors print.
 #
-# Names are truth/labels.toml's (our own names for the game's RAM and
-# routines), so a run scores only with that file:
-#   gp gaps all donkey-kong --recording ID \
-#     --labels donkey-kong/truth/labels.toml --truth donkey-kong/truth/gaps.toml
+# Names are the package's labels.toml's (our own names for the game's RAM
+# and routines), which gp gaps reads by itself:
+#   gp gaps all donkey-kong --recording ID
 #
 # Each entry says where it came from. The format has no "unsure" mark, so an
 # entry that is a guess says "unsure" in its comment.

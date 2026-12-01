@@ -1,13 +1,14 @@
-# Donkey Kong: Original Edition's RAM and routines, named for scoring the
-# gaps detectors (truth/gaps.toml). Our own names and words, taken from what
-# the model, the state mapping and the hooks already say about the code
-# (model.toml's evidence notes, mapping.toml's field notes, ext/src); no
-# bytes of the game. Addresses are the CPU's; the 32 KB program is one bank
-# at $8000, so prg is the address less $8000.
+# Donkey Kong: Original Edition's RAM and routines. Our own names and words,
+# taken from what the model, the state mapping and the hooks already say
+# about the code (model.toml's evidence notes, mapping.toml's field notes,
+# ext/src) and from `gp code listing` on the owner's ROM; no bytes of the
+# game. Addresses are the CPU's; the 32 KB program is one bank at $8000, so
+# prg is the address less $8000.
 #
-# Pass it with --labels: `gp gaps all donkey-kong --labels
-# donkey-kong/truth/labels.toml --truth donkey-kong/truth/gaps.toml`. It is
-# not the package's labels.toml, so other gaps runs name things as before.
+# It is the package's labels file: `gp gaps`, `gp labels` and `gp element`
+# take their names from it, and truth/gaps.toml, which scores the gaps
+# detectors, uses these names. Every RAM address mapping.toml reads has a
+# label here (`gp labels check donkey-kong/mapping.toml`).
 #
 # A size marked "unsure" is worked out, not read off one store.
 schema = 0
@@ -347,6 +348,12 @@ size = 1
 description = "The standing swing's shift ($D6E8-$D6F4)"
 
 [[label]]
+name = "barrel_ladder_foot"
+addr = 0x00A3
+size = 9
+description = "Each barrel's ladder foot, $A3,X: the y where the ladder it is going down ends, kept when it reaches a ladder's top ($E10B)"
+
+[[label]]
 name = "drum_lit"
 addr = 0x00AD
 size = 1
@@ -363,6 +370,12 @@ name = "fire_state"
 addr = 0x00AF
 size = 4
 description = "Each fire's state, $AF,X: the spawn sets it"
+
+[[label]]
+name = "fire_last_way"
+addr = 0x00B3
+size = 4
+description = "The way each fire last walked, $B3,X ($E28A)"
 
 [[label]]
 name = "pauline_turns"
@@ -401,6 +414,12 @@ size = 3
 description = "75m and 100m: each prize taken ($C9 + entry, $EF12)"
 
 [[label]]
+name = "fire_aimed"
+addr = 0x00D2
+size = 4
+description = "Whether each fire has aimed at Mario yet, $D2,X ($E2BE)"
+
+[[label]]
 name = "lift_due"
 addr = 0x00D8
 size = 2
@@ -411,6 +430,12 @@ name = "fire_turn_x"
 addr = 0x00DB
 size = 1
 description = "75m: the x a fire turns at on its girder; off 25m the ladder's stop y ($E730, $E7A3)"
+
+[[label]]
+name = "fire_floor"
+addr = 0x00E0
+size = 4
+description = "Each fire's girder, $E0,X ($E6B1, $ED7C), from its y as the barrels' is ($E016)"
 
 [[label]]
 name = "fire_moves"
@@ -427,8 +452,8 @@ description = "Each fire's pause on a ladder"
 [[label]]
 name = "fire_aim_way"
 addr = 0x00EC
-size = 1
-description = "The way toward Mario a fire aimed at, once until $3B runs out"
+size = 4
+description = "The way toward Mario each fire aimed at, $EC,X ($E2D4, $E2DB), once until $3B runs out"
 
 [[label]]
 name = "snd_engine"
@@ -459,6 +484,14 @@ name = "snd_fx1_req"
 addr = 0x00FF
 size = 1
 description = "Pulse 1 effects asked for this frame, a bit each"
+
+# The stack page
+
+[[label]]
+name = "snd_music_on"
+addr = 0x0102
+size = 1
+description = "1 while a song plays: the sound driver sets and clears it ($FD90, $FDF4), and $8A3F and $CE80 read it"
 
 # The sprite buffer: Donkey Kong keeps its objects' places here
 
@@ -523,6 +556,18 @@ name = "barrel_roll_count"
 addr = 0x040D
 size = 9
 description = "Each barrel's rolling count, $040D,X ($DBEE)"
+
+[[label]]
+name = "barrel_zigzag_side"
+addr = 0x0417
+size = 9
+description = "The side each barrel's zigzag drop is on, $0417,X ($DE0D, $DEE4)"
+
+[[label]]
+name = "barrel_drop_way"
+addr = 0x0421
+size = 9
+description = "Each barrel's way down a straight drop, $0421,X: 1 straight, 3 zigzag ($DACF, $DAEC, $DAF4)"
 
 [[label]]
 name = "jump_fraction"
