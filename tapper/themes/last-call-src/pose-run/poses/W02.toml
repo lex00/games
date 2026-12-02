@@ -12,7 +12,7 @@ model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
 picked = "502f295df9eb10b3186d7f6ba231ae71b57cb1ab8dd9a870ec7150ce58ba393d"
 approved = true
-approved_ms = 1796192987132
+approved_ms = 1796246393285
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
 He is a bartender: big eyes close together, black hair thin on top, a thick black moustache.
@@ -35,4 +35,3 @@ off = ["ref.look", "scene.only"]
 
 [layers.replace]
 character = "He is a bartender: big eyes close together, black hair thin on top, a thick black moustache."
-"ref.outline" = "@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them."
