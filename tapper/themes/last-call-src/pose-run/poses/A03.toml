@@ -11,7 +11,7 @@ model = "seedream5.5"
 refs = ["orig", "look"]
 picked = "4f8bb4130b5923989e8e7f167384e09261224b989cb348217e89e50e6eb53f75"
 approved = true
-approved_ms = 1796242266923
+approved_ms = 1796248129284
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
 He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one: a chunky cartoon hand with a broad palm and short, thick, rounded fingers held close together, like a mitten with stubby fingers; never thin, long, bony or spread like lines. He is a person in a hat, not a creature. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand. Keep the shading simple: two or three flat tones, large shapes that read when the picture is very small, with a thin dark blue edge around his dark clothes.
@@ -28,7 +28,7 @@ placement = "height"
 edge = "model"
 
 [layers]
-scene = "close-up"
+scene = "behind-counter"
 character = "trickster"
 pose = "Pose and expression, as in @orig: one bare orange hand raised straight up above his head, both eyes wide open with their black pupils looking down, a big toothy smile; his eyes are open, never shut."
 extra = "In @orig the top third of the picture holds a drink can lying on its side. The game draws that can itself: leave the whole top third flat magenta, with nothing in it. The bottom third stays flat magenta too. @shape is a rough black silhouette of him with the can left out, only a guide for where he is and how big: he fills that area, his raised hand at its top edge. His dark body reaches down to exactly where it ends in @orig, with a straight flat bottom edge at that height: no magenta shows between him and that line. Draw his own smooth outline as in @look; do not copy @shape's edge."
