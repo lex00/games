@@ -11,7 +11,7 @@ model = "seedream5.5"
 refs = ["orig"]
 picked = "77c40676d043a8514bfa0985491a775cccd57bd27fa2f2e2464b83284ab859d9"
 approved = true
-approved_ms = 1796250143825
+approved_ms = 1796253804698
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
@@ -27,9 +27,39 @@ figure_box = [34, 10, 112, 254]
 placement = "height"
 edge = "model"
 
+[approved_recipe]
+candidate = "77c40676d043a8514bfa0985491a775cccd57bd27fa2f2e2464b83284ab859d9"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
+Pose and expression, as in @orig: drinking, his head tipped back and his closed, empty fist raised to his mouth.
+His fist holds nothing: no glass, no mug, no bottle. The game draws the glass itself, over his fist. Where the glass is in @orig, leave the flat magenta background, with nothing in it."""
+call = "unknown"
+task = "unknown"
+gp = "unknown"
+made_ms = 1796250007385
+approved_ms = 1796253804698
+outline = 0.9143621766280107
+figure_box = [34, 10, 112, 254]
+settings = "unknown"
+references = "unknown"
+layers = "unknown"
+own = "unknown"
+
+[approved_recipe.paste]
+rect = [251, 1202, 204, 198]
+fit_to = [277, 1210, 84, 190]
+figure = true
+placement = "height"
+
 [layers]
 scene = "room"
 character = "bartender"
 pose = "Pose and expression, as in @orig: drinking, his head tipped back and his closed, empty fist raised to his mouth."
-extra = "His fist holds nothing: no glass, no mug, no bottle. The game draws the glass itself, over his fist. Where the glass is in @orig, leave the flat magenta background, with nothing in it."
+extra = "His fist holds nothing: no glass, no mug, no bottle."
+game_draws = "glass"
 off = ["scene.only"]
