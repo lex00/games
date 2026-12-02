@@ -9,9 +9,24 @@ Pose and expression, as in @orig: one arm reaching out toward the right edge of 
 Only him in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "060cb6f1e9ed5be74af37cb6ba0bb09ac04c7813c2eb1dd52715963be127c996"
+picked = "81ce5f2d5d54c67d007ef7d4795c1e15c200b7c8a4dc29085d059ca05c33e8e6"
 approved = true
+approved_ms = 1796192977589
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
+He is a bartender: big eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
+Pose and expression, as in @orig: one arm reaching out toward the right edge of the picture with its palm up, the hand exactly where @orig's hand is; his other arm stays against his body; no arm or hand reaches toward the left edge of the picture.
+Only him in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
+
+[layers]
+scene = "room"
+character = "bartender"
+pose = "Pose and expression, as in @orig: one arm reaching out toward the right edge of the picture with its palm up, the hand exactly where @orig's hand is; his other arm stays against his body; no arm or hand reaches toward the left edge of the picture."

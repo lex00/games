@@ -12,7 +12,23 @@ model = "gpt_image_2"
 refs = ["orig", "outline", "server"]
 picked = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
 approved = true
+approved_ms = 1796193214135
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand.
+Only him in the picture: no counter, machine or furniture.
+
+keep the magenta background do not change it to white"""
+approved_refs = ["orig", "outline"]
 
 [recipe]
 placement = "height"
 edge = "model"
+
+[layers]
+scene = "room"
+character = "bartender"
+pose = "Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand."
