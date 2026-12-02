@@ -452,6 +452,90 @@ fn end_script_pose(
     }
 }
 
+/// The pour's bytes in the bartender's word 2 (bytes 5 to 7): E715 (the
+/// pour's count), E714 (the mug full; bit 1 E72C, the frame after a send)
+/// and E718 (a mug to send).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct PourBytes {
+    count: i64,
+    full: i64,
+    send: i64,
+}
+
+impl PourBytes {
+    /// The mug full at the tap, to send ($125E).
+    const FULL: Self = Self { count: 0, full: 1, send: 1 };
+
+    fn of(w: i64) -> Self {
+        Self { count: (w >> 40) & 0xff, full: (w >> 48) & 0xff, send: (w >> 56) & 0xff }
+    }
+
+    fn into_word(self, w: i64) -> i64 {
+        (w & ((1 << 40) - 1)) | (self.count << 40) | (self.full << 48) | (self.send << 56)
+    }
+
+    /// A pour under way at the tap: counting, or the mug full and not sent.
+    fn running(self) -> bool {
+        self.count != 0 || (self.full == 1 && self.send != 0)
+    }
+}
+
+/// What the play routine does with the tap on a frame with no move
+/// running (`act`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum PourTurn {
+    /// The frame after a send ($06B5): neither the stick nor the tap read.
+    Wait,
+    /// The tap held and no direction: he pours ($1206).
+    Pour,
+    /// The mug goes down the bar ($13CC); `finished` when it was filled at
+    /// once on this frame first (the switch pour_on_release).
+    Send { finished: bool },
+    /// Nothing held: he stands ($2231), or at the tap with a pour let go
+    /// early ($2085).
+    Rest,
+    /// A direction held: the stick's branch ($06FE), a walk or a move.
+    Stick,
+}
+
+/// The pour's turn on a frame, from its bytes as the frame starts, the
+/// tap and whether the stick holds a direction. As the original: the
+/// release after the mug is full sends it, and a pour let go before keeps
+/// its count for the next press. With `on_release` (the owner's choice,
+/// 2026-12-01, row mug-fill-finishes-on-release: the profile switch
+/// pour_on_release), a pour under way that the tap lets go of, or that the
+/// stick leaves, is filled at once and sent on that frame, so no mug is
+/// left part full; the stick's move goes on from the frame after the send's
+/// wait.
+fn pour_turn(b: PourBytes, tap_held: bool, dir_held: bool, on_release: bool) -> PourTurn {
+    if b.full & 2 != 0 {
+        return PourTurn::Wait;
+    }
+    if on_release && (!tap_held || dir_held) && b.running() {
+        return PourTurn::Send { finished: b.count != 0 };
+    }
+    if dir_held {
+        return PourTurn::Stick;
+    }
+    if tap_held {
+        return PourTurn::Pour;
+    }
+    if b.send != 0 && b.count == 0 && b.full == 1 { PourTurn::Send { finished: false } } else { PourTurn::Rest }
+}
+
+/// A frame of the pour with the tap held ($1206): the first sets the count
+/// to `start` (E715 4, $121E), each next counts it down, and at 0 the mug
+/// is full ($125E).
+fn pour_count(b: PourBytes, start: i64) -> PourBytes {
+    if b.count != 0 {
+        if b.count == 1 { PourBytes::FULL } else { PourBytes { count: b.count - 1, ..b } }
+    } else if b.full == 0 {
+        PourBytes { count: start, ..b }
+    } else {
+        b
+    }
+}
+
 /// The bartender's six objects after the play routine's branch `ev` ran:
 /// his own (E2E6, whose y and x the hook keeps and whose flags and
 /// picture are word 2's bytes 2 and 3) and five bodies of kind
@@ -543,12 +627,12 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
                 at_tap_pose(cx, &mut me, &mut parts, tap_left);
                 const T: i64 = 0x1206;
                 let at_tap = |cx: &ExtCx<'_>, plus: i64| (tap_x + if tap_left { imm(cx, "bartender_tap", T, plus) } else { 0 }) & 0xff;
-                if e715 != 0 {
-                    e715 -= 1;
+                let after = pour_count(PourBytes { count: e715, full: e714, send: e718 }, imm(cx, "bartender_tap", T, 0x121E));
+                let (was_counting, was_full) = (e715 != 0, e714 != 0);
+                (e715, e714, e718) = (after.count, after.full, after.send);
+                if was_counting {
                     if e715 == 0 {
                         // $125E: the mug is full; the full mug on the bar.
-                        e714 = 1;
-                        e718 = 1;
                         parts[2] = Obj {
                             y: parts[0].y,
                             flags: imm(cx, "bartender_tap", T, 0x1294),
@@ -560,9 +644,8 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
                         parts[3].flags ^= imm(cx, "bartender_tap", T, 0x12A1);
                         parts[3].y = parts[0].y;
                     }
-                } else if e714 == 0 {
+                } else if !was_full {
                     // $121D: the pour starts, the tap's handle down.
-                    e715 = imm(cx, "bartender_tap", T, 0x121E);
                     parts[3] = Obj {
                         y: parts[0].y,
                         flags: imm(cx, "bartender_tap", T, 0x1249),
@@ -766,6 +849,7 @@ const PARAMS: &[Param] = &[
     Param::new("send_step", "fixed", "px"),
     Param::new("bob_frames", "frames", "frames"),
     Param::new("four_way", "bool", ""),
+    Param::new("pour_on_release", "flag", ""),
     Param::new("mug_speed", "fixed", "px/frame"),
     Param::new("mug_out", "fixed", "px"),
     Param::new("mug_out_left", "fixed", "px"),
@@ -1036,19 +1120,26 @@ impl Bartender {
         // was: a move pressed then starts on the next frame (tapper.drink.001
         // and drink-far-end.001: the tap let go on 411, the mug sent on 412,
         // down from 412, the move from 414 and the landing on 420).
-        if (cx.me.ext[2] >> 48) & 2 != 0 {
-            return;
-        }
         // The tap: E38E's bit 4 in the demo.
         let tap_held = presses.map_or_else(|| cx.held("button1"), |b| b & 0x10 != 0);
         let dir = held.iter().position(|&h| h);
+        // The switch pour_on_release (pour_turn) in a game only: the demo's
+        // presses play as the original's.
+        let on_release = presses.is_none() && p(cx, "pour_on_release") != 0;
+        let turn = pour_turn(PourBytes::of(cx.me.ext[2]), tap_held, dir.is_some(), on_release);
+        if turn == PourTurn::Wait {
+            return;
+        }
+        // A pour the stick leaves (pour_on_release) is sent as on a frame
+        // with nothing held; the stick is read again after the send's wait.
+        let dir = if matches!(turn, PourTurn::Send { .. }) { None } else { dir };
         let tap = Self::tap(cx, bar);
         match dir {
             None => {
                 cx.me.ext[1] &= !1;
                 // The tap ($1206) puts him at the tap and pours; let go
                 // with a full mug (E718), he sends it ($13CC) and steps back.
-                if tap_held {
+                if turn == PourTurn::Pour {
                     if let Some(x) = Self::stand(cx, bar) {
                         cx.me.x = Fx::from_int(x);
                     }
@@ -1080,9 +1171,15 @@ impl Bartender {
                 // after a send (E72C). However many presses filled it: a
                 // pour let go early keeps E715 ($2085) and the next press
                 // goes on from there, so the release after the fifth
-                // frame held in all sends it.
-                let (e715, e714, e718) = ((cx.me.ext[2] >> 40) & 0xff, (cx.me.ext[2] >> 48) & 0xff, (cx.me.ext[2] >> 56) & 0xff);
-                if e718 != 0 && e715 == 0 && e714 == 1 {
+                // frame held in all sends it (pour_turn).
+                if let PourTurn::Send { finished } = turn {
+                    if finished {
+                        // pour_on_release: the mug filled at once, with the
+                        // full mug's sounds ($30 and $3A, as on the pour's
+                        // last frame above).
+                        cx.me.ext[2] = PourBytes::FULL.into_word(cx.me.ext[2]);
+                        ask(cx, "sound_bar", &[0x01, 0x38]);
+                    }
                     *ev = Pose::Sent;
                     if let Some((tap_x, left)) = tap {
                         let step = p(cx, "send_step");
@@ -8492,5 +8589,117 @@ mod tests {
     #[test]
     fn opposing_directions_cancel() {
         assert_eq!(run(&[[true, true, false, false]]), [NONE]);
+    }
+}
+
+/// The row mug-fill-finishes-on-release: made-up presses through the
+/// bartender's pour (pour_turn, which `act` asks each frame, and
+/// pour_count, which draw_pose runs on a frame he pours), each frame's
+/// bytes then changed as draw_pose changes them for the turn taken.
+#[cfg(test)]
+mod pour_end {
+    use super::{PourBytes, PourTurn, pour_count, pour_turn};
+
+    /// E715's start ($121E).
+    const START: i64 = 4;
+
+    /// One frame's presses: the tap, and a direction on the stick.
+    #[derive(Clone, Copy)]
+    struct Press {
+        tap: bool,
+        stick: bool,
+    }
+
+    const TAP: Press = Press { tap: true, stick: false };
+    const NOTHING: Press = Press { tap: false, stick: false };
+    const STICK: Press = Press { tap: false, stick: true };
+    const TAP_AND_STICK: Press = Press { tap: true, stick: true };
+
+    /// The turn on each frame and the bytes after it.
+    fn run(presses: &[Press], on_release: bool) -> Vec<(PourTurn, PourBytes)> {
+        let mut b = PourBytes { count: 0, full: 0, send: 0 };
+        let mut out = Vec::new();
+        for p in presses {
+            let turn = pour_turn(b, p.tap, p.stick, on_release);
+            b = match turn {
+                // draw_pose drops E72C's bit on the frame after a send.
+                PourTurn::Wait => PourBytes { full: b.full & 1, ..b },
+                PourTurn::Pour => pour_count(b, START),
+                // $13CC: E714 0 with E72C set, E715 and E718 0.
+                PourTurn::Send { .. } => PourBytes { count: 0, full: 2, send: 0 },
+                PourTurn::Rest => b,
+                // A walk or a move ($1A24, $214B) drops the pour.
+                PourTurn::Stick => PourBytes { count: 0, full: 0, ..b },
+            };
+            out.push((turn, b));
+        }
+        out
+    }
+
+    /// `held` frames with the tap held, then `end` (the release), then a
+    /// few frames of `after`.
+    fn pour(held: usize, end: Press, after: Press) -> Vec<Press> {
+        let mut v = vec![TAP; held];
+        v.push(end);
+        v.extend([after; 4]);
+        v
+    }
+
+    /// A part-full mug: the pour counting, or no mug sent once let go.
+    fn part_full(b: PourBytes) -> bool {
+        b.count != 0
+    }
+
+    /// With the switch on, a pour held for any length from one frame to
+    /// past a full fill, then let go of the tap, or left by the stick (the
+    /// tap let go or still held), is full and sent on the release's frame;
+    /// no frame ends with a part-full mug and nothing pouring; and the stick
+    /// is read again after the send's wait.
+    #[test]
+    fn a_pour_let_go_is_filled_and_sent_at_once() {
+        for held in 1..=6 {
+            for (end, after, how) in [
+                (NOTHING, NOTHING, "the tap let go"),
+                (STICK, STICK, "the tap let go for the stick"),
+                (TAP_AND_STICK, TAP_AND_STICK, "the stick pushed with the tap held"),
+            ] {
+                let frames = run(&pour(held, end, after), true);
+                let (turn, _) = frames[held];
+                assert!(matches!(turn, PourTurn::Send { .. }), "held {held}, {how}: the mug sent on the release's frame, not {turn:?}");
+                if held < 5 {
+                    assert_eq!(turn, PourTurn::Send { finished: true }, "held {held}, {how}: filled at once");
+                }
+                let sends = frames.iter().filter(|(t, _)| matches!(t, PourTurn::Send { .. })).count();
+                assert_eq!(sends, 1, "held {held}, {how}: one mug sent");
+                assert_eq!(frames[held + 1].0, PourTurn::Wait, "held {held}, {how}: the send's wait");
+                if after.stick {
+                    assert_eq!(frames[held + 2].0, PourTurn::Stick, "held {held}, {how}: the stick read after the wait");
+                }
+                for (k, (t, b)) in frames.iter().enumerate().skip(held) {
+                    assert!(!part_full(*b), "held {held}, {how}: frame {k} ({t:?}) leaves a part-full mug: {b:?}");
+                }
+            }
+        }
+    }
+
+    /// With the switch off, the original's pour: full on the fifth frame
+    /// held and sent on the release after it; let go sooner, the mug waits
+    /// part full at the tap and the next press goes on from its count.
+    #[test]
+    fn the_original_pour_is_kept_with_the_switch_off() {
+        for held in 1..=6 {
+            let frames = run(&pour(held, NOTHING, NOTHING), false);
+            let (turn, b) = frames[held];
+            if held >= 5 {
+                assert_eq!(turn, PourTurn::Send { finished: false }, "held {held}");
+            } else {
+                assert_eq!(turn, PourTurn::Rest, "held {held}");
+                assert_eq!(b.count, START + 1 - held as i64, "held {held}: the count kept");
+            }
+        }
+        // Three frames, let go, two more: full on the second of them.
+        let frames = run(&[TAP, TAP, TAP, NOTHING, TAP, TAP, NOTHING], false);
+        assert_eq!(frames[5].1, PourBytes::FULL);
+        assert_eq!(frames[6].0, PourTurn::Send { finished: false });
     }
 }

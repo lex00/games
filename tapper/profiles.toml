@@ -11,7 +11,19 @@ format = "0.2.0"
 
 [presets.normal]
 description = "No lag and no console quirks"
-switches = ["any_way_stick", "every_catch", "no_boot_test", "coin_on_press"]
+switches = ["any_way_stick", "every_catch", "no_boot_test", "coin_on_press", "pour_on_release"]
+
+[[groups]]
+description = "The original's frame timing and lag, off one at a time"
+name = "timing"
+title = "Timing"
+
+[[groups.switches]]
+description = "Letting go of the tap, or pushing the stick, while a mug fills finishes it at once and sends it down the bar on that frame, instead of the original's pour of five frames held (E715 from 4, $121E), where a pour let go sooner leaves the mug part full at the tap until the next press ($2085). The owner's choice, 2026-12-01"
+name = "pour_on_release"
+
+[groups.switches.set]
+"entities.player.ext_params.pour_on_release" = 1
 
 [[groups]]
 description = "The arcade board's and cabinet's quirks, off one at a time"
