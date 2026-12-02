@@ -388,6 +388,11 @@ def glasses(theme, base, cow, him, copy):
             'glass-player-41': player_glass(base, figs['glass-player-41'])}
     for g, art in arts.items():
         art.save(f'{theme}/art/drink/{g}.png')
+    # The beer in his glass between his face and the bands, which go one by one (player_beer.py).
+    # Cut round the approved pictures as they are drawn (part 24 two pixels up), else the board's.
+    from player_beer import figure as player_figure, write as write_player_beer
+    fig = player_figure(copy) if copy else None
+    write_player_beer(theme, fig if fig is not None else figs['glass-player-41'])
     ok = [handle_check(g, arts[g], figs[g], *((PLAYER_HANDLE, PLAYER_HAND_ROW) if g == 'glass-player-41' else (HANDLE, HAND_ROW)), hanging)
           for g in arts]
     return arts, pictures, all(ok)
@@ -523,12 +528,15 @@ def main():
     lines += f'also sprite-customer-24 art/drink/glass-24.png {ART_W} 32 -32 0\n'
     # The bartender's own drink when a level is cleared (player 41): the same mug two pixels
     # higher, its right part his picture 24, the same bands (its glass written above).
-    a = re.sub(r'^(?:#\+ recolor|also) sprite-player-41 .*\n', '', a, flags=re.M)
+    a = re.sub(r'^(?:#\+ recolor|also|#\+ also) sprite-player-41 .*\n', '', a, flags=re.M)
+    a = re.sub(r"^# His glass's beer .*\n", '', a, flags=re.M)
     a = re.sub(r'^(?:#\+ recolor sprite-bartender_part-24 |pic sprite-bartender_part-24 (?!art/sprite-)).*\n', '', a, flags=re.M)
     b = PLAYER_BOX
     if 'sprite-player-41' not in fitted:
         lines += f'#+ recolor sprite-player-41 box={b[0]},{b[1]},{b[2]},{b[3]} {nums}\n'
     lines += f'also sprite-player-41 art/drink/glass-player-41.png {ART_W} 32 0 0\n'
+    from player_beer import art_lines as player_beer_lines
+    lines += player_beer_lines()
     # The mug's right part (24) is left out with `#+ recolor`, every colour number as nothing,
     # and never with a `pic` line: in play a guest and the pictures drawn with him are one
     # body, a theme dresses one picture of a body, and a `pic` for 24 made that the dressed
