@@ -145,4 +145,34 @@ printf '[package]\nname = "x/y"\n' > pk/package.toml
 GP="$data/none" expect reject "a package folder with no gp to scan it" pk/package.toml
 rm -rf pk
 
+# Only a package the commit changes is scanned: gp says which (package
+# changed --staged), and the other package's scan, which would fail here, is
+# never run. A gp that can't say leaves both to scan.
+cat > "$data/gp-one" <<'SHIM'
+#!/bin/sh
+if [ "$2" = changed ]; then echo one; exit 0; fi
+case "$3" in */two) echo "needs rewrite (1)"; exit 1 ;; esac
+echo "ROM comparison: shim"
+exit 0
+SHIM
+cat > "$data/gp-old" <<'SHIM'
+#!/bin/sh
+if [ "$2" = changed ]; then echo "unknown subcommand" >&2; exit 2; fi
+case "$3" in */two) echo "needs rewrite (1)"; exit 1 ;; esac
+echo "ROM comparison: shim"
+exit 0
+SHIM
+chmod +x "$data/gp-one" "$data/gp-old"
+mkdir -p one two
+printf '[package]\nname = "x/one"\n' > one/package.toml
+printf '[package]\nname = "x/two"\n' > two/package.toml
+git add -f one/package.toml two/package.toml
+git commit -q --no-verify -m "two packages" >/dev/null
+echo "a change" > one/notes.txt
+GP="$data/gp-one" expect accept "a commit that changes one package scans only that one" one/notes.txt
+echo "a change" > one/notes.txt
+GP="$data/gp-old" expect reject "a gp that can't say which changed scans every package" one/notes.txt
+git rm -q -r --cached one two >/dev/null && git commit -q --no-verify -m "packages gone" >/dev/null
+rm -rf one two
+
 [ "$failures" -eq 0 ] || { echo "$failures hook checks failed"; exit 1; }

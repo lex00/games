@@ -1,0 +1,9 @@
+# Which files outside every package folder count as a change to every
+# package, and which to none (gp package changed; gameprinter's
+# docs/packages.md, "Which packages changed"). A file in neither list counts
+# as every package, so sort a new top-level file here.
+
+# Read by the checks: a change to one is a change to every package.
+every = ["scripts/", ".githooks/", ".github/", "rust-toolchain.toml", "justfile", "changed.toml", "known/"]
+# Read by no check: a change to one is none.
+none = ["page/", "page.toml", "site/", "README.md", "LICENSE", ".gitignore", ".gitattributes"]

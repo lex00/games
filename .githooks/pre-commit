@@ -16,7 +16,10 @@
 #     (both in scripts/romguard/rom_text.py, which reads what is guarded from
 #     .githooks/guarded-roms.toml, roms/*.toml, */roms.toml and the package
 #     ROM entries; with no guarded ROM there it says it guards by hash only);
-#   - a package folder in the repo fails `gp package scan`.
+#   - a package folder this commit changes fails `gp package scan`
+#     (`gp package changed --staged` says which: a file is its nearest
+#     package folder's, and changed.toml sorts the files outside every
+#     package; a gp that can't say scans them all).
 #
 # `just check` fails if this hook isn't enabled. Never bypass it with --no-verify.
 
@@ -79,10 +82,12 @@ fi
 GP_ROM_DIR="${GP_ROM_DIR:-${GP_HOME:-$HOME/.gameprinter}/roms}" \
   python3 -I -B "$hooks/../scripts/romguard/rom_text.py" --root "$root" staged || exit 1
 
-# Every package folder in the repo goes through `gp package scan` as staged,
-# from a copy of the index, so what is scanned is what is committed. With no
-# ROM here it says nothing was compared; with one it compares and refuses a
-# needs-rewrite item. A repo with no package folder has nothing to scan.
+# Each package folder this commit changes goes through `gp package scan` as
+# staged, from a copy of the index, so what is scanned is what is committed.
+# With no ROM here it says nothing was compared; with one it compares and
+# refuses a needs-rewrite item. A repo with no package folder has nothing to
+# scan. Before, every package was scanned on every commit: about two and a
+# half minutes of each model gate for a change to one theme.
 packages="$(git ls-files -- 'package.toml' '*/package.toml')"
 if [ -n "$packages" ]; then
   # Which gp scans: $GP when set; else the published one (`just publish` in
@@ -110,12 +115,33 @@ if [ -n "$packages" ]; then
     echo "pre-commit: this repo has package folders and no gp to scan them with; publish one (just publish in the gameprinter repo), build it (cargo build -p gp-cli there) or set GP" >&2
     exit 1
   fi
-  echo "pre-commit: scanning packages with $gp ($why)" >&2
+  echo "pre-commit: package scans use $gp ($why)" >&2
+  # Which packages this commit changes. A gp that can't say (an older one,
+  # or one that fails here) leaves every package to scan, as before.
+  every=0
+  if ! changed="$("$gp" package changed --staged --root "$root" 2>/dev/null)"; then
+    every=1
+    changed=""
+    echo "pre-commit: $gp can't say which packages changed (gp package changed --staged): scanning every package" >&2
+  fi
+  is_changed() {
+    [ "$every" = 1 ] && return 0
+    printf '%s\n' "$changed" | grep -Fqx -- "$1"
+  }
   staged="$(mktemp -d)"
   trap 'rm -rf "$staged"' EXIT
-  git checkout-index -a --prefix="$staged/"
+  skipped=""
   while IFS= read -r package; do
     dir="$(dirname "$package")"
+    if ! is_changed "$dir"; then
+      skipped="${skipped:+$skipped, }$dir"
+      continue
+    fi
+    echo "pre-commit: scanning $dir" >&2
+    # Only this package's files, as staged.
+    # -f: a game's package holds its themes' folders, which a theme's own
+    # scan checks out again.
+    git ls-files -z -- "$dir" | git checkout-index -f -z --stdin --prefix="$staged/"
     if ! scanned="$("$gp" package scan "$staged/$dir" --game-roms 2>&1)"; then
       printf '%s\n' "$scanned" >&2
       echo "pre-commit: refusing $dir: gp package scan failed" >&2
@@ -123,4 +149,7 @@ if [ -n "$packages" ]; then
     fi
     printf '%s\n' "$scanned" | grep '^ROM comparison:' || true
   done <<< "$packages"
+  if [ -n "$skipped" ]; then
+    echo "pre-commit: not scanned, this commit doesn't change them: $skipped" >&2
+  fi
 fi
