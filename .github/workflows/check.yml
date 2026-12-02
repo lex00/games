@@ -1,4 +1,12 @@
 name: check
+# The kit, module and rom jobs test only the packages a push changes. The
+# kit job asks gp which (scripts/changed-packages.sh, the script `just
+# check-all` asks: gp package changed --since the commit the push started
+# from, with changed.toml sorting the files outside every package) and the
+# other two take its lists. A push that changes no package (the page, the
+# README) runs hosted, rom-text and the start of kit, skips module and rom,
+# and is green. When in doubt it is every package: a first push of a branch, a
+# forced push, a gp that can't say.
 on:
   push:
 jobs:
@@ -21,42 +29,91 @@ jobs:
       # gp is built from a private repo, so the package scan runs on the
       # runner below and in the commit hook; this job runs the rest.
       - run: just check-hosted
+  rom-text:
+    # Every tracked file against the ROMs' bytes typed out as numbers, on
+    # every push whatever it changes (the owner, 2026-12-01): a page or a
+    # README can hold them as well as a game can. It needs the ROMs to compare
+    # with (without them it guards by hash only), so it runs on the user's
+    # machine; they are read there and never leave it. Pushes only, so no
+    # outside code runs here. It waits on no other job and no list of
+    # changed packages.
+    runs-on: [self-hosted, rom]
+    env:
+      GP_ROM_DIR: /Users/alex/Documents/roms
+      GP_HOME: /Users/alex/.gameprinter
+    steps:
+      - uses: actions/checkout@v4
+      - name: The ROMs are on this machine
+        run: python3 -I -B scripts/roms-present.py
+      - name: No ROM bytes written as text
+        run: git ls-files -z | xargs -0 python3 -I -B scripts/romguard/rom_text.py --root . files
   kit:
-    # The tool's source and the module kit, from the tool repo on the user's
-    # machine, and the module built there. Tool sources only: no ROM is read.
+    # Which packages the push changes; then the tool's source and the module
+    # kit, from the tool repo on the user's machine, and each changed
+    # module built there. Tool sources only: no ROM is read.
     runs-on: [self-hosted, rom]
     env:
       GP_HOME: /Users/alex/.gameprinter
     outputs:
-      hash: ${{ steps.build.outputs.hash }}
+      packages: ${{ steps.changed.outputs.packages }}
+      modules: ${{ steps.changed.outputs.modules }}
+      hashes: ${{ steps.build.outputs.hashes }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The whole history: the commit the push started from has to be
+          # here to compare with. Without it every package counts as changed.
+          fetch-depth: 0
       - name: Build gp
         run: cargo build -q --manifest-path /Users/alex/Documents/checkouts/lex00/gameprinter/Cargo.toml -p gp-cli
-      # Each game's model against the schema and its evidence, and in
-      # canonical form: gp model check and gp model fmt --check. No ROM.
-      - name: Each game's model
+      # packages: the changed package folders. modules: those of them whose
+      # hook code (ext/) changed, each with a name for its artifact. Both are
+      # JSON lists of folder names, [] when there is none.
+      - name: Which packages this push changes
+        id: changed
+        env:
+          GP: /Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp
+          BEFORE: ${{ github.event.before }}
+        run: |
+          scripts/changed-packages.sh "${BEFORE:-all}" > "$RUNNER_TEMP/packages.txt"
+          scripts/changed-packages.sh --module "${BEFORE:-all}" > "$RUNNER_TEMP/modules.txt"
+          echo "packages=$(python3 -I -B -c 'import json, sys; print(json.dumps(sys.stdin.read().split()))' < "$RUNNER_TEMP/packages.txt")" >> "$GITHUB_OUTPUT"
+          echo "modules=$(python3 -I -B -c 'import json, sys; print(json.dumps([{"game": g, "slug": g.replace("/", "-")} for g in sys.stdin.read().split()]))' < "$RUNNER_TEMP/modules.txt")" >> "$GITHUB_OUTPUT"
+          echo "packages: $(tr '\n' ' ' < "$RUNNER_TEMP/packages.txt")"
+          echo "modules: $(tr '\n' ' ' < "$RUNNER_TEMP/modules.txt")"
+      # Each changed game's model against the schema and its evidence, and
+      # in canonical form: gp model check and gp model fmt --check. No ROM.
+      - name: Each changed game's model
         run: |
           gp=/Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp
-          git ls-files -- '*/model.toml' | while IFS= read -r m; do
-            d="$(dirname "$m")"
+          while IFS= read -r d; do
+            [ -f "$d/model.toml" ] || continue
             "$gp" model check "$d" > /dev/null || exit 1
             "$gp" model fmt --check "$d" || exit 1
             echo "$d: model checked and in canonical form"
-          done
+          done < "$RUNNER_TEMP/packages.txt"
       - name: Pack the tool's source and the kit
+        if: steps.changed.outputs.modules != '[]'
         run: |
           gp=/Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp
           git -C /Users/alex/Documents/checkouts/lex00/gameprinter archive --format=tar.gz -o "$PWD/tool-src.tar.gz" HEAD
           "$gp" game kit -o "$RUNNER_TEMP/kit"
           tar -czf kit.tar.gz -C "$RUNNER_TEMP/kit" .
-      - name: Build the module here
+      # hashes: a JSON object, each built module's hash by its game's folder.
+      - name: Build each changed module here
         id: build
+        if: steps.changed.outputs.modules != '[]'
         run: |
           gp=/Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp
-          "$gp" game build donkey-kong --kit "$RUNNER_TEMP/kit" -o "$RUNNER_TEMP/module.wasm"
-          echo "hash=$("$gp" game hash "$RUNNER_TEMP/module.wasm")" >> "$GITHUB_OUTPUT"
+          : > "$RUNNER_TEMP/hashes.txt"
+          while IFS= read -r g; do
+            "$gp" game build "$g" --kit "$RUNNER_TEMP/kit" -o "$RUNNER_TEMP/module.wasm" || exit 1
+            hash="$("$gp" game hash "$RUNNER_TEMP/module.wasm")" || exit 1
+            echo "$g $hash" >> "$RUNNER_TEMP/hashes.txt"
+          done < "$RUNNER_TEMP/modules.txt"
+          echo "hashes=$(python3 -I -B -c 'import json, sys; print(json.dumps(dict(line.split() for line in sys.stdin)))' < "$RUNNER_TEMP/hashes.txt")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: steps.changed.outputs.modules != '[]'
         with:
           name: tool-and-kit
           path: |
@@ -64,12 +121,20 @@ jobs:
             kit.tar.gz
           retention-days: 1
   module:
-    # The module built on a second machine, from source: no ROM is involved.
-    # It has to come out byte for byte the same as the one built above.
+    # Each changed module built on a second machine, from source: no ROM is
+    # involved. It has to come out byte for byte the same as the one built
+    # above. One job a game with changed hook code; none, and the job is
+    # skipped.
     needs: kit
+    if: needs.kit.outputs.modules != '[]'
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.kit.outputs.modules) }}
     env:
       GP_HOME: /home/runner/.gameprinter
+      GAME: ${{ matrix.game }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -99,15 +164,15 @@ jobs:
         run: |
           channel="$(sed -n 's/^channel = "\(.*\)"/\1/p' "$RUNNER_TEMP/kit/rust-toolchain.toml")"
           rustup toolchain install "$channel" --profile minimal --target wasm32-unknown-unknown
-          "$RUNNER_TEMP/tool/target/debug/gp" game build donkey-kong --kit "$RUNNER_TEMP/kit" -o "$RUNNER_TEMP/module.wasm"
+          "$RUNNER_TEMP/tool/target/debug/gp" game build "$GAME" --kit "$RUNNER_TEMP/kit" -o "$RUNNER_TEMP/module.wasm"
       - uses: actions/upload-artifact@v4
         with:
-          name: module
+          name: module-${{ matrix.slug }}
           path: ${{ runner.temp }}/module.wasm
           retention-days: 1
       - name: The same bytes as the first machine
         env:
-          WANT: ${{ needs.kit.outputs.hash }}
+          WANT: ${{ fromJSON(needs.kit.outputs.hashes)[matrix.game] }}
         run: |
           got="$("$RUNNER_TEMP/tool/target/debug/gp" game hash "$RUNNER_TEMP/module.wasm")"
           echo "first machine:  $WANT"
@@ -116,23 +181,41 @@ jobs:
   rom:
     # The runner on the user's machine, which holds the ROMs. They are read
     # there and never leave it. Pushes only, so no outside code runs here.
-    needs: module
+    # It runs when the push changes a package, after the module job passed
+    # or had no module to build (skipped), and scans the changed packages.
+    needs: [kit, module]
+    if: ${{ !cancelled() && needs.kit.result == 'success' && (needs.module.result == 'success' || needs.module.result == 'skipped') && needs.kit.outputs.packages != '[]' }}
     runs-on: [self-hosted, rom]
     env:
       GP_ROM_DIR: /Users/alex/Documents/roms
       GP_HOME: /Users/alex/.gameprinter
     steps:
       - uses: actions/checkout@v4
+      # Each module the second machine built, at module/module-GAME/module.wasm.
       - uses: actions/download-artifact@v4
+        if: needs.kit.outputs.modules != '[]'
         with:
-          name: module
+          pattern: module-*
           path: ${{ runner.temp }}/module
       # gp is built from the tool repo on the runner's own machine.
       - name: Build gp
         run: cargo build -q --manifest-path /Users/alex/Documents/checkouts/lex00/gameprinter/Cargo.toml -p gp-cli
       - name: The ROMs are on this machine
         run: python3 -I -B scripts/roms-present.py
-      - name: No ROM bytes written as text
-        run: git ls-files -z | xargs -0 python3 -I -B scripts/romguard/rom_text.py --root . files
-      - name: The package scan, with the ROMs and the built module
-        run: git ls-files -- 'package.toml' '*/package.toml' | while IFS= read -r p; do /Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp package scan "$(dirname "$p")" --game-roms --wasm "$RUNNER_TEMP/module/module.wasm" || exit 1; done
+      # A package whose module was built is scanned with it, as the second
+      # machine built it; one that isn't there fails the job.
+      - name: The package scan of each changed package, with the ROMs and its built module
+        env:
+          PACKAGES: ${{ needs.kit.outputs.packages }}
+          MODULES: ${{ needs.kit.outputs.modules }}
+        run: |
+          python3 -I -B -c 'import json, os; built = {m["game"]: m["slug"] for m in json.loads(os.environ["MODULES"])}; print("".join(f"{d} {built.get(d, chr(45))}\n" for d in json.loads(os.environ["PACKAGES"])), end="")' > "$RUNNER_TEMP/packages.txt"
+          while read -r d slug; do
+            if [ "$slug" = - ]; then
+              /Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp package scan "$d" --game-roms || exit 1
+            else
+              wasm="$RUNNER_TEMP/module/module-$slug/module.wasm"
+              [ -f "$wasm" ] || { echo "no built module for $d at $wasm" >&2; exit 1; }
+              /Users/alex/Documents/checkouts/lex00/gameprinter/target/debug/gp package scan "$d" --game-roms --wasm "$wasm" || exit 1
+            fi
+          done < "$RUNNER_TEMP/packages.txt"

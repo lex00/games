@@ -3,7 +3,8 @@
 # The checks of a game against its ROM live here, not in gameprinter: the
 # tool knows no game. Each game's recipe runs from the game's folder (cd
 # tapper && just check-game) and takes the game from that folder; `just
-# check-all` at the top runs it in every game's folder. Each calls an
+# check-all` at the top runs it in the folder of every game that changed
+# (`just check-all all`: of every game). Each calls an
 # installed gp (gp on PATH), or the one GP names (GP=path/to/gp). A ROM or
 # romset that isn't on this machine is one line saying which and where,
 # and that check is skipped. The few that run a gameprinter script or
@@ -30,22 +31,27 @@ _gp:
 _in-game:
     @[ -f {{quote(game / "package.toml")}} ] || { echo "run this from a game's folder (one with package.toml), not {{game}}" >&2; exit 1; }
 
-# Every package folder through gp package scan. With no ROM here it says
-# nothing was compared; with ROMs it compares them, a theme with the ROMs
-# of the game it is for (--game-roms, gp 0.1.10 on).
-_scan-packages:
+# Every package folder (or just DIRS) through gp package scan. With no ROM
+# here it says nothing was compared; with ROMs it compares them, a theme
+# with the ROMs of the game it is for (--game-roms, gp 0.1.10 on).
+_scan-packages *DIRS:
     #!/usr/bin/env bash
     set -euo pipefail
-    git ls-files -- 'package.toml' '*/package.toml' | while IFS= read -r p; do
-        {{quote(gp)}} package scan "$(dirname "$p")" --game-roms
+    dirs="{{DIRS}}"
+    [ -n "$dirs" ] || dirs="$(git ls-files -- 'package.toml' '*/package.toml' | while IFS= read -r p; do dirname "$p"; done)"
+    for d in $dirs; do
+        {{quote(gp)}} package scan "$d" --game-roms
     done
 
-# Every game's model: gp model check and gp model fmt --check (no ROM).
-_models:
+# Every game's model (or just those of DIRS that have one): gp model check
+# and gp model fmt --check (no ROM).
+_models *DIRS:
     #!/usr/bin/env bash
     set -euo pipefail
-    git ls-files -- '*/model.toml' | while IFS= read -r m; do
-        d="$(dirname "$m")"
+    dirs="{{DIRS}}"
+    [ -n "$dirs" ] || dirs="$(git ls-files -- '*/model.toml' | while IFS= read -r m; do dirname "$m"; done)"
+    for d in $dirs; do
+        [ -f "$d/model.toml" ] || continue
         {{quote(gp)}} model check "$d" > /dev/null
         {{quote(gp)}} model fmt --check "$d"
         echo "models: $d checked and in canonical form"
@@ -62,26 +68,55 @@ check-hosted:
     python3 -I -B scripts/scan.py
     scripts/test-scan.sh
     scripts/test-hook.sh
+    scripts/test-changed.sh
     python3 -I -B -m unittest discover -s scripts/romguard -q
 
-# check-game in every game's folder, then `just check`. A check that can't
-# run (no ROM, no capture, no gameprinter checkout) is one line; it fails
-# only when a check that ran failed. A game with a bench.toml has its
-# benches run too (`just bench`, slow, so it isn't in check-game): until
-# 2026-11-28 they ran nowhere and had been failing unseen.
-check-all: check
+# The full check of each package that changed: its model and its package
+# scan (what `just check` runs on every package), then check-game in its
+# folder and, with a bench.toml there, its benches (`just bench`, slow, so
+# not in check-game: until 2026-11-28 they ran nowhere and had been failing
+# unseen). A check that can't run (no ROM, no capture, no gameprinter
+# checkout) is one line; it fails only when a check that ran failed.
+#
+# Which packages: scripts/changed-packages.sh asks gp (gp package changed).
+# Those that differ between BASE and HEAD, BASE being where HEAD left
+# origin/main when none is given (`just check-all COMMIT` names one), less
+# the ones that passed here as they are now: each pass is recorded with
+# `gp package passed check-all DIR`. With uncommitted changes, every package
+# that hasn't passed as it is now. `just check-all all` (or CHECK_ALL=all)
+# runs every package; so does anything that leaves the answer in doubt.
+# `just changed` prints the list and runs nothing. Before 2026-12-01 every
+# package ran every time: about 25 minutes on Donkey Kong when only a theme
+# of Tapper's had changed.
+check-all BASE="": _gp check-hosted
     #!/usr/bin/env bash
     set -uo pipefail
+    list="$(GP={{quote(gp)}} scripts/changed-packages.sh --since-pass check-all {{quote(BASE)}})" || { echo "check-all: couldn't tell which packages to run" >&2; exit 1; }
+    if [ -z "$list" ]; then
+        echo "check-all: no package changed, so none was run"
+        echo "check-all: passed"
+        exit 0
+    fi
     failed=()
-    for p in $(git ls-files -- '*/package.toml'); do
-        d="$(dirname "$p")"
-        (cd "$d" && just check-game) || failed+=("$d")
+    for d in $list; do
+        echo "check-all: $d"
+        if ! just _models "$d" || ! just _scan-packages "$d"; then failed+=("$d"); continue; fi
+        ok=1
+        (cd "$d" && just check-game) || { failed+=("$d"); ok=0; }
         if [ -f "$d/bench.toml" ]; then
-            (cd "$d" && just bench) || failed+=("$d (bench)")
+            (cd "$d" && just bench) || { failed+=("$d (bench)"); ok=0; }
+        fi
+        if [ "$ok" = 1 ]; then
+            {{quote(gp)}} package passed check-all "$d" > /dev/null 2>&1 || echo "check-all: $d passed, but gp couldn't record it (gp package passed check-all $d), so it runs again next time"
         fi
     done
     [ "${#failed[@]}" -eq 0 ] || { echo "check-all: failed on ${failed[*]}" >&2; exit 1; }
-    echo "check-all: passed"
+    echo "check-all: passed ($(echo $list | sed 's/ /, /g'))"
+
+# The packages `just check-all BASE` would run, one a line, and why. Runs
+# nothing and records nothing.
+changed BASE="": _gp
+    @GP={{quote(gp)}} scripts/changed-packages.sh --since-pass check-all {{quote(BASE)}}
 
 # Every check of this folder's game that this machine can run: its model,
 # its corpus scored, its MAME captures, its arcade player and its web
