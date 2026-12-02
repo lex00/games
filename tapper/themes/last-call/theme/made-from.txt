@@ -163,10 +163,13 @@ kept sprite-player-44 (R03's; R06 shares it)
 kept sprite-bartender_part-0f (R07's; R08 shares it)
 kept sprite-bartender_part-25 (R09's; R13 shares it)
 fit model sprite-scene_customer-24
-placed with sprite-customer-1f@3
 kept sprite-bartender_part-0f (R07's; R14 shares it)
 not placed sprite-scene_customer-24 (not sprite-bartender_part-24's figure)
 fit model sprite-bartender_part-24 sprite-player-41
 kept sprite-bartender_part-0f (R07's; R15 shares it)
 kept sprite-bartender_part-0f (R07's; R16 shares it)
 placed sprite-bonus_object-22 with
+fit model
+placed with
+placed sprite-bartender_part-24 with sprite-customer-1f@3
+placed sprite-bonus_object-22 with sprite-customer-1e@3

@@ -11,7 +11,7 @@ model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "341102bfd5befa2e5f5c4e7e32a46d7fbd01441c9daf7983aa9da710dbd80a15"
 approved = true
-approved_ms = 1796193730767
+approved_ms = 1796243684765
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one.
@@ -29,7 +29,7 @@ edge = "model"
 [layers]
 scene = "close-up"
 character = "bartender"
-pose = "Pose and expression, as in @orig: standing turned partly away, one arm at his side; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig."
+pose = "Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig."
 
 [layers.replace]
 character = "He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one."
