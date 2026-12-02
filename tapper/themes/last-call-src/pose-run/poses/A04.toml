@@ -14,7 +14,7 @@ model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
 picked = "6dddbd29694f097e2ed48ba10daddf4a290801b1212883cc9303916f00c0fb34"
 approved = true
-approved_ms = 1796192936878
+approved_ms = 1796245008021
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
 He is a bartender: big eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
@@ -31,10 +31,9 @@ placement = "height"
 edge = "model"
 
 [layers]
-scene = "close-up"
+scene = "room"
 character = "bartender"
 extra = "@orig shows a magenta area in the center which is a can of beer. Leave this magenta in the final version as it is rendered in @orig, do not render a lid or tab on top of it. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."
 
 [layers.replace]
 "scene.only" = "Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass."
-"scene.proportions" = "Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig."
