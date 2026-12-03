@@ -1,31 +1,55 @@
 format = "gp-element 1"
 id = "trophies"
-note = "object16.py writes the file named on its command line; the lines are in the session (07:02 to 07:03 UTC): jackalope16 buck.png 152 240, jackalope16 buck_right.png 124 196, moose16 moose.png 150 166, and moose.png then flipped left to right by one inline line. Sizes match the shipped files. Attribution: read in code, not cross-checked."
+note = "Replaces the adopted record trophies (why script, runway/object16.py), which only pinned hashes. runway/object16.py three times: jackalope16 at 152 by 240 (buck) and at 124 by 196 (buck_right), moose16 at 150 by 166 with the script's `flip` (moose). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/object16.py"
-script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/trophies.py"]
+script_sha256 = "2bca8aafe5070f618db0dd2157b613509ec3b16c0f0ea91db786385e381ff3c9"
+
+[[step.inputs]]
+name = "jackalope16.png"
+from = "file:runway/samples/jackalope16.png"
+sha256 = "25dc8f8e6797b1c24454bfe110bfd65d0d6b6ac5de38b151cca19ed568e4b0e8"
+
+[[step.inputs]]
+name = "moose16.png"
+from = "file:runway/samples/moose16.png"
+sha256 = "720564312d0b68857ce268cc37b3b336a77118bf2bc4759d5d1f36e77deb496c"
+
+[[step.outputs]]
+name = "buck"
+file = "buck.png"
+
+[[step.outputs]]
+name = "buck_right"
+file = "buck_right.png"
+
+[[step.outputs]]
+name = "moose"
+file = "moose.png"
 
 [[output]]
 file = "pieces/saloon/buck.png"
-from = "shipped"
+from = "buck"
 size = [152, 240]
 sha256 = "c2f0c4390a7505c55848352f099b2328930836ec896b4cd19339dc880ff22dcd"
 feeds = ["stage_piece buck"]
 
 [[output]]
 file = "pieces/saloon/buck_right.png"
-from = "shipped"
+from = "buck_right"
 size = [124, 196]
 sha256 = "947abc0a5e16ca25da2311edf18949bbb6bbaf9e824d66c6072e44d87cde5bf6"
 feeds = ["stage_piece buck_right"]
 
 [[output]]
 file = "pieces/saloon/moose.png"
-from = "shipped"
+from = "moose"
 size = [150, 166]
 sha256 = "58b925c5d159ae6b34ed668ca1578267f892f15a29e94f34a1781fa7272666cf"
 feeds = ["stage_piece moose"]

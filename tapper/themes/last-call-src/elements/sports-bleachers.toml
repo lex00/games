@@ -1,17 +1,28 @@
 format = "gp-element 1"
 id = "sports-bleachers"
-note = "samples/concrete16.png under drawn tiers, 1024x960. Attribution: read in code and consistent."
+note = "Replaces the adopted record sports-bleachers (why script, runway/bleachers.py), which only pinned hashes. runway/bleachers.py draws the stand's tiers over samples/concrete16.png, with the tier width the script has when none is given (48). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/bleachers.py"
-script_sha256 = "2926c701115da311d589e46fc5de0d22f670668ae7ed465b810b2e7064e7f2bb"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/sports-bleachers.py"]
+script_sha256 = "e9e3c94d7f485b83d8b0592d3fd5565798ee230b03f6723b98450b64dc7f51a9"
+
+[[step.inputs]]
+name = "concrete16.png"
+from = "file:runway/samples/concrete16.png"
+sha256 = "d2ced936f11cc7b1453fd01ee79116e2794ec2ef1edcae11b0757015b706bba6"
+
+[[step.outputs]]
+name = "bleachers"
+file = "bleachers.png"
 
 [[output]]
 file = "pieces/sports/bleachers.png"
-from = "shipped"
+from = "bleachers"
 size = [1024, 960]
 sha256 = "21f076578cd437be63c73b3cbb11f94911e1cead41a3cf63481e00334843b13a"
 feeds = ["stage_piece bleachers"]

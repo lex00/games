@@ -1,17 +1,64 @@
 format = "gp-element 1"
 id = "mug-held"
-note = "art/obj/mug-23.png (objects.py, in the theme, drawn by no line) with a hole for the hand. The hand shape is a constant typed into the script from the original picture: 8 rows of 6, a shape only. From the original: shape. Attribution: read in code and consistent."
+note = "Replaces the adopted record mug-held (why script, runway/heldmug.py), which only pinned hashes. art/obj/mug-23.png with a hole where the guest's hand is on the handle: game pixels x 0 to 5, y 15 to 22, less the one at (3, 15), at two picture pixels each (HAND in runway/heldmug.py). The mug is laid back in four parts round the hole. No script."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/heldmug.py"
-script_sha256 = "12b2314ab0f1d0f60ee069afb9a5a187131d1eafd19d8ef2a1919b0fdcfabb2a"
+kind = "derived"
+
+[[source.input]]
+name = "mug"
+sha256 = "d98e6afcae0531dcfd695b2b263ac2fb1c136095a855a787910c9bcf79e903a9"
+from = "theme:art/obj/mug-23.png"
+
+[[step]]
+op = "cut"
+on = "mug"
+as = "right"
+box = [12, 0, 52, 64]
+
+[[step]]
+op = "cut"
+on = "mug"
+as = "above"
+box = [0, 0, 12, 30]
+
+[[step]]
+op = "cut"
+on = "mug"
+as = "below"
+box = [0, 46, 12, 18]
+
+[[step]]
+op = "cut"
+on = "mug"
+as = "notch"
+box = [6, 30, 2, 2]
+
+[[step]]
+op = "compose"
+as = "held"
+size = [64, 64]
+
+[[step.layer]]
+picture = "right"
+at = [12, 0]
+
+[[step.layer]]
+picture = "above"
+at = [0, 0]
+
+[[step.layer]]
+picture = "below"
+at = [0, 46]
+
+[[step.layer]]
+picture = "notch"
+at = [6, 30]
 
 [[output]]
 file = "art/obj/mug-held.png"
-from = "shipped"
+from = "held"
 size = [64, 64]
 sha256 = "74ccb73a14da5d5a9f9166176c057f5e6bd2e9e9a9e4d35da82c12897f0f9f42"
 feeds = ["also sprite-customer-23", "also sprite-customer-dd", "also sprite-customer-f1", "also sprite-customer-fb", "also sprite-scene_customer-23", "also sprite-bonus_object-23", "#+ with sprite-customer-1e@3 also sprite-customer-23@3", "#+ with sprite-customer-1e@3 sprite-scene_customer-1e@3 also sprite-scene_customer-23@3"]

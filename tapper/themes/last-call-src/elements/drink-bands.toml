@@ -1,24 +1,34 @@
 format = "gp-element 1"
 id = "drink-bands"
-note = "write_bands: amber strips from constants, no input. Attribution: read in code and consistent."
+note = "Replaces the adopted record drink-bands (why script, runway/drinkmug.py), which only pinned hashes. write_bands of runway/drinkmug.py: amber strips from constants, no input. The wrapper calls that function alone, since the script whole needs the board's pictures drawn from the ROM. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/drinkmug.py"
-script_sha256 = "745e6fb70ca271dae7e384a37acf6d8ae612c9520d527533a67aeaf022b7bcb1"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/drink-bands.py"]
+script_sha256 = "daeed9ad65c8ba16af12f1d331aa47b50f1c2ccee2f7e38a382fdc8a7de3266d"
+
+[[step.outputs]]
+name = "band"
+file = "theme/art/drink/band.png"
+
+[[step.outputs]]
+name = "band-left"
+file = "theme/art/drink/band-left.png"
 
 [[output]]
 file = "art/drink/band.png"
-from = "shipped"
+from = "band"
 size = [64, 64]
 sha256 = "08481b3302339e34aa9affda3eb6c355073a7635c7b82382dc761efc7c688644"
 feeds = ["pic sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/band-left.png"
-from = "shipped"
+from = "band-left"
 size = [64, 64]
 sha256 = "664e245a45d6e522d9eb22a06807ddc7bd7acab9836459c66751af5b2409baa1"
 feeds = ["#+ on screen_69a1 pic sprite-bonus_object-15"]

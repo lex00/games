@@ -1,31 +1,50 @@
 format = "gp-element 1"
 id = "space-craft"
-note = "samples/hovercraft16.png, three frames, 88 wide. Attribution: read in code and consistent."
+note = "Replaces the adopted record space-craft (why script, runway/craft.py), which only pinned hashes. runway/craft.py cuts samples/hovercraft16.png into the craft's three frames. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/craft.py"
-script_sha256 = "65d5523aea51e9e1f0457e5dd1724345666549bc4f4024ec2be576ad92c440b4"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/space-craft.py"]
+script_sha256 = "e9f76b437e9e983402ca3022edeb2f8136e1625d589c9a86da408e58c045a2e2"
+
+[[step.inputs]]
+name = "hovercraft16.png"
+from = "file:runway/samples/hovercraft16.png"
+sha256 = "ac1549ea275dc87c90c31ead444bf6ecf5980f798f360633ecfb2b90ffaaee9f"
+
+[[step.outputs]]
+name = "craft0"
+file = "theme/pieces/space/craft0.png"
+
+[[step.outputs]]
+name = "craft1"
+file = "theme/pieces/space/craft1.png"
+
+[[step.outputs]]
+name = "craft2"
+file = "theme/pieces/space/craft2.png"
 
 [[output]]
 file = "pieces/space/craft0.png"
-from = "shipped"
+from = "craft0"
 size = [88, 76]
 sha256 = "3c3bb14603e6960cd84e18489c57e502d14c1ba70dc019cba5fe99912a4df5e6"
 feeds = ["stage_piece craft0"]
 
 [[output]]
 file = "pieces/space/craft1.png"
-from = "shipped"
+from = "craft1"
 size = [88, 76]
 sha256 = "0cca5f4d14f90b8a36aa0190f5a9b787a3949bb57b417e5812ed0743e5b3a99c"
 feeds = ["stage_piece craft1"]
 
 [[output]]
 file = "pieces/space/craft2.png"
-from = "shipped"
+from = "craft2"
 size = [88, 76]
 sha256 = "8343087570d76084590ea47cb04d460c32ca95900b4ebcdf664baaef29ef5062"
 feeds = ["stage_piece craft2"]

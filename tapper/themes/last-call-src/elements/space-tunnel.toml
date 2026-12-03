@@ -1,59 +1,94 @@
 format = "gp-element 1"
 id = "space-tunnel"
-note = "refit_bay.py (samples/bay16b.png, 272x264) to a work file bay-solid.png, then port.py writes bay.png, then tunnel_lamps.py rewrites bay.png and writes the five lamp pieces and none.png. port.py and tunnel_lamps.py both write bay.png; tunnel_lamps.py is last. The kept constants give 502 wide and the shipped pieces are 540 wide, so some kept script is not as it was run. bay-solid.png is not kept. Attribution: read in code, not consistent."
+note = "Replaces the adopted record space-tunnel (why script, runway/tunnel_lamps.py), which only pinned hashes. Three kept scripts in the order they were run: runway/refit_bay.py cuts samples/bay16b.png, runway/port.py opens the port and widens the piece to 540, runway/tunnel_lamps.py dims the lamps and writes the five lamp pieces and the clear none.png. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/tunnel_lamps.py"
-script_sha256 = "e21488aabd3802741db1b2c04d6587f466cfc140f29af49525cab555d91a93d3"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/space-tunnel.py"]
+script_sha256 = "00209760888a5930edc32b83ec4bfb9583f3033bf5e5514d3cc7199efe8ad145"
+
+[[step.inputs]]
+name = "bay16b.png"
+from = "file:runway/samples/bay16b.png"
+sha256 = "9fc7347196320fc401d14fc95f75d2c9b427f7f5cfe304cdf28b5eef811018eb"
+
+[[step.outputs]]
+name = "bay"
+file = "theme/pieces/space/bay.png"
+
+[[step.outputs]]
+name = "lamps0"
+file = "theme/pieces/space/lamps0.png"
+
+[[step.outputs]]
+name = "lamps1"
+file = "theme/pieces/space/lamps1.png"
+
+[[step.outputs]]
+name = "lamps2"
+file = "theme/pieces/space/lamps2.png"
+
+[[step.outputs]]
+name = "lamps3"
+file = "theme/pieces/space/lamps3.png"
+
+[[step.outputs]]
+name = "lamps4"
+file = "theme/pieces/space/lamps4.png"
+
+[[step.outputs]]
+name = "none"
+file = "theme/pieces/space/none.png"
 
 [[output]]
 file = "pieces/space/bay.png"
-from = "shipped"
+from = "bay"
 size = [540, 264]
 sha256 = "810e67c68e48a82fbc6536eb13fdfbd3a04a223eb5cfb1e1171a391e39ad9b01"
 feeds = ["stage_piece sbaypic"]
 
 [[output]]
 file = "pieces/space/lamps0.png"
-from = "shipped"
+from = "lamps0"
 size = [540, 264]
 sha256 = "5b234a4445de86cb5de0e05c0430b150aca7a94c37e5a60bd3c57de66c8c95eb"
 feeds = ["stage_piece lamps0"]
 
 [[output]]
 file = "pieces/space/lamps1.png"
-from = "shipped"
+from = "lamps1"
 size = [540, 264]
 sha256 = "0e034e2b6a4c4621cfbc310621acfca2411fa86080e9c7ab0016b3af2830bd02"
 feeds = ["stage_piece lamps1"]
 
 [[output]]
 file = "pieces/space/lamps2.png"
-from = "shipped"
+from = "lamps2"
 size = [540, 264]
 sha256 = "7610857c255297e21f436c8b852420189599b5a4a887a908db723438b1ed9b54"
 feeds = ["stage_piece lamps2"]
 
 [[output]]
 file = "pieces/space/lamps3.png"
-from = "shipped"
+from = "lamps3"
 size = [540, 264]
 sha256 = "fd4eb8bc31a69ad541a9210797e06b9452e367e4cf650012aada9a3b97522084"
 feeds = ["stage_piece lamps3"]
 
 [[output]]
 file = "pieces/space/lamps4.png"
-from = "shipped"
+from = "lamps4"
 size = [540, 264]
 sha256 = "0d284b70e79fba61a901b36be3c68ccaa50e8055d63cd7ff2b31fc83705ff29b"
 feeds = ["stage_piece lamps4"]
 
 [[output]]
 file = "pieces/space/none.png"
-from = "shipped"
+from = "none"
 size = [2, 2]
 sha256 = "980055f32603462384baae4a3dbfa580f0579627bb98c190f84443a047126613"
 feeds = ["pic letter-x33c", "pic letter-x33d", "pic letter-x33e", "pic letter-x33f", "pic letter-x340", "pic letter-x341", "stage_piece snone"]

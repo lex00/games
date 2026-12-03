@@ -1,45 +1,72 @@
 format = "gp-element 1"
 id = "beer-layers"
-note = "Column medians and the head of mug-0e.png, with fixed rows and a seeded scatter of bubbles. Unchanged since 3fa388f. Attribution: read in code, not cross-checked."
+note = "Replaces the adopted record beer-layers (why script, runway/objects.py), which only pinned hashes. Column medians and the head of art/obj/mug-0e.png, with fixed rows and a seeded scatter of bubbles (numpy's default_rng(7)). runway/objects.py whole can't run (a work folder that is gone, the lifted sprites), so the wrapper runs only its lines from `fa = np.asarray(full)` to the foam's save, which read the full mug and constants. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/objects.py"
-script_sha256 = "e5ae9a6b87ed7e661ebc3b57f2dfaccf2ddb0a6743e7265a911535d9e2438b26"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/beer-layers.py"]
+script_sha256 = "0ffca6da59aabb2d31dfd61a5d8a7607691c67901ae4cbd17d7db88b80cbe106"
+
+[[step.inputs]]
+name = "mug-0e.png"
+from = "element:mug-full#art/obj/mug-0e.png"
+sha256 = "c3f560e38ff6b7620f91291556d943b9a41014f9260bd4e13addac1c9170776a"
+
+[[step.outputs]]
+name = "beer-0b"
+file = "beer-0b.png"
+
+[[step.outputs]]
+name = "beer-0c"
+file = "beer-0c.png"
+
+[[step.outputs]]
+name = "beer-21"
+file = "beer-21.png"
+
+[[step.outputs]]
+name = "beer-7f"
+file = "beer-7f.png"
+
+[[step.outputs]]
+name = "foam-0d"
+file = "foam-0d.png"
 
 [[output]]
 file = "art/obj/beer-0b.png"
-from = "shipped"
+from = "beer-0b"
 size = [64, 64]
 sha256 = "5369fb6c1380fc5d2ae1dc64637ef98b2a4aa11abb0e1c028315652ee3a1af10"
 feeds = ["pic sprite-bonus_object-0b"]
 
 [[output]]
 file = "art/obj/beer-0c.png"
-from = "shipped"
+from = "beer-0c"
 size = [64, 64]
 sha256 = "aa4de960f9354160f3b1caa87f638b49e558d6d4d9acbe5ddc3fba44123bf24f"
 feeds = ["pic sprite-bonus_object-0c"]
 
 [[output]]
 file = "art/obj/beer-21.png"
-from = "shipped"
+from = "beer-21"
 size = [64, 64]
 sha256 = "5e28b067dd7b29999358809a711ce5697b778b6c0c0ac4e64943dc5907c056a0"
 feeds = ["pic sprite-bonus_object-21"]
 
 [[output]]
 file = "art/obj/beer-7f.png"
-from = "shipped"
+from = "beer-7f"
 size = [64, 64]
 sha256 = "f0241009ed06d7211ddcae97a68677af7fe65a34ac49276e15da470dc435283e"
 feeds = ["pic sprite-bonus_object-7f"]
 
 [[output]]
 file = "art/obj/foam-0d.png"
-from = "shipped"
+from = "foam-0d"
 size = [64, 64]
 sha256 = "ebb3b26a49197de21b7f2eb4c75e49423b535059e4eab5cc022b4acb6eb24a53"
 feeds = ["pic sprite-bartender_part-0d"]

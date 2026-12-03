@@ -1,85 +1,88 @@
 format = "gp-element 1"
 id = "space-clear-tiles"
-note = "All eleven are clear 32x32 pictures today (checked). bays.py writes the opening tiles with other pixels of the original left in; the inline code after it cut them down. Which ran last on each cannot be told, and it does not matter for a clear picture. Attribution: guessed."
+note = "Replaces the adopted record space-clear-tiles (why lost), which only pinned hashes. Eleven clear 32 by 32 pictures, for the opening tiles of the space room: one clear fill, written under each name. No script, no input."
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 22:22 to 22:23 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/); bays.py also writes these names"
+kind = "drawn"
+canvas = [32, 32]
+
+[[source.draw]]
+shape = "fill"
+color = "00000000"
 
 [[output]]
 file = "pieces/space/t0b7.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0b7"]
 
 [[output]]
 file = "pieces/space/t0b8.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0b8"]
 
 [[output]]
 file = "pieces/space/t0b9.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0b9"]
 
 [[output]]
 file = "pieces/space/t0ba.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0ba"]
 
 [[output]]
 file = "pieces/space/t0bb.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0bb"]
 
 [[output]]
 file = "pieces/space/t0bc.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0bc"]
 
 [[output]]
 file = "pieces/space/t0bd.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0bd"]
 
 [[output]]
 file = "pieces/space/t0c7.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0c7"]
 
 [[output]]
 file = "pieces/space/t0c8.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0c8"]
 
 [[output]]
 file = "pieces/space/t0ca.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0ca"]
 
 [[output]]
 file = "pieces/space/t0cb.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220"
 feeds = ["stage_piece st0cb"]

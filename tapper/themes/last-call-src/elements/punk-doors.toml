@@ -1,24 +1,34 @@
 format = "gp-element 1"
 id = "punk-doors"
-note = "Drawn by code from measures typed into the script; boxes give 108x208 and 80x72, the shipped sizes. Attribution: read in code and consistent."
+note = "Replaces the adopted record punk-doors (why script, runway/door.py), which only pinned hashes. runway/door.py draws the doorway and the two leaves from measures typed into it; it reads nothing. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/door.py"
-script_sha256 = "53dd36be7e109e64c796f83c5c1f446c6e979baaabd07bd195b1db49c61fd0bc"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/punk-doors.py"]
+script_sha256 = "f3f2182ad588ca7cbc10cccf50f6882f2d5b5fd0d88314b7b6d72de1fa6259c3"
+
+[[step.outputs]]
+name = "main"
+file = "theme/pieces/punk/door_main.png"
+
+[[step.outputs]]
+name = "upper"
+file = "theme/pieces/punk/door_upper.png"
 
 [[output]]
 file = "pieces/punk/door_main.png"
-from = "shipped"
+from = "main"
 size = [108, 208]
 sha256 = "a1f35c82d6dc50dca789d6d41fa181e9b371cf6c59f70cd26c06d69463389b77"
 feeds = ["stage_piece pdoormain"]
 
 [[output]]
 file = "pieces/punk/door_upper.png"
-from = "shipped"
+from = "upper"
 size = [80, 72]
 sha256 = "620eadd3b07566ae76312a462bb75ea5781f2d761bf327e38632169046347170"
 feeds = ["stage_piece pdoorupper"]

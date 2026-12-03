@@ -1,17 +1,28 @@
 format = "gp-element 1"
 id = "space-disc"
-note = "samples/disc16.png, 104x72. Attribution: read in code and consistent."
+note = "Replaces the adopted record space-disc (why script, runway/disc.py), which only pinned hashes. runway/disc.py cuts samples/disc16.png to the disc. The script also writes the rail tile from the kit's screen (the original's pixels, record space-rail-rom): the wrapper stands a black picture in for that screen, and the tile is no output here. The README says the call that made disc16 sent a crop of the original as a reference. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/disc.py"
-script_sha256 = "6f88ebb469c0436ec6ca851c57f055f8f92ba8e9f3134ae1d2604a73131a8cb5"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/space-disc.py"]
+script_sha256 = "4e6067924bc8d014b33c6b8f74f3ec104b90803872d28969a6040b4346c79f70"
+
+[[step.inputs]]
+name = "disc16.png"
+from = "file:runway/samples/disc16.png"
+sha256 = "d6de69ff5f05ddc69068ba3721d452cf0b80cb7c14f616175935d604d875afef"
+
+[[step.outputs]]
+name = "disc"
+file = "theme/pieces/space/disc.png"
 
 [[output]]
 file = "pieces/space/disc.png"
-from = "shipped"
+from = "disc"
 size = [104, 72]
 sha256 = "e91dca88dc9fbf42da9672ee5409ab16fe5d62ebe97431b10cba8fff217b2fe3"
 feeds = ["stage_piece sdisc"]

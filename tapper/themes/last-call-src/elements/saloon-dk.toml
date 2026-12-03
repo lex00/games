@@ -1,0 +1,19 @@
+format = "gp-element 1"
+id = "saloon-dk"
+note = "Takes pieces/saloon/dk.png out of the adopted record saloon-fills (why lost), which keeps panel.png: a flat 32 by 32 picture of (16, 12, 20), the dark of the doorway in hole.png. A fill. No script, no input. The adopted record must lose this output when this record is placed, since two records may not write one file."
+class = "block"
+
+[source]
+kind = "drawn"
+canvas = [32, 32]
+
+[[source.draw]]
+shape = "fill"
+color = "100c14"
+
+[[output]]
+file = "pieces/saloon/dk.png"
+from = "source"
+size = [32, 32]
+sha256 = "36be000d9f53c2a4f45afb36d400fb16b26d9efa951e9e2ee30dc84d21d92995"
+feeds = ["stage_piece dk"]

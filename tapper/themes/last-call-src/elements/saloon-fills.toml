@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "saloon-fills"
-note = "panel: two flat colours in a fixed pattern. dk: one flat colour, the dark of hole.png. Checked by pixels (2 colours, 1 colour). Attribution: read in an old session transcript, not in the source folder."
+note = "panel: two flat colours in a fixed pattern, checked by pixels (2 colours). dk.png has a record of its own, saloon-dk. Attribution: read in an old session transcript, not in the source folder."
 class = "block"
 
 [source]
@@ -14,10 +14,3 @@ from = "shipped"
 size = [32, 32]
 sha256 = "6dd95da30bcbfb1cf0df97dd3399bfa5d077ddb87fd4b99fe86161a59f94c190"
 feeds = ["stage_piece panel"]
-
-[[output]]
-file = "pieces/saloon/dk.png"
-from = "shipped"
-size = [32, 32]
-sha256 = "36be000d9f53c2a4f45afb36d400fb16b26d9efa951e9e2ee30dc84d21d92995"
-feeds = ["stage_piece dk"]

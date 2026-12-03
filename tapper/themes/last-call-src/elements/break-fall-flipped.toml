@@ -1,17 +1,25 @@
 format = "gp-element 1"
 id = "break-fall-flipped"
-note = "art/obj/break-fall.png (in the theme; its result kept in pose-run/free/break-fall.png) turned top to bottom. Attribution: read in code and consistent."
+note = "Replaces the adopted record break-fall-flipped (why script, runway/break_fall_flip.py), which only pinned hashes. art/obj/break-fall.png turned top to bottom, which is all runway/break_fall_flip.py does: gp's own flip, no script."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/break_fall_flip.py"
-script_sha256 = "06e4af77e11f7720d9874215749e56353cd91eb87de741f4d4936033697169f8"
+kind = "derived"
+
+[[source.input]]
+name = "fall"
+sha256 = "0ef580353b1bb1045b76d786d2fb46fa30510564768905ce180351d29b0b1a50"
+from = "theme:art/obj/break-fall.png"
+
+[[step]]
+op = "flip"
+on = "fall"
+as = "flipped"
+across = "y"
 
 [[output]]
 file = "art/obj/break-fall-flipped.png"
-from = "shipped"
+from = "flipped"
 size = [160, 112]
 sha256 = "4c18e15d3180594784c8be719eba24cb1b08ec09678f15d00495095e0ab9d3b2"
 feeds = ["timed sprite-mug-12 0 99", "timed sprite-mug-13 0 99", "timed sprite-bonus_object-12 0 99", "timed sprite-bonus_object-13 0 99"]

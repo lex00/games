@@ -1,38 +1,81 @@
 format = "gp-element 1"
 id = "saloon-pieces"
-note = "door, hole and figure from samples/pieces.png (hole is mostly drawn), sign from samples/sign.png. Sizes 96x288, 96x288, 128x160, 288x224 match the code. Unchanged since 3fa388f. Attribution: read in code and consistent."
+note = "Replaces the adopted record saloon-pieces (why script, runway/build.py), which only pinned hashes. runway/build.py cuts door and figure from samples/pieces.png (hole is mostly drawn) and sign from samples/sign.png. The script reads its other sheets too (materials, cask2, paintings) and writes more pictures, which are not this record's. saloon-tiles runs the same wrapper. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/build.py"
-script_sha256 = "2bd9bc931ca04612f036987aaedcf3c9e2ce7307896479fd7002360716d1b997"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/saloon-build.py"]
+script_sha256 = "a2875e4723ed385cf98d1c4ca38cc7831fbe6ab0d85b720edf495b54ab9feee1"
+
+[[step.inputs]]
+name = "materials.png"
+from = "file:runway/samples/materials.png"
+sha256 = "a26176cffdf753aac9614abaa3356bd090af9b76209904bd810d848a30e9999d"
+
+[[step.inputs]]
+name = "pieces.png"
+from = "file:runway/samples/pieces.png"
+sha256 = "85c5121bc16787ff53f658522c8ad1d0efdcd1ee4aa96ebf67d9238b06580b1b"
+
+[[step.inputs]]
+name = "cask2.png"
+from = "file:runway/samples/cask2.png"
+sha256 = "804c89fa968311242df63652b8f8ba93d4fee58994d7a06829838a57dafb1c87"
+
+[[step.inputs]]
+name = "paintings.png"
+from = "file:runway/samples/paintings.png"
+sha256 = "472efd70a169f92eab54682a6b87791c68a2b52e4eeec1c01198b40441fa944b"
+
+[[step.inputs]]
+name = "sign.png"
+from = "file:runway/samples/sign.png"
+sha256 = "93c77649d111ae006c66da644d7a73f7306de1f0e075d6a2edbdac2cef62f6d0"
+
+[[step.outputs]]
+name = "door"
+file = "theme/pieces/saloon/door.png"
+
+[[step.outputs]]
+name = "hole"
+file = "theme/pieces/saloon/hole.png"
+
+[[step.outputs]]
+name = "figure"
+file = "theme/pieces/saloon/figure.png"
+
+[[step.outputs]]
+name = "sign"
+file = "theme/pieces/saloon/sign.png"
 
 [[output]]
 file = "pieces/saloon/door.png"
-from = "shipped"
+from = "door"
 size = [96, 288]
 sha256 = "45b044dfadfef0f484701dcdee3677fea0b41cee97f032df394c6a11f0d050d8"
 feeds = ["stage_piece door"]
 
 [[output]]
 file = "pieces/saloon/hole.png"
-from = "shipped"
+from = "hole"
 size = [96, 288]
 sha256 = "6365c4a81b88fddb02abb350e23d1d4a7a79a16ea61c6aae63b4c20b3bb9b8b6"
 feeds = ["stage_piece hole"]
 
 [[output]]
 file = "pieces/saloon/figure.png"
-from = "shipped"
+from = "figure"
 size = [128, 160]
 sha256 = "fdc7fa3d3ded3f5085082713a5282bc14bec0e691efffd7b28be5a3dc03d3316"
 feeds = ["stage_piece figure"]
 
 [[output]]
 file = "pieces/saloon/sign.png"
-from = "shipped"
+from = "sign"
 size = [288, 224]
 sha256 = "2d8113ac6fbba245e6a9f046e30b386880fc48b9a13b20157a03e8b5e05648ae"
 feeds = ["stage_piece sign"]

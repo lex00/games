@@ -1,24 +1,34 @@
 format = "gp-element 1"
 id = "sports-bar"
-note = "bar.py OUT LEG, run as bar_all.png bar_leg.png (session, 16:49 UTC). Drawn by code with a seeded random draw. Attribution: read in code and consistent."
+note = "Replaces the adopted record sports-bar (why script, runway/bar.py), which only pinned hashes. runway/bar.py draws the bars' painting and the legs', 1024 by 960 each, from its own measures and a seeded random draw (numpy's default_rng(11)); it reads nothing. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/bar.py"
-script_sha256 = "99abb43f07f0eba3094e6ab877fb12a8f892ca9336c2ee569a7b43e0dc8bd26e"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/sports-bar.py"]
+script_sha256 = "971648360c47dfd3b203413325979ae9be495e5e8f802d40db1d396cbb32892f"
+
+[[step.outputs]]
+name = "all"
+file = "bar_all.png"
+
+[[step.outputs]]
+name = "leg"
+file = "bar_leg.png"
 
 [[output]]
 file = "pieces/sports/bar_all.png"
-from = "shipped"
+from = "all"
 size = [1024, 960]
 sha256 = "1707b075e062eaca66d9b5369d170a3eac171807b286f2f64309657160bb4f98"
 feeds = ["stage_piece bar_all"]
 
 [[output]]
 file = "pieces/sports/bar_leg.png"
-from = "shipped"
+from = "leg"
 size = [1024, 960]
 sha256 = "21babdfc4513de0252e23141a920d9bcf6820d1bfadf1aa72f3ae22b717593d9"
 feeds = ["stage_piece bar_leg"]

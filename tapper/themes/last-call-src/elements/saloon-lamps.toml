@@ -1,24 +1,41 @@
 format = "gp-element 1"
 id = "saloon-lamps"
-note = "object16.py lamp16 lamp_l.png 40 128, and lamp_r.png with flip (session, 05:51 UTC). Sizes match. Attribution: read in code, not cross-checked."
+note = "Replaces the adopted record saloon-lamps (why script, runway/object16.py), which only pinned hashes. runway/object16.py lamp16 OUT 40 128: samples/lamp16.png cut out and brought down for the left lamp; the right one is it mirrored, gp's own flip here (the script's `flip` gives the same pixels). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/object16.py"
-script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/saloon-lamps.py"]
+script_sha256 = "b5bd23f17b6d9cdb805cb167a27cee3aac08257ed6f40308e010bdc002b8353d"
+
+[[step.inputs]]
+name = "lamp16.png"
+from = "file:runway/samples/lamp16.png"
+sha256 = "e09e577522a20590eb4d0a0f1049ebd4973b3f43611a71347cb7b0b7a3845ab5"
+
+[[step.outputs]]
+name = "left"
+file = "lamp_l.png"
+
+[[step]]
+op = "flip"
+on = "left"
+as = "right"
+across = "x"
 
 [[output]]
 file = "pieces/saloon/lamp_l.png"
-from = "shipped"
+from = "left"
 size = [40, 128]
 sha256 = "2cb340380949b6a898ba63fd8e6d8b6ba01d2afdcbede10e5932b7d0c6d42642"
 feeds = ["stage_piece lamp_l"]
 
 [[output]]
 file = "pieces/saloon/lamp_r.png"
-from = "shipped"
+from = "right"
 size = [40, 128]
 sha256 = "15c90dbb39897b58e4e100579f08c142ab6db52ff6f2896f21457ce1cb4d54cc"
 feeds = ["stage_piece lamp_r"]

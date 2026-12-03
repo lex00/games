@@ -1,142 +1,253 @@
 format = "gp-element 1"
 id = "punk-swatches"
-note = "Each is one flat colour, and that colour is one of the original palette colours as read from the kit screen of the room; the file is named by it. Checked: all 40 swatches are flat and named by their colour. From the original: colour. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record punk-swatches (why lost), which only pinned hashes. The punk room's swatches: each a flat 32 by 32 picture of one colour, the colour in its name (one of the original palette colours of the room, a colour value only). The first is the fill; each other is that fill with its colour changed. No script, no input."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "drawn"
+canvas = [32, 32]
+
+[[source.draw]]
+shape = "fill"
+color = "000000"
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c00006d"
+colors = [["000000", "00006d"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c0024b6"
+colors = [["000000", "0024b6"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c006d00"
+colors = [["000000", "006d00"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c009200"
+colors = [["000000", "009200"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c2492ff"
+colors = [["000000", "2492ff"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c492400"
+colors = [["000000", "492400"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c494949"
+colors = [["000000", "494949"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c6d2400"
+colors = [["000000", "6d2400"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c6d6d6d"
+colors = [["000000", "6d6d6d"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c922400"
+colors = [["000000", "922400"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "c929292"
+colors = [["000000", "929292"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cdb0000"
+colors = [["000000", "db0000"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cdb4924"
+colors = [["000000", "db4924"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cdb9200"
+colors = [["000000", "db9200"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cff0000"
+colors = [["000000", "ff0000"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cff6d00"
+colors = [["000000", "ff6d00"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cff9200"
+colors = [["000000", "ff9200"]]
+
+[[step]]
+op = "recolor"
+on = "source"
+as = "cffffff"
+colors = [["000000", "ffffff"]]
 
 [[output]]
 file = "pieces/punk/sw/pw000000.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "cd863a704b4bc500785cdcfa1d7e4b3a1739ec50d3f13a2011e79a9bcd99a007"
 feeds = ["stage_piece pw000000"]
 
 [[output]]
 file = "pieces/punk/sw/pw00006d.png"
-from = "shipped"
+from = "c00006d"
 size = [32, 32]
 sha256 = "7fe624cc090f78a3a56d8fd59a841dcc9d3409aa36539254c22501cd01b06c36"
 feeds = ["stage_piece pw00006d"]
 
 [[output]]
 file = "pieces/punk/sw/pw0024b6.png"
-from = "shipped"
+from = "c0024b6"
 size = [32, 32]
 sha256 = "9e308383eb51e04ad514895c45139634419b6bb815b4c8083a81ae97c2b9efd3"
 feeds = ["stage_piece pw0024b6"]
 
 [[output]]
 file = "pieces/punk/sw/pw006d00.png"
-from = "shipped"
+from = "c006d00"
 size = [32, 32]
 sha256 = "0ba46f98d2f327b4dd82ffa8ab5f00ba872637047dadcb84c986c636e09992df"
 feeds = ["stage_piece pw006d00"]
 
 [[output]]
 file = "pieces/punk/sw/pw009200.png"
-from = "shipped"
+from = "c009200"
 size = [32, 32]
 sha256 = "b96d5480f5a8aba13e5d1b4990e63f9d3f2cc77dc3d167d5ce5304c3d0721d1f"
 feeds = ["stage_piece pw009200"]
 
 [[output]]
 file = "pieces/punk/sw/pw2492ff.png"
-from = "shipped"
+from = "c2492ff"
 size = [32, 32]
 sha256 = "e000d3d1dce7ffc3a23c556c5a2a26d183dc2b9cfa5b74da04e3871a567f69ae"
 feeds = ["stage_piece pw2492ff"]
 
 [[output]]
 file = "pieces/punk/sw/pw492400.png"
-from = "shipped"
+from = "c492400"
 size = [32, 32]
 sha256 = "1256bc5daf5efd56de46fc6bf941cf9a3c86634a5658b5406a6609e4eeaf37fa"
 feeds = ["stage_piece pw492400"]
 
 [[output]]
 file = "pieces/punk/sw/pw494949.png"
-from = "shipped"
+from = "c494949"
 size = [32, 32]
 sha256 = "36ebade630be4b5b373da06dc16bbd346aa480a5ad798f56f06445170fffc2b5"
 feeds = ["stage_piece pw494949"]
 
 [[output]]
 file = "pieces/punk/sw/pw6d2400.png"
-from = "shipped"
+from = "c6d2400"
 size = [32, 32]
 sha256 = "36232e7e7fd6b1644380673801291b421169d99f838a7d23a3b3d5a91c402a2a"
 feeds = ["stage_piece pw6d2400"]
 
 [[output]]
 file = "pieces/punk/sw/pw6d6d6d.png"
-from = "shipped"
+from = "c6d6d6d"
 size = [32, 32]
 sha256 = "d3502dfa52488ad57f28333b798983b8ba42279b9d6b2a44725bca9cacd51772"
 feeds = ["stage_piece pw6d6d6d"]
 
 [[output]]
 file = "pieces/punk/sw/pw922400.png"
-from = "shipped"
+from = "c922400"
 size = [32, 32]
 sha256 = "370950261c21e48ff56e4955c72b88b6a35ec00a927688523f62578a0c75af6b"
 feeds = ["stage_piece pw922400"]
 
 [[output]]
 file = "pieces/punk/sw/pw929292.png"
-from = "shipped"
+from = "c929292"
 size = [32, 32]
 sha256 = "77331ea8a9c012bf41d5713711ec984f639ec98b2b6fa08aeaf300972e83a48c"
 feeds = ["stage_piece pw929292"]
 
 [[output]]
 file = "pieces/punk/sw/pwdb0000.png"
-from = "shipped"
+from = "cdb0000"
 size = [32, 32]
 sha256 = "64346b43af66fb82c45c86f4b40a982674b91a7e10de46099fac412954e9c3f1"
 feeds = ["stage_piece pwdb0000"]
 
 [[output]]
 file = "pieces/punk/sw/pwdb4924.png"
-from = "shipped"
+from = "cdb4924"
 size = [32, 32]
 sha256 = "8683a6446e02aded9e5c6cd1f71c7c360fcc5176130333f49559307687837aba"
 feeds = ["stage_piece pwdb4924"]
 
 [[output]]
 file = "pieces/punk/sw/pwdb9200.png"
-from = "shipped"
+from = "cdb9200"
 size = [32, 32]
 sha256 = "17eee33210b71416d8d158544a6aa32d43c566256a0742cd303a3bb50a6effcf"
 feeds = ["stage_piece pwdb9200"]
 
 [[output]]
 file = "pieces/punk/sw/pwff0000.png"
-from = "shipped"
+from = "cff0000"
 size = [32, 32]
 sha256 = "1349b0f07a16e6747ef1ee93a9c784646ea3c54ca70e319b9d7a137bdafb3c23"
 feeds = ["stage_piece pwff0000"]
 
 [[output]]
 file = "pieces/punk/sw/pwff6d00.png"
-from = "shipped"
+from = "cff6d00"
 size = [32, 32]
 sha256 = "2a3098ea74c816906de6e79ff1a43ff6ceb27febb5abdfbe3e47cb4e0fec6f12"
 feeds = ["stage_piece pwff6d00"]
 
 [[output]]
 file = "pieces/punk/sw/pwff9200.png"
-from = "shipped"
+from = "cff9200"
 size = [32, 32]
 sha256 = "79faf80bc3212ab92bfc0408a2949aa05e10932b74ffefe00506424a9c252267"
 feeds = ["stage_piece pwff9200"]
 
 [[output]]
 file = "pieces/punk/sw/pwffffff.png"
-from = "shipped"
+from = "cffffff"
 size = [32, 32]
 sha256 = "c00cf2cc0bdba6ec502e7330a2c4b54e792d4d0135adf2e965d4573b57ddf234"
 feeds = ["stage_piece pwffffff"]

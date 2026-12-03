@@ -1,73 +1,136 @@
 format = "gp-element 1"
 id = "saloon-tiles"
-note = "Swatches of samples/materials.png; t011 to t014 are floor and wall joined on a slanted line. Unchanged since 3fa388f, which agrees with build.py being their last writer. Attribution: read in code and consistent."
+note = "Replaces the adopted record saloon-tiles (why script, runway/build.py), which only pinned hashes. runway/build.py cuts the tiles from samples/materials.png; t011 to t014 are floor and wall joined on a slanted line. The script reads its other sheets too (pieces, cask2, paintings, sign) and writes more pictures, which are not this record's. saloon-pieces runs the same wrapper. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/build.py"
-script_sha256 = "2bd9bc931ca04612f036987aaedcf3c9e2ce7307896479fd7002360716d1b997"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/saloon-build.py"]
+script_sha256 = "a2875e4723ed385cf98d1c4ca38cc7831fbe6ab0d85b720edf495b54ab9feee1"
+
+[[step.inputs]]
+name = "materials.png"
+from = "file:runway/samples/materials.png"
+sha256 = "a26176cffdf753aac9614abaa3356bd090af9b76209904bd810d848a30e9999d"
+
+[[step.inputs]]
+name = "pieces.png"
+from = "file:runway/samples/pieces.png"
+sha256 = "85c5121bc16787ff53f658522c8ad1d0efdcd1ee4aa96ebf67d9238b06580b1b"
+
+[[step.inputs]]
+name = "cask2.png"
+from = "file:runway/samples/cask2.png"
+sha256 = "804c89fa968311242df63652b8f8ba93d4fee58994d7a06829838a57dafb1c87"
+
+[[step.inputs]]
+name = "paintings.png"
+from = "file:runway/samples/paintings.png"
+sha256 = "472efd70a169f92eab54682a6b87791c68a2b52e4eeec1c01198b40441fa944b"
+
+[[step.inputs]]
+name = "sign.png"
+from = "file:runway/samples/sign.png"
+sha256 = "93c77649d111ae006c66da644d7a73f7306de1f0e075d6a2edbdac2cef62f6d0"
+
+[[step.outputs]]
+name = "t004"
+file = "theme/pieces/saloon/t004.png"
+
+[[step.outputs]]
+name = "t007"
+file = "theme/pieces/saloon/t007.png"
+
+[[step.outputs]]
+name = "t008"
+file = "theme/pieces/saloon/t008.png"
+
+[[step.outputs]]
+name = "t011"
+file = "theme/pieces/saloon/t011.png"
+
+[[step.outputs]]
+name = "t012"
+file = "theme/pieces/saloon/t012.png"
+
+[[step.outputs]]
+name = "t013"
+file = "theme/pieces/saloon/t013.png"
+
+[[step.outputs]]
+name = "t014"
+file = "theme/pieces/saloon/t014.png"
+
+[[step.outputs]]
+name = "t015"
+file = "theme/pieces/saloon/t015.png"
+
+[[step.outputs]]
+name = "t01a"
+file = "theme/pieces/saloon/t01a.png"
 
 [[output]]
 file = "pieces/saloon/t004.png"
-from = "shipped"
+from = "t004"
 size = [32, 32]
 sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
 feeds = ["stage_piece t004"]
 
 [[output]]
 file = "pieces/saloon/t007.png"
-from = "shipped"
+from = "t007"
 size = [32, 32]
 sha256 = "4e2bcd8fb0dd34b01994a7edf64c0849d9a486c0827fdbf810bce89818ea7b98"
 feeds = ["stage_piece t007"]
 
 [[output]]
 file = "pieces/saloon/t008.png"
-from = "shipped"
+from = "t008"
 size = [32, 32]
 sha256 = "b9fc680616400aaffa6799aa548bd1dce6ff5c06f81f642c732640771ff5e65a"
 feeds = ["stage_piece t008"]
 
 [[output]]
 file = "pieces/saloon/t011.png"
-from = "shipped"
+from = "t011"
 size = [32, 32]
 sha256 = "cc4b2fa166d62e70dbd72830ff9decec399eedb4ee5cdad32435baa6fac3c167"
 feeds = ["stage_piece t011"]
 
 [[output]]
 file = "pieces/saloon/t012.png"
-from = "shipped"
+from = "t012"
 size = [32, 32]
 sha256 = "8f0b9ad1178bd52e863974c445152846532df5ee2ae303d74efd9a4babae36d7"
 feeds = ["stage_piece t012"]
 
 [[output]]
 file = "pieces/saloon/t013.png"
-from = "shipped"
+from = "t013"
 size = [32, 32]
 sha256 = "264eb5903bca0e88338387459228e2541ef0ca7e3504ff990e24bda1b76c2ee0"
 feeds = ["stage_piece t013"]
 
 [[output]]
 file = "pieces/saloon/t014.png"
-from = "shipped"
+from = "t014"
 size = [32, 32]
 sha256 = "dbf2a52dcade94549af70280e135496be70e846556c00832c6f6c6a058f599e2"
 feeds = ["stage_piece t014"]
 
 [[output]]
 file = "pieces/saloon/t015.png"
-from = "shipped"
+from = "t015"
 size = [32, 32]
 sha256 = "56ff9041e963d81515ba558d846fbbbc197d1c2e5d62d18b54c43023fb6faa17"
 feeds = ["stage_piece t015"]
 
 [[output]]
 file = "pieces/saloon/t01a.png"
-from = "shipped"
+from = "t01a"
 size = [32, 32]
 sha256 = "5c0274cd299f63acb1916240f413d9dc89b19ec544d8dbe72ed363e9250c71c1"
 feeds = ["stage_piece t01a"]

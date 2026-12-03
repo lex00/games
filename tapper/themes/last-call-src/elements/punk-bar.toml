@@ -1,17 +1,23 @@
 format = "gp-element 1"
 id = "punk-bar"
-note = "Drawn by code, 1024x960. Attribution: read in code and consistent."
+note = "Replaces the adopted record punk-bar (why script, runway/pbar.py), which only pinned hashes. runway/pbar.py draws the bars' painting, 1024 by 960, from its own measures and a seeded random draw (numpy's default_rng(11)); it reads nothing. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/pbar.py"
-script_sha256 = "80cdd526bd2de419398b4662ea2cad713e3a02758a4adeb1b9afb11452cafdff"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/punk-bar.py"]
+script_sha256 = "23c65c0f6390598f2fddd4b8e0b46b7517b300435a545ea21bb13b99528b0416"
+
+[[step.outputs]]
+name = "bar"
+file = "theme/pieces/punk/bar.png"
 
 [[output]]
 file = "pieces/punk/bar.png"
-from = "shipped"
+from = "bar"
 size = [1024, 960]
 sha256 = "71f44d25c7a6c9331d32e54f57025df7e136df715199373efe61ac667cb3f15f"
 feeds = ["stage_piece pbartex"]

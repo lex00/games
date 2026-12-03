@@ -1,24 +1,42 @@
 format = "gp-element 1"
 id = "sports-blimp"
-note = "object16.py blimp16 blimp.png 224 104 (session, 07:19 UTC; size matches). blimp_strip is blimp.png on a clear strip, by inline code that is not kept. Attribution: read in code, not cross-checked."
+note = "Replaces the adopted record sports-blimp (why script, runway/object16.py), which only pinned hashes. runway/object16.py blimp16 OUT 224 104: samples/blimp16.png cut out and brought down. The strip is that picture at (388, 8) of a clear 1344 by 960 canvas, which is gp's own pad here (it was inline code, not kept). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/object16.py"
-script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/sports-blimp.py"]
+script_sha256 = "44520da4c68f86124fdf9b997e9751b5e76c99b2b0de3bafef2d961f2e840902"
+
+[[step.inputs]]
+name = "blimp16.png"
+from = "file:runway/samples/blimp16.png"
+sha256 = "7d2482c6d584f08cc5f94989ee357553c27e0ede16c9e227811f4f697a689979"
+
+[[step.outputs]]
+name = "blimp"
+file = "blimp.png"
+
+[[step]]
+op = "pad"
+on = "blimp"
+as = "strip"
+size = [1344, 960]
+at = [388, 8]
 
 [[output]]
 file = "pieces/sports/blimp.png"
-from = "shipped"
+from = "blimp"
 size = [224, 104]
 sha256 = "38f5e4ee2de7fa07ca2a1cc787578c457b9ce76c76357978f9ea886dffd63717"
 feeds = ["stage_piece blimp"]
 
 [[output]]
 file = "pieces/sports/blimp_strip.png"
-from = "shipped"
+from = "strip"
 size = [1344, 960]
 sha256 = "9ee530c71beb7be381fbf00561653e445bb14fd5a34350e9cec5ae1c506047b6"
 feeds = ["stage_piece blimp_strip"]

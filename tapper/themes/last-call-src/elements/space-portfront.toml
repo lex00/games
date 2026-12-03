@@ -1,17 +1,38 @@
 format = "gp-element 1"
 id = "space-portfront"
-note = "A column of pieces/space/bar.png faded into the black of bay.png, with samples/collar16.png. Same size as bay.png. Attribution: read in code, not cross-checked."
+note = "Replaces the adopted record space-portfront (why script, runway/portfront.py), which only pinned hashes. runway/portfront.py: a column of the bar's painting faded into the port's black on the tunnel piece, with samples/collar16.png. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/portfront.py"
-script_sha256 = "9e0c45452e1d1d4846b72a770adb7066079a040bf4841f3e39e9b900a17b4e6a"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/space-portfront.py"]
+script_sha256 = "587485be562d11e98f8336c3718b4c3d6e734df62b44b53f105a1d8032f5d95e"
+
+[[step.inputs]]
+name = "collar16.png"
+from = "file:runway/samples/collar16.png"
+sha256 = "25be813716711b19a08c2cad65fd19951a21295a0a71cce9636239a2071e398b"
+
+[[step.inputs]]
+name = "bay.png"
+from = "element:space-tunnel#pieces/space/bay.png"
+sha256 = "810e67c68e48a82fbc6536eb13fdfbd3a04a223eb5cfb1e1171a391e39ad9b01"
+
+[[step.inputs]]
+name = "bar.png"
+from = "element:space-bar#pieces/space/bar.png"
+sha256 = "3024350ce22fd4f2d4ae735497537d67e1e414377c204865c8b2fd475a239f7d"
+
+[[step.outputs]]
+name = "portfront"
+file = "theme/pieces/space/portfront.png"
 
 [[output]]
 file = "pieces/space/portfront.png"
-from = "shipped"
+from = "portfront"
 size = [540, 264]
 sha256 = "c09bedefaf3e524fc6d7acc173d8f518858926a701cab0551661edc80afaec08"
 feeds = ["stage_piece sportfront"]

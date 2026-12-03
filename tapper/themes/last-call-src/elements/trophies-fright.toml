@@ -1,24 +1,64 @@
 format = "gp-element 1"
 id = "trophies-fright"
-note = "samples/jackalope16-ohno.png and moose16-ohno.png, set in a canvas the size of buck_right.png and moose.png (124x196, 150x166: the shipped sizes). Attribution: read in code and consistent."
+note = "Replaces the adopted record trophies-fright (why script, runway/ohno.py), which only pinned hashes. runway/ohno.py cuts samples/jackalope16-ohno.png and moose16-ohno.png and sets each in a canvas of its plain trophy's size, at the scale the plain one was cut from its own sample. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/ohno.py"
-script_sha256 = "c188cf08db70c019acec65dc9ab6ef2165ec62c72ece835cb605d395786583d8"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/trophies-fright.py"]
+script_sha256 = "20e92933e4232c86030ca21c58254bbf1cf55b20b8d6c9c1c6f858b7d9fac5d4"
+
+[[step.inputs]]
+name = "jackalope16.png"
+from = "file:runway/samples/jackalope16.png"
+sha256 = "25dc8f8e6797b1c24454bfe110bfd65d0d6b6ac5de38b151cca19ed568e4b0e8"
+
+[[step.inputs]]
+name = "jackalope16-ohno.png"
+from = "file:runway/samples/jackalope16-ohno.png"
+sha256 = "c3c0e0f8fab72834e3aa4ec399a3b56a9bdad78fc6065f466dc2e515b1f63d8d"
+
+[[step.inputs]]
+name = "moose16.png"
+from = "file:runway/samples/moose16.png"
+sha256 = "720564312d0b68857ce268cc37b3b336a77118bf2bc4759d5d1f36e77deb496c"
+
+[[step.inputs]]
+name = "moose16-ohno.png"
+from = "file:runway/samples/moose16-ohno.png"
+sha256 = "3c19355b651c8379e1bdc57a510dbfb3abd44360d6622830a617a714fafa3687"
+
+[[step.inputs]]
+name = "buck_right.png"
+from = "element:trophies#pieces/saloon/buck_right.png"
+sha256 = "947abc0a5e16ca25da2311edf18949bbb6bbaf9e824d66c6072e44d87cde5bf6"
+
+[[step.inputs]]
+name = "moose.png"
+from = "element:trophies#pieces/saloon/moose.png"
+sha256 = "58b925c5d159ae6b34ed668ca1578267f892f15a29e94f34a1781fa7272666cf"
+
+[[step.outputs]]
+name = "buck_right_oh"
+file = "theme/pieces/saloon/buck_right_oh.png"
+
+[[step.outputs]]
+name = "moose_oh"
+file = "theme/pieces/saloon/moose_oh.png"
 
 [[output]]
 file = "pieces/saloon/buck_right_oh.png"
-from = "shipped"
+from = "buck_right_oh"
 size = [124, 196]
 sha256 = "e972c60ce1185a9c333fe5b0c2cb2d31d6fbd9333209faa7ea1e39bbd738bb4f"
 feeds = ["stage_piece buck_right_oh"]
 
 [[output]]
 file = "pieces/saloon/moose_oh.png"
-from = "shipped"
+from = "moose_oh"
 size = [150, 166]
 sha256 = "12a232b863f777f8b4feddccee37a57fe956f75e8ce5c572db85195a708dcb8d"
 feeds = ["stage_piece moose_oh"]
