@@ -1,0 +1,48 @@
+format = "gp-element 1"
+id = "close-up-a07"
+note = "The bonus round's close-up bartender of pose A07 as one 128 by 128 picture: runway/close_up.py, from the pose's approved picture (pose:A07@a04cd55f1aab, its picked candidate) and the pose's three fitted pieces sprite-bonus_object-65, -66 and -67. RECT and FIT_TO are the paste of pose-run/poses/A07/frame.json. When A07 is approved again its fitted pieces change, check names them changed, and this record is built again with the new pick's sha256 in the first input's from. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/close-up.py"]
+script_sha256 = "72892a4ff463ea8057885da464277ab60f3f78af1887be9754d8f90b112cddf3"
+
+[step.env]
+FIT_TO = "590,642,232,252"
+POSE = "A07"
+RECT = "590,638,256,256"
+
+[[step.inputs]]
+name = "picked.png"
+from = "pose:A07@a04cd55f1aaba18db65311075a0ca1b65954cd1526ba955df45762271cec9451"
+sha256 = "a04cd55f1aaba18db65311075a0ca1b65954cd1526ba955df45762271cec9451"
+
+[[step.inputs]]
+name = "sprite-bonus_object-65.png"
+from = "theme:art/sprite-bonus_object-65.png"
+sha256 = "57d0d47baba46e8aaa25e1f7c5a7b74e2c3e2ffb57266e05e417e22029702413"
+
+[[step.inputs]]
+name = "sprite-bonus_object-66.png"
+from = "theme:art/sprite-bonus_object-66.png"
+sha256 = "273cae55b47f617c63dbe150fb4f7648d69669f7d759066f25d276ee2d80983c"
+
+[[step.inputs]]
+name = "sprite-bonus_object-67.png"
+from = "theme:art/sprite-bonus_object-67.png"
+sha256 = "8349d43a9e4dd66ed38ea46beb71b309bfa527a18ebd2700af52a660ffbec4c4"
+
+[[step.outputs]]
+name = "close"
+file = "theme/art/close/bartender-A07.png"
+
+[[output]]
+file = "art/close/bartender-A07.png"
+from = "close"
+size = [128, 128]
+sha256 = "21abdf6de39711e7c0085354a5100ca69f67cb953fb268c3e7b4b4c4229bc6dd"
+feeds = ["pic sprite-bonus_object-66"]

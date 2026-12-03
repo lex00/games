@@ -1,0 +1,28 @@
+format = "gp-element 1"
+id = "hand-22"
+note = "The trickster's thumb-up hand of the bonus scene (sprite-bonus_object-22): the right tile of the upper row of pose A02's approved picture (pose:A02@4d5976afdc6b), its magenta cleared, brought to 64 by 64. The code is the inline command of 2026-12-02T18:16:25Z that made the file of games commit ab34d8b, saved as scripts/leftovers/hand-22.py; no kept script made it. When A02 is approved again the first input's from takes the new pick's sha256 and the record is built again."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/hand-22.py"]
+script_sha256 = "349ebd66c16bdcbeb6ce23ecf1b9835e9080ec1cdf07cd157b57e002ff50d010"
+
+[[step.inputs]]
+name = "picked.png"
+from = "pose:A02@4d5976afdc6b4b6caa37a1b20a1fc8d7372ac82da04648db44ca51550d5319b9"
+sha256 = "4d5976afdc6b4b6caa37a1b20a1fc8d7372ac82da04648db44ca51550d5319b9"
+
+[[step.outputs]]
+name = "hand"
+file = "hand-22.png"
+
+[[output]]
+file = "art/obj/hand-22.png"
+from = "hand"
+size = [64, 64]
+sha256 = "5974dc55a841900467c59b72f1d6cdebd57328e2cdb52dfe514c220c045b97e8"
+feeds = ["pic sprite-bonus_object-22"]

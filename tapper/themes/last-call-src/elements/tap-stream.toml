@@ -1,0 +1,25 @@
+format = "gp-element 1"
+id = "tap-stream"
+note = "The beer running from the tap into the glass (sprite-bartender_part-0a): two columns of amber 60 rows long, the left one lighter, at three quarters alpha. First written by runway/objects.py (two columns at x 31 and 32, the amber the median of the full mug's beer); the shipped file has them at x 27 and 28, under the spout of the tap of 2026-11-24, moved by a command that is not kept. Restated here as two rects, so gp draws it."
+class = "block"
+
+[source]
+kind = "drawn"
+canvas = [64, 64]
+
+[[source.draw]]
+shape = "rect"
+at = [27, 0, 1, 60]
+color = "ffaf36be"
+
+[[source.draw]]
+shape = "rect"
+at = [28, 0, 1, 60]
+color = "d57d04be"
+
+[[output]]
+file = "art/obj/stream-0a.png"
+from = "source"
+size = [64, 64]
+sha256 = "c79add07c115ef517ec42728d5afd4eaa2ce41be98a074d4fd800e1958b74f83"
+feeds = ["pic sprite-bartender_part-0a"]

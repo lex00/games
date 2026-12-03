@@ -1,0 +1,49 @@
+format = "gp-element 1"
+id = "tap-pour"
+note = "The mug under the tap in the two pour sprites, runway/tap16.py: the pour glass (art/obj/glass-pour.png, which art.txt draws nowhere and no record makes) with a hole wherever his approved picture draws (sprite-bartender_part-02 of pose R07, sprite-bartender_part-05 of pose R08) and nothing left of his fist, and the spout's end above it. The outputs' hashes are the shipped files', built on 2026-11-30 (games commit e568466); R07 and R08 were approved again since, so run now the script gives other pixels, and gp theme element build --write --run-scripts takes them. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/tap-pour.py"]
+script_sha256 = "89bf87c6d54f38c5d6d59da9fa3468479449127b3b35c5ff95f8402fb0603a2a"
+
+[[step.inputs]]
+name = "glass-pour.png"
+from = "theme:art/obj/glass-pour.png"
+sha256 = "5de753b6540479c9651e7f1494b1a75f739c1da9e457fc6aa79b7f9cb746fa50"
+
+[[step.inputs]]
+name = "sprite-bartender_part-02.png"
+from = "theme:art/sprite-bartender_part-02.png"
+sha256 = "f7388587b8c3775cf9e1396c51106b40c84168a8fcb7552640188dc8e81aa7e4"
+
+[[step.inputs]]
+name = "sprite-bartender_part-05.png"
+from = "theme:art/sprite-bartender_part-05.png"
+sha256 = "0e65595110e03bad14bac82a9afd57a93aab2e9d35833b9968e89f9d387bfff6"
+
+[[step.outputs]]
+name = "pour-02"
+file = "theme/art/obj/pour-02.png"
+
+[[step.outputs]]
+name = "pour-05"
+file = "theme/art/obj/pour-05.png"
+
+[[output]]
+file = "art/obj/pour-02.png"
+from = "pour-02"
+size = [64, 64]
+sha256 = "b901c5f834212cbdad9779f8c0bac9bd896570413eac1b9608d8108de03cbba2"
+feeds = ["also sprite-bartender_part-02"]
+
+[[output]]
+file = "art/obj/pour-05.png"
+from = "pour-05"
+size = [64, 64]
+sha256 = "307369325cd68874e0b0c72544b535bcdc192bc5138d7e8d08437ec7c4108be6"
+feeds = ["also sprite-bartender_part-05"]

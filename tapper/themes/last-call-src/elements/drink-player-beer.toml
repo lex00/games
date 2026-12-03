@@ -1,52 +1,93 @@
 format = "gp-element 1"
 id = "drink-player-beer"
-note = "From glass-player-41.png and the two approved bartender pictures of the theme; colours are constants. drinkmug.py calls it after the glass. Attribution: read in code and consistent."
+note = "Replaces the adopted record drink-player-beer (why script, runway/player_beer.py), which only pinned hashes. runway/player_beer.py: the beer in the half of the bartender's glass at his face, a picture for each count of bands, in the clear inside of glass-player-41.png where neither of pose R14's fitted pictures (sprite-player-41 at 0,0 and sprite-bartender_part-24 at 32,-2) has a pixel. The outputs' hashes are the shipped files', which were built from R14's pictures of 2026-12-01 (games commit d15f108); R14 was approved again since, so run now the script gives other pixels, and gp theme element build --write --run-scripts takes them. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/player_beer.py"
-script_sha256 = "ba7e2908a742eaa95587a0b161be6313fd9634720d2e23258f6a8af36675b281"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/player-beer.py"]
+script_sha256 = "90231d4911946947b389a228486c8428de2422743c26acbb3b88272369718b16"
+
+[[step.inputs]]
+name = "glass-player-41.png"
+from = "element:drink-glass#art/drink/glass-player-41.png"
+sha256 = "7a7c9418b43cee4cb036558a2a8913b29226c01881ffe652fb792800f952d1e8"
+
+[[step.inputs]]
+name = "sprite-player-41.png"
+from = "theme:art/sprite-player-41.png"
+sha256 = "67787de7b677f4b28837164e2c8f2aae1cbe2c0177b31a5a92b45ee7eeacbb70"
+
+[[step.inputs]]
+name = "sprite-bartender_part-24.png"
+from = "theme:art/sprite-bartender_part-24.png"
+sha256 = "083741d641161b94378913bec07cbbcf88cf4c91f3a8ec807841a1c1572fd90b"
+
+[[step.outputs]]
+name = "beer-1"
+file = "theme/art/drink/beer-player-41-1.png"
+
+[[step.outputs]]
+name = "beer-2"
+file = "theme/art/drink/beer-player-41-2.png"
+
+[[step.outputs]]
+name = "beer-3"
+file = "theme/art/drink/beer-player-41-3.png"
+
+[[step.outputs]]
+name = "beer-4"
+file = "theme/art/drink/beer-player-41-4.png"
+
+[[step.outputs]]
+name = "beer-5"
+file = "theme/art/drink/beer-player-41-5.png"
+
+[[step.outputs]]
+name = "beer-6"
+file = "theme/art/drink/beer-player-41-6.png"
 
 [[output]]
 file = "art/drink/beer-player-41-1.png"
-from = "shipped"
+from = "beer-1"
 size = [96, 64]
 sha256 = "088ab7959c4ed8573b478e6155d3eb9ecb7d773a80f6c27e9600e8888f574bdf"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-2.png"
-from = "shipped"
+from = "beer-2"
 size = [96, 64]
 sha256 = "87052fb3cac666c21d6280fa4333471fdacb1950971d7f796d5e6fe4510026d1"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-3.png"
-from = "shipped"
+from = "beer-3"
 size = [96, 64]
 sha256 = "ec7db6905593b40e85bbd034e7283a2f5125e756ffaa16260eb76adfe2eef2bf"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-4.png"
-from = "shipped"
+from = "beer-4"
 size = [96, 64]
 sha256 = "efcf796657df0d74dfded7d3b7ebf8c5a23c39034fcb878eb0c46093d58882c8"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-5.png"
-from = "shipped"
+from = "beer-5"
 size = [96, 64]
 sha256 = "198ca8386d32172b1ea88219dc47f9ca57b43c27da538f9f695c05eb651566ba"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-6.png"
-from = "shipped"
+from = "beer-6"
 size = [96, 64]
 sha256 = "bd06d543e706a47c61a9f9e453a07d64c0a86ddf85ce3683381c20e094f4a1cf"
 feeds = ["#+ also sprite-player-41"]
