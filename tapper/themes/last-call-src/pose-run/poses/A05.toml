@@ -12,16 +12,16 @@ Only him in the picture: no counter, machine or furniture, and nothing in his ha
 @orig shows a magenta area in the center which represents a can of beer. Leave this magenta in the final version exactly as it is rendered in @orig. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "a28499eb3ef743fdf296ba52ec94c78cb283b5e502281d73a607653b55aedf37"
+picked = "99fb78e6a8655e3b916fff5809abb57a5fbddcf41201c69eaa308316c68ab8cc"
 approved = true
-approved_ms = 1796250110478
+approved_ms = 1796280004772
 approved_prompt = """
-@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
-He is a bartender: big eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
 @face is his own face, from another picture of him: give him exactly this face (its shapes, eyes, nose, moustache, hair and skin). Take only the face from @face; the way his head is turned, and where he looks, come from @orig.
-@outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
 Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
 @orig shows a magenta area in the center which represents a can of beer. Leave this magenta in the final version exactly as it is rendered in @orig. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
 approved_refs = ["orig", "outline", "look", "face"]
@@ -29,6 +29,94 @@ approved_refs = ["orig", "outline", "look", "face"]
 [recipe]
 placement = "height"
 edge = "model"
+
+[approved_recipe]
+candidate = "99fb78e6a8655e3b916fff5809abb57a5fbddcf41201c69eaa308316c68ab8cc"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@face is his own face, from another picture of him: give him exactly this face (its shapes, eyes, nose, moustache, hair and skin). Take only the face from @face; the way his head is turned, and where he looks, come from @orig.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
+Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
+@orig shows a magenta area in the center which represents a can of beer. Leave this magenta in the final version exactly as it is rendered in @orig. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
+call = "enhance:A05@21f65c6acd697f47"
+task = "0b968889-d2cf-41c5-aa9b-082087e5f2cf"
+gp = "0.1.0"
+made_ms = 1796279638034
+approved_ms = 1796280004772
+outline = 0.9403815580286169
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [22, 638, 256, 256]
+fit_to = [22, 638, 252, 256]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "ceb5f89657bcda334adc3905273085d11f55a46d624728ac74f398b64d28d188"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "506c4032a9353c0b7cbbfbfd835da51f9f3366868979e7910b60d4b6ae11f9a6"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
+from = "look"
+pose = "R01"
+candidate = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
+
+[[approved_recipe.references]]
+tag = "face"
+sha256 = "321d37eb0ece32bb7ac40a89208de220db03be7f5cf065cd6356c2c3a9e12016"
+from = "file"
+file = "refs/bartender-face-from-R13.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:bartender"
+sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
+
+[[approved_recipe.layers]]
+layer = "ref:face"
+sha256 = "18314e254457d87722d980479cfe0e91343357f427cd25dc6e35058e7b785577"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+
+[[approved_recipe.layers]]
+layer = "character:bartender:look_features"
+sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
+
+[approved_recipe.own]
+scene = "room"
+character = "bartender"
+extra = "@orig shows a magenta area in the center which represents a can of beer. Leave this magenta in the final version exactly as it is rendered in @orig. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."
+
+[approved_recipe.own.replace]
+"scene.only" = "Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass."
 
 [layers]
 scene = "room"
