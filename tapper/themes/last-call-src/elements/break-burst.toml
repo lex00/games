@@ -1,0 +1,275 @@
+format = "gp-element 1"
+id = "break-burst"
+note = "Replaces half of the adopted record break-glass. The call already made: gp theme generate --picture break-burst --model gpt_image_2 --quality medium --ratio 1:1 --ref mug=runway/refs/our-mug.png on 2026-11-30, 5 credits, ledger key free:break-burst@45e63fc0a6816c3b (pose-run/ledger.jsonl, whose prompt hash is this prompt's and whose result hash is this result's). The result as it came back is pose-run/free/break-burst.png, kept here as elements/kept/85407f68. The steps are what gp theme look cut --size 152x152 --key magenta did to it (loop step s182267e2e9ab, 2026-12-01 02:03 UTC; games commit 9087edb): every pixel within 48 of ff00ff cleared with the soft rim, the 22 objects that are a fiftieth of the largest or more kept and the smaller specks dropped, all cropped together, shrunk by area_hard. gp has no step that crops several objects together, so each object is cut by its number and laid back at its place in the result less the corner of the box that holds them all (102,126, 1753x1645): the 22 places are numbers read from the kept result, none from the shipped picture, and they hold for this result only. The reference's hash is of the file in the source folder, unchanged since 2026-11-27 (games 3d38d14); the ledger keeps no reference hash. No model call is needed to check this record: gp theme element check builds it from the kept result."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1920:1920"
+quality = "medium"
+prompt = """
+A broken glass beer mug flying apart at the height of its burst, for a pixel art video game in the 16-bit console style of the early 1990s, on a flat pure magenta background. Twelve to sixteen jagged shards of clear glass, of different sizes, fly outward in every direction from the centre, a few tumbling, each with a dark outline and a sharp white highlight on its edge; the mug's curved handle flies off whole as one piece. Between them a splash of gold beer and white foam sprays outward in a ring of droplets and short streaks. The burst is centred and spreads to near the edges of the picture, about as wide as it is tall. Fine small pixels, smooth painted shading, clean dark outlines, light from the upper left. Nothing else in the picture: no whole mug, no hand, no bar, no floor, no shadow, no text. Match the drawing style, outlines, shading and colors of the glass and the beer in @mug exactly.
+Match the drawing style, outlines, shading and colors of @mug.
+"""
+call = "free:break-burst@45e63fc0a6816c3b"
+result = "85407f6897e3dcebb57cd8e02fba8d6b98ba7d04d3443b06c77a02b518f290dc"
+
+[source.own]
+
+[[source.reference]]
+tag = "mug"
+sha256 = "d2e80eec3680004b24547de92102c15c03d2011e82608c5550b24a21a38419d5"
+from = "file:runway/refs/our-mug.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "ff00ff"
+rim = true
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o1"
+object = 1
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o2"
+object = 2
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o3"
+object = 3
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o4"
+object = 4
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o5"
+object = 5
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o6"
+object = 6
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o7"
+object = 7
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o8"
+object = 8
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o9"
+object = 9
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o10"
+object = 10
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o11"
+object = 11
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o12"
+object = 12
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o13"
+object = 13
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o14"
+object = 14
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o15"
+object = 15
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o16"
+object = 16
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o17"
+object = 17
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o18"
+object = 18
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o19"
+object = 19
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o20"
+object = 20
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o21"
+object = 21
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "o22"
+object = 22
+
+[[step]]
+op = "compose"
+as = "object"
+size = [1753, 1645]
+
+[[step.layer]]
+picture = "o1"
+at = [412, 0]
+
+[[step.layer]]
+picture = "o2"
+at = [494, 132]
+
+[[step.layer]]
+picture = "o3"
+at = [934, 67]
+
+[[step.layer]]
+picture = "o4"
+at = [1463, 16]
+
+[[step.layer]]
+picture = "o5"
+at = [0, 324]
+
+[[step.layer]]
+picture = "o6"
+at = [37, 516]
+
+[[step.layer]]
+picture = "o7"
+at = [146, 307]
+
+[[step.layer]]
+picture = "o8"
+at = [411, 297]
+
+[[step.layer]]
+picture = "o9"
+at = [1211, 235]
+
+[[step.layer]]
+picture = "o10"
+at = [1272, 406]
+
+[[step.layer]]
+picture = "o11"
+at = [1371, 274]
+
+[[step.layer]]
+picture = "o12"
+at = [1581, 406]
+
+[[step.layer]]
+picture = "o13"
+at = [291, 736]
+
+[[step.layer]]
+picture = "o14"
+at = [346, 591]
+
+[[step.layer]]
+picture = "o15"
+at = [1213, 776]
+
+[[step.layer]]
+picture = "o16"
+at = [1305, 798]
+
+[[step.layer]]
+picture = "o17"
+at = [410, 891]
+
+[[step.layer]]
+picture = "o18"
+at = [84, 1040]
+
+[[step.layer]]
+picture = "o19"
+at = [690, 1278]
+
+[[step.layer]]
+picture = "o20"
+at = [996, 1295]
+
+[[step.layer]]
+picture = "o21"
+at = [228, 1506]
+
+[[step.layer]]
+picture = "o22"
+at = [1462, 1506]
+
+[[step]]
+op = "scale"
+on = "object"
+as = "small"
+size = [152, 152]
+filter = "area_hard"
+
+[[output]]
+file = "art/obj/break-burst.png"
+from = "small"
+size = [152, 152]
+sha256 = "3be115af32403c869be293f17de4a8e5f1d8e65b854ac6ea3a7faad3924fd29d"
+feeds = ["pic sprite-mug-12", "timed sprite-mug-11 0 2", "timed sprite-mug-11 2 99", "pic sprite-bonus_object-12", "timed sprite-bonus_object-11 0 2", "timed sprite-bonus_object-11 2 99"]
+
+[approved]
+at_ms = 1796279737436
+
+[[approved.output]]
+file = "art/obj/break-burst.png"
+sha256 = "3be115af32403c869be293f17de4a8e5f1d8e65b854ac6ea3a7faad3924fd29d"

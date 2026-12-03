@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "space-disc"
-note = "Replaces the adopted record space-disc (why script, runway/disc.py), which only pinned hashes. runway/disc.py cuts samples/disc16.png to the disc. The script also writes the rail tile from the kit's screen (the original's pixels, record space-rail-rom): the wrapper stands a black picture in for that screen, and the tile is no output here. The README says the call that made disc16 sent a crop of the original as a reference. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record space-disc (why script, runway/disc.py), which only pinned hashes. runway/disc.py cuts samples/disc16.png to the disc. The script also writes the rail tile from the kit's screen (the original's pixels, record space-rail): the wrapper stands a black picture in for that screen, and the tile is no output here. The README says the call that made disc16 sent a crop of the original as a reference. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]

@@ -1,17 +1,36 @@
 format = "gp-element 1"
 id = "punk-posters"
-note = "samples/banner16.png laid on the theme steel.png. Where steel is painted is a mask read at run time from the original screens in the local kit (screen_7121, screen_78a1): a shape only. The kept script gives 136x612; the shipped file is 136x648, so the kept script is not the run that made it. From the original: shape. Attribution: read in code, not consistent."
+note = "Replaces the adopted record punk-posters, whose account was wrong: the shipped picture is not the banner of runway/posters.py (which gives 136x612) but a long broken window in an orange frame, put there nine minutes later by an inline command of session 76824d30 (2026-11-24T20:09:53Z) and made 648 high by another (21:56:34Z); games commit 2958633. The window is samples/window16.png, made on gpt_image_2 (1280:1920, medium, 5 credits, task aa9adddc in runway/spend.jsonl) from the words of runway/prompts/window16.txt and one reference, a cut of the board's own screen (refs/window-crop.png), which was never in a repo. scripts/adopted-items/punk-posters.py is the first command with its paths changed: the sample cut from its backdrop, brought to 128 by 572 and laid at 0,16. Run with no steel it gives every window pixel of the shipped file, 33409 of them, and differs only in the 546 pixels of steel.png the shipped file has beside the window, painted wherever the board's screens had a window pixel ours does not cover. Those screens are the original's and are not read. With STEEL=band, as here, steel goes on every pixel of the leaning band and the box the two commands tested, by their own numbers: all 546 are among them and 1484 more, each steel.png's own pixel at its place on a wall the room fills with steel.png. So the rebuild differs from the shipped file in 1484 of 88128 pixels and is meant to look the same in the room, which was not played. From the original: the window's box (0,32 to 64,318 in game pixels, as the session printed it) and, in the sample, its outline as the model repainted it. The output's hash is the shipped file's."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/posters.py"
-script_sha256 = "93e1cd932dcce98bf7581279e5f4c5ef176cc545bb656499ce29c3443801ad83"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/adopted-items/punk-posters.py"]
+script_sha256 = "ff68e721c45c497d04c6567b9dcd5c3560453fd927161ac4a3965a217b242c0f"
+
+[step.env]
+STEEL = "band"
+
+[[step.inputs]]
+name = "window16.png"
+from = "file:runway/samples/window16.png"
+sha256 = "27f2333332014ecab2f59475a2a835ed63851c5f4d45482e3592c6e97b549276"
+
+[[step.inputs]]
+name = "steel.png"
+from = "theme:pieces/punk/steel.png"
+sha256 = "21a36097c895aa6eedcc9bc8562e5a71f88e6c0d602bb89d4bfaa48480f132f8"
+
+[[step.outputs]]
+name = "posters"
+file = "posters.png"
 
 [[output]]
 file = "pieces/punk/posters.png"
-from = "shipped"
+from = "posters"
 size = [136, 648]
-sha256 = "db3a8dc287b8b3b79dc7d7774f8ae22822ed6ec527af2b3f1155a057562cbb96"
+sha256 = "3fa4d448a1f2db8424b161decfbbd75120af51e598a88f4c368e39922d273cad"
 feeds = ["stage_piece pposters"]

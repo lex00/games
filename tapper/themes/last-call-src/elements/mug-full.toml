@@ -1,24 +1,39 @@
 format = "gp-element 1"
 id = "mug-full"
-note = "Cut from samples/objects.png; each fitted into the box of the original sprite, which objects.py measures at run time from the lifted sprites (~/.gameprinter/work/assets/tapper@tapper/sprites.png). Only the box is read. The script names a work folder that is gone, so it cannot run as kept. Unchanged since 3fa388f. From the original: measure. Attribution: read in code, not cross-checked."
+note = "Replaces the adopted record mug-full (why script, runway/objects.py), which only pinned hashes. The two full mugs, cut from samples/objects.png (cells 2 and 3 of the sheet, mirrored) by runway/objects.py's own lines, each fitted into the box of the original sprite it stands in for, the window in the handle made clear. objects.py measured that box from the lifted sprites at run time; here the two boxes are numbers in scripts/adopted/_mugs.py (BOX), measured once on 2026-12-02 from the lifted sprites with objects.py's own box(), not from the shipped pictures. From the original: measure (the box of sprites 0e and 16, as x0, x1, y0, y1). The script step runs a wrapper in scripts/adopted that lays the step's folder out as the script expects and runs the kept script's own code from a byte copy (scripts/adopted/kept)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "script"
-made_by = "runway/objects.py"
-script_sha256 = "e5ae9a6b87ed7e661ebc3b57f2dfaccf2ddb0a6743e7265a911535d9e2438b26"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/adopted/mug-full.py"]
+script_sha256 = "8abee1b672ffef897436bb522b7cf3cbbb1592cfd495761272cb5df2bc67d4bb"
+
+[[step.inputs]]
+name = "objects.png"
+from = "file:runway/samples/objects.png"
+sha256 = "6c2f0cedd1898d674bf36f9ff26cd37ef3b647a5c48e87b4b310017871ebd68c"
+
+[[step.outputs]]
+name = "mug-0e"
+file = "theme/art/obj/mug-0e.png"
+
+[[step.outputs]]
+name = "mug-16"
+file = "theme/art/obj/mug-16.png"
 
 [[output]]
 file = "art/obj/mug-0e.png"
-from = "shipped"
+from = "mug-0e"
 size = [64, 64]
 sha256 = "c3f560e38ff6b7620f91291556d943b9a41014f9260bd4e13addac1c9170776a"
 feeds = ["pic sprite-mug-0e"]
 
 [[output]]
 file = "art/obj/mug-16.png"
-from = "shipped"
+from = "mug-16"
 size = [64, 64]
 sha256 = "ceb46e10b57c95bc654d9d89736b0be0557f91a95ac46f6c25c9276f1ab5a9e4"
 feeds = ["pic sprite-mug-16"]

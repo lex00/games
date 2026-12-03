@@ -1,0 +1,55 @@
+format = "gp-element 1"
+id = "break-shatter"
+note = "Replaces half of the adopted record break-glass. The call already made: gp theme generate --picture break-shatter --model gpt_image_2 --quality medium --ratio 1:1 --ref mug=runway/refs/our-mug.png on 2026-11-30, 5 credits, ledger key free:break-shatter@c90ef93c1226a57f (pose-run/ledger.jsonl, whose prompt hash is this prompt's and whose result hash is this result's). The result as it came back is pose-run/free/break-shatter.png, kept here as elements/kept/eec02b7d. The steps are what gp theme look cut --size 88x88 --key FA03CE did to it (loop step s182267e2e9ab, 2026-12-01 02:03 UTC; games commit 9087edb): every pixel within 48 of fa03ce (the backdrop's own pink, read from the result by the worker) cleared with the soft rim, the one object a fiftieth of the largest or more cut, shrunk by area_hard. No number is taken from the shipped picture. The reference's hash is of the file in the source folder, unchanged since 2026-11-27 (games 3d38d14); the ledger keeps no reference hash. No model call is needed to check this record: gp theme element check builds it from the kept result."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1920:1920"
+quality = "medium"
+prompt = """
+A glass beer mug the instant it shatters, for a pixel art video game in the 16-bit console style of the early 1990s, on a flat pure magenta background. The mug in @mug is bursting apart from the centre: its clear glass walls split into eight to ten large jagged shards, still close together and roughly in the mug's shape, with bright cracks of light between them, and the gold beer and white foam inside bulging out through the gaps in a round splash. The burst is centred in the picture and fills about half of it. Fine small pixels, smooth painted shading, clean dark outlines, small sharp white highlights on the glass edges, light from the upper left. Nothing else in the picture: no hand, no bar, no floor, no shadow, no text. Match the drawing style, outlines, shading and colors of the mug in @mug exactly.
+Match the drawing style, outlines, shading and colors of @mug.
+"""
+call = "free:break-shatter@c90ef93c1226a57f"
+result = "eec02b7d7f849807518865971984ac009be335598861e4a1ff0d57bbfaa3123d"
+
+[source.own]
+
+[[source.reference]]
+tag = "mug"
+sha256 = "d2e80eec3680004b24547de92102c15c03d2011e82608c5550b24a21a38419d5"
+from = "file:runway/refs/our-mug.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "fa03ce"
+rim = true
+
+[[step]]
+op = "cut"
+as = "object"
+object = 1
+
+[[step]]
+op = "scale"
+on = "object"
+as = "small"
+size = [88, 88]
+filter = "area_hard"
+
+[[output]]
+file = "art/obj/break-shatter.png"
+from = "small"
+size = [88, 88]
+sha256 = "401e683797dc474b49116373b3fa6021ce73d1b039e49f3e024b06574871dec0"
+feeds = ["pic sprite-mug-13", "pic sprite-mug-11", "pic sprite-bonus_object-13", "pic sprite-bonus_object-11"]
+
+[approved]
+at_ms = 1796279737990
+
+[[approved.output]]
+file = "art/obj/break-shatter.png"
+sha256 = "401e683797dc474b49116373b3fa6021ce73d1b039e49f3e024b06574871dec0"

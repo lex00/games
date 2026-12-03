@@ -1,30 +1,45 @@
 format = "gp-element 1"
 id = "bonus-cans"
-note = "Drawn with Pillow shapes in fixed colours. Each pixel is kept only where the original can sprite has a pixel (a picture of the original in the work folder, read as a mask), so the outline is the original one. From the original: shape. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record bonus-cans, which only pinned hashes. The three cans of the bonus round, drawn with Pillow from constants by scripts/adopted-items/bonus-cans.py: the inline command of 2026-11-24T05:27:15Z in session 76824d30 (games commit b46dec4), with its paths changed and its mask replaced. The session kept each pixel only where a picture of the original's can sprite had one; no picture of the original is read now. In its place the script has nine boxes (BOXES_UP, BOXES_SIDE), on the game's two-pixel grid, whose numbers were read from the shipped pictures: the rows and columns where the shipped outline is inside the drawing's own. From the original: those steps of its outline (the lid in three steps and the foot of the standing can, the ring end in three steps and the right end of the lying can), which the shipped pictures already held. With no mask at all 36, 36 and 164 pixels differ. No input."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 05:27 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/adopted-items/bonus-cans.py"]
+script_sha256 = "e4fd373f29dcac444e624971693276189c29709ca1b1b79a991140a8cedff52d"
+
+[[step.outputs]]
+name = "can-57"
+file = "can-57.png"
+
+[[step.outputs]]
+name = "can-58"
+file = "can-58.png"
+
+[[step.outputs]]
+name = "can-59"
+file = "can-59.png"
 
 [[output]]
 file = "art/obj/can-57.png"
-from = "shipped"
+from = "can-57"
 size = [64, 64]
 sha256 = "48ef6cb19166138231b0d8c548264f95ef64a6366864de07e4ec9e9e1425e8ab"
 feeds = ["pic sprite-bonus_object-57"]
 
 [[output]]
 file = "art/obj/can-58.png"
-from = "shipped"
+from = "can-58"
 size = [64, 64]
 sha256 = "470b57aa861c1f94e4c5e9a019f09ad57d3fe669eb33b3d0825f83e8f2a7a842"
 feeds = ["pic sprite-bonus_object-58"]
 
 [[output]]
 file = "art/obj/can-59.png"
-from = "shipped"
+from = "can-59"
 size = [64, 64]
 sha256 = "46c4fa8d72488c125f8b4a71ed45985497bfeb0b6b8492451b94dd0342660502"
 feeds = ["pic sprite-bonus_object-59"]

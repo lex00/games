@@ -1,0 +1,62 @@
+format = "gp-element 1"
+id = "space-rail"
+note = "The space room's rail tile, drawn as the theme's own: the bar painting's steel front laid level on the old tile's rows (20 to 31 of 32, the full width): a lit top edge, three bands of steel darker downward, a light line and a dark one under it, a seam at the left and two rivets. The old tile was the original's pixels (record space-rail-rom), three flat bands four rows each: this keeps its box and its rows and nothing else. No script, no input. From the original: which rows of the cell the rail has."
+class = "block"
+
+[source]
+kind = "drawn"
+canvas = [32, 32]
+
+[[source.draw]]
+shape = "rect"
+at = [0, 20, 32, 1]
+color = "9facbc"
+
+[[source.draw]]
+shape = "rect"
+at = [0, 21, 32, 4]
+color = "5a5e66"
+
+[[source.draw]]
+shape = "rect"
+at = [0, 25, 32, 3]
+color = "50545a"
+
+[[source.draw]]
+shape = "rect"
+at = [0, 28, 32, 2]
+color = "44474b"
+
+[[source.draw]]
+shape = "rect"
+at = [0, 30, 32, 1]
+color = "656566"
+
+[[source.draw]]
+shape = "rect"
+at = [0, 31, 32, 1]
+color = "231c24"
+
+[[source.draw]]
+shape = "line"
+from = [0, 21]
+to = [0, 29]
+width = 1
+color = "2a2c33"
+
+[[source.draw]]
+shape = "point"
+at = [3, 23]
+color = "17161a"
+
+[[source.draw]]
+shape = "point"
+at = [28, 23]
+color = "17161a"
+
+[[output]]
+file = "pieces/space/t0ee.png"
+from = "source"
+size = [32, 32]
+sha256 = "42daa9b6676d2fa922ddb1436523638db44c19d5a5b64f451f8120c2988b34bc"
+feeds = ["stage_piece st0ee"]

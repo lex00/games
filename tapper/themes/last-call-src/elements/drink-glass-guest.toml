@@ -1,0 +1,44 @@
+format = "gp-element 1"
+id = "drink-glass-guest"
+note = "Replaces the adopted record drink-glass for the guests' two glasses. The same glass as the bartender's (runway/drinkmug.py's glass_art, with_handle, holed, shared_glass, run from a byte copy by scripts/adopted-items/drink-glass-guest.py). The shipped files have a hole in the shape of the original cowboy's hand, read from a picture drawn from the ROM that is in no repo; that picture is not read. Here the hole is cut round the theme's own cowboy, art/sprite-customer-1f-bank3.png (pose B01, the picture art.txt draws for him). So this record does not give the shipped files: the outputs' hashes are the shipped files', and run now glass-1f differs in 55 pixels and glass-24 in 47, all glass where the shipped file is clear (the original's hand reaches further than ours there). Cut round the older art/sprite-customer-1f.png, which nothing draws now, it is 27 and 24. Both glasses are also worn by bodies the board draws (every guest in play wears glass-24), whose hands the shipped hole fits. Taking this rebuild is the owner's decision after a look at the sheet; the other way is to keep the two files as shipped by decision (an adopted record with [kept])."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/adopted-items/drink-glass-guest.py"]
+script_sha256 = "db9412faffbc7e145a80b70d2c52e1631dd642a7f87ea06e8f74acf5de51f741"
+
+[[step.inputs]]
+name = "mug-23.png"
+from = "theme:art/obj/mug-23.png"
+sha256 = "d98e6afcae0531dcfd695b2b263ac2fb1c136095a855a787910c9bcf79e903a9"
+
+[[step.inputs]]
+name = "cowboy.png"
+from = "theme:art/sprite-customer-1f-bank3.png"
+sha256 = "158aa857afb23963e8fde2543a0f1f730481bed5c6346b46ab444210e6dbd33b"
+
+[[step.outputs]]
+name = "glass-1f"
+file = "glass-1f.png"
+
+[[step.outputs]]
+name = "glass-24"
+file = "glass-24.png"
+
+[[output]]
+file = "art/drink/glass-1f.png"
+from = "glass-1f"
+size = [96, 64]
+sha256 = "1bb3185bc35b1f00416bef848f1a4684d2535057b87c8c2d9ed84eb2eb6e7657"
+feeds = ["also sprite-scene_customer-1f", "also sprite-bonus_object-1f", "also sprite-scene_customer-1f@3"]
+
+[[output]]
+file = "art/drink/glass-24.png"
+from = "glass-24"
+size = [96, 64]
+sha256 = "ee7d65593dbb57b9279694896da0ffd8f290211e2f3f7bd82cb0ee1a6a6d165b"
+feeds = ["also sprite-customer-24", "#+ with sprite-customer-1f@3 also sprite-customer-24@3"]

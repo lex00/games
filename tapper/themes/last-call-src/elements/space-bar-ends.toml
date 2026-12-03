@@ -1,0 +1,242 @@
+format = "gp-element 1"
+id = "space-bar-ends"
+note = "The two tiles of a bar's first cell in the space room, drawn as the theme's own: on one canvas 32 by 64 (the upper tile, then the lower), the bar painting's own rows as flat bands where the old tiles were solid (the mirror slab's upper 20 rows and the steel front's 20), ended on the left by a straight bevel with a dark steel cap and a lit edge, and an upright post with two rivets between the two. The old tiles were the original's pixels (record space-bar-ends-rom): this keeps their box and about their solid area and nothing else: no colour of theirs, a straight bevel where they had steps of four pixels, a thin cap where they had a dark band, the theme's rim, slab, plate seam and rivets. No script, no input. From the original: the place of the solid parts in the box."
+class = "block"
+
+[source]
+kind = "drawn"
+canvas = [32, 64]
+
+[[source.draw]]
+shape = "polygon"
+points = [[9, 0], [31, 0], [31, 19], [0, 19], [0, 13]]
+color = "2a2c33"
+
+[[source.draw]]
+shape = "line"
+from = [11, 0]
+to = [31, 0]
+width = 1
+color = "280825"
+
+[[source.draw]]
+shape = "line"
+from = [10, 1]
+to = [31, 1]
+width = 1
+color = "656773"
+
+[[source.draw]]
+shape = "line"
+from = [10, 2]
+to = [31, 2]
+width = 1
+color = "9facbc"
+
+[[source.draw]]
+shape = "line"
+from = [9, 3]
+to = [31, 3]
+width = 1
+color = "505e73"
+
+[[source.draw]]
+shape = "line"
+from = [8, 4]
+to = [31, 4]
+width = 1
+color = "151922"
+
+[[source.draw]]
+shape = "polygon"
+points = [[8, 5], [31, 5], [31, 10], [4, 10]]
+color = "1a2839"
+
+[[source.draw]]
+shape = "polygon"
+points = [[3, 11], [31, 11], [31, 19], [2, 19], [2, 13]]
+color = "1c3144"
+
+[[source.draw]]
+shape = "line"
+from = [14, 9]
+to = [22, 7]
+width = 1
+color = "3d8fae"
+
+[[source.draw]]
+shape = "point"
+at = [23, 7]
+color = "6fb8cc"
+
+[[source.draw]]
+shape = "line"
+from = [24, 15]
+to = [30, 14]
+width = 1
+color = "3d8fae"
+
+[[source.draw]]
+shape = "line"
+from = [9, 0]
+to = [0, 13]
+width = 1
+color = "9facbc"
+
+[[source.draw]]
+shape = "line"
+from = [0, 13]
+to = [0, 19]
+width = 1
+color = "9facbc"
+
+[[source.draw]]
+shape = "rect"
+at = [0, 20, 4, 24]
+color = "2a2c33"
+
+[[source.draw]]
+shape = "line"
+from = [0, 20]
+to = [0, 43]
+width = 1
+color = "656773"
+
+[[source.draw]]
+shape = "point"
+at = [2, 26]
+color = "9facbc"
+
+[[source.draw]]
+shape = "point"
+at = [2, 37]
+color = "9facbc"
+
+[[source.draw]]
+shape = "polygon"
+points = [[0, 44], [31, 44], [31, 63], [8, 63], [0, 51]]
+color = "2a2c33"
+
+[[source.draw]]
+shape = "line"
+from = [2, 44]
+to = [31, 44]
+width = 1
+color = "020100"
+
+[[source.draw]]
+shape = "line"
+from = [2, 45]
+to = [31, 45]
+width = 1
+color = "0b0a0a"
+
+[[source.draw]]
+shape = "rect"
+at = [2, 46, 30, 5]
+color = "5a5e66"
+
+[[source.draw]]
+shape = "polygon"
+points = [[2, 51], [31, 51], [31, 55], [5, 55]]
+color = "50545a"
+
+[[source.draw]]
+shape = "polygon"
+points = [[6, 56], [31, 56], [31, 59], [8, 59]]
+color = "44474b"
+
+[[source.draw]]
+shape = "line"
+from = [9, 60]
+to = [31, 60]
+width = 1
+color = "47494c"
+
+[[source.draw]]
+shape = "line"
+from = [9, 61]
+to = [31, 61]
+width = 1
+color = "656566"
+
+[[source.draw]]
+shape = "line"
+from = [10, 62]
+to = [31, 62]
+width = 1
+color = "36373a"
+
+[[source.draw]]
+shape = "line"
+from = [11, 63]
+to = [31, 63]
+width = 1
+color = "231c24"
+
+[[source.draw]]
+shape = "line"
+from = [20, 46]
+to = [20, 59]
+width = 1
+color = "2a2c33"
+
+[[source.draw]]
+shape = "point"
+at = [18, 48]
+color = "17161a"
+
+[[source.draw]]
+shape = "point"
+at = [22, 48]
+color = "17161a"
+
+[[source.draw]]
+shape = "point"
+at = [18, 57]
+color = "17161a"
+
+[[source.draw]]
+shape = "point"
+at = [22, 57]
+color = "17161a"
+
+[[source.draw]]
+shape = "line"
+from = [0, 44]
+to = [0, 51]
+width = 1
+color = "9facbc"
+
+[[source.draw]]
+shape = "line"
+from = [0, 51]
+to = [8, 63]
+width = 1
+color = "9facbc"
+
+[[step]]
+op = "cut"
+on = "source"
+as = "upper"
+box = [0, 0, 32, 32]
+
+[[step]]
+op = "cut"
+on = "source"
+as = "lower"
+box = [0, 32, 32, 32]
+
+[[output]]
+file = "pieces/space/t0f7.png"
+from = "upper"
+size = [32, 32]
+sha256 = "e24f45c13f7e9975105c2149318dd180661aba3d4592b6903635eac8c6129602"
+feeds = ["stage_piece st0f7"]
+
+[[output]]
+file = "pieces/space/t0f6.png"
+from = "lower"
+size = [32, 32]
+sha256 = "ae9cb5810abd7921de9c9fc4c34c6b1648d8499fe3f2e8790614b9a145025243"
+feeds = ["stage_piece st0f6"]
