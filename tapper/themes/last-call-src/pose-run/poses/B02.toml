@@ -36,8 +36,8 @@ Keep @orig's proportions exactly: his head, body, arms and legs the same sizes a
 Match @look's rendering, shading and lighting exactly: take only his look from it (his hat, face, rosy cheeks, colours, the shadow under his hat's brim, and the way he is drawn and lit); the pose and expression come from @orig.
 Pose and expression, as in @orig: holding his drink out in front of him with his right hand, smiling.
 Draw only him. Do not draw the mug, the glass or the drink: the game draws those itself, over his hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it; his hand stays where it holds the mug's handle."""
-call = "unknown"
-task = "unknown"
+call = "enhance:B02@ed5f98c674148dca"
+task = "2ea58b34-18d0-47fb-99f9-4eb82c8043fa"
 gp = "unknown"
 made_ms = 1796246149654
 approved_ms = 1796253802688
@@ -59,3 +59,34 @@ character = "cowboy"
 pose = "Pose and expression, as in @orig: holding his drink out in front of him with his right hand, smiling."
 extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."
 game_draws = "mug"
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner was told how each of two remade candidates differs from the approved picture (X03 eyes open or a raised fist; B02 mouth open; A03 the counter ends short) and decided on 2026-12-03 that the approved picture stays."
+picture = "59784d26c45f4ac75a3d63ff40a14b1382391ec73dd1270e1593df720007644f"
+look = "X01"
+
+[[kept.looks]]
+pose = "X01"
+picked = "ec833a40395155c5038fcc5ed15be5eb1c57969adc397de02c6e56a747c4cbae"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "character:cowboy"
+sha256 = "30c51904e2e03dee0ffd9d9bff9f31eb75d7319c785daa376b4e8372575ec8fa"
+
+[[kept.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[kept.layers]]
+layer = "game_draws"
+sha256 = "d2cf4e4575665ce8bb6be160a7e0077b57b4aa976bc7edcb16ae77e54cb229b6"
+
+[[kept.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"

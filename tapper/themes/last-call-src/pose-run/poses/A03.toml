@@ -27,6 +27,34 @@ figure_box = [0, 128, 128, 128]
 placement = "height"
 edge = "model"
 
+[approved_recipe]
+candidate = "4f8bb4130b5923989e8e7f167384e09261224b989cb348217e89e50e6eb53f75"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
+He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one: a chunky cartoon hand with a broad palm and short, thick, rounded fingers held close together, like a mitten with stubby fingers; never thin, long, bony or spread like lines. He is a person in a hat, not a creature. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand. Keep the shading simple: two or three flat tones, large shapes that read when the picture is very small, with a thin dark blue edge around his dark clothes.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+Match @look's rendering exactly: take only his look from it (his dark cowboy hat, his large dark collar, his sly eyes with their black pupils, grin and orange lips, and the way he is drawn); the pose and expression come from @orig.
+Pose and expression, as in @orig: one bare orange hand raised straight up above his head, both eyes wide open with their black pupils looking down, a big toothy smile; his eyes are open, never shut.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background.
+In @orig the top third of the picture holds a drink can lying on its side. The game draws that can itself: leave the whole top third flat magenta, with nothing in it. He is only in the middle third, exactly where and as small as @orig has him, his right arm is raised with hand at the top of the middle third. The bottom third stays flat magenta too. His dark body reaches down to exactly where it ends in @orig, with a straight flat bottom edge at that height: no magenta shows between him and that line. @shape is his exact silhouette in black, with the can left out: he fills that black shape exactly, his raised hand at its top edge and the flat bottom of his body at its bottom edge, and everything outside the black shape stays flat magenta."""
+call = "enhance:A03@82e1df19222626dc"
+task = "6e83bfbf-6673-4cc3-96b0-ee2a110a3ec5"
+gp = "unknown"
+made_ms = 1796235180448
+approved_ms = 1796248129284
+outline = 0.5306818181818181
+figure_box = [0, 128, 128, 128]
+settings = "unknown"
+references = "unknown"
+layers = "unknown"
+own = "unknown"
+
+[approved_recipe.paste]
+rect = [654, 58, 128, 384]
+fit_to = [654, 110, 124, 204]
+placement = "height"
+
 [layers]
 scene = "behind-counter"
 character = "trickster"
@@ -35,3 +63,30 @@ extra = "In @orig the top third of the picture holds a drink can lying on its si
 
 [layers.replace]
 "ref.look" = "Match @look's rendering exactly: take only his look from it (his dark cowboy hat, his large dark collar, his sly eyes with their black pupils, grin and orange lips, and the way he is drawn); the pose and expression come from @orig."
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner was told how each of two remade candidates differs from the approved picture (X03 eyes open or a raised fist; B02 mouth open; A03 the counter ends short) and decided on 2026-12-03 that the approved picture stays."
+picture = "4f8bb4130b5923989e8e7f167384e09261224b989cb348217e89e50e6eb53f75"
+look = "A01"
+
+[[kept.looks]]
+pose = "A01"
+picked = "f477e9fd1c787b59aaafdea89eb9e429ea31b7235ab272a1d07fc468fbc78c03"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "character:trickster"
+sha256 = "84dd69d2bcf55f1e2505584181664a896d237358985a30ff884c07b6a445452f"
+
+[[kept.layers]]
+layer = "scene:behind-counter:proportions"
+sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
+
+[[kept.layers]]
+layer = "scene:behind-counter:only"
+sha256 = "af0c09c710f8840797799d92c19482ce0831967583ccef4df642e7782709ebba"

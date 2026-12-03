@@ -26,6 +26,75 @@ approved_refs = ["orig", "outline", "look"]
 placement = "height"
 edge = "model"
 
+[approved_recipe]
+candidate = "6b2a91743f8ad651a21c52f5dead4609f230ad56f71be838d5f141c4237fd21e"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig.
+Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+call = "enhance:W03@59bfadba2a990688"
+task = "23a26145-6df7-46c9-9cd5-cd4a4b69c76b"
+gp = "unknown"
+made_ms = 1796249314699
+approved_ms = 1796250160578
+outline = 0.9322478991596639
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+
+[approved_recipe.paste]
+rect = [679, 68, 288, 288]
+fit_to = [679, 68, 288, 288]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "c1665b2ea38abedf51d2813986bf2e1f0319c92967151a9ef71c88b1dc436931"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "b2926533c130e0cff583249a2a1d289f25343f766d8cee36a140d347bd559cc3"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+from = "look"
+pose = "R01"
+candidate = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:close-up:proportions"
+sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
+
+[[approved_recipe.layers]]
+layer = "scene:close-up:only"
+sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
+
+[approved_recipe.own]
+scene = "close-up"
+character = "bartender"
+pose = "Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig."
+
+[approved_recipe.own.replace]
+character = "He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one."
+"ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
+
 [layers]
 scene = "close-up"
 character = "bartender"
@@ -34,3 +103,30 @@ pose = "Pose and expression, as in @orig: standing turned partly away; only his 
 [layers.replace]
 character = "He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one."
 "ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner chose a new picture for the look pose (R01 on 2026-12-02; A05 for W02) and decided on 2026-12-03 that the poses that took their look from the earlier one keep their approved pictures."
+picture = "6b2a91743f8ad651a21c52f5dead4609f230ad56f71be838d5f141c4237fd21e"
+look = "R01"
+
+[[kept.looks]]
+pose = "R01"
+picked = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[kept.layers]]
+layer = "scene:close-up:proportions"
+sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
+
+[[kept.layers]]
+layer = "scene:close-up:only"
+sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"

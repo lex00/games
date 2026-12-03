@@ -108,3 +108,42 @@ pose = "Pose and expression, as in @orig: a look of pain, eyes shut, mouth open,
 scene = "room"
 character = "bartender"
 pose = "Pose and expression, as in @orig: a look of pain, eyes shut, mouth open, holding his right foot because he stubbed his toe; the armband only on his right arm, none on his left."
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner chose a new picture for the look pose (R01 on 2026-12-02; A05 for W02) and decided on 2026-12-03 that the poses that took their look from the earlier one keep their approved pictures."
+picture = "0f46425c4569798f06e5a491804f755f43a0dbf27633b0377645f6107b2671fd"
+look = "R01"
+
+[[kept.looks]]
+pose = "R01"
+picked = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "character:bartender"
+sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
+
+[[kept.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[kept.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[kept.layers]]
+layer = "ref:look"
+sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+
+[[kept.layers]]
+layer = "character:bartender:look_features"
+sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
+
+[[kept.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"

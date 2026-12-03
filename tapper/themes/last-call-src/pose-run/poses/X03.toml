@@ -55,3 +55,26 @@ scene = "room"
 character = "cowboy"
 pose = "Pose and expression, as in @orig: his eyes shut and frowning, his hand on his chest."
 off = ["scene.only"]
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner was told how each of two remade candidates differs from the approved picture (X03 eyes open or a raised fist; B02 mouth open; A03 the counter ends short) and decided on 2026-12-03 that the approved picture stays."
+picture = "2b1879c2b7da01fe30db935b3e2929bb850c4c8b3ffcc6539f061a4366decb15"
+look = "X01"
+
+[[kept.looks]]
+pose = "X01"
+picked = "ec833a40395155c5038fcc5ed15be5eb1c57969adc397de02c6e56a747c4cbae"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "character:cowboy"
+sha256 = "30c51904e2e03dee0ffd9d9bff9f31eb75d7319c785daa376b4e8372575ec8fa"
+
+[[kept.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"

@@ -26,6 +26,71 @@ approved_refs = ["orig", "outline", "look"]
 placement = "height"
 edge = "model"
 
+[approved_recipe]
+candidate = "33d5be977363acef334b4b85facb7c2f9b6824ea175292f34ff9c075051fc6bb"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big eyes close together, black hair thin on top, a thick black moustache.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig.
+His hair is very thin on top like his hair in @look, his eyes are blue, and his moustache is wavy like @look."""
+call = "enhance:W02@f77c9c03d2f1fca0"
+task = "c6549838-21a1-48de-86e0-fa19c72240b1"
+gp = "unknown"
+made_ms = 1796249276798
+approved_ms = 1796250157963
+outline = 0.9127544661404238
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+
+[approved_recipe.paste]
+rect = [353, 68, 288, 288]
+fit_to = [380, 113, 252, 243]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "1375d955fb9f54c4bca4f79de6f0d8c80ace4d0676a6a2d0639e73f1a72966dc"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "fbd609289646ad3d74e6695038c6bc7f6d8f3c1aa1f0c36de0aae9c9386adf40"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "a28499eb3ef743fdf296ba52ec94c78cb283b5e502281d73a607653b55aedf37"
+from = "look"
+pose = "A05"
+candidate = "a28499eb3ef743fdf296ba52ec94c78cb283b5e502281d73a607653b55aedf37"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:close-up:proportions"
+sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
+
+[approved_recipe.own]
+scene = "close-up"
+character = "bartender"
+pose = "Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig."
+extra = "His hair is very thin on top like his hair in @look, his eyes are blue, and his moustache is wavy like @look."
+off = ["ref.look", "scene.only"]
+
+[approved_recipe.own.replace]
+character = "He is a bartender: big eyes close together, black hair thin on top, a thick black moustache."
+
 [layers]
 scene = "close-up"
 character = "bartender"
@@ -35,3 +100,30 @@ off = ["ref.look", "scene.only"]
 
 [layers.replace]
 character = "He is a bartender: big eyes close together, black hair thin on top, a thick black moustache."
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner chose a new picture for the look pose (R01 on 2026-12-02; A05 for W02) and decided on 2026-12-03 that the poses that took their look from the earlier one keep their approved pictures."
+picture = "33d5be977363acef334b4b85facb7c2f9b6824ea175292f34ff9c075051fc6bb"
+look = "A05"
+
+[[kept.looks]]
+pose = "A05"
+picked = "99fb78e6a8655e3b916fff5809abb57a5fbddcf41201c69eaa308316c68ab8cc"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[kept.layers]]
+layer = "scene:close-up:proportions"
+sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
+
+[[kept.layers]]
+layer = "ref:face"
+sha256 = "18314e254457d87722d980479cfe0e91343357f427cd25dc6e35058e7b785577"
