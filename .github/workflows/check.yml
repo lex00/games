@@ -191,6 +191,11 @@ jobs:
       GP_HOME: /Users/alex/.gameprinter
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The pictures themselves, not their Git LFS pointers: the scan
+          # compares each picture with the ROMs, and gp refuses a folder
+          # that holds a pointer where a picture is kept.
+          lfs: true
       # Each module the second machine built, at module/module-GAME/module.wasm.
       - uses: actions/download-artifact@v4
         if: needs.kit.outputs.modules != '[]'
