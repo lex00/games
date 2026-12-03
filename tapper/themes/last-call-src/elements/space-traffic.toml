@@ -1,0 +1,30 @@
+format = "gp-element 1"
+id = "space-traffic"
+note = "Drawn with Pillow shapes and a seeded random draw. Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 22:09 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/space/planets.png"
+from = "shipped"
+size = [1344, 80]
+sha256 = "5bb2e732e26d22e19b992c89e094097af2fde1abe3ec8144c8b31917317e42e5"
+feeds = ["stage_piece planets"]
+
+[[output]]
+file = "pieces/space/comet.png"
+from = "shipped"
+size = [2048, 40]
+sha256 = "d7c2aaeff4bb70051779b5f4e5e3660202dc6ae1a1fb6ea3ed22cd680d2b263f"
+feeds = ["stage_piece comet"]
+
+[[output]]
+file = "pieces/space/convoy.png"
+from = "shipped"
+size = [1600, 36]
+sha256 = "f990d85dba65d53ca00b96d8f38bb5f8d50fce9bceaf49d25a3e91dbe2e86d46"
+feeds = ["stage_piece convoy"]

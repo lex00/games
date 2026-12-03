@@ -1,0 +1,24 @@
+format = "gp-element 1"
+id = "trophies-fright"
+note = "samples/jackalope16-ohno.png and moose16-ohno.png, set in a canvas the size of buck_right.png and moose.png (124x196, 150x166: the shipped sizes). Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/ohno.py"
+script_sha256 = "c188cf08db70c019acec65dc9ab6ef2165ec62c72ece835cb605d395786583d8"
+
+[[output]]
+file = "pieces/saloon/buck_right_oh.png"
+from = "shipped"
+size = [124, 196]
+sha256 = "e972c60ce1185a9c333fe5b0c2cb2d31d6fbd9333209faa7ea1e39bbd738bb4f"
+feeds = ["stage_piece buck_right_oh"]
+
+[[output]]
+file = "pieces/saloon/moose_oh.png"
+from = "shipped"
+size = [150, 166]
+sha256 = "12a232b863f777f8b4feddccee37a57fe956f75e8ce5c572db85195a708dcb8d"
+feeds = ["stage_piece moose_oh"]

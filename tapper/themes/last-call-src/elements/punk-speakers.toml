@@ -1,0 +1,23 @@
+format = "gp-element 1"
+id = "punk-speakers"
+note = "samples/speaker16.png cut to the box of each original speaker (measured on the kit screen), leftover pink replaced with steel.png. From the original: measure. Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 20:22 to 20:23 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/punk/speaker0.png"
+from = "shipped"
+size = [68, 156]
+sha256 = "df5f7840f751621e680429c040165bb19bd393ddfd5e775f2860e56cc936a8db"
+feeds = ["stage_piece pspeaker0"]
+
+[[output]]
+file = "pieces/punk/speaker1.png"
+from = "shipped"
+size = [68, 156]
+sha256 = "1dad9ca698e1155dde5f7eb6dd57a07f3937fa8e0f0f7182884a6b2c55507272"
+feeds = ["stage_piece pspeaker1"]

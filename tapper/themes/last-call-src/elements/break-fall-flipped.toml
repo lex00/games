@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "break-fall-flipped"
+note = "art/obj/break-fall.png (in the theme; its result kept in pose-run/free/break-fall.png) turned top to bottom. Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/break_fall_flip.py"
+script_sha256 = "06e4af77e11f7720d9874215749e56353cd91eb87de741f4d4936033697169f8"
+
+[[output]]
+file = "art/obj/break-fall-flipped.png"
+from = "shipped"
+size = [160, 112]
+sha256 = "4c18e15d3180594784c8be719eba24cb1b08ec09678f15d00495095e0ab9d3b2"
+feeds = ["timed sprite-mug-12 0 99", "timed sprite-mug-13 0 99", "timed sprite-bonus_object-12 0 99", "timed sprite-bonus_object-13 0 99"]

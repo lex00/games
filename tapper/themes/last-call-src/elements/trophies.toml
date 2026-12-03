@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "trophies"
+note = "object16.py writes the file named on its command line; the lines are in the session (07:02 to 07:03 UTC): jackalope16 buck.png 152 240, jackalope16 buck_right.png 124 196, moose16 moose.png 150 166, and moose.png then flipped left to right by one inline line. Sizes match the shipped files. Attribution: read in code, not cross-checked."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/object16.py"
+script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+
+[[output]]
+file = "pieces/saloon/buck.png"
+from = "shipped"
+size = [152, 240]
+sha256 = "c2f0c4390a7505c55848352f099b2328930836ec896b4cd19339dc880ff22dcd"
+feeds = ["stage_piece buck"]
+
+[[output]]
+file = "pieces/saloon/buck_right.png"
+from = "shipped"
+size = [124, 196]
+sha256 = "947abc0a5e16ca25da2311edf18949bbb6bbaf9e824d66c6072e44d87cde5bf6"
+feeds = ["stage_piece buck_right"]
+
+[[output]]
+file = "pieces/saloon/moose.png"
+from = "shipped"
+size = [150, 166]
+sha256 = "58b925c5d159ae6b34ed668ca1578267f892f15a29e94f34a1781fa7272666cf"
+feeds = ["stage_piece moose"]

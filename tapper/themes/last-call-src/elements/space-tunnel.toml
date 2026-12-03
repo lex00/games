@@ -1,0 +1,59 @@
+format = "gp-element 1"
+id = "space-tunnel"
+note = "refit_bay.py (samples/bay16b.png, 272x264) to a work file bay-solid.png, then port.py writes bay.png, then tunnel_lamps.py rewrites bay.png and writes the five lamp pieces and none.png. port.py and tunnel_lamps.py both write bay.png; tunnel_lamps.py is last. The kept constants give 502 wide and the shipped pieces are 540 wide, so some kept script is not as it was run. bay-solid.png is not kept. Attribution: read in code, not consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/tunnel_lamps.py"
+script_sha256 = "e21488aabd3802741db1b2c04d6587f466cfc140f29af49525cab555d91a93d3"
+
+[[output]]
+file = "pieces/space/bay.png"
+from = "shipped"
+size = [540, 264]
+sha256 = "810e67c68e48a82fbc6536eb13fdfbd3a04a223eb5cfb1e1171a391e39ad9b01"
+feeds = ["stage_piece sbaypic"]
+
+[[output]]
+file = "pieces/space/lamps0.png"
+from = "shipped"
+size = [540, 264]
+sha256 = "5b234a4445de86cb5de0e05c0430b150aca7a94c37e5a60bd3c57de66c8c95eb"
+feeds = ["stage_piece lamps0"]
+
+[[output]]
+file = "pieces/space/lamps1.png"
+from = "shipped"
+size = [540, 264]
+sha256 = "0e034e2b6a4c4621cfbc310621acfca2411fa86080e9c7ab0016b3af2830bd02"
+feeds = ["stage_piece lamps1"]
+
+[[output]]
+file = "pieces/space/lamps2.png"
+from = "shipped"
+size = [540, 264]
+sha256 = "7610857c255297e21f436c8b852420189599b5a4a887a908db723438b1ed9b54"
+feeds = ["stage_piece lamps2"]
+
+[[output]]
+file = "pieces/space/lamps3.png"
+from = "shipped"
+size = [540, 264]
+sha256 = "fd4eb8bc31a69ad541a9210797e06b9452e367e4cf650012aada9a3b97522084"
+feeds = ["stage_piece lamps3"]
+
+[[output]]
+file = "pieces/space/lamps4.png"
+from = "shipped"
+size = [540, 264]
+sha256 = "0d284b70e79fba61a901b36be3c68ccaa50e8055d63cd7ff2b31fc83705ff29b"
+feeds = ["stage_piece lamps4"]
+
+[[output]]
+file = "pieces/space/none.png"
+from = "shipped"
+size = [2, 2]
+sha256 = "980055f32603462384baae4a3dbfa580f0579627bb98c190f84443a047126613"
+feeds = ["pic letter-x33c", "pic letter-x33d", "pic letter-x33e", "pic letter-x33f", "pic letter-x340", "pic letter-x341", "stage_piece snone"]

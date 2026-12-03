@@ -1,0 +1,24 @@
+format = "gp-element 1"
+id = "sports-bar"
+note = "bar.py OUT LEG, run as bar_all.png bar_leg.png (session, 16:49 UTC). Drawn by code with a seeded random draw. Attribution: read in code and consistent."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/bar.py"
+script_sha256 = "99abb43f07f0eba3094e6ab877fb12a8f892ca9336c2ee569a7b43e0dc8bd26e"
+
+[[output]]
+file = "pieces/sports/bar_all.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "1707b075e062eaca66d9b5369d170a3eac171807b286f2f64309657160bb4f98"
+feeds = ["stage_piece bar_all"]
+
+[[output]]
+file = "pieces/sports/bar_leg.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "21babdfc4513de0252e23141a920d9bcf6820d1bfadf1aa72f3ae22b717593d9"
+feeds = ["stage_piece bar_leg"]

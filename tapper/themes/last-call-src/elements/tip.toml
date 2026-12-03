@@ -1,0 +1,16 @@
+format = "gp-element 1"
+id = "tip"
+note = "samples/tip16.png cut by object16.py, laid at (2, 30) of a 64x64 canvas, then colour raised and a dark outline drawn by inline code. objects.py also writes tip-4d.png (from samples/objects.png); the inline one is later (b46dec4, the outlined tip). Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "runway/object16.py tip16 OUT 54 30, then inline commands of 2026-11-24 06:31 to 06:59 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "art/obj/tip-4d.png"
+from = "shipped"
+size = [64, 64]
+sha256 = "d92f9e36d8f9313150e824f7795f403698723b0180142cca8e4f22228cf8fe5b"
+feeds = ["pic sprite-tip-4d", "pic sprite-legend-4d", "pic sprite-mug-4d", "pic sprite-scene_customer-4d", "pic sprite-customer-4d", "pic sprite-bonus_object-4d"]

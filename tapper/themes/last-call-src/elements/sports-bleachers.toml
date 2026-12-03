@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "sports-bleachers"
+note = "samples/concrete16.png under drawn tiers, 1024x960. Attribution: read in code and consistent."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/bleachers.py"
+script_sha256 = "2926c701115da311d589e46fc5de0d22f670668ae7ed465b810b2e7064e7f2bb"
+
+[[output]]
+file = "pieces/sports/bleachers.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "21f076578cd437be63c73b3cbb11f94911e1cead41a3cf63481e00334843b13a"
+feeds = ["stage_piece bleachers"]

@@ -1,0 +1,24 @@
+format = "gp-element 1"
+id = "card"
+note = "A flat navy 32x32 and a clear 2x2. Checked by pixels. Attribution: read in code and consistent."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/leftovers.py"
+script_sha256 = "d85fa559edeabc109a58ca31e676f70043f79ebec75ba13c4b9bf5dcc19bf832"
+
+[[output]]
+file = "pieces/card/navy.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "e9dc24341877ada466bf861e612f5df678bd6e22e76ff988c74ddf5c45cb98a6"
+feeds = ["stage_piece cardnavy"]
+
+[[output]]
+file = "pieces/card/none.png"
+from = "shipped"
+size = [2, 2]
+sha256 = "980055f32603462384baae4a3dbfa580f0579627bb98c190f84443a047126613"
+feeds = ["pic sprite-bar_end-74", "pic sprite-bar_end-7b", "pic letter-x000"]

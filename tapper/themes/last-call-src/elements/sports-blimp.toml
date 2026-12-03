@@ -1,0 +1,24 @@
+format = "gp-element 1"
+id = "sports-blimp"
+note = "object16.py blimp16 blimp.png 224 104 (session, 07:19 UTC; size matches). blimp_strip is blimp.png on a clear strip, by inline code that is not kept. Attribution: read in code, not cross-checked."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/object16.py"
+script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+
+[[output]]
+file = "pieces/sports/blimp.png"
+from = "shipped"
+size = [224, 104]
+sha256 = "38f5e4ee2de7fa07ca2a1cc787578c457b9ce76c76357978f9ea886dffd63717"
+feeds = ["stage_piece blimp"]
+
+[[output]]
+file = "pieces/sports/blimp_strip.png"
+from = "shipped"
+size = [1344, 960]
+sha256 = "9ee530c71beb7be381fbf00561653e445bb14fd5a34350e9cec5ae1c506047b6"
+feeds = ["stage_piece blimp_strip"]

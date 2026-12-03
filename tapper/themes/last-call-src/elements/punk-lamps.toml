@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "punk-lamps"
+note = "Drawn by code, 64x62. Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/lamp.py"
+script_sha256 = "a9388ec1aca676fa61eeffae03bbeebe1a3343030ed4b6bb355e725123eb6488"
+
+[[output]]
+file = "pieces/punk/lamp_bright.png"
+from = "shipped"
+size = [64, 62]
+sha256 = "ead5cb21db03347224671524959a4d3b2e40f48fb2f55ec85311406dc1521e92"
+feeds = ["stage_piece lamp_bright"]
+
+[[output]]
+file = "pieces/punk/lamp_dim.png"
+from = "shipped"
+size = [64, 62]
+sha256 = "a3bd4e4052766976aaca8e11e37baa44b36abd78ec9eb41a0fd898a4819a5bc5"
+feeds = ["stage_piece lamp_dim"]
+
+[[output]]
+file = "pieces/punk/lamp_mid.png"
+from = "shipped"
+size = [64, 62]
+sha256 = "549ece54fc3d6f18fafec9f2a258c324ef0d17830660ae32a50a64fc97e84473"
+feeds = ["stage_piece lamp_mid"]

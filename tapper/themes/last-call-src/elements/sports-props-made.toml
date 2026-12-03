@@ -1,0 +1,30 @@
+format = "gp-element 1"
+id = "sports-props-made"
+note = "prop_keys drawn with Pillow shapes (7 colours). prop_mugs is two copies of art/obj/mug-17.png, prop_mugtrio three of art/obj/mug-0e.png. Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 17:44 to 17:46 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/sports/prop_keys.png"
+from = "shipped"
+size = [36, 26]
+sha256 = "de472518ac9902bed52e292ff2264c2046f31ef65f6f9fd83f0ca4b4356246c2"
+feeds = ["stage_piece prop_keys"]
+
+[[output]]
+file = "pieces/sports/prop_mugs.png"
+from = "shipped"
+size = [34, 51]
+sha256 = "cab304f24484aa661114df42583456c3b65c7b530d0c4be14bb3a0246031525d"
+feeds = ["stage_piece prop_mugs"]
+
+[[output]]
+file = "pieces/sports/prop_mugtrio.png"
+from = "shipped"
+size = [36, 68]
+sha256 = "7dee0146aba26d37b1b8da0b3a1d1f970c8bb69fbaa352e86542f21c02b27ea6"
+feeds = ["stage_piece prop_mugtrio"]

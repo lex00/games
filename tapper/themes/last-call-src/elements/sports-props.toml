@@ -1,0 +1,37 @@
+format = "gp-element 1"
+id = "sports-props"
+note = "cooler and towel from samples/stand-props16.png, dog from samples/pets16.png, with object16 down. prop_hand was not seen by name: by its look (962 colours) it is cut from a sample, most likely stand-props16.png or stand-props16b.png. Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 17:29 to 17:47 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/sports/prop_cooler.png"
+from = "shipped"
+size = [67, 50]
+sha256 = "70c5676ec39235bd207e8f0b1e33759dae3e806ad5485cd00b1b7c3754bff042"
+feeds = ["stage_piece prop_cooler"]
+
+[[output]]
+file = "pieces/sports/prop_towel.png"
+from = "shipped"
+size = [84, 44]
+sha256 = "74795ddc1fee3813c883e0f12022f079c4feac1bff9ae6e4ae7430d96cf8db1a"
+feeds = ["stage_piece prop_towel"]
+
+[[output]]
+file = "pieces/sports/prop_dog.png"
+from = "shipped"
+size = [40, 28]
+sha256 = "6aca99c22c52d4ef951329a4bbe3f145c49d39b4302e04f00a816391ca454cca"
+feeds = ["stage_piece prop_dog"]
+
+[[output]]
+file = "pieces/sports/prop_hand.png"
+from = "shipped"
+size = [34, 57]
+sha256 = "cd2d025961b9c76160262da667df10f015b358fdeaf0eeb7c98ba2d03bc80f81"
+feeds = ["stage_piece prop_hand"]

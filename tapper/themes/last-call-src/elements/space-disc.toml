@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "space-disc"
+note = "samples/disc16.png, 104x72. Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/disc.py"
+script_sha256 = "6f88ebb469c0436ec6ca851c57f055f8f92ba8e9f3134ae1d2604a73131a8cb5"
+
+[[output]]
+file = "pieces/space/disc.png"
+from = "shipped"
+size = [104, 72]
+sha256 = "e91dca88dc9fbf42da9672ee5409ab16fe5d62ebe97431b10cba8fff217b2fe3"
+feeds = ["stage_piece sdisc"]

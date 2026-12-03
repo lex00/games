@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "punk-bar"
+note = "Drawn by code, 1024x960. Attribution: read in code and consistent."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/pbar.py"
+script_sha256 = "80cdd526bd2de419398b4662ea2cad713e3a02758a4adeb1b9afb11452cafdff"
+
+[[output]]
+file = "pieces/punk/bar.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "71f44d25c7a6c9331d32e54f57025df7e136df715199373efe61ac667cb3f15f"
+feeds = ["stage_piece pbartex"]

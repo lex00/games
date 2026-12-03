@@ -1,0 +1,16 @@
+format = "gp-element 1"
+id = "saloon-sign-left"
+note = "pieces/saloon/sign.png resized to 160x124 and leant 48 pixels: 160x172, the shipped size. Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 04:55 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/saloon/sign_left.png"
+from = "shipped"
+size = [160, 172]
+sha256 = "727bc996d8c28a23672f2407ffa4c19295fa946e0d556b25fed4d1df970ff916"
+feeds = ["stage_piece sign_left"]

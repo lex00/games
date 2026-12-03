@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "mug-clear"
+note = "clear_mugs.py THEME FROM_DIR reads the frosted pictures objects.py made (FROM_DIR, a work folder mugs-before, not kept) and writes them clear. objects.py also writes these three names; clear_mugs.py ran last (b789cbf says so). From the original: measure. Attribution: read in code, not cross-checked."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/clear_mugs.py"
+script_sha256 = "4d1d981e4b536d0e06341e56b11404468f2b1aae21fa6e7bb76b82db277d5e71"
+
+[[output]]
+file = "art/obj/mug-10.png"
+from = "shipped"
+size = [64, 64]
+sha256 = "8828bc3e39cbbf71f3c91eaf49b2b9cff58d61a8c0bcd5cc5838d7530e532840"
+feeds = ["pic sprite-mug-10", "pic sprite-bonus_object-10"]
+
+[[output]]
+file = "art/obj/mug-14.png"
+from = "shipped"
+size = [64, 64]
+sha256 = "4f46189e7f608f7b7a875ee082a02b2a4bded76ec28073c0f76156ed1eb01ab2"
+feeds = ["pic sprite-mug-14", "pic sprite-bonus_object-14"]
+
+[[output]]
+file = "art/obj/mug-17.png"
+from = "shipped"
+size = [64, 64]
+sha256 = "a2dd88d7dd1bf805d416e7b8ee68297d5690c50889ab568ce87fa6398dda444d"
+feeds = ["pic sprite-mug-17", "pic sprite-bonus_object-17", "pic sprite-legend-17", "#+ on screen_69a1 pic sprite-bonus_object-17"]

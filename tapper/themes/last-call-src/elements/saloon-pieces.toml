@@ -1,0 +1,38 @@
+format = "gp-element 1"
+id = "saloon-pieces"
+note = "door, hole and figure from samples/pieces.png (hole is mostly drawn), sign from samples/sign.png. Sizes 96x288, 96x288, 128x160, 288x224 match the code. Unchanged since 3fa388f. Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/build.py"
+script_sha256 = "2bd9bc931ca04612f036987aaedcf3c9e2ce7307896479fd7002360716d1b997"
+
+[[output]]
+file = "pieces/saloon/door.png"
+from = "shipped"
+size = [96, 288]
+sha256 = "45b044dfadfef0f484701dcdee3677fea0b41cee97f032df394c6a11f0d050d8"
+feeds = ["stage_piece door"]
+
+[[output]]
+file = "pieces/saloon/hole.png"
+from = "shipped"
+size = [96, 288]
+sha256 = "6365c4a81b88fddb02abb350e23d1d4a7a79a16ea61c6aae63b4c20b3bb9b8b6"
+feeds = ["stage_piece hole"]
+
+[[output]]
+file = "pieces/saloon/figure.png"
+from = "shipped"
+size = [128, 160]
+sha256 = "fdc7fa3d3ded3f5085082713a5282bc14bec0e691efffd7b28be5a3dc03d3316"
+feeds = ["stage_piece figure"]
+
+[[output]]
+file = "pieces/saloon/sign.png"
+from = "shipped"
+size = [288, 224]
+sha256 = "2d8113ac6fbba245e6a9f046e30b386880fc48b9a13b20157a03e8b5e05648ae"
+feeds = ["stage_piece sign"]

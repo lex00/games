@@ -1,0 +1,37 @@
+format = "gp-element 1"
+id = "sports-sky"
+note = "turf from samples/turf16.png; sky from samples/sky16.png, split into a plain sky and the clouds alone; backdrop is turf with sky_plain across its top. Attribution: read in an old session transcript, not in the source folder."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 07:19 to 18:05 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/sports/sky_plain.png"
+from = "shipped"
+size = [1024, 160]
+sha256 = "19e1c1e53b8706aafb63b2701392cd1305c6c298a5205d202ea5eea636b6ec1a"
+feeds = ["stage_piece sky"]
+
+[[output]]
+file = "pieces/sports/clouds.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "35d91ff54fc1fd909bf9fc8dc3ae74e619283e0c4d36b6ac3c0da4b254765ce6"
+feeds = ["stage_piece clouds"]
+
+[[output]]
+file = "pieces/sports/turf.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "9bed9dcf9f44f2f13871c9553a6537d4f7794508fc465a25d2e570c1ea1fd0eb"
+feeds = ["stage_piece turf"]
+
+[[output]]
+file = "pieces/sports/backdrop.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "4f4a41c65c6effc623b122a6b1d3c6b9ad63d80d2320ed7598d6e499c2aec8b9"
+feeds = ["stage_piece backdrop"]

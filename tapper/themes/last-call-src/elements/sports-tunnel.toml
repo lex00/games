@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "sports-tunnel"
+note = "hood.py OUT, drawn by code over a column of pieces/sports/bar_all.png, 172x196 (86 by 98 at 2). Earlier the same name was cut from samples/tunnel16*.png by object16.py at other sizes; hood.py ran last and its size is the shipped one. The measures typed into it were taken on the original screen. From the original: measure. Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/hood.py"
+script_sha256 = "c84602370f56c2a563066e3366b0c40c0363d2f97f694fe3b243920720b6e719"
+
+[[output]]
+file = "pieces/sports/tunnel.png"
+from = "shipped"
+size = [172, 196]
+sha256 = "fd6413d1f642895acaa8257bad6d3cea7886a42d04944645017934aa07c9c59f"
+feeds = ["stage_piece tunnel"]

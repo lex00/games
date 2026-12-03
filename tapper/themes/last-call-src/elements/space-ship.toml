@@ -1,0 +1,23 @@
+format = "gp-element 1"
+id = "space-ship"
+note = "samples/ship16.png keyed and brought down; ship_strip is ship.png on a clear 1344 wide strip. Attribution: read in an old session transcript, not in the source folder."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 22:04 and 22:09 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/space/ship.png"
+from = "shipped"
+size = [192, 85]
+sha256 = "85918a428dafd8a436c52579eb432c870e4e75013b05d5876bf62a5313adedb4"
+feeds = ["stage_piece sshippic"]
+
+[[output]]
+file = "pieces/space/ship_strip.png"
+from = "shipped"
+size = [1344, 85]
+sha256 = "439199fec3c355038502b783cab94002a06b9909c6ded0f400b53d103f5dfbad"
+feeds = ["stage_piece ship_strip"]

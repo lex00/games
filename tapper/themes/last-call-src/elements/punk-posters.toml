@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "punk-posters"
+note = "samples/banner16.png laid on the theme steel.png. Where steel is painted is a mask read at run time from the original screens in the local kit (screen_7121, screen_78a1): a shape only. The kept script gives 136x612; the shipped file is 136x648, so the kept script is not the run that made it. From the original: shape. Attribution: read in code, not consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/posters.py"
+script_sha256 = "93e1cd932dcce98bf7581279e5f4c5ef176cc545bb656499ce29c3443801ad83"
+
+[[output]]
+file = "pieces/punk/posters.png"
+from = "shipped"
+size = [136, 648]
+sha256 = "db3a8dc287b8b3b79dc7d7774f8ae22822ed6ec527af2b3f1155a057562cbb96"
+feeds = ["stage_piece pposters"]

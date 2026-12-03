@@ -1,0 +1,73 @@
+format = "gp-element 1"
+id = "saloon-tiles"
+note = "Swatches of samples/materials.png; t011 to t014 are floor and wall joined on a slanted line. Unchanged since 3fa388f, which agrees with build.py being their last writer. Attribution: read in code and consistent."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/build.py"
+script_sha256 = "2bd9bc931ca04612f036987aaedcf3c9e2ce7307896479fd7002360716d1b997"
+
+[[output]]
+file = "pieces/saloon/t004.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+feeds = ["stage_piece t004"]
+
+[[output]]
+file = "pieces/saloon/t007.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "4e2bcd8fb0dd34b01994a7edf64c0849d9a486c0827fdbf810bce89818ea7b98"
+feeds = ["stage_piece t007"]
+
+[[output]]
+file = "pieces/saloon/t008.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "b9fc680616400aaffa6799aa548bd1dce6ff5c06f81f642c732640771ff5e65a"
+feeds = ["stage_piece t008"]
+
+[[output]]
+file = "pieces/saloon/t011.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "cc4b2fa166d62e70dbd72830ff9decec399eedb4ee5cdad32435baa6fac3c167"
+feeds = ["stage_piece t011"]
+
+[[output]]
+file = "pieces/saloon/t012.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "8f0b9ad1178bd52e863974c445152846532df5ee2ae303d74efd9a4babae36d7"
+feeds = ["stage_piece t012"]
+
+[[output]]
+file = "pieces/saloon/t013.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "264eb5903bca0e88338387459228e2541ef0ca7e3504ff990e24bda1b76c2ee0"
+feeds = ["stage_piece t013"]
+
+[[output]]
+file = "pieces/saloon/t014.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "dbf2a52dcade94549af70280e135496be70e846556c00832c6f6c6a058f599e2"
+feeds = ["stage_piece t014"]
+
+[[output]]
+file = "pieces/saloon/t015.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "56ff9041e963d81515ba558d846fbbbc197d1c2e5d62d18b54c43023fb6faa17"
+feeds = ["stage_piece t015"]
+
+[[output]]
+file = "pieces/saloon/t01a.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "5c0274cd299f63acb1916240f413d9dc89b19ec544d8dbe72ed363e9250c71c1"
+feeds = ["stage_piece t01a"]

@@ -1,0 +1,24 @@
+format = "gp-element 1"
+id = "saloon-lamps"
+note = "object16.py lamp16 lamp_l.png 40 128, and lamp_r.png with flip (session, 05:51 UTC). Sizes match. Attribution: read in code, not cross-checked."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/object16.py"
+script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+
+[[output]]
+file = "pieces/saloon/lamp_l.png"
+from = "shipped"
+size = [40, 128]
+sha256 = "2cb340380949b6a898ba63fd8e6d8b6ba01d2afdcbede10e5932b7d0c6d42642"
+feeds = ["stage_piece lamp_l"]
+
+[[output]]
+file = "pieces/saloon/lamp_r.png"
+from = "shipped"
+size = [40, 128]
+sha256 = "15c90dbb39897b58e4e100579f08c142ab6db52ff6f2896f21457ce1cb4d54cc"
+feeds = ["stage_piece lamp_r"]

@@ -1,0 +1,93 @@
+format = "gp-element 1"
+id = "saloon-floor-edges"
+note = "Composed from t004 (floor) and t007 (wall) with a border colour along computed lines. Which cell gets which shape was read from the room listing cells-screen_saloon.txt (tile codes of the ROM screen: places only). fl02e, fl062 and fl063 are the same bytes as t004. From the original: layout. Attribution: read in an old session transcript, not in the source folder."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 04:04 to 06:53 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/saloon/e011.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "e3b08b19c42549fa5f30771e9e3ee7b6fcecc54fdab138da6b621f0bb8852533"
+feeds = ["stage_piece e011"]
+
+[[output]]
+file = "pieces/saloon/e012.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "132212ddc2c197c2ee741d0b7d06c20906ffe3acf27365bc267c5a9741529bc2"
+feeds = ["stage_piece e012"]
+
+[[output]]
+file = "pieces/saloon/e013.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "c15204c0f626012b9d19bfacd10f305848504e6b5c8aa83f460358b3d8e66723"
+feeds = ["stage_piece e013"]
+
+[[output]]
+file = "pieces/saloon/e014.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "6fdce34b4b473cce5a260f4fbdb82ee37e4c21b5d690a89a77e17d2a0ebd7c99"
+feeds = ["stage_piece e014"]
+
+[[output]]
+file = "pieces/saloon/e024.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "c15204c0f626012b9d19bfacd10f305848504e6b5c8aa83f460358b3d8e66723"
+feeds = ["stage_piece e024"]
+
+[[output]]
+file = "pieces/saloon/fl027.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "012452b6110b0d88622bea7352f08bc178030dce5668ca07057d14844ad1badc"
+feeds = ["stage_piece fl027"]
+
+[[output]]
+file = "pieces/saloon/fl02e.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+feeds = ["stage_piece fl02e"]
+
+[[output]]
+file = "pieces/saloon/fl05c.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "8732fb127b43506ab06e2e5ca630bfec87ff3043511baaebdbe0383cf4662633"
+feeds = ["stage_piece fl05c"]
+
+[[output]]
+file = "pieces/saloon/fl05d.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "40f35d32e817e26bcb528dd02b305ec7a78378da1593ee58f6e4e6a5abed5dff"
+feeds = ["stage_piece fl05d"]
+
+[[output]]
+file = "pieces/saloon/fl062.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+feeds = ["stage_piece fl062"]
+
+[[output]]
+file = "pieces/saloon/fl063.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+feeds = ["stage_piece fl063"]
+
+[[output]]
+file = "pieces/saloon/ft02d.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "f52cc09fc467e92b0932c0fee0d47f5f17ecd694741941487d81d311c3a36498"
+feeds = ["stage_piece ft02d"]

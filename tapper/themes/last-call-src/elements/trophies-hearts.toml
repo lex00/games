@@ -1,0 +1,23 @@
+format = "gp-element 1"
+id = "trophies-hearts"
+note = "An earlier preview in the session cut such faces from samples/jackalope16-drool.png and moose16-hearts.png with object16 cut and down; the code that made the shipped two (124x202, 150x206) was not found. Attribution: guessed."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "not found: copied into the work copy from a loop worker tree on 2026-11-24 22:08 UTC"
+
+[[output]]
+file = "pieces/saloon/buck_right_hearts.png"
+from = "shipped"
+size = [124, 202]
+sha256 = "494dd9a9cd4eed4e38e2059a89f2261c48267dbf1d2ec0fbf7485e546a0216c3"
+feeds = ["stage_piece buck_right_hearts"]
+
+[[output]]
+file = "pieces/saloon/moose_hearts.png"
+from = "shipped"
+size = [150, 206]
+sha256 = "d18bff5b50c47a3e9216615da18640060657ab729da8bc9fc2d8b27e49de5d7f"
+feeds = ["stage_piece moose_hearts"]

@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "space-craft"
+note = "samples/hovercraft16.png, three frames, 88 wide. Attribution: read in code and consistent."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/craft.py"
+script_sha256 = "65d5523aea51e9e1f0457e5dd1724345666549bc4f4024ec2be576ad92c440b4"
+
+[[output]]
+file = "pieces/space/craft0.png"
+from = "shipped"
+size = [88, 76]
+sha256 = "3c3bb14603e6960cd84e18489c57e502d14c1ba70dc019cba5fe99912a4df5e6"
+feeds = ["stage_piece craft0"]
+
+[[output]]
+file = "pieces/space/craft1.png"
+from = "shipped"
+size = [88, 76]
+sha256 = "0cca5f4d14f90b8a36aa0190f5a9b787a3949bb57b417e5812ed0743e5b3a99c"
+feeds = ["stage_piece craft1"]
+
+[[output]]
+file = "pieces/space/craft2.png"
+from = "shipped"
+size = [88, 76]
+sha256 = "8343087570d76084590ea47cb04d460c32ca95900b4ebcdf664baaef29ef5062"
+feeds = ["stage_piece craft2"]

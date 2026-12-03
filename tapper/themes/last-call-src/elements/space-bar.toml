@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "space-bar"
+note = "samples/spacebar16.png in rows, 1024x960. The call that made the sample sent a crop of the original bar as a reference (README). Attribution: read in code and consistent."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/spacebar.py"
+script_sha256 = "e13016b81b1ef1c7f13c2b65584481bb4af5b5188c956833e86cdc93eeec3b1e"
+
+[[output]]
+file = "pieces/space/bar.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "3024350ce22fd4f2d4ae735497537d67e1e414377c204865c8b2fd475a239f7d"
+feeds = ["stage_piece sbarpaint"]

@@ -1,0 +1,44 @@
+format = "gp-element 1"
+id = "punk-walls"
+note = "steel and blocks drawn by code with a seeded random draw; floor from samples/concrete16.png darkened; the two shades are steel times 0.62 and blocks times 0.70. Attribution: read in an old session transcript, not in the source folder."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 19:36 to 20:25 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/punk/steel.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "21a36097c895aa6eedcc9bc8562e5a71f88e6c0d602bb89d4bfaa48480f132f8"
+feeds = ["stage_piece steel"]
+
+[[output]]
+file = "pieces/punk/steel_shade.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "52c60f57017a3049cf26f277159589360c3a40bc5af985c5dd968d0e74ab8bad"
+feeds = ["stage_piece steel_shade"]
+
+[[output]]
+file = "pieces/punk/blocks.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "ace3e8a693aa1cf7ad1c05fffd93951f4341fb6176051a0eb2ba6b87e486708b"
+feeds = ["stage_piece blocks"]
+
+[[output]]
+file = "pieces/punk/blocks_shade.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "a789067641b149e40f9472d2dda9aa059608048fce6879e514f54f5089e60622"
+feeds = ["stage_piece blocks_shade"]
+
+[[output]]
+file = "pieces/punk/floor.png"
+from = "shipped"
+size = [1024, 960]
+sha256 = "cc992650d699f5d15cf0ea5c73c4217c9d09d43a542c0d9e70999fe98915e21e"
+feeds = ["stage_piece pfloor"]

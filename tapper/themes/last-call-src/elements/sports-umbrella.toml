@@ -1,0 +1,17 @@
+format = "gp-element 1"
+id = "sports-umbrella"
+note = "object16.py umbrella16 umbrella.png 128 172 (session, 17:58 UTC; size matches). Attribution: read in code, not cross-checked."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/object16.py"
+script_sha256 = "418d3beb39a2ddd477a6a82c6ac33deb4da564d5ccd170456482c1cda524706d"
+
+[[output]]
+file = "pieces/sports/umbrella.png"
+from = "shipped"
+size = [128, 172]
+sha256 = "a2d18bfaa0a4badc750b28eccac9f55daf9cdd4e81b5596b95ace48b4a8e5ce8"
+feeds = ["stage_piece umbrella"]

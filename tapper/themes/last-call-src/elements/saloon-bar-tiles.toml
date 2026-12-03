@@ -1,0 +1,44 @@
+format = "gp-element 1"
+id = "saloon-bar-tiles"
+note = "build.py writes all five names, but the shipped t017, t018, t019 are byte copies of t001, t01b, t01a, which build.py never makes (it darkens the ends). The inline code stretched rows of the older t001 and t01b and replaced the end tiles. Attribution: read in an old session transcript, not in the source folder."
+class = "block"
+
+[source]
+kind = "adopted"
+why = "lost"
+made_by = "inline commands of 2026-11-24 06:55 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+
+[[output]]
+file = "pieces/saloon/t001.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "4c865e53bc1c7e0d3ed96fe8b597cb0985c5c67dce2cb0a2f423deaa93af4aa4"
+feeds = ["stage_piece t001"]
+
+[[output]]
+file = "pieces/saloon/t01b.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "3d0defed92b545f5566ca3e4257abb9529633deb5a26405b629adfd87cc36604"
+feeds = ["stage_piece t01b"]
+
+[[output]]
+file = "pieces/saloon/t017.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "4c865e53bc1c7e0d3ed96fe8b597cb0985c5c67dce2cb0a2f423deaa93af4aa4"
+feeds = ["stage_piece t017"]
+
+[[output]]
+file = "pieces/saloon/t018.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "3d0defed92b545f5566ca3e4257abb9529633deb5a26405b629adfd87cc36604"
+feeds = ["stage_piece t018"]
+
+[[output]]
+file = "pieces/saloon/t019.png"
+from = "shipped"
+size = [32, 32]
+sha256 = "5c0274cd299f63acb1916240f413d9dc89b19ec544d8dbe72ed363e9250c71c1"
+feeds = ["stage_piece t019"]

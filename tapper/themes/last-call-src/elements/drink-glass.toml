@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "drink-glass"
+note = "art/obj/mug-23.png turned on its side with a loop handle drawn. glass-1f and glass-24 have a hole cut in the shape of the original cowboy picture, read at run time from --pieces PIECES_DIR (pictures drawn from the ROM by gp theme look piece, outside any repo). glass-player-41 is cut round the approved sprite-player-41 and sprite-bartender_part-24 of the theme. From the original: shape. Attribution: read in code, not cross-checked."
+class = "item"
+
+[source]
+kind = "adopted"
+why = "script"
+made_by = "runway/drinkmug.py"
+script_sha256 = "745e6fb70ca271dae7e384a37acf6d8ae612c9520d527533a67aeaf022b7bcb1"
+
+[[output]]
+file = "art/drink/glass-1f.png"
+from = "shipped"
+size = [96, 64]
+sha256 = "d19a72da77df5991f4caeb98973a5c8e2f7cc7499efc96a9fd671636bf53a142"
+feeds = ["also sprite-scene_customer-1f", "also sprite-bonus_object-1f", "also sprite-scene_customer-1f@3"]
+
+[[output]]
+file = "art/drink/glass-24.png"
+from = "shipped"
+size = [96, 64]
+sha256 = "2b36330698d0cc667f20600abcb9f72bdab959ab1b12979bbf90168841ebe797"
+feeds = ["also sprite-customer-24", "#+ with sprite-customer-1f@3 also sprite-customer-24@3"]
+
+[[output]]
+file = "art/drink/glass-player-41.png"
+from = "shipped"
+size = [96, 64]
+sha256 = "7a7c9418b43cee4cb036558a2a8913b29226c01881ffe652fb792800f952d1e8"
+feeds = ["also sprite-player-41"]
