@@ -30,8 +30,80 @@ approved_refs = ["orig", "outline", "look", "face"]
 placement = "height"
 edge = "model"
 
+[approved_recipe]
+candidate = "2a95c08f226ce73a36fb826da3a26c064d361b08e7f23bf7e0588b83635399c0"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline. Keep the magenta background, do not change it to white.
+He is a bartender: big eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@face is his own face, from another picture of him: give him exactly this face (its shapes, eyes, nose, moustache, hair and skin). Take only the face from @face; the way his head is turned, and where he looks, come from @orig.
+@outline is @orig's exact silhouette: he fills that shape exactly, standing where @orig stands, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit); the pose and expression come from @orig.
+Pose and expression, as in @orig: facing straight out toward us, a wide happy open-mouthed smile.
+his right hand (the hand on the left side of the picture, on the arm with the red armband) is held out to the side at shoulder height, where @orig has it, and grips an upright drink can from behind, the way a person holds a can to drink from. his left hand (the hand on the right side of the picture) is down at his side, as in @orig. Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass. @orig shows right hand open and a can of beer will be rendered inside later."""
+call = "enhance:A06@31beb21d330b27c5"
+task = "f60d9cf1-148b-492e-a9a3-b4ef74a22edd"
+gp = "unknown"
+made_ms = 1796192494319
+approved_ms = 1796250112558
+outline = 0.9105806911293196
+figure_box = "none"
+settings = "unknown"
+references = "unknown"
+layers = "unknown"
+own = "unknown"
+
+[approved_recipe.paste]
+rect = [306, 638, 256, 256]
+fit_to = [306, 642, 256, 252]
+placement = "height"
+
 [layers]
 scene = "room"
 character = "bartender"
 pose = "Pose and expression, as in @orig: facing straight out toward us, a wide happy open-mouthed smile."
 extra = "his right hand (the hand on the left side of the picture, on the arm with the red armband) is held out to the side at shoulder height, open and empty, exactly as @orig has it. his left hand (the hand on the right side of the picture) is down at his side, as in @orig. Nothing in his hands: no bar rag, no can, no glass. The game draws a can in his open hand itself."
+
+[kept]
+by = "owner"
+at = "2026-12-02"
+why = "The owner saw each remade candidate beside the approved picture on 2026-12-02 and chose the approved one."
+picture = "2a95c08f226ce73a36fb826da3a26c064d361b08e7f23bf7e0588b83635399c0"
+look = "R01"
+
+[[kept.looks]]
+pose = "R01"
+picked = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "character:bartender"
+sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
+
+[[kept.layers]]
+layer = "ref:face"
+sha256 = "18314e254457d87722d980479cfe0e91343357f427cd25dc6e35058e7b785577"
+
+[[kept.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[kept.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[kept.layers]]
+layer = "ref:look"
+sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+
+[[kept.layers]]
+layer = "character:bartender:look_features"
+sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
+
+[[kept.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
