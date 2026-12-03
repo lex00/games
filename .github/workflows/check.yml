@@ -196,6 +196,11 @@ jobs:
           # compares each picture with the ROMs, and gp refuses a folder
           # that holds a pointer where a picture is kept.
           lfs: true
+      # This machine keeps its checkout between runs, and the runs before
+      # lfs was on left pointer files that git's index calls unchanged, so
+      # the checkout above does not write them again. This does.
+      - name: The pictures in place of pointers left by earlier runs
+        run: git lfs checkout
       # Each module the second machine built, at module/module-GAME/module.wasm.
       - uses: actions/download-artifact@v4
         if: needs.kit.outputs.modules != '[]'
