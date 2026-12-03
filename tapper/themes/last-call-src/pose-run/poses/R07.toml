@@ -9,9 +9,9 @@ Pose and expression, as in @orig: one arm raised with its hand closed around the
 Draw only him. His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "f61928a0d0dce56c323fb1f9fb25350d0628e66bb3ea8c0383371d1b3027fa05"
+picked = "cf9b8d978eb04a353194b1e2e6d1271ca47a7ffb2ead4cbcdcfc6043adbab733"
 approved = true
-approved_ms = 1796269493768
+approved_ms = 1796277004938
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
@@ -28,7 +28,7 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "f61928a0d0dce56c323fb1f9fb25350d0628e66bb3ea8c0383371d1b3027fa05"
+candidate = "cf9b8d978eb04a353194b1e2e6d1271ca47a7ffb2ead4cbcdcfc6043adbab733"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -39,73 +39,22 @@ Match @look's rendering, shading and lighting exactly: take only his look from i
 Pose and expression, as in @orig: one arm raised with its hand closed around the top of a short brown wooden lever; his other hand held out in front of his chest as a closed empty fist.
 Only him in the picture: no counter, machine or furniture.
 His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."""
-call = "enhance:R07@e1544f3bd8334f26"
-task = "14c6406a-001c-4d2e-8075-095cda79ec26"
-gp = "0.1.0"
-made_ms = 1796269194500
-approved_ms = 1796269493768
-outline = 0.8767395626242545
+call = "unknown"
+task = "unknown"
+gp = "unknown"
+made_ms = 1796248792448
+approved_ms = 1796277004938
+outline = 0.9051987767584098
 figure_box = "none"
-
-[approved_recipe.settings]
-ratio = "auto_1k"
-size = "832x1248"
+settings = "unknown"
+references = "unknown"
+layers = "unknown"
+own = "unknown"
 
 [approved_recipe.paste]
 rect = [487, 408, 192, 288]
 fit_to = [508, 471, 111, 225]
 placement = "height"
-
-[[approved_recipe.references]]
-tag = "orig"
-sha256 = "19c3b785596173d7fc6a4f0da61dd9c1bbad398078cd02ddca25bcc6f47f77b2"
-from = "orig"
-
-[[approved_recipe.references]]
-tag = "outline"
-sha256 = "32db29bfe48d04803f3301dff31cb544b9f7b30735b19254fa22718e405f837c"
-from = "outline"
-
-[[approved_recipe.references]]
-tag = "look"
-sha256 = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
-from = "look"
-pose = "R01"
-candidate = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
-
-[[approved_recipe.layers]]
-layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:bartender"
-sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
-
-[[approved_recipe.layers]]
-layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
-
-[[approved_recipe.layers]]
-layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
-
-[[approved_recipe.layers]]
-layer = "ref:look"
-sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
-
-[[approved_recipe.layers]]
-layer = "character:bartender:look_features"
-sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
-
-[[approved_recipe.layers]]
-layer = "scene:room:only"
-sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
-
-[approved_recipe.own]
-scene = "room"
-character = "bartender"
-pose = "Pose and expression, as in @orig: one arm raised with its hand closed around the top of a short brown wooden lever; his other hand held out in front of his chest as a closed empty fist."
-extra = "His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."
 
 [layers]
 scene = "room"
