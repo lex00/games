@@ -1,0 +1,59 @@
+format = "gp-element 1"
+id = "punk-keg"
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1280:1920"
+quality = "medium"
+prompt = "A steel drinks barrel standing upright on its end, for a pixel art video game in the 16-bit console style of the early 1990s, seen from the front and slightly above so the round top is seen as a flat oval. A stout, wide brushed-steel barrel with two raised rolled ribs round its middle, a rolled rim at the top and at the bottom with hand-hole cut-outs in the top rim, a few dents and scratches, and a black rubber cap in the middle of its top. Out of the cap a thick, heavy straight copper pipe rises vertically, nearly as tall as the barrel itself and a full fifth as wide as the barrel, a fat plumbing pipe and never a thin tube, held by two flat grey steel wall brackets, each a plain bar twice as wide as the pipe with a bolt at each end, one a third of the way up the pipe and one two thirds of the way up; at its top the pipe has a wide brass collar and turns in a square, blocky elbow to the left, ending after a short thick stub that reaches as far left as the barrel's left side. On its front, a small sprayed orange five-pointed star stencil. The barrel is squat: only about one and a third times as tall as it is wide, and the barrel with its pipe is about two and a half times as tall as the barrel is wide. The star is in the upper half of the barrel's front. Bright readable shapes, fine small pixels, smooth painted shading in four or five close tones with bright streak highlights down the steel, clean dark outlines, light from the upper left. One object only, centred, filling most of the picture's height, on a flat pure magenta background with no shadow, no puddle, no people and no text. Match the pixel size and the smooth painted shading of the objects in @props."
+call = "element:punk-keg#r3@e8b56d8c50a924a1"
+result = "06a63d4f355acf80bce0d2bc5995bd8bf975967b8116c30cfdd01f93c3e8566e"
+
+[source.own]
+element = "A steel drinks barrel standing upright on its end, for a pixel art video game in the 16-bit console style of the early 1990s, seen from the front and slightly above so the round top is seen as a flat oval. A stout, wide brushed-steel barrel with two raised rolled ribs round its middle, a rolled rim at the top and at the bottom with hand-hole cut-outs in the top rim, a few dents and scratches, and a black rubber cap in the middle of its top. Out of the cap a thick, heavy straight copper pipe rises vertically, nearly as tall as the barrel itself and a full fifth as wide as the barrel, a fat plumbing pipe and never a thin tube, held by two flat grey steel wall brackets, each a plain bar twice as wide as the pipe with a bolt at each end, one a third of the way up the pipe and one two thirds of the way up; at its top the pipe has a wide brass collar and turns in a square, blocky elbow to the left, ending after a short thick stub that reaches as far left as the barrel's left side. On its front, a small sprayed orange five-pointed star stencil. The barrel is squat: only about one and a third times as tall as it is wide, and the barrel with its pipe is about two and a half times as tall as the barrel is wide. The star is in the upper half of the barrel's front. Bright readable shapes, fine small pixels, smooth painted shading in four or five close tones with bright streak highlights down the steel, clean dark outlines, light from the upper left. One object only, centred, filling most of the picture's height, on a flat pure magenta background with no shadow, no puddle, no people and no text. Match the pixel size and the smooth painted shading of the objects in @props."
+
+[[source.reference]]
+tag = "props"
+sha256 = "ce85d8d5cb48103b5305ab15e5496532df6891b1ad8ef179385c8a264512879c"
+from = "file:runway/refs/props-ref.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+inside = true
+
+[[step]]
+op = "cut"
+as = "object"
+object = 1
+
+[[step]]
+op = "fit_box"
+as = "boxed"
+size = [62, 189]
+by = "stretch"
+stand = "bottom"
+
+[[step]]
+op = "pad"
+as = "placed"
+size = [104, 204]
+at = [29, 5]
+
+[[output]]
+file = "pieces/punk/keg.png"
+from = "placed"
+size = [104, 204]
+sha256 = "d5815b7c3af902e8a9ac9d7c0c97df2ebe41f1d4b9acfb1aa8d3f548147602f8"
+feeds = ["stage_piece pkegpic"]
+
+[approved]
+at_ms = 1796271027393
+
+[[approved.output]]
+file = "pieces/punk/keg.png"
+sha256 = "d5815b7c3af902e8a9ac9d7c0c97df2ebe41f1d4b9acfb1aa8d3f548147602f8"
