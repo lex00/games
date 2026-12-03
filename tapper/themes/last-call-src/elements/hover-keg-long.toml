@@ -1,0 +1,142 @@
+format = "gp-element 1"
+id = "hover-keg-long"
+note = "The hovering barrel's three frames from one generation: the long-jet picture is the model's, made with its silhouette; the medium and short frames are the same barrel with the same jets scaled shorter, so the barrel is pixel for pixel alike in all three. The shipped frames of 2026-11-24 were one generation of three copies cut by a script, with the original's picture as a reference; that reference is not sent here."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1280:1920"
+quality = "medium"
+prompt = """
+@outline is the exact silhouette of the object, in black on white. Draw the object to fill that shape exactly: the same outline, the same proportions and the same place in the picture, on a flat pure magenta background.
+A hovering steel drinks barrel on a space station, for a pixel art video game in the 16-bit console style of the early 1990s, seen from the front and slightly above so the round top is seen as a flat oval. An upright brushed-steel barrel with two raised rolled ribs round its middle, a rolled rim at the top and at the bottom with hand-hole cut-outs in the top rim, a few dents and scratches, a black rubber cap with a short copper stub in the middle of its top, and a small sprayed orange five-pointed star stencil in the upper half of its front. Bolted under the barrel is a dark steel ring with rivets holding three small copper rocket nozzles side by side, and each nozzle fires a long narrow jet of flame straight down that keeps the barrel hovering: white-hot at the nozzle, then cyan, then deep blue at its pointed tip. The three jets are as long as two fifths of the whole picture's height. Bright readable shapes, fine small pixels, smooth painted shading in four or five close tones with bright streak highlights down the steel, clean dark outlines, light from the upper left. One object only, on a flat pure magenta background with no shadow, no floor, no people and no text. Match the pixel size and the smooth painted shading of the objects in @props."""
+call = "element:hover-keg-long#r1@be3a1027556e24dc"
+result = "20cac4de894c4786838591f18576e5fbdd28e25774cd30a48c28b5252fbc8def"
+
+[source.own]
+element = "A hovering steel drinks barrel on a space station, for a pixel art video game in the 16-bit console style of the early 1990s, seen from the front and slightly above so the round top is seen as a flat oval. An upright brushed-steel barrel with two raised rolled ribs round its middle, a rolled rim at the top and at the bottom with hand-hole cut-outs in the top rim, a few dents and scratches, a black rubber cap with a short copper stub in the middle of its top, and a small sprayed orange five-pointed star stencil in the upper half of its front. Bolted under the barrel is a dark steel ring with rivets holding three small copper rocket nozzles side by side, and each nozzle fires a long narrow jet of flame straight down that keeps the barrel hovering: white-hot at the nozzle, then cyan, then deep blue at its pointed tip. The three jets are as long as two fifths of the whole picture's height. Bright readable shapes, fine small pixels, smooth painted shading in four or five close tones with bright streak highlights down the steel, clean dark outlines, light from the upper left. One object only, on a flat pure magenta background with no shadow, no floor, no people and no text. Match the pixel size and the smooth painted shading of the objects in @props."
+
+[[source.reference]]
+tag = "outline"
+sha256 = "82104d3b257c60558a74745bf8c93ab076b8c615e463dc53ca1ce6b36de81dc1"
+from = "outline:theme:pieces/space/hoverkeg2.png"
+source_sha256 = "1dc6a138757891e2c8825b4c43f50b5717015e065c5f62d91ab5948ff2e52f6a"
+
+[[source.reference]]
+tag = "props"
+sha256 = "ce85d8d5cb48103b5305ab15e5496532df6891b1ad8ef179385c8a264512879c"
+from = "file:runway/refs/props-ref.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+inside = true
+
+[[step]]
+op = "cut"
+as = "object"
+object = 1
+
+[[step]]
+op = "fit_box"
+as = "boxed"
+size = [72, 190]
+by = "stretch"
+stand = "bottom"
+
+[[step]]
+op = "pad"
+as = "placed"
+size = [72, 190]
+at = [0, 0]
+
+[[step]]
+op = "cut"
+on = "placed"
+as = "barrel"
+box = [0, 0, 72, 137]
+
+[[step]]
+op = "cut"
+on = "placed"
+as = "jets"
+box = [0, 137, 72, 51]
+
+[[step]]
+op = "scale"
+on = "jets"
+as = "jets-mid"
+size = [72, 30]
+filter = "box"
+
+[[step]]
+op = "compose"
+as = "frame-mid"
+size = [72, 190]
+
+[[step.layer]]
+picture = "barrel"
+at = [0, 0]
+
+[[step.layer]]
+picture = "jets-mid"
+at = [0, 137]
+
+[[step]]
+op = "scale"
+on = "jets"
+as = "jets-short"
+size = [72, 12]
+filter = "box"
+
+[[step]]
+op = "compose"
+as = "frame-short"
+size = [72, 190]
+
+[[step.layer]]
+picture = "barrel"
+at = [0, 0]
+
+[[step.layer]]
+picture = "jets-short"
+at = [0, 137]
+
+[[output]]
+file = "pieces/space/hoverkeg2.png"
+from = "placed"
+size = [72, 190]
+sha256 = "586e90624d8de4446390b41e1718048d6a0b84a00d75e5c40383c017e2333841"
+feeds = ["stage_piece hoverkeg2"]
+
+[[output]]
+file = "pieces/space/hoverkeg1.png"
+from = "frame-mid"
+size = [72, 190]
+sha256 = "66eb5d42fc37529dfd3a413a6c58586d70e782878f9f87f27330413ab01b49ee"
+feeds = ["stage_piece hoverkeg1"]
+
+[[output]]
+file = "pieces/space/hoverkeg0.png"
+from = "frame-short"
+size = [72, 190]
+sha256 = "254e8ce44bebb14cec19c36946b58eee89bd01680fd30f4334308f9849f26f5e"
+feeds = ["stage_piece hoverkeg0"]
+
+[approved]
+at_ms = 1796273571980
+
+[[approved.output]]
+file = "pieces/space/hoverkeg2.png"
+sha256 = "586e90624d8de4446390b41e1718048d6a0b84a00d75e5c40383c017e2333841"
+
+[[approved.output]]
+file = "pieces/space/hoverkeg1.png"
+sha256 = "66eb5d42fc37529dfd3a413a6c58586d70e782878f9f87f27330413ab01b49ee"
+
+[[approved.output]]
+file = "pieces/space/hoverkeg0.png"
+sha256 = "254e8ce44bebb14cec19c36946b58eee89bd01680fd30f4334308f9849f26f5e"
