@@ -102,3 +102,38 @@ scene = "room"
 character = "cowboy"
 pose = "Pose and expression, as in @orig: belching."
 off = ["scene.only"]
+
+[kept]
+by = "owner"
+at = "2026-12-03"
+why = "The owner was given one sheet on 2026-12-03 with the shipped picture beside three remade candidates (two new calls with the record's words unchanged, one of them from a home made fresh from the source, and an earlier candidate with the mouth shut) and answered: keep the shipped one. They said afterwards that they answered quickly; gp theme pose keep --remove takes this back."
+picture = "a7a525fe67a58232b16bbe4683c152fc3a0244116c1a89c92b314420ac5b38d6"
+look = "X01"
+
+[[kept.looks]]
+pose = "X01"
+picked = "ec833a40395155c5038fcc5ed15be5eb1c57969adc397de02c6e56a747c4cbae"
+
+[[kept.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[kept.layers]]
+layer = "character:cowboy"
+sha256 = "30c51904e2e03dee0ffd9d9bff9f31eb75d7319c785daa376b4e8372575ec8fa"
+
+[[kept.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[kept.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[kept.layers]]
+layer = "ref:look"
+sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+
+[[kept.layers]]
+layer = "character:cowboy:look_features"
+sha256 = "42a175fa008827d731be7f571058d9f777d061427e84b1d926d084d8a4702412"
