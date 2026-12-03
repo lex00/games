@@ -9,9 +9,9 @@ Pose and expression, as in @orig: running, his hair blowing back.
 Only him in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "92562cf4a0037664f45efd7b9e7beeeaf5d9891fef8f812f529129385e74cbbf"
+picked = "c5ac5637631951f103b65b5afc092db5d54692be07cf3a7942d7d7f00b2ccede"
 approved = true
-approved_ms = 1796250126342
+approved_ms = 1796269491627
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
@@ -25,6 +25,84 @@ approved_refs = ["orig", "outline", "look"]
 [recipe]
 placement = "height"
 edge = "model"
+
+[approved_recipe]
+candidate = "c5ac5637631951f103b65b5afc092db5d54692be07cf3a7942d7d7f00b2ccede"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
+Pose and expression, as in @orig: running, his hair blowing back.
+Only him in the picture: no counter, machine or furniture."""
+call = "enhance:R06@50dea4b473acb807"
+task = "cca2005f-5e1e-41b2-a091-f9f1851df48a"
+gp = "0.1.0"
+made_ms = 1796269177878
+approved_ms = 1796269491627
+outline = 0.9365217391304348
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [257, 504, 192, 192]
+fit_to = [287, 504, 162, 162]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "e9fc2edb75f609a4d03560f6714d3d07758a08881fc8008e674e8234957efb96"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "e028a37ad750c89be8f283df02184bc53e11a9177d5c5c7bdc1db294e3d48040"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+from = "look"
+pose = "R01"
+candidate = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:bartender"
+sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+
+[[approved_recipe.layers]]
+layer = "character:bartender:look_features"
+sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+
+[approved_recipe.own]
+scene = "room"
+character = "bartender"
+pose = "Pose and expression, as in @orig: running, his hair blowing back."
 
 [layers]
 scene = "room"
