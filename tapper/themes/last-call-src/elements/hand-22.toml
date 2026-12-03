@@ -13,8 +13,8 @@ script_sha256 = "349ebd66c16bdcbeb6ce23ecf1b9835e9080ec1cdf07cd157b57e002ff50d01
 
 [[step.inputs]]
 name = "picked.png"
-from = "pose:A02@4d5976afdc6b4b6caa37a1b20a1fc8d7372ac82da04648db44ca51550d5319b9"
-sha256 = "4d5976afdc6b4b6caa37a1b20a1fc8d7372ac82da04648db44ca51550d5319b9"
+from = "pose:A02@e30c6b5f4cb3dfc5919ee4acc79ded922c7587fdea75fd9372e1a5fd441fa5c0"
+sha256 = "e30c6b5f4cb3dfc5919ee4acc79ded922c7587fdea75fd9372e1a5fd441fa5c0"
 
 [[step.outputs]]
 name = "hand"
@@ -24,5 +24,5 @@ file = "hand-22.png"
 file = "art/obj/hand-22.png"
 from = "hand"
 size = [64, 64]
-sha256 = "5974dc55a841900467c59b72f1d6cdebd57328e2cdb52dfe514c220c045b97e8"
+sha256 = "254b3d502d19773b34566f8c3a54abad593ca78041e2d2e974e004792c2116d5"
 feeds = ["pic sprite-bonus_object-22"]
