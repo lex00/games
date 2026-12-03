@@ -1,0 +1,64 @@
+format = "gp-element 1"
+id = "cask"
+note = "The first room's barrel on its wall plate. The shipped picture of 2026-11-24 was made by gpt_image_2 at 1920:1920, medium, from these words with a brass-rimmed hole where the bung is, cut by a script that drew the bung in; here the words ask for the bung, so the steps after the model are gp's own."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1920:1920"
+quality = "medium"
+prompt = "A wooden barrel mounted on a wall plate, for a pixel art video game in the 16-bit console style of the early 1990s. It is seen in a three-quarter view from the front left and slightly above. At the right is a thick round wooden mounting plate with brass bolts, fixed flat to a side wall, seen as a tall upright oval. The barrel sticks straight out of the centre of the plate toward the left, perfectly centred on it, its round flat end facing left and toward the viewer as a broad upright oval. The plate is larger than the barrel all round and its rim shows evenly above, below and behind it. The end is pale oak boards with a small red diamond painted in the middle and, below the diamond, a small round wooden bung with a brass rim plugging a hole. The body is warm brown oak staves with three dark iron hoops with rivets. Fine small pixels, smooth painted shading in four or five close tones, clean dark brown outlines, small sharp highlights, light from the upper left. One object only, centred, filling most of the picture, on a flat pure magenta background with no shadow, no floor, no tap and no text. Match the pixel size and the smooth painted shading of the picture in @canyon and the polished wood and brass of @counter."
+call = "element:cask#r1@06fc2d6e7f9480cc"
+result = "e3509e7b104e39a9566e1a8ce69d443747b4588e4318fbdf8c1ef0b111ac4fd1"
+
+[source.own]
+element = "A wooden barrel mounted on a wall plate, for a pixel art video game in the 16-bit console style of the early 1990s. It is seen in a three-quarter view from the front left and slightly above. At the right is a thick round wooden mounting plate with brass bolts, fixed flat to a side wall, seen as a tall upright oval. The barrel sticks straight out of the centre of the plate toward the left, perfectly centred on it, its round flat end facing left and toward the viewer as a broad upright oval. The plate is larger than the barrel all round and its rim shows evenly above, below and behind it. The end is pale oak boards with a small red diamond painted in the middle and, below the diamond, a small round wooden bung with a brass rim plugging a hole. The body is warm brown oak staves with three dark iron hoops with rivets. Fine small pixels, smooth painted shading in four or five close tones, clean dark brown outlines, small sharp highlights, light from the upper left. One object only, centred, filling most of the picture, on a flat pure magenta background with no shadow, no floor, no tap and no text. Match the pixel size and the smooth painted shading of the picture in @canyon and the polished wood and brass of @counter."
+
+[[source.reference]]
+tag = "canyon"
+sha256 = "3cae8801d5da29b21da3fe2fdf7cba4e0cdf7df67913e73277273e7179b50636"
+from = "file:runway/refs/canyon-ref.png"
+
+[[source.reference]]
+tag = "counter"
+sha256 = "1b75e225228bbc9b33e08252a0b5397cf388e9f9ca7affab3e09328cc514445b"
+from = "file:runway/refs/bar-style.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+
+[[step]]
+op = "cut"
+as = "object"
+object = 1
+
+[[step]]
+op = "fit_box"
+as = "boxed"
+size = [94, 118]
+by = "stretch"
+stand = "centre"
+
+[[step]]
+op = "pad"
+as = "placed"
+size = [96, 128]
+at = [1, 5]
+
+[[output]]
+file = "pieces/saloon/cask.png"
+from = "placed"
+size = [96, 128]
+sha256 = "1abe6124e82ee868090d5cc60bfa382d3af169c55499fb7a8dc116dc98ace3dc"
+feeds = ["stage_piece cask"]
+
+[approved]
+at_ms = 1796265796322
+
+[[approved.output]]
+file = "pieces/saloon/cask.png"
+sha256 = "1abe6124e82ee868090d5cc60bfa382d3af169c55499fb7a8dc116dc98ace3dc"
