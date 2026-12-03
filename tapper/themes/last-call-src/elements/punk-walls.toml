@@ -1,44 +1,72 @@
 format = "gp-element 1"
 id = "punk-walls"
-note = "steel and blocks drawn by code with a seeded random draw; floor from samples/concrete16.png darkened; the two shades are steel times 0.62 and blocks times 0.70. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record punk-walls (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-walls.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 19:36 to 20:25 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/lost-code/punk-walls.py"]
+script_sha256 = "05c44ce0ddb555f2b345fba7030dbc15d5e3cb1db1b86ee0d2e2712d477a719c"
+
+[[step.inputs]]
+name = "concrete16.png"
+from = "file:runway/samples/concrete16.png"
+sha256 = "d2ced936f11cc7b1453fd01ee79116e2794ec2ef1edcae11b0757015b706bba6"
+
+[[step.outputs]]
+name = "steel"
+file = "steel.png"
+
+[[step.outputs]]
+name = "steel_shade"
+file = "steel_shade.png"
+
+[[step.outputs]]
+name = "blocks"
+file = "blocks.png"
+
+[[step.outputs]]
+name = "blocks_shade"
+file = "blocks_shade.png"
+
+[[step.outputs]]
+name = "floor"
+file = "floor.png"
 
 [[output]]
 file = "pieces/punk/steel.png"
-from = "shipped"
+from = "steel"
 size = [1024, 960]
 sha256 = "21a36097c895aa6eedcc9bc8562e5a71f88e6c0d602bb89d4bfaa48480f132f8"
 feeds = ["stage_piece steel"]
 
 [[output]]
 file = "pieces/punk/steel_shade.png"
-from = "shipped"
+from = "steel_shade"
 size = [1024, 960]
 sha256 = "52c60f57017a3049cf26f277159589360c3a40bc5af985c5dd968d0e74ab8bad"
 feeds = ["stage_piece steel_shade"]
 
 [[output]]
 file = "pieces/punk/blocks.png"
-from = "shipped"
+from = "blocks"
 size = [1024, 960]
 sha256 = "ace3e8a693aa1cf7ad1c05fffd93951f4341fb6176051a0eb2ba6b87e486708b"
 feeds = ["stage_piece blocks"]
 
 [[output]]
 file = "pieces/punk/blocks_shade.png"
-from = "shipped"
+from = "blocks_shade"
 size = [1024, 960]
 sha256 = "a789067641b149e40f9472d2dda9aa059608048fce6879e514f54f5089e60622"
 feeds = ["stage_piece blocks_shade"]
 
 [[output]]
 file = "pieces/punk/floor.png"
-from = "shipped"
+from = "floor"
 size = [1024, 960]
 sha256 = "cc992650d699f5d15cf0ea5c73c4217c9d09d43a542c0d9e70999fe98915e21e"
 feeds = ["stage_piece pfloor"]

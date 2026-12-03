@@ -1,23 +1,39 @@
 format = "gp-element 1"
 id = "space-ship"
-note = "samples/ship16.png keyed and brought down; ship_strip is ship.png on a clear 1344 wide strip. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record space-ship (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-ship.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 22:04 and 22:09 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/lost-code/space-ship.py"]
+script_sha256 = "ca5a3431452f2797727f3a55dfd7f03b3c5c8222f3196565675dce4fd8a971e0"
+
+[[step.inputs]]
+name = "ship16.png"
+from = "file:runway/samples/ship16.png"
+sha256 = "852ff19edd6778d08455da9500ae9dfb845a5acdb809544cb08e8c27ba983959"
+
+[[step.outputs]]
+name = "ship"
+file = "ship.png"
+
+[[step.outputs]]
+name = "ship_strip"
+file = "ship_strip.png"
 
 [[output]]
 file = "pieces/space/ship.png"
-from = "shipped"
+from = "ship"
 size = [192, 85]
 sha256 = "85918a428dafd8a436c52579eb432c870e4e75013b05d5876bf62a5313adedb4"
 feeds = ["stage_piece sshippic"]
 
 [[output]]
 file = "pieces/space/ship_strip.png"
-from = "shipped"
+from = "ship_strip"
 size = [1344, 85]
 sha256 = "439199fec3c355038502b783cab94002a06b9909c6ded0f400b53d103f5dfbad"
 feeds = ["stage_piece ship_strip"]

@@ -1,16 +1,28 @@
 format = "gp-element 1"
 id = "saloon-sign-left"
-note = "pieces/saloon/sign.png resized to 160x124 and leant 48 pixels: 160x172, the shipped size. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record saloon-sign-left (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-sign-left.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 04:55 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/lost-code/saloon-sign-left.py"]
+script_sha256 = "1426d9b0da6870b6eb2c454e9accc51cce4497f68efacfd7a5817327ed79e4d8"
+
+[[step.inputs]]
+name = "sign.png"
+from = "theme:pieces/saloon/sign.png"
+sha256 = "2d8113ac6fbba245e6a9f046e30b386880fc48b9a13b20157a03e8b5e05648ae"
+
+[[step.outputs]]
+name = "sign_left"
+file = "sign_left.png"
 
 [[output]]
 file = "pieces/saloon/sign_left.png"
-from = "shipped"
+from = "sign_left"
 size = [160, 172]
 sha256 = "727bc996d8c28a23672f2407ffa4c19295fa946e0d556b25fed4d1df970ff916"
 feeds = ["stage_piece sign_left"]

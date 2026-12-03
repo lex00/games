@@ -1,58 +1,94 @@
 format = "gp-element 1"
 id = "bonus-fountain"
-note = "samples/fountain16.png keyed and brought down to seven sizes, then leftover pink cleared. Prompt runway/prompts/fountain16.txt. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record bonus-fountain (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/bonus-fountain.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 05:46 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/lost-code/bonus-fountain.py"]
+script_sha256 = "ad24f497cf8f2c506b39171861eebdbaeaaba5c15a3ae731f6b37fac39eabee9"
+
+[[step.inputs]]
+name = "fountain16.png"
+from = "file:runway/samples/fountain16.png"
+sha256 = "2c1cb637ada7b6529597e8f1f43c1e453c0a4365a145f679d600fe0e524e4165"
+
+[[step.outputs]]
+name = "fountain-1"
+file = "fountain-1.png"
+
+[[step.outputs]]
+name = "fountain-2"
+file = "fountain-2.png"
+
+[[step.outputs]]
+name = "fountain-3"
+file = "fountain-3.png"
+
+[[step.outputs]]
+name = "fountain-4"
+file = "fountain-4.png"
+
+[[step.outputs]]
+name = "fountain-5"
+file = "fountain-5.png"
+
+[[step.outputs]]
+name = "fountain-6"
+file = "fountain-6.png"
+
+[[step.outputs]]
+name = "fountain-7"
+file = "fountain-7.png"
 
 [[output]]
 file = "art/obj/fountain-1.png"
-from = "shipped"
+from = "fountain-1"
 size = [34, 68]
 sha256 = "7829fa2ed73dc112a02c86eee22fca186fce7716a4684f503f55e32bc054872c"
 feeds = ["timed sprite-bonus_object-69 3 6"]
 
 [[output]]
 file = "art/obj/fountain-2.png"
-from = "shipped"
+from = "fountain-2"
 size = [60, 120]
 sha256 = "01a28a24d3c0f2b29598141197b1e555182cee5594063573a9b6c5da70c115e5"
 feeds = ["timed sprite-bonus_object-69 6 9", "timed sprite-bonus_object-69 53 56"]
 
 [[output]]
 file = "art/obj/fountain-3.png"
-from = "shipped"
+from = "fountain-3"
 size = [82, 168]
 sha256 = "e3b41b14916d2e9924f9f1213465cda33a809903665c316fa8f590864a6c4b07"
 feeds = ["timed sprite-bonus_object-69 9 12", "timed sprite-bonus_object-69 50 53"]
 
 [[output]]
 file = "art/obj/fountain-4.png"
-from = "shipped"
+from = "fountain-4"
 size = [106, 216]
 sha256 = "012a14836c0949a554f3478ae28649190b85310c6000d678980dc94669e60eda"
 feeds = ["timed sprite-bonus_object-69 12 15", "timed sprite-bonus_object-69 47 50"]
 
 [[output]]
 file = "art/obj/fountain-5.png"
-from = "shipped"
+from = "fountain-5"
 size = [130, 264]
 sha256 = "a55ee1e5a8259f8ae842d08510babe0112b852d3d0a1435b36a0af301db9ff04"
 feeds = ["timed sprite-bonus_object-69 15 18", "timed sprite-bonus_object-69 44 47"]
 
 [[output]]
 file = "art/obj/fountain-6.png"
-from = "shipped"
+from = "fountain-6"
 size = [156, 316]
 sha256 = "aeca32d80c43b3c2e83852ba649ddf51f02830da8f927b5a4e118564334de0c8"
 feeds = ["timed sprite-bonus_object-69 18 21", "timed sprite-bonus_object-69 41 44"]
 
 [[output]]
 file = "art/obj/fountain-7.png"
-from = "shipped"
+from = "fountain-7"
 size = [180, 364]
 sha256 = "2d4682529588e2e591846b41dfd28478020908ae699b00a3f478c046543a6af7"
 feeds = ["timed sprite-bonus_object-69 21 41"]

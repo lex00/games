@@ -1,16 +1,28 @@
 format = "gp-element 1"
 id = "punk-sign"
-note = "samples/tag16.png keyed and brought down with object16 down, then its colours adjusted. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record punk-sign (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-sign.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 19:50 to 19:51 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/lost-code/punk-sign.py"]
+script_sha256 = "940a14bc76425102d9589966cc452e16b08fe1470516c6d3030a8f6527e37429"
+
+[[step.inputs]]
+name = "tag16.png"
+from = "file:runway/samples/tag16.png"
+sha256 = "a0b51c8ffb8a86937a9e2d25db7a54fe07a4759bf1ba5cd76cf54d938d74c6fa"
+
+[[step.outputs]]
+name = "sign"
+file = "sign.png"
 
 [[output]]
 file = "pieces/punk/sign.png"
-from = "shipped"
+from = "sign"
 size = [268, 163]
 sha256 = "2268cf5639446df8a28b4c8ee51aaaeadd5d923bb2ac2fc0901603a550c3117f"
 feeds = ["stage_piece psignpic"]

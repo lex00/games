@@ -1,37 +1,71 @@
 format = "gp-element 1"
 id = "sports-props"
-note = "cooler and towel from samples/stand-props16.png, dog from samples/pets16.png, with object16 down. prop_hand was not seen by name: by its look (962 colours) it is cut from a sample, most likely stand-props16.png or stand-props16b.png. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record sports-props (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-props.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
 class = "item"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-24 17:29 to 17:47 UTC, session 76824d30 (transcript under ~/.config/cauth/accounts/claude1/projects/-Users-alex-Documents-checkouts-lex00-gameprinter/)"
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/lost-code/sports-props.py"]
+script_sha256 = "80e44648ae713df870ed4c1ab4ddd6dcfa697e7c7298e3f293529d63d1b17cfe"
+
+[[step.inputs]]
+name = "stand-props16.png"
+from = "file:runway/samples/stand-props16.png"
+sha256 = "dc922ea58f380a4f081ffa38c5d99d6866369c774d40bdfb196ee17e89745ce5"
+
+[[step.inputs]]
+name = "stand-props16b.png"
+from = "file:runway/samples/stand-props16b.png"
+sha256 = "a3b9ec6a6515b221608d4aff2daf1bd05924e643b975a7958aa5770af8180f0f"
+
+[[step.inputs]]
+name = "pets16.png"
+from = "file:runway/samples/pets16.png"
+sha256 = "4500646ab242556f58162a62dfb9bee532c906daf94b7a6bdb443b51c9e6d127"
+
+[[step.outputs]]
+name = "prop_cooler"
+file = "prop_cooler.png"
+
+[[step.outputs]]
+name = "prop_towel"
+file = "prop_towel.png"
+
+[[step.outputs]]
+name = "prop_dog"
+file = "prop_dog.png"
+
+[[step.outputs]]
+name = "prop_hand"
+file = "prop_hand.png"
 
 [[output]]
 file = "pieces/sports/prop_cooler.png"
-from = "shipped"
+from = "prop_cooler"
 size = [67, 50]
 sha256 = "70c5676ec39235bd207e8f0b1e33759dae3e806ad5485cd00b1b7c3754bff042"
 feeds = ["stage_piece prop_cooler"]
 
 [[output]]
 file = "pieces/sports/prop_towel.png"
-from = "shipped"
+from = "prop_towel"
 size = [84, 44]
 sha256 = "74795ddc1fee3813c883e0f12022f079c4feac1bff9ae6e4ae7430d96cf8db1a"
 feeds = ["stage_piece prop_towel"]
 
 [[output]]
 file = "pieces/sports/prop_dog.png"
-from = "shipped"
+from = "prop_dog"
 size = [40, 28]
 sha256 = "6aca99c22c52d4ef951329a4bbe3f145c49d39b4302e04f00a816391ca454cca"
 feeds = ["stage_piece prop_dog"]
 
 [[output]]
 file = "pieces/sports/prop_hand.png"
-from = "shipped"
+from = "prop_hand"
 size = [34, 57]
 sha256 = "cd2d025961b9c76160262da667df10f015b358fdeaf0eeb7c98ba2d03bc80f81"
 feeds = ["stage_piece prop_hand"]

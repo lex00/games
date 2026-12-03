@@ -1,16 +1,484 @@
 format = "gp-element 1"
 id = "saloon-fills"
-note = "panel: two flat colours in a fixed pattern, checked by pixels (2 colours). dk.png has a record of its own, saloon-dk. Attribution: read in an old session transcript, not in the source folder."
+note = "Replaces the adopted record saloon-fills (why lost). The command that made panel.png was found again (session 27ba868e, 2026-11-18T03:59:43Z; kept as scripts/lost-code/saloon-fills.py, which gives the file byte for byte): a 32 by 32 picture of (20, 14, 10) with (28, 20, 14) at each pixel where (7x + 3y) is a multiple of 11. Restated here as a fill and those 93 points, so no script runs."
 class = "block"
 
 [source]
-kind = "adopted"
-why = "lost"
-made_by = "inline commands of 2026-11-18 03:59 and 2026-11-24 04:20 UTC, sessions 27ba868e and 76824d30"
+kind = "drawn"
+canvas = [32, 32]
+
+[[source.draw]]
+shape = "fill"
+color = "140e0a"
+
+[[source.draw]]
+shape = "point"
+at = [0, 0]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [11, 0]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [22, 0]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [9, 1]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [20, 1]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [31, 1]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [7, 2]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [18, 2]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [29, 2]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [5, 3]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [16, 3]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [27, 3]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [3, 4]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [14, 4]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [25, 4]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [1, 5]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [12, 5]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [23, 5]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [10, 6]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [21, 6]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [8, 7]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [19, 7]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [30, 7]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [6, 8]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [17, 8]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [28, 8]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [4, 9]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [15, 9]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [26, 9]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [2, 10]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [13, 10]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [24, 10]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [0, 11]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [11, 11]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [22, 11]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [9, 12]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [20, 12]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [31, 12]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [7, 13]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [18, 13]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [29, 13]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [5, 14]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [16, 14]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [27, 14]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [3, 15]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [14, 15]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [25, 15]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [1, 16]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [12, 16]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [23, 16]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [10, 17]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [21, 17]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [8, 18]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [19, 18]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [30, 18]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [6, 19]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [17, 19]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [28, 19]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [4, 20]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [15, 20]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [26, 20]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [2, 21]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [13, 21]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [24, 21]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [0, 22]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [11, 22]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [22, 22]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [9, 23]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [20, 23]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [31, 23]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [7, 24]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [18, 24]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [29, 24]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [5, 25]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [16, 25]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [27, 25]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [3, 26]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [14, 26]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [25, 26]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [1, 27]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [12, 27]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [23, 27]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [10, 28]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [21, 28]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [8, 29]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [19, 29]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [30, 29]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [6, 30]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [17, 30]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [28, 30]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [4, 31]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [15, 31]
+color = "1c140e"
+
+[[source.draw]]
+shape = "point"
+at = [26, 31]
+color = "1c140e"
 
 [[output]]
 file = "pieces/saloon/panel.png"
-from = "shipped"
+from = "source"
 size = [32, 32]
 sha256 = "6dd95da30bcbfb1cf0df97dd3399bfa5d077ddb87fd4b99fe86161a59f94c190"
 feeds = ["stage_piece panel"]
