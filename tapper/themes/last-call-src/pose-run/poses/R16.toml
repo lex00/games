@@ -37,8 +37,8 @@ Keep @orig's proportions exactly: his head, body, arms and legs the same sizes a
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
 Pose and expression, as in @orig: his right arm up, a happy expression.
 Only him in the picture: no counter, machine or furniture."""
-call = "unknown"
-task = "unknown"
+call = "enhance:R16@0d234ea4ecd59253"
+task = "bb2afca2-0f56-42e8-9ee2-62cbe6dbba10"
 gp = "unknown"
 made_ms = 1796249131235
 approved_ms = 1796277001890
@@ -46,13 +46,44 @@ outline = 0.8986486486486487
 figure_box = "none"
 settings = "unknown"
 references = "unknown"
-layers = "unknown"
-own = "unknown"
 
 [approved_recipe.paste]
 rect = [756, 1208, 114, 192]
 fit_to = [780, 1208, 90, 192]
 placement = "height"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "character:bartender"
+sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
+
+[[approved_recipe.layers]]
+layer = "character:bartender:look_features"
+sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+
+[approved_recipe.own]
+scene = "room"
+character = "bartender"
+pose = "Pose and expression, as in @orig: his right arm up, a happy expression."
 
 [layers]
 scene = "room"

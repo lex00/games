@@ -33,8 +33,8 @@ He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes 
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his hat, face, rosy cheeks, colours, the shadow under his hat's brim, and the way he is drawn and lit); the pose and expression come from @orig.
 Pose and expression, as in @orig: his eyes shut and frowning, his hand on his chest."""
-call = "unknown"
-task = "unknown"
+call = "enhance:X03@8b95241e66e9a5c2"
+task = "81545a19-0bcf-4ce6-8b8d-6c297efc7c20"
 gp = "unknown"
 made_ms = 1796246260475
 approved_ms = 1796283927258
@@ -42,13 +42,41 @@ outline = 0.9271383315733897
 figure_box = "none"
 settings = "unknown"
 references = "unknown"
-layers = "unknown"
-own = "unknown"
 
 [approved_recipe.paste]
 rect = [886, 74, 384, 384]
 fit_to = [886, 86, 384, 372]
 placement = "height"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "c5f01ff0fdf7c1a69c010b2aa104b5f98d80c336af93b2f694fc2e7c6d66bef1"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "8323d4be6edba7a805bf803d0beffecf415803692e8394e9d137078d22923e58"
+
+[[approved_recipe.layers]]
+layer = "character:cowboy"
+sha256 = "30c51904e2e03dee0ffd9d9bff9f31eb75d7319c785daa376b4e8372575ec8fa"
+
+[[approved_recipe.layers]]
+layer = "character:cowboy:look_features"
+sha256 = "42a175fa008827d731be7f571058d9f777d061427e84b1d926d084d8a4702412"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[approved_recipe.own]
+scene = "room"
+character = "cowboy"
+pose = "Pose and expression, as in @orig: his eyes shut and frowning, his hand on his chest."
+off = ["scene.only"]
 
 [layers]
 scene = "room"
