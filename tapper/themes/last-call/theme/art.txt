@@ -154,9 +154,10 @@ pic sprite-bonus_object-14 art/obj/mug-14.png 32 32 0 0
 pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 # The drink's bands, which the board stacks in the mug and takes away as he drinks: our amber.
 pic sprite-bonus_object-15 art/drink/band.png 32 32 0 0
-# He drinks at the top bar, which is at the left end in the ballpark and the loud club: there he faces left, and the board
-# puts the bands at the glass's left end.
-#+ on screen_69a1 screen_7121 screen_78a1 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
+# Where he drinks at a keg at a bar's left end he faces left, and the board puts the bands at the glass's left end: every
+# keg in the ballpark, and the top two in the loud club (x=0-255, the screen's left half; its bottom two are at the right).
+#+ on screen_69a1 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
+#+ on screen_7121 screen_78a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
 pic letter-A art/font/letter-A.png 16 16 0 0
 pic letter-B art/font/letter-B.png 16 16 0 0
 pic letter-C art/font/letter-C.png 16 16 0 0
