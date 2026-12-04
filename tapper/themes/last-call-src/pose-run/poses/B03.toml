@@ -7,38 +7,36 @@ Match @look's rendering, shading and lighting exactly: take only his look from i
 Pose and expression, as in @orig: his right arm extended."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "850fc1a995cf329271362232dce970a7a17eb61dad9498c31da17162bca69bc6"
+picked = "87e59fdc15510611b93544ce5a70a55ae8b03fcd1b29642622dbb2b646b026d3"
 approved = true
-approved_ms = 1796281420431
+approved_ms = 1796404143288
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes with heavy black outlines, a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a red bandana, a blue shirt.
 @outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Match @look's rendering, shading and lighting exactly: take only his look from it (his hat, face, rosy cheeks, colours, the shadow under his hat's brim, and the way he is drawn and lit).
 Pose and expression, as in @orig: his right arm extended."""
-approved_refs = ["orig", "outline", "look"]
+approved_refs = ["orig", "outline"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "850fc1a995cf329271362232dce970a7a17eb61dad9498c31da17162bca69bc6"
+candidate = "87e59fdc15510611b93544ce5a70a55ae8b03fcd1b29642622dbb2b646b026d3"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes with heavy black outlines, a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a red bandana, a blue shirt.
 @outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Match @look's rendering, shading and lighting exactly: take only his look from it (his hat, face, rosy cheeks, colours, the shadow under his hat's brim, and the way he is drawn and lit).
 Pose and expression, as in @orig: his right arm extended."""
-call = "enhance:B03@11243173529103e4"
-task = "a5a92211-315b-4890-a149-7f47d912fdf8"
+call = "enhance:B03@6f7c878058b92046"
+task = "8a43b8f3-265a-493f-9523-aa7a8e0ac0a4"
 gp = "0.1.0"
-made_ms = 1796281299256
-approved_ms = 1796281420431
-outline = 0.9345734445157152
+made_ms = 1796403853129
+approved_ms = 1796404143288
+outline = 0.9332477535301669
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -60,13 +58,6 @@ tag = "outline"
 sha256 = "a980d4565e3c4f1098ecf0c631f82226695cc3f2955870f6f496e5b8e603aa6f"
 from = "outline"
 
-[[approved_recipe.references]]
-tag = "look"
-sha256 = "ec833a40395155c5038fcc5ed15be5eb1c57969adc397de02c6e56a747c4cbae"
-from = "look"
-pose = "X01"
-candidate = "ec833a40395155c5038fcc5ed15be5eb1c57969adc397de02c6e56a747c4cbae"
-
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
@@ -82,14 +73,6 @@ sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
-
-[[approved_recipe.layers]]
-layer = "ref:look"
-sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
-
-[[approved_recipe.layers]]
-layer = "character:cowboy:look_features"
-sha256 = "42a175fa008827d731be7f571058d9f777d061427e84b1d926d084d8a4702412"
 
 [approved_recipe.own]
 scene = "room"
