@@ -1,7 +1,7 @@
 global = "@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline."
-game_draws = "Do not draw the {thing}: the game draws it itself, over his hand. Where the {thing} is in @orig, leave the flat magenta background, with nothing in it."
+game_draws = "Do not draw the {thing}: the game draws it itself, over the hand. Where the {thing} is in @orig, leave the flat magenta background, with nothing in it."
 
 [refs]
 face = "@face is his own face, from another picture of him: give him exactly this face (its shapes, eyes, nose, moustache, hair and skin). Take only the face from @face; the way his head is turned, and where he looks, come from @orig."
 look = "Match @look's rendering, shading and lighting exactly: take only his look from it (his {look_features}, and the way he is drawn and lit)."
-outline = "@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them."
+outline = "@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them."

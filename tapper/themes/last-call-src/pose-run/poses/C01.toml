@@ -1,0 +1,101 @@
+cell = "C01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drinking, her hand raised to her mouth, her head tipped back.
+Do not draw the mug: the game draws it itself, over the hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
+Her fist is closed and empty: no mug, no handle and no ring in it or beside it."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "c449dd95fd1d736360646a5ed9177f27372e7638be8b12bc4142c708dac4fd3b"
+approved = true
+approved_ms = 1796413840233
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drinking, her hand raised to her mouth, her head tipped back.
+Do not draw the mug: the game draws it itself, over the hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
+Her fist is closed and empty: no mug, no handle and no ring in it or beside it."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "c449dd95fd1d736360646a5ed9177f27372e7638be8b12bc4142c708dac4fd3b"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drinking, her hand raised to her mouth, her head tipped back.
+Do not draw the mug: the game draws it itself, over the hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
+Her fist is closed and empty: no mug, no handle and no ring in it or beside it."""
+call = "enhance:C01@1e76290a6145d972"
+task = "2c1db36f-ef15-4b6c-b2bb-e883dc3bcd8c"
+gp = "0.1.0"
+made_ms = 1796412844494
+approved_ms = 1796413840233
+outline = 0.9394773039889959
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1440x720"
+
+[approved_recipe.paste]
+rect = [32, 190, 896, 448]
+fit_to = [32, 190, 448, 448]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "c57f069f884b7bbcb6810264769e6b5d12b1eeebda50404b2abe2450e2fe32a8"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "b01df94f8a1ba2bd7c8d4aab9641af234f7db4e4ea7152afa7764757cc28cafa"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:rosehat"
+sha256 = "7f46c1e25d817b4c02ad7886025bc51cab89da9524f26811373124c18a05c01b"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "game_draws"
+sha256 = "126c010a79af2a5a9b65b24e80cd5e0e0ceca61ec2e4f7adc896e7d56ca56500"
+
+[approved_recipe.own]
+scene = "room"
+character = "rosehat"
+pose = "Pose and expression, as in @orig: drinking, her hand raised to her mouth, her head tipped back."
+extra = "Her fist is closed and empty: no mug, no handle and no ring in it or beside it."
+game_draws = "mug"
+off = ["scene.only"]
+
+[layers]
+scene = "room"
+character = "rosehat"
+pose = "Pose and expression, as in @orig: drinking, her hand raised to her mouth, her head tipped back."
+extra = "Her fist is closed and empty: no mug, no handle and no ring in it or beside it."
+game_draws = "mug"
+off = ["scene.only"]

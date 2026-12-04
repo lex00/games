@@ -1,0 +1,87 @@
+cell = "AA02"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "9a6c8a5922d184e2ce566e726874a52d3950efe1f74911ed1c31cf4fb79df565"
+approved = true
+approved_ms = 1796413849060
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "9a6c8a5922d184e2ce566e726874a52d3950efe1f74911ed1c31cf4fb79df565"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
+call = "enhance:AA02@bc260d26f443b1e3"
+task = "53dae09b-6e24-4904-ab22-4d6520f2e79f"
+gp = "0.1.0"
+made_ms = 1796412798357
+approved_ms = 1796413849060
+outline = 0.952260397830018
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [458, 74, 384, 384]
+fit_to = [470, 74, 348, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "149daef263c001c09fd7642c78fde1fd194f60eb74d9d82bfe2d3319b0551200"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "d66b28fcaee94c65bc17c6d03c32f85cccc2989585cfa8e943932f0445e6715a"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:rosehat"
+sha256 = "7f46c1e25d817b4c02ad7886025bc51cab89da9524f26811373124c18a05c01b"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[approved_recipe.own]
+scene = "room"
+character = "rosehat"
+pose = "Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."
+off = ["scene.only"]
+
+[layers]
+scene = "room"
+character = "rosehat"
+pose = "Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."
+off = ["scene.only"]
