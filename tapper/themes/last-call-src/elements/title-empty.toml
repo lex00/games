@@ -1,0 +1,32 @@
+format = "gp-element 1"
+id = "title-empty"
+note = "The Last Call title sign with its letters empty: the picture the title card's fill stages start from. The model draws it from the full sign (runway/samples/title.png) so the two line up, and the title-sign script fills each letter from the empty picture to the full one."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "seedream5.5"
+ratio = "1920:1280"
+quality = "medium"
+prompt = """
+@full is a pixel art saloon sign that reads LAST CALL. Its letters are tall glass beer mugs full of amber beer, each with white foam on top that drips over the rim. Draw exactly the same sign again: the same size, the same place in the picture, the same letter shapes, the same dark red panel with its cream border, the same black around it. Change one thing only: every letter is an empty clear glass. No beer in any letter, no foam, no drips, no residue. Through the glass of each letter the dark red panel shows, a little lighter than the panel around it, with a few crisp white glass highlights along the left edge and a thin bright rim at the top of each letter. Keep each letter's cream outline and its dark drop shadow just as in @full. Clean crisp 16-bit console pixel art, smooth shading, no blur, no noise, no text other than LAST CALL.
+"""
+call = "unknown"
+result = "unknown"
+
+[[source.reference]]
+tag = "full"
+from = "file:runway/samples/title.png"
+sha256 = "78414365e93d53b5d2a94f6621642db739892e1e7066e0c6539bc8f49c4da0f4"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [1920, 1280]
+filter = "lanczos3"
+
+[[output]]
+file = "pieces/logo/empty.png"
+from = "sized"
+size = [1920, 1280]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"

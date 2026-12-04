@@ -11,7 +11,7 @@ at twice the game's pixels, and cut for each of the others:
 
   art/obj/tap-09.png     the tap at rest, the whole picture
   art/obj/tap-06.png     the same tap 6 game pixels lower in its cell (03 and 06 sit 6 higher on the screen)
-  art/obj/tap-03.png     the pulled tap, only where the original shows its tap and not his hand
+  art/obj/tap-03.png     the whole pulled tap, with a hole wherever his approved picture (bartender_part-03) draws
   art/obj/pour-02.png    the pour glass with its handle (art/obj/glass-pour.png) behind his fist, the spout's end above it,
   art/obj/pour-05.png    one for each of the two pour sprites (bartender_part-02 and -05), whose fists differ
   pieces/saloon/idle_tap.png  the tap at rest, for the screens that draw the barrels with no tap sprite
@@ -114,6 +114,17 @@ BOX_03 = [(0, 13, 7, 20), (12, 24, 31, 31)]
 BOX_02 = [(11, 0, 31, 5)]
 
 
+def clear_of(im, his):
+    """The picture with a hole wherever his picture draws: the whole pulled tap, its handle passing behind his fist."""
+    out = im.copy()
+    op, hp = out.load(), his.load()
+    for y in range(his.size[1]):
+        for x in range(his.size[0]):
+            if hp[x, y][3] > 0:
+                op[x, y] = (0, 0, 0, 0)
+    return out
+
+
 def behind(glass, his):
     """The glass with a hole wherever his picture draws, and nothing left of his fist in its rows.
 
@@ -138,7 +149,8 @@ def main():
     up.save(f'{t}/art/obj/tap-09.png')
     up.save(f'{t}/pieces/saloon/idle_tap.png')
     keep(shifted(up, 12), BOX_06).save(f'{t}/art/obj/tap-06.png')
-    keep(shifted(pulled, 12), BOX_03).save(f'{t}/art/obj/tap-03.png')
+    his03 = Image.open(f'{t}/art/sprite-bartender_part-03.png').convert('RGBA')
+    clear_of(shifted(pulled, 12), his03).save(f'{t}/art/obj/tap-03.png')
     glass = Image.open(f'{t}/art/obj/glass-pour.png').convert('RGBA')
     end = keep(shifted(up, -52), BOX_02)
     for part in ('02', '05'):

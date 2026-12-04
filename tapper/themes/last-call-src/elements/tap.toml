@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "tap"
-note = "The saloon's brass tap, drawn once by runway/tap16.py from constants (no input) and cut for the pictures the board shows it in: at rest (tap-09, and the same bytes as the room piece idle_tap), 6 game pixels lower with only the tap's boxes kept (tap-06), and pulled (tap-03). The boxes are places in the bartender's sprites, as numbers. The wrapper calls the script's own functions for these four saves; its two pour pictures are the record tap-pour's. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
+note = "The saloon's brass tap, drawn once by runway/tap16.py from constants and cut for the pictures the board shows it in: at rest (tap-09, and the same bytes as the room piece idle_tap), 6 game pixels lower with only the tap's boxes kept (tap-06), and pulled, whole, with a hole wherever his approved picture draws so the handle passes behind his fist (tap-03). The boxes are places in the bartender's sprites, as numbers. The wrapper calls the script's own functions for these four saves; its two pour pictures are the record tap-pour's. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
 class = "item"
 
 [source]
@@ -9,7 +9,12 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/leftovers/tap.py"]
-script_sha256 = "aa613e9546f653f29efcdd9d8936935aafcc6cac675ea365ad5ca9cf62be6fce"
+script_sha256 = "fef2339c4d1eec6f460ab1cae21d4bc6231ffed93c83cab3dfea3f1b642ea1fb"
+
+[[step.inputs]]
+name = "sprite-bartender_part-03.png"
+from = "theme:art/sprite-bartender_part-03.png"
+sha256 = "861409b1dd16abae9003f829570f13cb37a8e5c8618db1b624f08ad995495f6d"
 
 [[step.outputs]]
 name = "tap-09"
@@ -52,5 +57,5 @@ feeds = ["also sprite-bartender_part-06"]
 file = "art/obj/tap-03.png"
 from = "tap-03"
 size = [64, 64]
-sha256 = "fab77302d438a427749db4a9c7ab94b7e17ba1493fefb2852de656302d2c7f69"
+sha256 = "48dec99f444909b48715af472f520a10cd9d3662e6c01c59cc41f4755e80b0ad"
 feeds = ["also sprite-bartender_part-03"]

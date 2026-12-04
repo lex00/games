@@ -973,7 +973,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_fill sign t008
 #+ room_fill picture wall64
 #+ room_at door_top door -16 0
-#+ room_at cask_top cask 0 0
+#+ room_at cask_top cask 2 0
 # the sign's middle on the back wall's middle (its own cells stand left of it)
 #+ room_at sign_at sign 8 -16
 #+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
@@ -1087,7 +1087,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_fill picture wall64
 #+ room_fill figure wall64
 #+ room_at door_top door -16 0
-#+ room_at cask_top cask 0 0
+#+ room_at cask_top cask 2 0
 # the sign's middle on the back wall's middle (its own cells stand left of it)
 #+ room_at sign_at sign 24 -16
 #+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
@@ -1196,7 +1196,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_fill frame t015
 #+ room_fill panel panel
 #+ room_at door_top door -16 0
-#+ room_at cask_top cask 0 0
+#+ room_at cask_top cask 2 0
 # The idle screen draws no tap sprites: its barrels get the brass tap where play draws it.
 #+ room_at cask_top idle_tap -20 8
 #+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
