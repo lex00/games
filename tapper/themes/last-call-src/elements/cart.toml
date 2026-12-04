@@ -15,11 +15,6 @@ result = "4b25a93ec61176cacc4788213b6cda1ff2a379645193fc89bbe5fefbf1a32b86"
 element = "A vendor's drinks cart at a ballpark, for a pixel art video game in the 16-bit console style of the early 1990s, seen in a three-quarter view from the front right and slightly above. A squat wooden cart: a low open-topped box of varnished vertical slats with brass corner bands, standing on one large elegant carriage wheel at its lower left front, the wheel with a polished brass hub, twelve slim turned spokes and a dark rim with a thin gold pinstripe. Along the lower right side of the box runs a brass push rail on two small brackets. Lying across the open top of the cart, packed in a heap of crushed ice, are two very large steel drinks barrels on their sides, one close behind and a little above the other and half hidden by it, the nearer one as long as the cart is wide and overhanging its right rim, the pair with their ice rising above the box for nearly half the height of the whole picture, each tilted with its round flat end facing the right and slightly toward the viewer: deep blue enamelled barrels with polished steel hoops and a small orange star on each end, and a round brass-rimmed bung hole in the middle of each end. The ice is high detail: many chunky clear cubes and shards with white highlights and pale blue shadows, heaped over and between the barrels and spilling a little over the cart's rim. The wooden box alone is wider than it is tall; with the barrels and ice the whole thing is a little taller than it is wide. Fine small pixels, smooth painted shading in four or five close tones, clean dark brown outlines, small sharp highlights, light from the upper left. One object only, centred, filling most of the picture, on a flat pure magenta background with no shadow, no umbrella, no tap, no people and no text. Match the pixel size and the smooth painted shading of the objects in @props and the polished wood and brass of @counter."
 
 [[source.reference]]
-tag = "props"
-sha256 = "ce85d8d5cb48103b5305ab15e5496532df6891b1ad8ef179385c8a264512879c"
-from = "file:runway/refs/props-ref.png"
-
-[[source.reference]]
 tag = "counter"
 sha256 = "1b75e225228bbc9b33e08252a0b5397cf388e9f9ca7affab3e09328cc514445b"
 from = "file:runway/refs/bar-style.png"
@@ -55,6 +50,11 @@ from = "placed"
 size = [175, 201]
 sha256 = "cf51de2f96d5a646ba83bb06819f50267de08bde5652f95d2da796f24b928b24"
 feeds = ["stage_piece cart"]
+
+[[shown_with]]
+picture = "art/obj/tap-09.png"
+at = [100, 38]
+
 
 [approved]
 at_ms = 1796268029866
