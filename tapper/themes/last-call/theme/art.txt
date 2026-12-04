@@ -156,8 +156,8 @@ pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 pic sprite-bonus_object-15 art/drink/band.png 32 32 0 0
 # Where he drinks at a keg at a bar's left end he faces left, and the board puts the bands at the glass's left end: every
 # keg in the ballpark, and the top two in the loud club (x=0-255, the screen's left half; its bottom two are at the right).
-#+ on screen_69a1 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
-#+ on screen_7121 screen_78a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
+# keg in the ballpark, and the left-hand kegs (x=0-255, the screen's left half) in the loud club and the second and third saloons.
+#+ on screen_7121 screen_78a1 screen_9e21 screen_a5a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
 pic letter-A art/font/letter-A.png 16 16 0 0
 pic letter-B art/font/letter-B.png 16 16 0 0
 pic letter-C art/font/letter-C.png 16 16 0 0
@@ -880,6 +880,9 @@ stage_piece buck_right_hearts pieces/saloon/buck_right_hearts.png 124 202
 stage_piece moose_oh pieces/saloon/moose_oh.png 150 166
 stage_piece moose_hearts pieces/saloon/moose_hearts.png 150 206
 stage_piece moose pieces/saloon/moose.png 150 166
+stage_piece moose_right pieces/saloon/moose_right.png 150 166
+stage_piece moose_right_oh pieces/saloon/moose_right_oh.png 150 166
+stage_piece moose_right_hearts pieces/saloon/moose_right_hearts.png 150 206
 stage_piece panel pieces/saloon/panel.png 32 32
 stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # The saloon, as all three of its screens draw it (the second mirrored):
@@ -889,7 +892,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # tapperg and tappera, which share one pair of background chips; rbtapper and
 # sutapper lay their screens out in codes of their own, so each room names its
 # sets and those two show the board's own screens.
-#+ room screen_saloon screen_a5a1 sets=tapper,tapperg,tappera
+#+ room screen_saloon sets=tapper,tapperg,tappera
 #+ room_cells t007 tile=0x007
 #+ room_cells t008 tile=0x008 tile=0x016 tile=0x01c tile=0x090
 #+ room_cells t015 tile=0x015
@@ -989,6 +992,116 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_react picture_top 382 -8 buck_right:1
 #+ room_react_when buck_right_oh life_lost == 1
 #+ room_react_when buck_right_hearts dancers_on == 1
+# The wall left of each bar's doorway drawn over the bodies: the bartender
+# walking or thrown past a bar's end goes into the wall, where the
+# original's own colours showed through.
+#+ room_front 0 4 5 9
+#+ room_front 0 10 3 15
+#+ room_front 4 10 4 11
+#+ room_front 0 16 1 21
+#+ room_front 2 16 2 17
+#+ room_front 0 22 0 23
+# The third look, the last saloon: the first look's rules, with the moose in place of the buck.
+#+ room screen_a5a1 sets=tapper,tapperg,tappera
+#+ room_cells t007 tile=0x007
+#+ room_cells t008 tile=0x008 tile=0x016 tile=0x01c tile=0x090
+#+ room_cells t015 tile=0x015
+#+ room_cells t004 tile=0x004
+#+ room_cells t001 tile=0x001
+#+ room_cells t01b tile=0x01b
+#+ room_cells t01a tile=0x01a
+#+ room_cells t017 tile=0x017
+#+ room_cells t018 tile=0x018
+#+ room_cells t019 tile=0x019
+#+ room_cells t011 tile=0x011
+#+ room_cells t012 tile=0x012
+#+ room_cells t013 tile=0x013
+#+ room_cells t014 tile=0x014
+#+ room_cells door tile=0x025-0x02e tile=0x05c-0x063
+#+ room_cells door_floor tile=0x025-0x02e tile=0x05c-0x063 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_ctop tile=0x02b tile=0x05e
+#+ room_cells door_cfront tile=0x02c tile=0x05f
+#+ room_cells door_cfoot tile=0x02d tile=0x060
+#+ room_cells door_top tile=0x028
+#+ room_cells b02b tile=0x02b
+#+ room_cells b02c tile=0x02c
+#+ room_cells b02d tile=0x02d
+#+ room_cells fl027 tile=0x027
+#+ room_cells fl05c tile=0x05c
+#+ room_cells door_grey tile=0x025-0x026 tile=0x028-0x02e tile=0x05e-0x063
+#+ room_cells fl05d tile=0x05d
+#+ room_cells fl062 tile=0x062
+#+ room_cells fl063 tile=0x063
+#+ room_cells fl02e tile=0x02e
+#+ room_cells top_leaf tile=0x01c
+#+ room_cells cask tile=0x01d-0x01f tile=0x021-0x024
+#+ room_cells cask_top tile=0x01d
+#+ room_cells cask_corner tile=0x024
+#+ room_cells cask_edge tile=0x01d-0x01f tile=0x021-0x023
+#+ room_cells sign tile=0x064-0x08f tile=0x00e
+#+ room_cells sign_at tile=0x064
+#+ room_cells picture tile=0x094-0x0b6
+#+ room_cells picture_top tile=0x09b
+#+ room_fill t007 wall64
+#+ room_fill t008 t008
+#+ room_fill t015 t015
+#+ room_fill t004 t004
+#+ room_fill t001 t001
+#+ room_fill t01b t01b
+#+ room_fill t01a t01a
+#+ room_fill t017 t017
+#+ room_fill t018 t018
+#+ room_fill t019 t019
+#+ room_fill t011 wall64
+#+ room_fill t011 e011
+#+ room_fill t012 wall64
+#+ room_fill t012 e012
+#+ room_fill t013 wall64
+#+ room_fill t013 e013
+#+ room_fill t014 wall64
+#+ room_fill t014 e014
+#+ room_fill door wall64
+# The floor behind each door's upper leaf, to the floor's own left line
+# (down the post, then the slant, with the edge's dark border). The top
+# door's upper leaf stands on the back wall, so its cell is wall again.
+#+ room_fill fl027 fl027
+#+ room_fill fl05c fl05c
+#+ room_fill fl05d fl05d
+#+ room_fill fl062 fl062
+#+ room_fill fl063 fl063
+#+ room_fill fl02e fl02e
+#+ room_at top_leaf t007 0 16
+#+ room_at door_top hole -16 0
+#+ room_fill door_ctop t001
+#+ room_fill door_cfront t01b
+#+ room_fill door_cfoot t01a
+# The bar begins at the door's frame, as the original's does: the cell left
+# of it is the doorway's dark behind the lower leaf, then floor with the
+# post's shadow at the bar's foot.
+#+ room_fill b02b dk
+#+ room_fill b02c dk
+#+ room_fill b02d ft02d
+#+ room_fill cask wall64
+# The floor's corner in the cell under each cask, where the edge passes.
+#+ room_fill cask_corner wall64
+#+ room_fill cask_corner e024
+# The floor's edge through the door and cask cells, on the original's own
+# floor pixels (grey), over the wall laid there.
+#+ room_mask door_grey t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask cask_edge t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_fill sign t008
+#+ room_fill picture wall64
+#+ room_at door_top door -16 0
+#+ room_at cask_top cask 2 0
+# the sign's middle on the back wall's middle (its own cells stand left of it)
+#+ room_at sign_at sign 8 -16
+#+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
+# The moose of the second look, high on the right wall where that look hangs him, facing into the room: the
+# board has no figure here, so he hangs from the painting's anchor, his picture stored facing left.
+# The trophy reacts to two things: a fright while a life is being lost, and heart eyes while the dancers are up.
+#+ room_react picture_top 370 38 moose_right:1
+#+ room_react_when moose_right_oh life_lost == 1
+#+ room_react_when moose_right_hearts dancers_on == 1
 # The wall left of each bar's doorway drawn over the bodies: the bartender
 # walking or thrown past a bar's end goes into the wall, where the
 # original's own colours showed through.
