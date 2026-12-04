@@ -102,6 +102,25 @@ at = [0, 0]
 picture = "jets-short"
 at = [0, 137]
 
+
+[[step]]
+op = "flip"
+on = "placed"
+as = "long-r"
+across = "x"
+
+[[step]]
+op = "flip"
+on = "frame-mid"
+as = "mid-r"
+across = "x"
+
+[[step]]
+op = "flip"
+on = "frame-short"
+as = "short-r"
+across = "x"
+
 [[output]]
 file = "pieces/space/hoverkeg2.png"
 from = "placed"
@@ -122,6 +141,27 @@ from = "frame-short"
 size = [72, 190]
 sha256 = "13f3e4ab8e39c276b96c7026ebb2d4c46a489b64b24dced39d2868813ae20ec6"
 feeds = ["stage_piece hoverkeg0"]
+
+[[output]]
+file = "pieces/space/hoverkeg2r.png"
+from = "long-r"
+size = [72, 190]
+sha256 = "a64a05a30a47a8b415a8e87aa601c63b7e99f53dd8a86795f4ff935abbe2443b"
+feeds = ["stage_piece hoverkeg2r"]
+
+[[output]]
+file = "pieces/space/hoverkeg1r.png"
+from = "mid-r"
+size = [72, 190]
+sha256 = "caa9b8d107da8a75df716d6ee4394c0b94893d370fcaaf8b8c143b0ff548538c"
+feeds = ["stage_piece hoverkeg1r"]
+
+[[output]]
+file = "pieces/space/hoverkeg0r.png"
+from = "short-r"
+size = [72, 190]
+sha256 = "401ba63c8e99838c2ad65676f7bfb53703e1d2f0c084de3c1252d22016a6e267"
+feeds = ["stage_piece hoverkeg0r"]
 
 [[shown_with]]
 output = "pieces/space/hoverkeg2.png"
