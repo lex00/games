@@ -5,25 +5,33 @@ class = "item"
 
 [source]
 kind = "prompt"
-model = "gpt_image_2"
-ratio = "1920:1920"
+model = "seedream5.5"
+ratio = "1024:1024"
 quality = "medium"
-prompt = "A wooden barrel mounted on a wall plate, for a pixel art video game in the 16-bit console style of the early 1990s. It is seen in a three-quarter view from the front left and slightly above. At the right is a thick round wooden mounting plate with brass bolts, fixed flat to a side wall, seen as a tall upright oval. The barrel sticks straight out of the centre of the plate toward the left, perfectly centred on it, its round flat end facing left and toward the viewer as a broad upright oval. The plate is larger than the barrel all round and its rim shows evenly above, below and behind it. The end is pale oak boards with a small red diamond painted in the middle and, below the diamond, a small round wooden bung with a brass rim plugging a hole. The body is warm brown oak staves with three dark iron hoops with rivets. Fine small pixels, smooth painted shading in four or five close tones, clean dark brown outlines, small sharp highlights, light from the upper left. One object only, centred, filling most of the picture, on a flat pure magenta background with no shadow, no floor, no tap and no text. Match the pixel size and the smooth painted shading of the picture in @canyon and the polished wood and brass of @counter."
-call = "element:cask#r1@06fc2d6e7f9480cc"
-result = "e3509e7b104e39a9566e1a8ce69d443747b4588e4318fbdf8c1ef0b111ac4fd1"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is the exact silhouette of the object, in black on white. Draw the object to fill that shape exactly: the same outline, the same proportions and the same place in the picture, on a flat pure magenta background.
+@orig has a budweiser shaped red bow tie logo, remove it. @orig is a wooden barrel sticking out from a mounting plate on a wall. on the center of the front face, a circular wooden block for attaching a tap extends out"""
+call = "element:cask#r36@af9c8a7ac6ac289b"
+result = "b84861464f23b5ef4069d62dcae68268faeee0a03daa37b2ae07a7201794e091"
 
 [source.own]
-element = "A wooden barrel mounted on a wall plate, for a pixel art video game in the 16-bit console style of the early 1990s. It is seen in a three-quarter view from the front left and slightly above. At the right is a thick round wooden mounting plate with brass bolts, fixed flat to a side wall, seen as a tall upright oval. The barrel sticks straight out of the centre of the plate toward the left, perfectly centred on it, its round flat end facing left and toward the viewer as a broad upright oval. The plate is larger than the barrel all round and its rim shows evenly above, below and behind it. The end is pale oak boards with a small red diamond painted in the middle and, below the diamond, a small round wooden bung with a brass rim plugging a hole. The body is warm brown oak staves with three dark iron hoops with rivets. Fine small pixels, smooth painted shading in four or five close tones, clean dark brown outlines, small sharp highlights, light from the upper left. One object only, centred, filling most of the picture, on a flat pure magenta background with no shadow, no floor, no tap and no text. Match the pixel size and the smooth painted shading of the picture in @canyon and the polished wood and brass of @counter."
+element = "@orig has a budweiser shaped red bow tie logo, remove it. @orig is a wooden barrel sticking out from a mounting plate on a wall. on the center of the front face, a circular wooden block for attaching a tap extends out"
+
+[[source.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
 
 [[source.reference]]
-tag = "canyon"
-sha256 = "3cae8801d5da29b21da3fe2fdf7cba4e0cdf7df67913e73277273e7179b50636"
-from = "file:runway/refs/canyon-ref.png"
+tag = "orig"
+sha256 = "86a97a71016a2c299b3ae55b3fe3d996ce019e7a4989ef3fb6ef48497cafeb4d"
+from = "orig:pieces/saloon/cask.png"
 
 [[source.reference]]
-tag = "counter"
-sha256 = "1b75e225228bbc9b33e08252a0b5397cf388e9f9ca7affab3e09328cc514445b"
-from = "file:runway/refs/bar-style.png"
+tag = "outline"
+sha256 = "401873daaa7d741ce6365ad75d9806de766c853183563a7fe9c7333cdaf16d80"
+from = "outline:orig:pieces/saloon/cask.png"
+source_sha256 = "0a5687770a7ae66b6e69a8f63fced3be7f33165a561c47c004a21af0a109edce"
 
 [[step]]
 op = "key"
@@ -53,12 +61,16 @@ at = [1, 5]
 file = "pieces/saloon/cask.png"
 from = "placed"
 size = [96, 128]
-sha256 = "1abe6124e82ee868090d5cc60bfa382d3af169c55499fb7a8dc116dc98ace3dc"
+sha256 = "22afec4630d3250e34090fcc2a4352b61dde6326bd34e667883d28744d016cfb"
 feeds = ["stage_piece cask"]
 
+[[shown_with]]
+picture = "pieces/saloon/idle_tap.png"
+at = [-42, 15]
+
 [approved]
-at_ms = 1796265796322
+at_ms = 1796357002453
 
 [[approved.output]]
 file = "pieces/saloon/cask.png"
-sha256 = "1abe6124e82ee868090d5cc60bfa382d3af169c55499fb7a8dc116dc98ace3dc"
+sha256 = "22afec4630d3250e34090fcc2a4352b61dde6326bd34e667883d28744d016cfb"
