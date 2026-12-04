@@ -35,16 +35,42 @@ BAND_DX = 12                       # game pixels: the bands from him
 
 
 def figure(path):
-    """His own pixels in the glass's art (two a game pixel): his 32 by 32 picture at its 0,0."""
-    a = Image.open(path).convert('RGBA').resize((64, 64), Image.NEAREST)
+    """His own pixels in the glass's art (two a game pixel): his 32 by 32 picture at its 0,0. `none`: no
+    figure, for the attract mode's one set every drinker shares."""
     m = np.zeros((64, ART_W * 2), bool)
+    if path == 'none':
+        return m
+    a = Image.open(path).convert('RGBA').resize((64, 64), Image.NEAREST)
     m[:, :64] = np.asarray(a)[..., 3] > 0
     return m
 
 
+def handle(glass):
+    """The handle's ring under the mug, round the fist: inside(glass) takes it for the mug's inside, as it
+    has the glass on every side, but it is open to the picture's edge, not the mug. From the handle's top
+    bar (the first row below the rim where the glass runs 12 pixels unbroken left of the mug's own wall)
+    down, every pixel the picture's edge reaches without crossing the glass."""
+    solid = np.asarray(glass)[..., 3] > 0
+    h, w = solid.shape
+    out = np.zeros_like(solid)
+    q = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
+    for y, x in q:
+        if not solid[y, x]:
+            out[y, x] = True
+    while q:
+        y, x = q.pop()
+        for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+            if 0 <= yy < h and 0 <= xx < w and not solid[yy, xx] and not out[yy, xx]:
+                out[yy, xx] = True
+                q.append((yy, xx))
+    top = next(y for y in range(10, h) if any(solid[y, x:x + 12].all() for x in range(w // 2, w * 3 // 4 - 12)))
+    out[:top] = False
+    return out
+
+
 def pictures(glass_path, fig):
     glass = Image.open(glass_path).convert('RGBA')
-    room = inside(glass) & ~fig
+    room = inside(glass) & ~fig & ~handle(glass)
     x1 = BAND_DX * 2 + BAND_X[0]
     out = {}
     for n in range(1, BANDS + 1):
@@ -79,16 +105,34 @@ def write(theme, glass, fig_path, name):
 
 
 def art_lines(body, name):
-    """art.txt's lines: the six pictures on the guest's drinking body BODY (`sprite-customer-CODE@K`) and
-    on the same body in the attract mode (`sprite-scene_customer-CODE@K`), placed as his glass is (32
-    right of him, the art drawn from his left), each for the frames its count of bands shows, counted
-    from his first frame of the picture, which is the glass's. On the body, not on the glass: the glass is
-    one sprite every guest shares, and a `with` line on it did not hold in the attract mode."""
+    """art.txt's lines for one guest in play: the six pictures on his drinking body BODY
+    (`sprite-customer-CODE@K`), placed as his glass is (32 right of him, the art drawn from his left), each
+    for the frames its count of bands shows, counted from his first frame of the picture, which is the
+    glass's. On the body, not on the glass: in play a guest's `#+ with` glass lines take the place of a
+    plain line on the glass."""
     lines = ''
-    for b in (body, body.replace('sprite-customer-', 'sprite-scene_customer-')):
-        for n in range(BANDS, 0, -1):
-            a = EVERY * (BANDS - n)
-            lines += f'#+ also {b} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0 from={a} to={a + EVERY}\n'
+    for n in range(BANDS, 0, -1):
+        a = EVERY * (BANDS - n)
+        lines += f'#+ also {body} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0 from={a} to={a + EVERY}\n'
+    return lines
+
+
+# The attract mode drains faster than play: the first band stays 8 frames and each after it 4 (where,
+# power-on clip frames 722 to 749 and the attract demo's 672 to 699, the same), where play's stays 7.
+ATTRACT_FRAMES = (8, 4, 4, 4, 4, 4)
+
+
+def attract_lines(name='guest'):
+    """art.txt's lines for the attract mode: one set every drinker shares, on the attract mode's glass
+    (`sprite-scene_customer-24`, in every bank), counted from the glass's first frame at the attract
+    mode's pace (ATTRACT_FRAMES). At play's 7 frames a band the near half stayed full three bands after
+    the board's had gone (the cowboy, power-on clip)."""
+    lines = ''
+    for b in ['', '@0', '@1', '@2', '@3']:
+        a = 0
+        for n, k in zip(range(BANDS, 0, -1), ATTRACT_FRAMES):
+            lines += f'#+ also sprite-scene_customer-24{b} art/drink/beer-{name}-{n}.png {ART_W} 32 -32 0 from={a} to={a + k}\n'
+            a += k
     return lines
 
 

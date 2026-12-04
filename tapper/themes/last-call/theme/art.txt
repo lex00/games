@@ -2530,7 +2530,7 @@ pic sprite-customer-79@0 art/sprite-customer-79-bank0.png 32 32 0 0
 pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 
 
-# Each guest's beer from the face to the bands, a picture for each count of bands on the frames the game shows it, on the guest's own drinking body in play and in the attract mode (runway/guest_beer.py; records drink-guest-beer-*).
+# Each guest's beer from the face to the bands, a picture for each count of bands on the frames the game shows it (runway/guest_beer.py; records drink-guest-beer-*). In play on the guest's own drinking body; in the attract mode one shared set on the attract mode's glass.
 # the green-hat guest (bighat, bank 0)
 #+ also sprite-customer-31@0 art/drink/beer-guest-bank0-6.png 48 32 0 0 from=0 to=7
 #+ also sprite-customer-31@0 art/drink/beer-guest-bank0-5.png 48 32 0 0 from=7 to=14
@@ -2538,12 +2538,6 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ also sprite-customer-31@0 art/drink/beer-guest-bank0-3.png 48 32 0 0 from=21 to=28
 #+ also sprite-customer-31@0 art/drink/beer-guest-bank0-2.png 48 32 0 0 from=28 to=35
 #+ also sprite-customer-31@0 art/drink/beer-guest-bank0-1.png 48 32 0 0 from=35 to=42
-#+ also sprite-scene_customer-31@0 art/drink/beer-guest-bank0-6.png 48 32 0 0 from=0 to=7
-#+ also sprite-scene_customer-31@0 art/drink/beer-guest-bank0-5.png 48 32 0 0 from=7 to=14
-#+ also sprite-scene_customer-31@0 art/drink/beer-guest-bank0-4.png 48 32 0 0 from=14 to=21
-#+ also sprite-scene_customer-31@0 art/drink/beer-guest-bank0-3.png 48 32 0 0 from=21 to=28
-#+ also sprite-scene_customer-31@0 art/drink/beer-guest-bank0-2.png 48 32 0 0 from=28 to=35
-#+ also sprite-scene_customer-31@0 art/drink/beer-guest-bank0-1.png 48 32 0 0 from=35 to=42
 # the cowboy (bank 3)
 #+ also sprite-customer-1f@3 art/drink/beer-guest-bank3-6.png 48 32 0 0 from=0 to=7
 #+ also sprite-customer-1f@3 art/drink/beer-guest-bank3-5.png 48 32 0 0 from=7 to=14
@@ -2551,12 +2545,6 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ also sprite-customer-1f@3 art/drink/beer-guest-bank3-3.png 48 32 0 0 from=21 to=28
 #+ also sprite-customer-1f@3 art/drink/beer-guest-bank3-2.png 48 32 0 0 from=28 to=35
 #+ also sprite-customer-1f@3 art/drink/beer-guest-bank3-1.png 48 32 0 0 from=35 to=42
-#+ also sprite-scene_customer-1f@3 art/drink/beer-guest-bank3-6.png 48 32 0 0 from=0 to=7
-#+ also sprite-scene_customer-1f@3 art/drink/beer-guest-bank3-5.png 48 32 0 0 from=7 to=14
-#+ also sprite-scene_customer-1f@3 art/drink/beer-guest-bank3-4.png 48 32 0 0 from=14 to=21
-#+ also sprite-scene_customer-1f@3 art/drink/beer-guest-bank3-3.png 48 32 0 0 from=21 to=28
-#+ also sprite-scene_customer-1f@3 art/drink/beer-guest-bank3-2.png 48 32 0 0 from=28 to=35
-#+ also sprite-scene_customer-1f@3 art/drink/beer-guest-bank3-1.png 48 32 0 0 from=35 to=42
 # the thin scowling man (scowler, bank 1)
 #+ also sprite-customer-3d@1 art/drink/beer-scowler-6.png 48 32 0 0 from=0 to=7
 #+ also sprite-customer-3d@1 art/drink/beer-scowler-5.png 48 32 0 0 from=7 to=14
@@ -2564,12 +2552,6 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ also sprite-customer-3d@1 art/drink/beer-scowler-3.png 48 32 0 0 from=21 to=28
 #+ also sprite-customer-3d@1 art/drink/beer-scowler-2.png 48 32 0 0 from=28 to=35
 #+ also sprite-customer-3d@1 art/drink/beer-scowler-1.png 48 32 0 0 from=35 to=42
-#+ also sprite-scene_customer-3d@1 art/drink/beer-scowler-6.png 48 32 0 0 from=0 to=7
-#+ also sprite-scene_customer-3d@1 art/drink/beer-scowler-5.png 48 32 0 0 from=7 to=14
-#+ also sprite-scene_customer-3d@1 art/drink/beer-scowler-4.png 48 32 0 0 from=14 to=21
-#+ also sprite-scene_customer-3d@1 art/drink/beer-scowler-3.png 48 32 0 0 from=21 to=28
-#+ also sprite-scene_customer-3d@1 art/drink/beer-scowler-2.png 48 32 0 0 from=28 to=35
-#+ also sprite-scene_customer-3d@1 art/drink/beer-scowler-1.png 48 32 0 0 from=35 to=42
 # the curly-haired woman (rosehat, bank 0)
 #+ also sprite-customer-7e@0 art/drink/beer-rosehat-6.png 48 32 0 0 from=0 to=7
 #+ also sprite-customer-7e@0 art/drink/beer-rosehat-5.png 48 32 0 0 from=7 to=14
@@ -2577,9 +2559,34 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ also sprite-customer-7e@0 art/drink/beer-rosehat-3.png 48 32 0 0 from=21 to=28
 #+ also sprite-customer-7e@0 art/drink/beer-rosehat-2.png 48 32 0 0 from=28 to=35
 #+ also sprite-customer-7e@0 art/drink/beer-rosehat-1.png 48 32 0 0 from=35 to=42
-#+ also sprite-scene_customer-7e@0 art/drink/beer-rosehat-6.png 48 32 0 0 from=0 to=7
-#+ also sprite-scene_customer-7e@0 art/drink/beer-rosehat-5.png 48 32 0 0 from=7 to=14
-#+ also sprite-scene_customer-7e@0 art/drink/beer-rosehat-4.png 48 32 0 0 from=14 to=21
-#+ also sprite-scene_customer-7e@0 art/drink/beer-rosehat-3.png 48 32 0 0 from=21 to=28
-#+ also sprite-scene_customer-7e@0 art/drink/beer-rosehat-2.png 48 32 0 0 from=28 to=35
-#+ also sprite-scene_customer-7e@0 art/drink/beer-rosehat-1.png 48 32 0 0 from=35 to=42
+# the attract mode, every drinker
+#+ also sprite-scene_customer-24 art/drink/beer-guest-6.png 48 32 -32 0 from=0 to=8
+#+ also sprite-scene_customer-24 art/drink/beer-guest-5.png 48 32 -32 0 from=8 to=12
+#+ also sprite-scene_customer-24 art/drink/beer-guest-4.png 48 32 -32 0 from=12 to=16
+#+ also sprite-scene_customer-24 art/drink/beer-guest-3.png 48 32 -32 0 from=16 to=20
+#+ also sprite-scene_customer-24 art/drink/beer-guest-2.png 48 32 -32 0 from=20 to=24
+#+ also sprite-scene_customer-24 art/drink/beer-guest-1.png 48 32 -32 0 from=24 to=28
+#+ also sprite-scene_customer-24@0 art/drink/beer-guest-6.png 48 32 -32 0 from=0 to=8
+#+ also sprite-scene_customer-24@0 art/drink/beer-guest-5.png 48 32 -32 0 from=8 to=12
+#+ also sprite-scene_customer-24@0 art/drink/beer-guest-4.png 48 32 -32 0 from=12 to=16
+#+ also sprite-scene_customer-24@0 art/drink/beer-guest-3.png 48 32 -32 0 from=16 to=20
+#+ also sprite-scene_customer-24@0 art/drink/beer-guest-2.png 48 32 -32 0 from=20 to=24
+#+ also sprite-scene_customer-24@0 art/drink/beer-guest-1.png 48 32 -32 0 from=24 to=28
+#+ also sprite-scene_customer-24@1 art/drink/beer-guest-6.png 48 32 -32 0 from=0 to=8
+#+ also sprite-scene_customer-24@1 art/drink/beer-guest-5.png 48 32 -32 0 from=8 to=12
+#+ also sprite-scene_customer-24@1 art/drink/beer-guest-4.png 48 32 -32 0 from=12 to=16
+#+ also sprite-scene_customer-24@1 art/drink/beer-guest-3.png 48 32 -32 0 from=16 to=20
+#+ also sprite-scene_customer-24@1 art/drink/beer-guest-2.png 48 32 -32 0 from=20 to=24
+#+ also sprite-scene_customer-24@1 art/drink/beer-guest-1.png 48 32 -32 0 from=24 to=28
+#+ also sprite-scene_customer-24@2 art/drink/beer-guest-6.png 48 32 -32 0 from=0 to=8
+#+ also sprite-scene_customer-24@2 art/drink/beer-guest-5.png 48 32 -32 0 from=8 to=12
+#+ also sprite-scene_customer-24@2 art/drink/beer-guest-4.png 48 32 -32 0 from=12 to=16
+#+ also sprite-scene_customer-24@2 art/drink/beer-guest-3.png 48 32 -32 0 from=16 to=20
+#+ also sprite-scene_customer-24@2 art/drink/beer-guest-2.png 48 32 -32 0 from=20 to=24
+#+ also sprite-scene_customer-24@2 art/drink/beer-guest-1.png 48 32 -32 0 from=24 to=28
+#+ also sprite-scene_customer-24@3 art/drink/beer-guest-6.png 48 32 -32 0 from=0 to=8
+#+ also sprite-scene_customer-24@3 art/drink/beer-guest-5.png 48 32 -32 0 from=8 to=12
+#+ also sprite-scene_customer-24@3 art/drink/beer-guest-4.png 48 32 -32 0 from=12 to=16
+#+ also sprite-scene_customer-24@3 art/drink/beer-guest-3.png 48 32 -32 0 from=16 to=20
+#+ also sprite-scene_customer-24@3 art/drink/beer-guest-2.png 48 32 -32 0 from=20 to=24
+#+ also sprite-scene_customer-24@3 art/drink/beer-guest-1.png 48 32 -32 0 from=24 to=28
