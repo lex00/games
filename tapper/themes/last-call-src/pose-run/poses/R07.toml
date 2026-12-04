@@ -9,18 +9,18 @@ Pose and expression, as in @orig: one arm raised with its hand closed around the
 Draw only him. His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "1d4cec98c8f217304f600c4fce23c8ba7f32b68a0c2df398811531c81c5f86c8"
+picked = "67e4191e2730f01295130c2018e3e5bc321ea6d8a715a3a1d80787f2b719dd84"
 approved = true
-approved_ms = 1796280002100
+approved_ms = 1796342568177
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
 @outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
-Pose and expression, as in @orig: one arm raised with its hand closed around the top of a short brown wooden lever; his other hand held out in front of his chest as a closed empty fist.
+Pose and expression, as in @orig: one arm raised with its hand a closed fist, gripping nothing; his other hand held out in front of his chest as a closed empty fist.
 Only him in the picture: no counter, machine or furniture.
-His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."""
+Both of his hands are empty: no lever, stick, handle, mug or anything else in them or beside them. Everything to the right of his lower fist is flat magenta background."""
 approved_refs = ["orig", "outline", "look"]
 
 [recipe]
@@ -28,7 +28,7 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "1d4cec98c8f217304f600c4fce23c8ba7f32b68a0c2df398811531c81c5f86c8"
+candidate = "67e4191e2730f01295130c2018e3e5bc321ea6d8a715a3a1d80787f2b719dd84"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -36,15 +36,15 @@ He is a bartender: big blue eyes close together, black hair thin on top, a thick
 @outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
 Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
-Pose and expression, as in @orig: one arm raised with its hand closed around the top of a short brown wooden lever; his other hand held out in front of his chest as a closed empty fist.
+Pose and expression, as in @orig: one arm raised with its hand a closed fist, gripping nothing; his other hand held out in front of his chest as a closed empty fist.
 Only him in the picture: no counter, machine or furniture.
-His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."""
-call = "enhance:R07@a925e3802294f32d"
-task = "c676958e-18f3-4003-b023-32fb53da8289"
+Both of his hands are empty: no lever, stick, handle, mug or anything else in them or beside them. Everything to the right of his lower fist is flat magenta background."""
+call = "enhance:R07@d0c2c26a60906245"
+task = "50b3f47e-ca04-4b8f-8271-9e867e74596e"
 gp = "0.1.0"
-made_ms = 1796279622159
-approved_ms = 1796280002100
-outline = 0.881511746680286
+made_ms = 1796342476736
+approved_ms = 1796342568177
+outline = 0.9032586558044806
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -104,11 +104,11 @@ sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
 [approved_recipe.own]
 scene = "room"
 character = "bartender"
-pose = "Pose and expression, as in @orig: one arm raised with its hand closed around the top of a short brown wooden lever; his other hand held out in front of his chest as a closed empty fist."
-extra = "His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."
+pose = "Pose and expression, as in @orig: one arm raised with its hand a closed fist, gripping nothing; his other hand held out in front of his chest as a closed empty fist."
+extra = "Both of his hands are empty: no lever, stick, handle, mug or anything else in them or beside them. Everything to the right of his lower fist is flat magenta background."
 
 [layers]
 scene = "room"
 character = "bartender"
-pose = "Pose and expression, as in @orig: one arm raised with its hand closed around the top of a short brown wooden lever; his other hand held out in front of his chest as a closed empty fist."
-extra = "His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."
+pose = "Pose and expression, as in @orig: one arm raised with its hand a closed fist, gripping nothing; his other hand held out in front of his chest as a closed empty fist."
+extra = "Both of his hands are empty: no lever, stick, handle, mug or anything else in them or beside them. Everything to the right of his lower fist is flat magenta background."
