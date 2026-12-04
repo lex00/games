@@ -19,12 +19,12 @@ sha256 = "5de753b6540479c9651e7f1494b1a75f739c1da9e457fc6aa79b7f9cb746fa50"
 [[step.inputs]]
 name = "sprite-bartender_part-02.png"
 from = "theme:art/sprite-bartender_part-02.png"
-sha256 = "12755705b848110c36c0ddc33766559827bd3e891696f04b89b5ff458bedb46c"
+sha256 = "a79c4cb6666399b1f55ced161544ed99d56c36c7f7ac30ea40020d77e5318325"
 
 [[step.inputs]]
 name = "sprite-bartender_part-05.png"
 from = "theme:art/sprite-bartender_part-05.png"
-sha256 = "0e65595110e03bad14bac82a9afd57a93aab2e9d35833b9968e89f9d387bfff6"
+sha256 = "31aaa6d329d7013587e063f6ec5ffc6cd77d16e926fd434a786a43c140e84a18"
 
 [[step.outputs]]
 name = "pour-02"
@@ -38,12 +38,12 @@ file = "theme/art/obj/pour-05.png"
 file = "art/obj/pour-02.png"
 from = "pour-02"
 size = [64, 64]
-sha256 = "c2545f58ab4ef5a7068a6d2a0d8f0b7b160ba06fa93a2b61be050be31ce00bd0"
+sha256 = "5fe85402e8a4aea3d5b1824757d1eab3736b4a39aa0c49585c983c22971778b9"
 feeds = ["also sprite-bartender_part-02"]
 
 [[output]]
 file = "art/obj/pour-05.png"
 from = "pour-05"
 size = [64, 64]
-sha256 = "d9a8edef4e99e45d7542c9af5d46fe5b4577d0f478001aa81685d899342fcdfb"
+sha256 = "ab96e376bb4d5f36a72c1a03bbe9f23b138bf35a0414202e81f370428169a386"
 feeds = ["also sprite-bartender_part-05"]
