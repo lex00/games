@@ -1,0 +1,88 @@
+format = "gp-element 1"
+id = "drink-guest-beer-scowler"
+note = "runway/guest_beer.py: the beer in the half of the scowler's glass at his face (the thin man, bank 1, pose D01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. The guests' glass is empty and band.png starts right of the fist, so that half had no beer (the owner, 2026-12-04). art.txt draws picture N with the glass while his glass has shown for the frames N bands show (7 game frames a band)."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/guest-beer-scowler.py"]
+script_sha256 = "6b07e7d0ac373e8fc1381d9f0efd989bb3dad66be3780e150baea8021fcfbc99"
+
+[[step.inputs]]
+name = "glass-24.png"
+from = "element:drink-glass-guest#art/drink/glass-24.png"
+sha256 = "dedce6e17f08568e502199098cace06722a0a02a11999e95775c30b2146120c1"
+
+[[step.inputs]]
+name = "sprite-customer-3d-bank1.png"
+from = "theme:art/sprite-customer-3d-bank1.png"
+sha256 = "ebeca8c353563f40374b0fe5e4d42035d87d3bd253e46ae01f46357896bbc424"
+
+[[step.outputs]]
+name = "beer-1"
+file = "theme/art/drink/beer-scowler-1.png"
+
+[[step.outputs]]
+name = "beer-2"
+file = "theme/art/drink/beer-scowler-2.png"
+
+[[step.outputs]]
+name = "beer-3"
+file = "theme/art/drink/beer-scowler-3.png"
+
+[[step.outputs]]
+name = "beer-4"
+file = "theme/art/drink/beer-scowler-4.png"
+
+[[step.outputs]]
+name = "beer-5"
+file = "theme/art/drink/beer-scowler-5.png"
+
+[[step.outputs]]
+name = "beer-6"
+file = "theme/art/drink/beer-scowler-6.png"
+
+[[output]]
+file = "art/drink/beer-scowler-1.png"
+from = "beer-1"
+size = [96, 64]
+sha256 = "223cf05bced296103ecad791b20b641d36ed5e8fca257aaf8b6d6b73ed8ae478"
+feeds = ["#+ with sprite-customer-3d@1 also sprite-customer-24@1"]
+
+[[output]]
+file = "art/drink/beer-scowler-2.png"
+from = "beer-2"
+size = [96, 64]
+sha256 = "35870181dfe528a4cc7be0a392e7d952f725416f4357e9d43585ba4d36174bf6"
+feeds = ["#+ with sprite-customer-3d@1 also sprite-customer-24@1"]
+
+[[output]]
+file = "art/drink/beer-scowler-3.png"
+from = "beer-3"
+size = [96, 64]
+sha256 = "909ffd8c3b6b001c90204621f186e269c938bb2a470dff964e68a57440bbed7a"
+feeds = ["#+ with sprite-customer-3d@1 also sprite-customer-24@1"]
+
+[[output]]
+file = "art/drink/beer-scowler-4.png"
+from = "beer-4"
+size = [96, 64]
+sha256 = "9eb0f3ca4e3f927b1378507b2a064ddb644dc227131bf8710d0801d1693193bb"
+feeds = ["#+ with sprite-customer-3d@1 also sprite-customer-24@1"]
+
+[[output]]
+file = "art/drink/beer-scowler-5.png"
+from = "beer-5"
+size = [96, 64]
+sha256 = "de4dc4f67a5420a334af27a144cdc0a824067e9451b0e8c540036f80d27b07aa"
+feeds = ["#+ with sprite-customer-3d@1 also sprite-customer-24@1"]
+
+[[output]]
+file = "art/drink/beer-scowler-6.png"
+from = "beer-6"
+size = [96, 64]
+sha256 = "638c3e8c51d0492d318386d25a68d09b9affd92a3c008472ded59a18baa909fe"
+feeds = ["#+ with sprite-customer-3d@1 also sprite-customer-24@1"]

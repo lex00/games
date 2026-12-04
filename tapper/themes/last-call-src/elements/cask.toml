@@ -11,12 +11,12 @@ quality = "medium"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is the exact silhouette of the object, in black on white. Draw the object to fill that shape exactly: the same outline, the same proportions and the same place in the picture, on a flat pure magenta background.
-@orig has a budweiser shaped red bow tie logo, remove it. @orig is a wooden barrel sticking out from a mounting plate on a wall. on the center of the front face, a circular wooden block for attaching a tap extends out"""
-call = "element:cask#r36@af9c8a7ac6ac289b"
-result = "b84861464f23b5ef4069d62dcae68268faeee0a03daa37b2ae07a7201794e091"
+@orig has a budweiser shaped red bow tie logo, remove it. @orig is a wooden barrel sticking out from a mounting plate on a wall. it has gold metal bands around it with rivets. the mounting plate is wood but also has metal screw heads visible."""
+call = "element:cask#r39@d35e4d71798790ec"
+result = "facfb80613534c3bb7ed6128bc0e40adcd046189645c9cf80d7859f45b5f60c1"
 
 [source.own]
-element = "@orig has a budweiser shaped red bow tie logo, remove it. @orig is a wooden barrel sticking out from a mounting plate on a wall. on the center of the front face, a circular wooden block for attaching a tap extends out"
+element = "@orig has a budweiser shaped red bow tie logo, remove it. @orig is a wooden barrel sticking out from a mounting plate on a wall. it has gold metal bands around it with rivets. the mounting plate is wood but also has metal screw heads visible."
 
 [[source.layers]]
 layer = "global"
@@ -24,14 +24,18 @@ sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
 
 [[source.reference]]
 tag = "orig"
-sha256 = "86a97a71016a2c299b3ae55b3fe3d996ce019e7a4989ef3fb6ef48497cafeb4d"
+sha256 = "7183429b8455ea03747714a8183b737919a103a6684bcc8a286a932c64c7af22"
 from = "orig:pieces/saloon/cask.png"
 
 [[source.reference]]
 tag = "outline"
-sha256 = "401873daaa7d741ce6365ad75d9806de766c853183563a7fe9c7333cdaf16d80"
+sha256 = "5b6a827be8524bea59c99a0f2dbacda3b47d117dd2bb680a23b4ae3eef744fb8"
 from = "outline:orig:pieces/saloon/cask.png"
-source_sha256 = "0a5687770a7ae66b6e69a8f63fced3be7f33165a561c47c004a21af0a109edce"
+source_sha256 = "820a7bd864606d677d3c9c2b96e31f0459c652b1d978e9882edd1ab5bb1c6c6c"
+
+[source.nudge]
+by = [-10, 0]
+scale = 100
 
 [[step]]
 op = "key"
@@ -54,23 +58,23 @@ stand = "centre"
 [[step]]
 op = "pad"
 as = "placed"
-size = [96, 128]
-at = [1, 5]
+size = [106, 128]
+at = [11, 5]
 
 [[output]]
 file = "pieces/saloon/cask.png"
 from = "placed"
-size = [96, 128]
-sha256 = "22afec4630d3250e34090fcc2a4352b61dde6326bd34e667883d28744d016cfb"
+size = [106, 128]
+sha256 = "16ea8b7c8ed39c91808a5c4b318c64e22edcf15f1e2902d85b64f933c5762347"
 feeds = ["stage_piece cask"]
 
 [[shown_with]]
 picture = "pieces/saloon/idle_tap.png"
-at = [-42, 15]
+at = [-32, 15]
 
 [approved]
-at_ms = 1796357002453
+at_ms = 1796410543042
 
 [[approved.output]]
 file = "pieces/saloon/cask.png"
-sha256 = "22afec4630d3250e34090fcc2a4352b61dde6326bd34e667883d28744d016cfb"
+sha256 = "16ea8b7c8ed39c91808a5c4b318c64e22edcf15f1e2902d85b64f933c5762347"
