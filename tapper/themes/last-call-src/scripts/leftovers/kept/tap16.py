@@ -38,7 +38,7 @@ W_HI, W_MID, W_LO = (214, 120, 44, 255), (160, 72, 18, 255), (108, 44, 12, 255)
 
 PIVOT = (28, 44)       # where the handle meets the valve, in the rest cell, stage pixels
 UP = (28, 16)          # the knob's middle with the handle up
-PULLED = (6, 22)       # and with it pulled: 11 game pixels left and 3 down, as the original's knob moves
+PULLED = (3, 32)       # and with it pulled, about 25 degrees above level, so the handle runs into his fist (the owner, 2026-12-04: "it still comes out past his fist")
 
 
 def brass_v(d, box):
@@ -48,6 +48,9 @@ def brass_v(d, box):
     for i in range(h):
         c = B_HI if i < h * 0.2 else B_MID if i < h * 0.5 else B_LO if i < h * 0.8 else B_DK
         d.line((x0, y0 + i, x1, y0 + i), fill=c)
+
+
+W = 4.5           # the handle's half-width at its top, outline included: thinner than his fist (the owner, 2026-12-04)
 
 
 def tap(knob):
@@ -72,24 +75,26 @@ def tap(knob):
     d.polygon([(24, 56), (33, 56), (31, 62), (26, 62)], fill=B_LO)
     d.line((25, 57, 26, 61), fill=B_MID)
     d.line((27, 63, 30, 63), fill=(20, 14, 12, 255))
-    # the handle: a turned wooden grip on a brass collar
+    # the handle: a wooden grip on a brass collar, narrow at its base and widening to a rounded top, so the base is
+    # narrower than his fist that holds it (the owner, 2026-12-04)
     px, py = PIVOT
     kx, ky = knob
     ang = math.atan2(ky - py, kx - px)
     nx, ny = -math.sin(ang), math.cos(ang)
-    def quad(t0, t1, half, fill):
+    def quad(t0, t1, h0, h1, fill):
         a = (px + (kx - px) * t0, py + (ky - py) * t0)
         b = (px + (kx - px) * t1, py + (ky - py) * t1)
-        d.polygon([(a[0] + nx * half, a[1] + ny * half), (b[0] + nx * half, b[1] + ny * half),
-                   (b[0] - nx * half, b[1] - ny * half), (a[0] - nx * half, a[1] - ny * half)], fill=fill)
-    quad(0.0, 1.0, 4.5, O)
-    quad(0.0, 0.22, 3.5, B_MID)                 # the collar
-    quad(0.22, 1.0, 3.2, W_MID)                 # the grip
-    quad(0.22, 1.0, 1.2, W_HI)
-    d.ellipse((kx - 6, ky - 6, kx + 6, ky + 6), fill=O)
-    d.ellipse((kx - 5, ky - 5, kx + 5, ky + 5), fill=W_MID)
-    d.ellipse((kx - 4, ky - 4, kx, ky), fill=W_HI)
-    d.ellipse((kx + 1, ky + 1, kx + 4, ky + 4), fill=W_LO)
+        d.polygon([(a[0] + nx * h0, a[1] + ny * h0), (b[0] + nx * h1, b[1] + ny * h1),
+                   (b[0] - nx * h1, b[1] - ny * h1), (a[0] - nx * h0, a[1] - ny * h0)], fill=fill)
+    def cap(r, fill):
+        d.ellipse((kx - r, ky - r, kx + r, ky + r), fill=fill)
+    quad(0.0, 1.0, 3.0, W, O)
+    cap(W, O)
+    quad(0.0, 0.2, 2.0, 2.4, B_MID)             # the collar
+    quad(0.2, 1.0, 2.0, W - 1, W_MID)             # the grip, widening to the top
+    cap(W - 1, W_MID)
+    quad(0.25, 0.95, 0.6, (W - 1) * 0.36, W_HI)            # its light
+    d.ellipse((kx - W * 0.5, ky - W * 0.66, kx, ky - 1), fill=W_HI)
     return im
 
 

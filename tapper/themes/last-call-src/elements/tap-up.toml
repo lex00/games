@@ -1,0 +1,74 @@
+format = "gp-element 1"
+id = "tap-up"
+note = "The tap drawn by the image model from the tap script's own picture (runway/tap16.py, the handle tapered: narrow at its base, wider at its rounded top) as @orig and its silhouette as @outline, landed in the script picture's box; the tap record holds it to the script's outline pixel for pixel. The owner, 2026-12-04."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "seedream5.5"
+ratio = "1024:1024"
+quality = "none"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is @orig's exact silhouette: the tap fills that shape exactly, every part of it where @outline has it, nothing outside it.
+It is a saloon's polished brass beer tap seen from the side, as in @orig: on the right a round brass flange where it screws into the keg, a short brass pipe from it to the valve, the valve's body with its spout pointing straight down, and on the valve a wooden tap handle on a narrow brass collar, the handle narrow at its base and widening to a rounded top. The handle stands straight up. Warm polished brass with bright highlights, and dark varnished wood with a soft sheen. Only the tap: nothing else in the picture."""
+call = "element:tap-up#r2@fa2f6ba873ed830b"
+result = "24a07b79ec1adaa3ae30320054ed2ef3cadd79f69fa9a231a6c05a572eb1b353"
+
+[source.own]
+element = "It is a saloon's polished brass beer tap seen from the side, as in @orig: on the right a round brass flange where it screws into the keg, a short brass pipe from it to the valve, the valve's body with its spout pointing straight down, and on the valve a wooden tap handle on a narrow brass collar, the handle narrow at its base and widening to a rounded top. The handle stands straight up. Warm polished brass with bright highlights, and dark varnished wood with a soft sheen. Only the tap: nothing else in the picture."
+"ref.outline" = "@outline is @orig's exact silhouette: the tap fills that shape exactly, every part of it where @outline has it, nothing outside it."
+
+[[source.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[source.reference]]
+tag = "orig"
+sha256 = "ee3ac2a459b82be0fde5ac13004be76ba0fb8b47950e7d45a977eef1b86525eb"
+from = "file:elements/kept/ee3ac2a459b82be0fde5ac13004be76ba0fb8b47950e7d45a977eef1b86525eb.png"
+
+[[source.reference]]
+tag = "outline"
+sha256 = "306c01f4b3e8e9804507ddecb828c4170570c0f29ed6feeae0d0896881ed6607"
+from = "outline:file:elements/kept/0722e2ad7d90bef726d9388ae10d75d6ca86089ae9f96107099376da5b1b3dfa.png"
+source_sha256 = "0722e2ad7d90bef726d9388ae10d75d6ca86089ae9f96107099376da5b1b3dfa"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+inside = true
+
+[[step]]
+op = "cut"
+as = "object"
+object = 1
+
+[[step]]
+op = "fit_box"
+as = "boxed"
+size = [37, 53]
+by = "stretch"
+stand = "bottom"
+
+[[step]]
+op = "pad"
+as = "placed"
+size = [64, 64]
+at = [22, 11]
+
+[[output]]
+file = "art/obj/tap-ai-up.png"
+from = "placed"
+size = [64, 64]
+sha256 = "1380ef8582ebc20d802a084b86ded164fdb09b327a41237991818ac96c4c3570"
+feeds = []
+
+[approved]
+at_ms = 1796405622879
+
+[[approved.output]]
+file = "art/obj/tap-ai-up.png"
+sha256 = "1380ef8582ebc20d802a084b86ded164fdb09b327a41237991818ac96c4c3570"

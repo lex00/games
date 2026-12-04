@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "tap"
-note = "The saloon's brass tap, drawn once by runway/tap16.py from constants and cut for the pictures the board shows it in: at rest (tap-09, and the same bytes as the room piece idle_tap), 6 game pixels lower with only the tap's boxes kept (tap-06), and pulled, whole, with a hole wherever his approved picture draws so the handle passes behind his fist (tap-03). The boxes are places in the bartender's sprites, as numbers. The wrapper calls the script's own functions for these four saves; its two pour pictures are the record tap-pour's. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
+note = "The saloon's brass tap: the image model's two pictures of it (the records tap-up and tap-pulled, made from runway/tap16.py's own), held to tap16.py's outline pixel for pixel, and cut for the pictures the board shows it in: at rest (tap-09, and the same bytes as the room piece idle_tap), 6 game pixels lower with only the tap's boxes kept (tap-06), and pulled, whole, with a hole wherever his approved picture draws so the handle passes behind his fist (tap-03). The boxes are places in the bartender's sprites, as numbers. The wrapper calls the script's own functions for these four saves; its two pour pictures are the record tap-pour's. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
 class = "item"
 
 [source]
@@ -9,12 +9,22 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/leftovers/tap.py"]
-script_sha256 = "fef2339c4d1eec6f460ab1cae21d4bc6231ffed93c83cab3dfea3f1b642ea1fb"
+script_sha256 = "e001af644d7d85ff7571873c82760d5322ebcc895d63a2ef620eb5e72fa53e0b"
 
 [[step.inputs]]
 name = "sprite-bartender_part-03.png"
 from = "theme:art/sprite-bartender_part-03.png"
 sha256 = "861409b1dd16abae9003f829570f13cb37a8e5c8618db1b624f08ad995495f6d"
+
+[[step.inputs]]
+name = "tap-ai-up.png"
+from = "element:tap-up#art/obj/tap-ai-up.png"
+sha256 = "1380ef8582ebc20d802a084b86ded164fdb09b327a41237991818ac96c4c3570"
+
+[[step.inputs]]
+name = "tap-ai-pulled.png"
+from = "element:tap-pulled#art/obj/tap-ai-pulled.png"
+sha256 = "fcd283d1d72ed347c3e1603925f24698fdd9c8dadd0f799b349b3a6093731866"
 
 [[step.outputs]]
 name = "tap-09"
@@ -36,26 +46,26 @@ file = "theme/art/obj/tap-03.png"
 file = "art/obj/tap-09.png"
 from = "tap-09"
 size = [64, 64]
-sha256 = "2b2c5b65f5639b1af2587c48e059ba01b54f4a64fabccdc3de1732fdf95cc2ef"
+sha256 = "81fe70c9f59480413650f7a7f19a79826b31e58b1d16c6dab93cbcbe27db774f"
 feeds = ["pic sprite-tap-09"]
 
 [[output]]
 file = "pieces/saloon/idle_tap.png"
 from = "idle_tap"
 size = [64, 64]
-sha256 = "2b2c5b65f5639b1af2587c48e059ba01b54f4a64fabccdc3de1732fdf95cc2ef"
+sha256 = "81fe70c9f59480413650f7a7f19a79826b31e58b1d16c6dab93cbcbe27db774f"
 feeds = ["stage_piece idle_tap"]
 
 [[output]]
 file = "art/obj/tap-06.png"
 from = "tap-06"
 size = [64, 64]
-sha256 = "29bd9d5e2b9a256e2bc2d6662387c59805bdaf09a4a45f3abbc8a4f58cafbb0e"
+sha256 = "a8ce0369bd212e86ca84c70731ebdf378970944a52d9f5cc86ec376b5c8da506"
 feeds = ["also sprite-bartender_part-06"]
 
 [[output]]
 file = "art/obj/tap-03.png"
 from = "tap-03"
 size = [64, 64]
-sha256 = "48dec99f444909b48715af472f520a10cd9d3662e6c01c59cc41f4755e80b0ad"
+sha256 = "4194b45d1cd0c55195bad7d1ed945fa4e0f4cc84ff86361d841b141c2406c00b"
 feeds = ["also sprite-bartender_part-03"]

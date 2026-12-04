@@ -41,3 +41,20 @@ def give(name, to):
     os.makedirs(os.path.dirname(to), exist_ok=True)
     shutil.copyfile(os.path.join(IN, name), to)
     return to
+
+
+def outlined(model, script):
+    """The model's picture inside the script's outline: every pixel the script draws, and no other. A pixel the
+    model left clear, or tinted by its magenta backdrop (red and blue well over green), takes the script's own."""
+
+    def keyed(c):
+        return c[3] == 0 or (c[0] > 120 and c[2] > 100 and c[1] < c[0] * 0.6)
+
+    from PIL import Image
+    out = Image.new('RGBA', script.size, (0, 0, 0, 0))
+    mp, sp, op = model.load(), script.load(), out.load()
+    for y in range(script.size[1]):
+        for x in range(script.size[0]):
+            if sp[x, y][3] > 0:
+                op[x, y] = sp[x, y] if keyed(mp[x, y]) else mp[x, y][:3] + (255,)
+    return out

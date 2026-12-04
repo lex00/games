@@ -9,7 +9,7 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/leftovers/tap-pour.py"]
-script_sha256 = "89bf87c6d54f38c5d6d59da9fa3468479449127b3b35c5ff95f8402fb0603a2a"
+script_sha256 = "0f44d0d351e5e21cd6be18f9ef8efcb6db58e751f0269b34fc9524ac8e1afe8a"
 
 [[step.inputs]]
 name = "glass-pour.png"
@@ -26,6 +26,11 @@ name = "sprite-bartender_part-05.png"
 from = "theme:art/sprite-bartender_part-05.png"
 sha256 = "31aaa6d329d7013587e063f6ec5ffc6cd77d16e926fd434a786a43c140e84a18"
 
+[[step.inputs]]
+name = "tap-ai-up.png"
+from = "element:tap-up#art/obj/tap-ai-up.png"
+sha256 = "1380ef8582ebc20d802a084b86ded164fdb09b327a41237991818ac96c4c3570"
+
 [[step.outputs]]
 name = "pour-02"
 file = "theme/art/obj/pour-02.png"
@@ -38,12 +43,12 @@ file = "theme/art/obj/pour-05.png"
 file = "art/obj/pour-02.png"
 from = "pour-02"
 size = [64, 64]
-sha256 = "5fe85402e8a4aea3d5b1824757d1eab3736b4a39aa0c49585c983c22971778b9"
+sha256 = "554139bb5ac4cc2d014d07afb060e7e726c9be18876a64b4fdbb306ef13c7de9"
 feeds = ["also sprite-bartender_part-02"]
 
 [[output]]
 file = "art/obj/pour-05.png"
 from = "pour-05"
 size = [64, 64]
-sha256 = "ab96e376bb4d5f36a72c1a03bbe9f23b138bf35a0414202e81f370428169a386"
+sha256 = "73d6b346a488d247378ee6a84345c6c2af050281727628e02b1225842662a7d2"
 feeds = ["also sprite-bartender_part-05"]
