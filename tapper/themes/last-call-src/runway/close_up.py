@@ -93,8 +93,15 @@ def main():
         known = np.ones((128, 128), bool)
         known[:64, 64:] = False
         miss, whole = refit(src, pose, parts, known)
-        fig = parts.copy()
-        fig[:64, 64:] = whole[:64, 64:]
+        # The whole figure from the picked picture alone, placed where the fit put the pieces:
+        # pieces fitted on their own can sit a few pixels apart from it, and a top left taken
+        # from a piece split his face down the middle (A04, 2026-12-03).
+        fig = whole.copy()
+        # Where the fitted lower pieces are empty (the can the game draws itself) stays empty,
+        # and so does any pixel of the picture's magenta backdrop left at its edge.
+        fig[64:, :][parts[64:, :, 3] == 0] = 0
+        pink = (fig[..., 0] > 150) & (fig[..., 2] > 150) & (fig[..., 1] < fig[..., 0] - 60)
+        fig[pink] = 0
         out = os.path.join(art, 'close', f'bartender-{pose}.png')
         Image.fromarray(fig.astype(np.uint8)).save(out)
         print(f'{pose}: {out} (the picked picture placed with {miss} pixels off the fitted pieces\' outline)')
