@@ -1,0 +1,88 @@
+format = "gp-element 1"
+id = "drink-guest-beer-rosehat"
+note = "runway/guest_beer.py: the beer in the half of the rosehat's glass at her face (the curly-haired woman, bank 0, pose C01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. The guests' glass is empty and band.png starts right of the fist, so that half had no beer (the owner, 2026-12-04). art.txt draws picture N with the glass while his glass has shown for the frames N bands show (7 game frames a band)."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/guest-beer-rosehat.py"]
+script_sha256 = "e60dc193ed5dfe7c44c5d11e6515df97261ef6e9d3832a9dcae4e7ab39dcbf06"
+
+[[step.inputs]]
+name = "glass-24.png"
+from = "element:drink-glass-guest#art/drink/glass-24.png"
+sha256 = "dedce6e17f08568e502199098cace06722a0a02a11999e95775c30b2146120c1"
+
+[[step.inputs]]
+name = "sprite-customer-7e-bank0.png"
+from = "theme:art/sprite-customer-7e-bank0.png"
+sha256 = "5f63c4592dc447a018d979fff2583f3fb19663f7eb42b038110b17c2fcafc196"
+
+[[step.outputs]]
+name = "beer-1"
+file = "theme/art/drink/beer-rosehat-1.png"
+
+[[step.outputs]]
+name = "beer-2"
+file = "theme/art/drink/beer-rosehat-2.png"
+
+[[step.outputs]]
+name = "beer-3"
+file = "theme/art/drink/beer-rosehat-3.png"
+
+[[step.outputs]]
+name = "beer-4"
+file = "theme/art/drink/beer-rosehat-4.png"
+
+[[step.outputs]]
+name = "beer-5"
+file = "theme/art/drink/beer-rosehat-5.png"
+
+[[step.outputs]]
+name = "beer-6"
+file = "theme/art/drink/beer-rosehat-6.png"
+
+[[output]]
+file = "art/drink/beer-rosehat-1.png"
+from = "beer-1"
+size = [96, 64]
+sha256 = "444e8d7b0fcb1e6259b455b0aa3519c972413c686032f5394ca81e4fca2adafe"
+feeds = ["#+ also sprite-customer-7e@0", "#+ also sprite-scene_customer-7e@0"]
+
+[[output]]
+file = "art/drink/beer-rosehat-2.png"
+from = "beer-2"
+size = [96, 64]
+sha256 = "f7ca1c44dfae71dab28f1f69751e2e6030fe6f02e753ee1e17bf8be62481916f"
+feeds = ["#+ also sprite-customer-7e@0", "#+ also sprite-scene_customer-7e@0"]
+
+[[output]]
+file = "art/drink/beer-rosehat-3.png"
+from = "beer-3"
+size = [96, 64]
+sha256 = "232e1599e7f69c2ba57f6cedf4d5710ed61d4d0b2e44e4c3741a45925fea2a25"
+feeds = ["#+ also sprite-customer-7e@0", "#+ also sprite-scene_customer-7e@0"]
+
+[[output]]
+file = "art/drink/beer-rosehat-4.png"
+from = "beer-4"
+size = [96, 64]
+sha256 = "768b0542178a3220d32a0e5399b7c4b9f31c26b55571653a34fa21d5ac9c39ca"
+feeds = ["#+ also sprite-customer-7e@0", "#+ also sprite-scene_customer-7e@0"]
+
+[[output]]
+file = "art/drink/beer-rosehat-5.png"
+from = "beer-5"
+size = [96, 64]
+sha256 = "15eb61dbefd05bf12bfa8effb94315fc57c4f618f18541896e16a58e5861703b"
+feeds = ["#+ also sprite-customer-7e@0", "#+ also sprite-scene_customer-7e@0"]
+
+[[output]]
+file = "art/drink/beer-rosehat-6.png"
+from = "beer-6"
+size = [96, 64]
+sha256 = "453f4cadcaa7af2267de27f8cd9f566aee9b4ffae80d2787dfbe0d3b912492ea"
+feeds = ["#+ also sprite-customer-7e@0", "#+ also sprite-scene_customer-7e@0"]

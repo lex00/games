@@ -59,6 +59,14 @@ def pictures(glass_path, fig):
                 for x in range(x1):
                     if room[y, x]:
                         p[x, y] = beer(x, j)
+        # Under the bottom band, down to the glass's floor, across the whole
+        # glass: the band stops a row short of it, and that row showed empty
+        # (the owner, 2026-12-04: 'the lower half of his mug has 1/2 band
+        # missing').
+        for y in range(BAND_ROWS[1], glass.size[1]):
+            for x in range(glass.size[0]):
+                if room[y, x] and room[BAND_ROWS[1] - 1, x]:
+                    p[x, y] = beer(x, BAND_ROWS[1] - BAND_ROWS[0] - 1)
         out[n] = im
     return out
 
@@ -70,14 +78,17 @@ def write(theme, glass, fig_path, name):
         print(f'beer-{name}-{n}.png: {int((np.asarray(im)[..., 3] > 0).sum())} pixels of beer')
 
 
-def art_lines(body, glass_pic, name):
-    """art.txt's lines: the glass and the six pictures, while the guest shows BODY. They name the glass's
-    banked picture, so the bank needs its own clear-all `#+ recolor GLASS@K` (the plain one no longer holds
-    there, and the board's glass showed)."""
-    lines = f'#+ with {body} also {glass_pic} art/drink/glass-24.png {ART_W} 32 -32 0\n'
-    for n in range(BANDS, 0, -1):
-        a = EVERY * (BANDS - n)
-        lines += f'#+ with {body} also {glass_pic} art/drink/beer-{name}-{n}.png {ART_W} 32 -32 0 from={a} to={a + EVERY}\n'
+def art_lines(body, name):
+    """art.txt's lines: the six pictures on the guest's drinking body BODY (`sprite-customer-CODE@K`) and
+    on the same body in the attract mode (`sprite-scene_customer-CODE@K`), placed as his glass is (32
+    right of him, the art drawn from his left), each for the frames its count of bands shows, counted
+    from his first frame of the picture, which is the glass's. On the body, not on the glass: the glass is
+    one sprite every guest shares, and a `with` line on it did not hold in the attract mode."""
+    lines = ''
+    for b in (body, body.replace('sprite-customer-', 'sprite-scene_customer-')):
+        for n in range(BANDS, 0, -1):
+            a = EVERY * (BANDS - n)
+            lines += f'#+ also {b} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0 from={a} to={a + EVERY}\n'
     return lines
 
 
