@@ -1,0 +1,92 @@
+cell = "EK04"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: angry and impatient, shouting with his mouth wide open, both fists raised.
+Only him in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "65222f7f96331692de9bc5815cf0708931c65b59bd134fbb0476f195ffe39f7a"
+approved = true
+approved_ms = 1796416814104
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: angry and impatient, shouting with his mouth wide open, both fists raised.
+Only him in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "65222f7f96331692de9bc5815cf0708931c65b59bd134fbb0476f195ffe39f7a"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: angry and impatient, shouting with his mouth wide open, both fists raised.
+Only him in the picture: no counter, machine or furniture."""
+call = "enhance:EK04@9f1defd7bc182547"
+task = "b6d3f900-3a00-41aa-9798-abbdd5487da3"
+gp = "0.1.0"
+made_ms = 1796353270602
+approved_ms = 1796416814104
+outline = 0.9367321867321867
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 558, 384, 384]
+fit_to = [30, 558, 384, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "61739e093ad8b3d8896b5e4be8d15b45018ef317b8550e513f31a71a366c01ec"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "4aae0a48b5ff66ce09f2a0cec6c7853f7b75452aab617ee5ac44e8db2bb78d2c"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:greyhat"
+sha256 = "633b2426047a3b6852ddba486f8444e8c99c0ebf27fc8361616d9bef683abd1f"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+
+[approved_recipe.own]
+scene = "room"
+character = "greyhat"
+pose = "Pose and expression, as in @orig: angry and impatient, shouting with his mouth wide open, both fists raised."
+
+[layers]
+scene = "room"
+character = "greyhat"
+pose = "Pose and expression, as in @orig: angry and impatient, shouting with his mouth wide open, both fists raised."

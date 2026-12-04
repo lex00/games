@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "drink-guest-beer-bank3"
-note = "runway/guest_beer.py: the beer in the half of the grey-hat guest's glass at his face (bank 3, pose B01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. The guests' glass is empty and band.png starts right of the fist, so that half had no beer (the owner, 2026-12-04). art.txt draws picture N with the glass while his glass has shown for the frames N bands show (7 game frames a band)."
+note = "runway/guest_beer.py: the beer in the half of the grey-hat guest's glass at his face (bank 3, pose B01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. The guests' glass is empty and band.png starts right of the fist, so that half had no beer (the owner, 2026-12-04). art.txt draws picture N on the drinking body while at least N of the bands show (#+ with sprite-bonus_object-15*N)."
 class = "block"
 
 [source]

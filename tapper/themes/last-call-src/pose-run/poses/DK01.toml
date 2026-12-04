@@ -1,0 +1,97 @@
+cell = "DK01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a drifter in a big hat: a wide blue cowboy hat with a brown band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a red jacket over a grey shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back.
+Only him in the picture: no counter, machine or furniture.
+His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "a5d325406db79095e046d6149765f1436cb3871447be52a694ea8c702c426128"
+approved = true
+approved_ms = 1796416819737
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a drifter in a big hat: a wide blue cowboy hat with a brown band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a red jacket over a grey shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back.
+Only him in the picture: no counter, machine or furniture.
+His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "a5d325406db79095e046d6149765f1436cb3871447be52a694ea8c702c426128"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a drifter in a big hat: a wide blue cowboy hat with a brown band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a red jacket over a grey shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back.
+Only him in the picture: no counter, machine or furniture.
+His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
+call = "enhance:DK01@df28254a11fc7bd9"
+task = "017acafd-09fc-4980-90dd-98de1e7afed7"
+gp = "0.1.0"
+made_ms = 1796353335331
+approved_ms = 1796416819737
+outline = 0.896877269426289
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1440x720"
+
+[approved_recipe.paste]
+rect = [32, 190, 896, 448]
+fit_to = [46, 190, 434, 448]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "6f220b3f9b1f6cd9656fb47c6f07a98f0b046c790e88978241cb78ee1a4ceb6c"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "d8ede7024a20769f039eafb3812ef156f19c6a4804a624ffee75127ea4855694"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:bluehat"
+sha256 = "6f29f1d82d37f513803862e861ee0962ab19fa4b3511989fa3d6b52346435bbf"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+
+[approved_recipe.own]
+scene = "room"
+character = "bluehat"
+pose = "Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back."
+extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."
+
+[layers]
+scene = "room"
+character = "bluehat"
+pose = "Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back."
+extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."

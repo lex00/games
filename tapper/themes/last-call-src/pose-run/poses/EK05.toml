@@ -1,0 +1,97 @@
+cell = "EK05"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: after his drink, his arm lowered.
+Only him in the picture: no counter, machine or furniture.
+Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "26d2a7e75aa668f41b024fc156f873bd5a91c17494bfc1690649301f8ddd4e23"
+approved = true
+approved_ms = 1796416816905
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: after his drink, his arm lowered.
+Only him in the picture: no counter, machine or furniture.
+Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "26d2a7e75aa668f41b024fc156f873bd5a91c17494bfc1690649301f8ddd4e23"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: after his drink, his arm lowered.
+Only him in the picture: no counter, machine or furniture.
+Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."""
+call = "enhance:EK05@5b354c91727bc3cc"
+task = "f7a2e223-3476-4107-8575-666d905bb2b2"
+gp = "0.1.0"
+made_ms = 1796358511148
+approved_ms = 1796416816905
+outline = 0.9417441029306648
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [458, 558, 384, 384]
+fit_to = [458, 558, 384, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "d15ae6783421a85d6854f8ce96733daa77e1556b12328ddac499add7b19310e0"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "94a6fa0a0bcb286e71449b0f21b1dc91f1e7bc3bcf55fcd63dbb5857f85e94f1"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:greyhat"
+sha256 = "633b2426047a3b6852ddba486f8444e8c99c0ebf27fc8361616d9bef683abd1f"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+
+[approved_recipe.own]
+scene = "room"
+character = "greyhat"
+pose = "Pose and expression, as in @orig: after his drink, his arm lowered."
+extra = "Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."
+
+[layers]
+scene = "room"
+character = "greyhat"
+pose = "Pose and expression, as in @orig: after his drink, his arm lowered."
+extra = "Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."
