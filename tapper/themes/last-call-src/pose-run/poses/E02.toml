@@ -1,0 +1,87 @@
+cell = "E02"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a rancher in a big hat: a wide green cowboy hat with an orange band, pulled low, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad stubbled jaw with a wide mouth, rosy red rouge cheeks, a purple jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: pushed back along the bar, his arm extended in front of him, his hand open."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "338e6de48f3a96d0abf19af1205bc88ae587c06a0e745ed8c1f0c6fff7602f24"
+approved = true
+approved_ms = 1796410785947
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a rancher in a big hat: a wide green cowboy hat with an orange band, pulled low, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad stubbled jaw with a wide mouth, rosy red rouge cheeks, a purple jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: pushed back along the bar, his arm extended in front of him, his hand open."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "338e6de48f3a96d0abf19af1205bc88ae587c06a0e745ed8c1f0c6fff7602f24"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a rancher in a big hat: a wide green cowboy hat with an orange band, pulled low, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad stubbled jaw with a wide mouth, rosy red rouge cheeks, a purple jacket over an orange shirt.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: pushed back along the bar, his arm extended in front of him, his hand open."""
+call = "enhance:E02@91a051ffd4ee8590"
+task = "ac514b49-1d2b-4f9e-9009-0cbf4548f7ab"
+gp = "0.1.0"
+made_ms = 1796403603731
+approved_ms = 1796410785947
+outline = 0.9254901960784314
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1280x800"
+
+[approved_recipe.paste]
+rect = [32, 746, 896, 560]
+fit_to = [32, 746, 532, 448]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "8506e5564c28c2f2ea75873da0765b64d6992b7afd643fe9400f08610073dfd6"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "0ed158277b2bab0969d78d36de0975c98786c009b7bbcee73e7af58db7b8fefa"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:bighat"
+sha256 = "6313ce717aaa13e1bc73fc469c3785bd8e3810fca4a1ca7af8e6bc2260446180"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[approved_recipe.own]
+scene = "room"
+character = "bighat"
+pose = "Pose and expression, as in @orig: pushed back along the bar, his arm extended in front of him, his hand open."
+off = ["scene.only"]
+
+[layers]
+scene = "room"
+character = "bighat"
+pose = "Pose and expression, as in @orig: pushed back along the bar, his arm extended in front of him, his hand open."
+off = ["scene.only"]
