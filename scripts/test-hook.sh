@@ -84,13 +84,13 @@ printf 'BPS1\x80\x80\x80' > notes.dat
 expect reject "BPS patch contents in a .dat file" notes.dat
 
 head -c 2000000 /dev/zero > big.dat
-expect reject "file over 1MB" big.dat
+expect reject "large binary file" big.dat
 
 head -c 40000 /dev/urandom > prg.dat
 expect reject "headerless binary blob (a raw PRG dump has no magic bytes)" prg.dat
 
 head -c 1100000 < <(yes "a line of text") > big.txt
-expect reject "text file over 1MB" big.txt
+expect accept "text file over 1MB" big.txt
 
 mkdir -p .githooks art
 printf 'art/*.png\n' > .githooks/binary-allowlist

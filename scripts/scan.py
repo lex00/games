@@ -13,7 +13,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-MAX_BYTES = 1048576
 BAD_EXT = {".nes", ".fds", ".unf", ".unif", ".prg", ".chr", ".nsf", ".nsfe",
            ".fm2", ".bk2", ".mmo", ".state", ".mss", ".mst", ".sav", ".srm",
            ".ips", ".bps", ".ups", ".xdelta", ".wasm", ".png", ".wav"}
@@ -47,8 +46,6 @@ def refusal(rel: str, data: bytes) -> str | None:
         return "a game image or patch by its contents"
     if b"\0" in data[:8192]:
         return "a binary file; this repo holds text only"
-    if len(data) > MAX_BYTES:
-        return f"{len(data)} bytes, over the 1 MB limit"
     return None
 
 

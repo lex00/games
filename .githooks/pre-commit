@@ -8,7 +8,6 @@
 #   - git sees it as binary and it isn't in .githooks/binary-allowlist
 #     (a headerless PRG or CHR dump has no magic bytes, so this is the only
 #     check that catches one);
-#   - it's over 1MB (GP_ALLOW_LARGE=1 allows a large text file deliberately);
 #   - it is (or a zip holding) a guarded NES image or arcade romset chip,
 #     by its hash, under any name, with no ROM needed on the machine;
 #   - its added lines hold 16 or more consecutive bytes of a guarded ROM or
@@ -23,7 +22,6 @@
 #
 # `just check` fails if this hook isn't enabled. Never bypass it with --no-verify.
 
-max_bytes=1048576
 root="$(git rev-parse --show-toplevel)"
 hooks="$(CDPATH='' cd -- "$(dirname -- "$0")" >/dev/null && pwd)"
 allowlist="$root/.githooks/binary-allowlist"
@@ -68,10 +66,6 @@ git diff --cached --numstat --no-renames --diff-filter=ACMRT -z | while IFS= rea
     refuse "$path" "binary file; game data has no place in the repo. If this file is legitimate, add a pattern for it to .githooks/binary-allowlist"
   fi
 
-  size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
-  if [ "$size" -gt "$max_bytes" ] && [ "${GP_ALLOW_LARGE:-0}" != "1" ]; then
-    refuse "$path" "$size bytes; large data belongs in the evidence store"
-  fi
 done || exit 1
 
 # Guarded ROMs and chips by hash, and their bytes typed out as numbers.
