@@ -17,7 +17,7 @@ art/drink/beer-NAME-N.png, the beer in the rows of the bottom N bands, in the gl
 pixels with the glass drawn on both sides across and down), left of where the bands start, where the
 guest's drinking picture FIGURE (his body's sprite, at the glass's 0,0) has no pixel, so his face and
 his fist stay in front. art.txt draws picture N with the glass while his glass has shown for the frames
-N bands show (`#+ with` his picture, `also` lines with from= and to=). The beer is player_beer.py's.
+N or more of his bands show (`#+ with` lines that count the band, NAME*N). The beer is player_beer.py's.
 """
 import os
 import sys
@@ -104,36 +104,26 @@ def write(theme, glass, fig_path, name):
         print(f'beer-{name}-{n}.png: {int((np.asarray(im)[..., 3] > 0).sum())} pixels of beer')
 
 
+# The board's band, one sprite a band: a `#+ with` line counts the drinker's (`NAME*N`).
+BAND = 'sprite-bonus_object-15'
+
+
 def art_lines(body, name):
     """art.txt's lines for one guest in play: the six pictures on his drinking body BODY
-    (`sprite-customer-CODE@K`), placed as his glass is (32 right of him, the art drawn from his left), each
-    for the frames its count of bands shows, counted from his first frame of the picture, which is the
-    glass's. On the body, not on the glass: in play a guest's `#+ with` glass lines take the place of a
-    plain line on the glass."""
-    lines = ''
-    for n in range(BANDS, 0, -1):
-        a = EVERY * (BANDS - n)
-        lines += f'#+ also {body} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0 from={a} to={a + EVERY}\n'
-    return lines
-
-
-# The attract mode drains faster than play: the first band stays 8 frames and each after it 4 (where,
-# power-on clip frames 722 to 749 and the attract demo's 672 to 699, the same), where play's stays 7.
-ATTRACT_FRAMES = (8, 4, 4, 4, 4, 4)
+    (`sprite-customer-CODE@K`), placed as his glass is (32 right of him, the art drawn from his left),
+    picture N while the board draws at least N of his bands. Counted, not timed: a guest drinks at his own
+    pace, from 1 frame a band to 11 (where, every clip), and timed lines ran behind a quick drink (the
+    owner, 2026-12-04: 'on a quick drink it looks wrong'). Picture N holds every picture below it, so the
+    ones under it drawn too change nothing."""
+    return ''.join(f'#+ with {BAND}*{n} also {body} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0\n'
+                   for n in range(BANDS, 0, -1))
 
 
 def attract_lines(name='guest'):
     """art.txt's lines for the attract mode: one set every drinker shares, on the attract mode's glass
-    (`sprite-scene_customer-24`, in every bank), counted from the glass's first frame at the attract
-    mode's pace (ATTRACT_FRAMES). At play's 7 frames a band the near half stayed full three bands after
-    the board's had gone (the cowboy, power-on clip)."""
-    lines = ''
-    for b in ['', '@0', '@1', '@2', '@3']:
-        a = 0
-        for n, k in zip(range(BANDS, 0, -1), ATTRACT_FRAMES):
-            lines += f'#+ also sprite-scene_customer-24{b} art/drink/beer-{name}-{n}.png {ART_W} 32 -32 0 from={a} to={a + k}\n'
-            a += k
-    return lines
+    (`sprite-scene_customer-24`, in every bank), counted from the bands as in play."""
+    return ''.join(f'#+ with {BAND}*{n} also sprite-scene_customer-24{b} art/drink/beer-{name}-{n}.png {ART_W} 32 -32 0\n'
+                   for b in ['', '@0', '@1', '@2', '@3'] for n in range(BANDS, 0, -1))
 
 
 if __name__ == '__main__':
