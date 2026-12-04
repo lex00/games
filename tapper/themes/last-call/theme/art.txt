@@ -1626,10 +1626,11 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_react_stagger 35 rows
 # The floating kegs: a steel keg on a ring of thrusters, held up by blue jets that never stop flickering (three
 # pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
-# The kegs at the bars' left ends face right, their tap port toward the tap; those at the right ends are the same
-# frames mirrored, since the board draws all four with the same unmirrored tile.
-#+ room_react skeg_left -2 -26 hoverkeg0:4 hoverkeg1:4 hoverkeg2:4 hoverkeg1:4
-#+ room_react skeg_right -2 -26 hoverkeg0r:4 hoverkeg1r:4 hoverkeg2r:4 hoverkeg1r:4
+# The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
+# bottom bar); the kegs at the left ends (the middle two) use the mirrored frames (r), which open to the right, since
+# the board draws all four with the same unmirrored tile.
+#+ room_react skeg_left -2 -26 hoverkeg0r:4 hoverkeg1r:4 hoverkeg2r:4 hoverkeg1r:4
+#+ room_react skeg_right -2 -26 hoverkeg0:4 hoverkeg1:4 hoverkeg2:4 hoverkeg1:4
 # The bonus round's card: a navy card with the Last Call sign in its middle, where the board shows its logo.
 #+ room screen_bonus_card sets=tapper,tapperg,tappera
 #+ room_cells call tile=0x000-0x3ff
