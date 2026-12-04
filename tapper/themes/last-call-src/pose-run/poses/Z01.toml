@@ -1,0 +1,87 @@
+cell = "Z01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a thin, scowling cowhand in a big hat: a wide green cowboy hat with a grey dented crown, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick black moustache over a narrow jaw, a green bandana, an orange shirt and blue trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking in, looking ahead with wide eyes, his mouth hidden under his moustache."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "a3a83570981135cca74266989f0f5340237547ecd4f829ff870065ea44f693b2"
+approved = true
+approved_ms = 1796412664988
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a thin, scowling cowhand in a big hat: a wide green cowboy hat with a grey dented crown, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick black moustache over a narrow jaw, a green bandana, an orange shirt and blue trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking in, looking ahead with wide eyes, his mouth hidden under his moustache."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "a3a83570981135cca74266989f0f5340237547ecd4f829ff870065ea44f693b2"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a thin, scowling cowhand in a big hat: a wide green cowboy hat with a grey dented crown, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick black moustache over a narrow jaw, a green bandana, an orange shirt and blue trousers.
+@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking in, looking ahead with wide eyes, his mouth hidden under his moustache."""
+call = "enhance:Z01@ff83d1fc94abdfee"
+task = "3f290f86-8253-446b-b4ae-e7159e5fc1e6"
+gp = "0.1.0"
+made_ms = 1796412296723
+approved_ms = 1796412664988
+outline = 0.9279574293900942
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 74, 384, 384]
+fit_to = [66, 74, 300, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "9620a25f870350ccf652334a039ddc0190081149032b70c82bbe561bcab7539b"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "acb0805aed1bfe1a1f950a307a4ffcc45d035fe9740b28cb8d7634c6483ca423"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:scowler"
+sha256 = "372d9372db8fc867340b0fc8671248a3b0448fc0eb0703abba5015f0e0798f23"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+
+[approved_recipe.own]
+scene = "room"
+character = "scowler"
+pose = "Pose and expression, as in @orig: walking in, looking ahead with wide eyes, his mouth hidden under his moustache."
+off = ["scene.only"]
+
+[layers]
+scene = "room"
+character = "scowler"
+pose = "Pose and expression, as in @orig: walking in, looking ahead with wide eyes, his mouth hidden under his moustache."
+off = ["scene.only"]
