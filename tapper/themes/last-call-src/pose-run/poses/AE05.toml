@@ -1,0 +1,97 @@
+cell = "AE05"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a young woman: long wavy dark auburn hair, fair peach skin, big eyes with heavy black outlines (white eyes with black pupils), a small round nose, a rosy red rouge cheek and red lips, a grey top.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: belching after her drink, her long hair tossed out wide around her head, her eyes narrowed, her mouth open, the back of her bare hand pressed to her mouth, the racket at the lower right. Her hair, face and top are drawn smooth and shaded like a painted cartoon, with no square pixels and no blocky steps left from @orig.
+Only the figure in the picture: no counter, machine or furniture.
+Her hand at her mouth is empty: no glass, no cup and nothing else in it or beside it."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "63ce883fb57af9b79b52c33a68309b43ae163bee7906e2bda83c556db5bd06c5"
+approved = true
+approved_ms = 1796453576238
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a young woman: long wavy dark auburn hair, fair peach skin, big eyes with heavy black outlines (white eyes with black pupils), a small round nose, a rosy red rouge cheek and red lips, a grey top.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: belching after her drink, her long hair tossed out wide around her head, her eyes narrowed, her mouth open, the back of her bare hand pressed to her mouth, the racket at the lower right. Her hair, face and top are drawn smooth and shaded like a painted cartoon, with no square pixels and no blocky steps left from @orig.
+Only the figure in the picture: no counter, machine or furniture.
+Her hand at her mouth is empty: no glass, no cup and nothing else in it or beside it."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "63ce883fb57af9b79b52c33a68309b43ae163bee7906e2bda83c556db5bd06c5"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a young woman: long wavy dark auburn hair, fair peach skin, big eyes with heavy black outlines (white eyes with black pupils), a small round nose, a rosy red rouge cheek and red lips, a grey top.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: belching after her drink, her long hair tossed out wide around her head, her eyes narrowed, her mouth open, the back of her bare hand pressed to her mouth, the racket at the lower right. Her hair, face and top are drawn smooth and shaded like a painted cartoon, with no square pixels and no blocky steps left from @orig.
+Only the figure in the picture: no counter, machine or furniture.
+Her hand at her mouth is empty: no glass, no cup and nothing else in it or beside it."""
+call = "enhance:AE05@9a6d5f7872a02ffb"
+task = "43adfa0e-c9c8-4e25-9dc9-f854aa91066f"
+gp = "0.1.0"
+made_ms = 1796450599104
+approved_ms = 1796453576238
+outline = 0.8911382734912147
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [458, 558, 384, 384]
+fit_to = [482, 594, 360, 348]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "0ba04592fbc4abaf6b4c4cc25da08c41b817df35001c63c2e932811dcc324b84"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "b03ef614467dfb2e22ca4bfcc7c017d1472456d969369757970866e9ae02ddf2"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:auburnracket"
+sha256 = "f2c5e664544a43e557fc1815d0a35dc0f4b9113f69f5811c63f2ff165afd11c2"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "auburnracket"
+pose = "Pose and expression, as in @orig: belching after her drink, her long hair tossed out wide around her head, her eyes narrowed, her mouth open, the back of her bare hand pressed to her mouth, the racket at the lower right. Her hair, face and top are drawn smooth and shaded like a painted cartoon, with no square pixels and no blocky steps left from @orig."
+extra = "Her hand at her mouth is empty: no glass, no cup and nothing else in it or beside it."
+
+[layers]
+scene = "room"
+character = "auburnracket"
+pose = "Pose and expression, as in @orig: belching after her drink, her long hair tossed out wide around her head, her eyes narrowed, her mouth open, the back of her bare hand pressed to her mouth, the racket at the lower right. Her hair, face and top are drawn smooth and shaded like a painted cartoon, with no square pixels and no blocky steps left from @orig."
+extra = "Her hand at her mouth is empty: no glass, no cup and nothing else in it or beside it."

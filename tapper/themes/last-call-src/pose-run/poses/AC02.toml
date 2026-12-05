@@ -1,0 +1,92 @@
+cell = "AC02"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a football player in a helmet: a bright red football helmet with a light blue stripe down its middle and a round ear hole, no face guard, light peach skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a bright red jersey with light blue trim at the collar and shoulders.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the bar, wide-eyed, a small open smile. the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "1a9f054eccbc1cf09392a80e01d5c3f3e4d0b397068dc9456a227fd7aae5e4c5"
+approved = true
+approved_ms = 1796453537182
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a football player in a helmet: a bright red football helmet with a light blue stripe down its middle and a round ear hole, no face guard, light peach skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a bright red jersey with light blue trim at the collar and shoulders.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the bar, wide-eyed, a small open smile. the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "1a9f054eccbc1cf09392a80e01d5c3f3e4d0b397068dc9456a227fd7aae5e4c5"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a football player in a helmet: a bright red football helmet with a light blue stripe down its middle and a round ear hole, no face guard, light peach skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a bright red jersey with light blue trim at the collar and shoulders.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the bar, wide-eyed, a small open smile. the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AC02@c03bd1e7a6c8c5c4"
+task = "536ebd48-631b-4ddb-9c07-e6a42f6494ad"
+gp = "0.1.0"
+made_ms = 1796450479509
+approved_ms = 1796453537182
+outline = 0.9279437609841827
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [458, 74, 384, 384]
+fit_to = [506, 98, 264, 360]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "84f62845860efe57732f004c21df60cf56d5e0cb021ed7023dddba8a646ca17b"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "b7c696a02d702f268d44acaa5c3983a760f5fde2c867eb904c8fba71a1b3578d"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:crimsontackle"
+sha256 = "ab4e9c08a2452d8e3145989b840550fa1cc44c924aea1c2ab1c572bb423f4905"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "crimsontackle"
+pose = "Pose and expression, as in @orig: walking toward the bar, wide-eyed, a small open smile. the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth"
+
+[layers]
+scene = "room"
+character = "crimsontackle"
+pose = "Pose and expression, as in @orig: walking toward the bar, wide-eyed, a small open smile. the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth"
