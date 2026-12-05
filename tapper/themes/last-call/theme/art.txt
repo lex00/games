@@ -150,13 +150,11 @@ also sprite-player-41 art/drink/glass-player-41.png 48 32 0 0
 #+ recolor sprite-customer-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 # The same for each colour bank: once art.txt names the glass's banked picture (a fit's pic, a `with` line), that bank takes only the banked name's recolour, and the board's own glass showed there.
 #+ recolor sprite-customer-24@0 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 #+ recolor sprite-customer-24@2 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 #+ recolor sprite-customer-24@3 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 # The attract mode's guests are scene_customer sprites: their glass is cleared the same way in every bank.
 #+ recolor sprite-scene_customer-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 #+ recolor sprite-scene_customer-24@0 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-scene_customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 #+ recolor sprite-scene_customer-24@2 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 #+ recolor sprite-scene_customer-24@3 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 #+ recolor sprite-bonus_object-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
@@ -2927,3 +2925,12 @@ pic sprite-customer-7e@3 art/sprite-customer-7e-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-7a@3 art/sprite-customer-7a-bank3.png 32 32 0 0
+pic sprite-customer-b2@1 art/sprite-customer-b2-bank1.png 32 32 0 0
+pic sprite-customer-af@1 art/sprite-customer-af-bank1.png 32 32 0 0
+pic sprite-customer-ae@1 art/sprite-customer-ae-bank1.png 32 32 0 0
+pic sprite-customer-ad@1 art/sprite-customer-ad-bank1.png 32 32 0 0
+pic sprite-customer-ac@1 art/sprite-customer-ac-bank1.png 32 32 0 0
+pic sprite-customer-b1@1 art/sprite-customer-b1-bank1.png 32 32 0 0
+pic sprite-customer-b0@1 art/sprite-customer-b0-bank1.png 32 32 0 0
+# fit-cut recolor sprite-customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+# fit-cut recolor sprite-scene_customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
