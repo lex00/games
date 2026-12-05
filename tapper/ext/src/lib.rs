@@ -3370,6 +3370,21 @@ fn play_layers(cx: &ExtCx<'_>, me: &gp_sim::world::Body, tap_x: i64, tap_left: b
         .collect()
 }
 
+/// A customer's word 2 with its held mug as drawn: its picture (byte 2)
+/// in byte 4 facing right (16 right of the customer, $1098) or byte 5
+/// facing left (16 left, $109C), 0 while it is hidden (byte 3, its y, 0).
+/// Bytes 4 and 5 level with it, 6 and 7 4 above (as it is pushed back),
+/// so each draws at its own offset. The state mapping loads bytes 0 to 3
+/// only, so a loaded start derives the rest here too (Bars::loaded).
+fn held_mug_drawn(c: &gp_sim::world::Body) -> i64 {
+    let y2 = (c.ext[2] >> 24) & 0xff;
+    let held = if y2 != 0 { (c.ext[2] >> 16) & 0xff } else { 0 };
+    let left = (c.ext[0] >> 8) & 1 == 1;
+    let above = y2 != 0 && (c.y.floor() - y2) & 0xff == 4;
+    let at = 32 + 8 * (i64::from(left) + 2 * i64::from(above));
+    (c.ext[2] & 0xffff_ffff) | (held << at)
+}
+
 /// A drinking customer's bubbles ($130C, called from $10A1 as he starts
 /// to drink): six blocks of six objects from E1AE (more in the model, which
 /// has no limit), the first block whose first object is empty his; its objects at his y plus 0 to 5 (1 more in
@@ -4950,6 +4965,49 @@ impl Ext for Bars {
         // the loaded frame's list.
         let t = table_read(cx);
         table_places(cx, &t);
+        // The customers' held mugs as drawn (word 2's bytes 4 to 7) and a
+        // drinker's bubbles ($130C's objects from E1AE, bonus_object, which
+        // the mapping loads only in the bonus round): nothing loads them,
+        // and the step derives them from what is loaded, so they are
+        // derived here as it does. The board draws the frame after the
+        // loaded one from the loaded bodies, which showed neither
+        // (tapper.beer-drinks.008 frame 1: the bubbles at 302,262 to 272,
+        // the mugs held at 230 and 292).
+        if let Some(ck) = cx.kind("customer") {
+            let custs: Vec<(usize, gp_sim::world::Body)> =
+                cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == ck).map(|(i, b)| (i, *b)).collect();
+            for (id, c) in &custs {
+                let w = held_mug_drawn(c);
+                if w != c.ext[2] {
+                    let mut b = *c;
+                    b.ext[2] = w;
+                    cx.set_body(*id, b);
+                }
+            }
+            // As the step's bubbles: out of the bonus round and the
+            // instruction scene, not in a game over (whose play objects go
+            // as it starts), the bartender on his bar and no slide.
+            let flow = cx.kind("flow").and_then(|k| cx.world.bodies.iter().find(|b| b.kind == k)).copied();
+            let state = flow.map_or(10, |b| b.ext[3] & 0xff);
+            let sliding = [15, 16].contains(&state) && flow.is_some_and(|b| (b.ext[3] >> 16) & 0xff == 10);
+            let off_bar = cx
+                .kind("player")
+                .and_then(|pk| cx.world.bodies.iter().find(|b| b.alive && b.kind == pk))
+                .is_none_or(|b| b.y.floor() == 0);
+            if let Some(ok) = cx.kind("bonus_object")
+                && !cx.world.bodies.iter().any(|b| b.alive && b.kind == ok)
+                && scene_frame(cx).is_none()
+                && cx.counter("bonus") != Some(1)
+                && state != 13
+                && !sliding
+                && !off_bar
+            {
+                let bubbles = customer_bubbles(cx, &custs, ck, ok, state);
+                if !bubbles.is_empty() {
+                    place_objects(cx, ok, &bubbles);
+                }
+            }
+        }
         // A start on the frame after a punk bar's setup (the mapping's
         // cycle_on 2, E3B8 2): he is placed, but the setup's $5E99 emptied
         // the draw list, so the board shows none of him on this frame
@@ -7730,17 +7788,7 @@ impl Ext for Bars {
                 }
                 c.ext[2] = (c.ext[2] & 0xffff) | (pic2 << 16) | (y2 << 24);
             }
-            // The held mug as drawn: its picture in byte 4 facing right
-            // (16 right of the customer, $1098) or byte 5 facing left (16
-            // left, $109C), 0 while it is hidden.
-            // Bytes 4 and 5 level with it, 6 and 7 4 above (as it is
-            // pushed back), so each draws at its own offset.
-            let y2 = (c.ext[2] >> 24) & 0xff;
-            let held = if y2 != 0 { (c.ext[2] >> 16) & 0xff } else { 0 };
-            let left = (c.ext[0] >> 8) & 1 == 1;
-            let above = y2 != 0 && (c.y.floor() - y2) & 0xff == 4;
-            let at = 32 + 8 * (i64::from(left) + 2 * i64::from(above));
-            c.ext[2] = (c.ext[2] & 0xffff_ffff) | (held << at);
+            c.ext[2] = held_mug_drawn(&c);
             bodies[k].1 = c;
         }
 
