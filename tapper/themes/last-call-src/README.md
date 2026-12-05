@@ -42,6 +42,18 @@ They were run from `~/.gameprinter/work/themes/tapper-pixel/`, as `python3 runwa
 
 To run one, put this folder's `runway/` at that place or change the path at the script's top.
 
+## A new character
+
+The skill `character-poses` (gameprinter) makes a character's poses and lands them. A guest of the saloons needs one more thing before his commit: the beer in his glass while he drinks. The board draws a guest's beer as bands (`sprite-bonus_object-15`) right of the fist, and our glass picture leaves the half at his face empty, so each drinking guest has six pictures of his own, one for each count of bands, cut round his approved drinking picture. Do this after the owner approves his poses and before the commit (skill step 9).
+
+COPY is the page's copy, `$GP_HOME/work/themes/last-call`; NAME his character's name; BODY his drinking picture, the sprite of his drink pose's cell (`sprite-customer-1f@0` for the old man in bank 0), and FILE its file in COPY/theme/art (`sprite-customer-1f-bank0.png`).
+
+1. The six pictures: `python3 runway/guest_beer.py COPY/theme COPY/theme/art/drink/glass-24.png COPY/theme/art/FILE NAME` writes `art/drink/beer-NAME-1.png` to `-6.png`.
+2. Their lines in COPY/theme/art.txt: `guest_beer.art_lines(BODY, NAME)` gives twelve (six facing right, six facing left). Put them, under a `# ` line saying who he is, after the last guest's lines (the last line naming `beer-...-1.png` with `-22&`). The band lines further up already name every guest's drinking code in every bank.
+3. The record: copy the last guest's `scripts/leftovers/guest-beer-OTHER.py` to `guest-beer-NAME.py` and `elements/drink-guest-beer-OTHER.toml` to `drink-guest-beer-NAME.toml`, put NAME, his picture's file and his drink cell in place of the other's, and set the hashes: `script_sha256` of the wrapper, the input's `sha256` of FILE, and each output's `sha256` of its picture.
+4. The check: `python3 runway/beer_check.py COPY SCRATCH tapper.beer-drinks.001 ... tapper.beer-drinks.012 -- BODY` (with GP_GAMES_DIR set) checks every frame of each of his drinks in those clips. A drink with frames wrong where no one stands over his glass is a fault: look at the frames it names in SCRATCH (the theme is the right half). Frames wrong while another guest stands over his glass are the open layering question (ISSUES.md), not his.
+5. Bring the new files into `../last-call/theme/` with the rest of his pictures (skill step 9) and commit the four kinds together: poses, art, record, wrapper.
+
 ## Pictures of the original, and how to make them again
 
 These were used during the work and are not kept, because each shows the original game's own pictures. All come from your own ROM.
