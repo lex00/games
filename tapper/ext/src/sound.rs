@@ -22,7 +22,8 @@
 //! loads; `ext[1]` the queue: its length (E114) in the low byte, then its
 //! first 6 bytes from E0E1, the model's own, never loaded, so every
 //! request sent is one a hook made (its next 6 in `ext[2]` from bit 16,
-//! 4 more in `ext[0]` from bit 32; `ext[0]` keeps the bartender's E728,
+//! 4 more in `ext[0]` from bit 32 and 8 more in the model's own counter
+//! `sound_queue`, never compared or loaded; `ext[0]` keeps the bartender's E728,
 //! his walk's next foot, at bit 24); `ext[2]` its own: bit 0 the coin held
 //! on the frame before, and from bit 8 the frames of the boot's sound
 //! check run so far (255 when it is done); `ext[3]` the frame's latch writes, 16 bits each
@@ -46,9 +47,13 @@ const PARAMS: &[Param] = &[
 ];
 
 /// The queue holds this many bytes: 6 in `ext[1]`, 6 more in `ext[2]`
-/// from bit 16 and 4 in `ext[0]` from bit 32 (the game's has no bound;
-/// a level's start asks for 16 at once).
-const QUEUE: usize = 16;
+/// from bit 16, 4 in `ext[0]` from bit 32 and 8 in the counter
+/// `sound_queue` (the game's has no bound; a level's start asks for 16
+/// at once, and on level 14 a mug sent on that frame makes 17:
+/// tapper.beer-drinks.008 frame 142, E114 $11).
+const QUEUE: usize = 24;
+/// The model's own counter that keeps the queue's bytes from 16 on.
+const MORE: &str = "sound_queue";
 /// The boot's sound check done.
 const DONE: i64 = 255;
 
@@ -60,34 +65,63 @@ pub(crate) fn code(cx: &ExtCx<'_>, rows: &str, at: i64) -> Option<i64> {
     t.get(usize::try_from(at).ok()?).copied()
 }
 
-/// Where the queue's byte `i` is kept: the word and its bit.
+/// Where the queue's byte `i` is kept: the word (the body's 4, then the
+/// counter `sound_queue` as word 4) and its bit.
 fn place(i: usize) -> (usize, i64) {
     match i {
         0..=5 => (1, 8 * (i as i64 + 1)),
         6..=11 => (2, 16 + 8 * (i as i64 - 6)),
-        _ => (0, 32 + 8 * (i as i64 - 12)),
+        12..=15 => (0, 32 + 8 * (i as i64 - 12)),
+        _ => (4, 8 * (i as i64 - 16)),
     }
 }
 
+/// The counter `sound_queue` as this step has it: its last set, or the
+/// world's (0 in a model without it).
+fn more(cx: &ExtCx<'_>) -> i64 {
+    let Some(counter) = cx.spec.counters.index_of(MORE) else { return 0 };
+    cx.requests()
+        .iter()
+        .rev()
+        .find_map(|r| match r {
+            Request::SetCounter { counter: c, value } if *c == counter => Some(*value),
+            _ => None,
+        })
+        .unwrap_or(cx.world.counters[counter])
+}
+
+/// Sets the counter `sound_queue` when it changes.
+fn set_more(cx: &mut ExtCx<'_>, words: &[i64; 5]) {
+    if words[4] != more(cx) {
+        cx.set_counter(MORE, words[4]);
+    }
+}
+
+/// The body's words with the counter `sound_queue` after them.
+fn words(ext: &[i64; 4], more: i64) -> [i64; 5] {
+    [ext[0], ext[1], ext[2], ext[3], more]
+}
+
 /// A body's queue, its bytes in order (E114 of them from E0E1).
-fn load(ext: &[i64; 4]) -> Vec<i64> {
-    let n = usize::try_from(ext[1] & 0xff).unwrap_or(0).min(QUEUE);
+fn load(w: &[i64; 5]) -> Vec<i64> {
+    let n = usize::try_from(w[1] & 0xff).unwrap_or(0).min(QUEUE);
     (0..n)
         .map(|i| {
-            let (w, at) = place(i);
-            (ext[w] >> at) & 0xff
+            let (k, at) = place(i);
+            (w[k] >> at) & 0xff
         })
         .collect()
 }
 
 /// Puts a queue back in a body's words; the places past its end are 0.
-fn store(ext: &mut [i64; 4], q: &[i64]) {
-    ext[1] = q.len() as i64;
-    ext[2] &= 0xffff;
-    ext[0] &= 0xffff_ffff;
+fn store(w: &mut [i64; 5], q: &[i64]) {
+    w[1] = q.len() as i64;
+    w[2] &= 0xffff;
+    w[0] &= 0xffff_ffff;
+    w[4] = 0;
     for (i, &b) in q.iter().enumerate().take(QUEUE) {
-        let (w, at) = place(i);
-        ext[w] |= (b & 0xff) << at;
+        let (k, at) = place(i);
+        w[k] |= (b & 0xff) << at;
     }
 }
 
@@ -137,12 +171,15 @@ pub(crate) fn ask(cx: &mut ExtCx<'_>, rows: &str, at: &[i64]) {
             _ => None,
         })
         .unwrap_or(cx.world.bodies[id]);
-    let mut q = load(&b.ext);
+    let mut w = words(&b.ext, more(cx));
+    let mut q = load(&w);
     for byte in bytes {
         queue(&mut q, byte, st);
     }
-    store(&mut b.ext, &q);
+    store(&mut w, &q);
+    b.ext.copy_from_slice(&w[..4]);
     cx.set_body(id, b);
+    set_more(cx, &w);
 }
 
 /// As `ask`, but only the bytes that are an `ld c,N`'s (the row before is
@@ -234,7 +271,7 @@ impl Ext for Sound {
     /// check, a coin counted, a game started.
     fn frame_start(&self, cx: &mut ExtCx<'_>) {
         let st = state(cx);
-        let mut q = load(&cx.me.ext);
+        let mut q = load(&words(&cx.me.ext, more(cx)));
         let mut w0 = cx.me.ext[0] & 0xffff_ffff;
         let mut writes: Vec<i64> = Vec::new();
         // $0379: a coin counted asks for 2 (E113 is never set) and 9.
@@ -341,9 +378,10 @@ impl Ext for Sound {
         for (i, w) in writes.iter().take(4).enumerate() {
             w3 |= w << (16 * i);
         }
-        let mut ext = [w0, 0, w2, w3];
-        store(&mut ext, &q);
-        cx.me.ext = ext;
+        let mut w = [w0, 0, w2, w3, 0];
+        store(&mut w, &q);
+        cx.me.ext.copy_from_slice(&w[..4]);
+        set_more(cx, &w);
     }
 
     fn sound_requests(&self, _spec: &Spec, world: &World, id: usize) -> Vec<(u8, u8)> {
@@ -372,8 +410,8 @@ impl Ext for Sound {
                 "ext[2] the coin held last frame, the boot's sound check frames",
                 "ext[3] the frame's latch writes",
             ],
-            reads: &["action", "flow.ext"],
-            writes: &["self.ext"],
+            reads: &["action", "flow.ext", "sound_queue"],
+            writes: &["self.ext", "sound_queue"],
             built_from: &[
                 Primitive::InputBinding,
                 Primitive::Timer,

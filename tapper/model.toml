@@ -39133,6 +39133,9 @@ description = "The stage's screen, 0 to 9: the place of the word $5DF6 takes for
 [counters.shown]
 description = "The bar shown, E3B8: 0 the saloon, 1 the sports bar, 2 the punk bar, 3 the space bar, set at each level's start from the levels cleared ($3C60 to $3C78)"
 
+[counters.sound_queue]
+description = "The model's own: the sound queue's bytes 17 to 24 (E0F1 on), a byte each from the lowest, which tapper_sound keeps past the 16 the sound body's words hold. Not compared and not loaded (the queue never is): level 14's start with a mug sent asks for 17 at once (tapper.beer-drinks.008 frame 142, E114 $11)"
+
 [counters.space_pad]
 description = "The space bar's lit pad: 0 none, else 1 to 8, the place in the table at $1980 that $1921 lights: the bartender's bar E6F9 from 1, 4 more when that bar's tap is on its left; tapper_bartender sets it each frame"
 
