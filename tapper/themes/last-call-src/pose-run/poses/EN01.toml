@@ -8,9 +8,9 @@ Pose and expression, as in @orig: he steps in, his eyes wide open and looking ah
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "ea7fc82830239a873f326f0b94b5596fb2491a693b69a046615dcfd933a074c4"
+picked = "0b1c51b51fa4c4c7852ff8a53beb845113fe600c9b5661c00bdd85c5b031f55a"
 approved = true
-approved_ms = 1796436550691
+approved_ms = 1796441813363
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
@@ -25,7 +25,7 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "ea7fc82830239a873f326f0b94b5596fb2491a693b69a046615dcfd933a074c4"
+candidate = "0b1c51b51fa4c4c7852ff8a53beb845113fe600c9b5661c00bdd85c5b031f55a"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -35,11 +35,11 @@ Keep @orig's proportions exactly: the figure's head, body, arms and legs the sam
 Pose and expression, as in @orig: he steps in, his eyes wide open and looking ahead, his moustache covering his mouth.
 Only the figure in the picture: no counter, machine or furniture."""
 call = "enhance:EN01@fd5fae11768ba8ed"
-task = "f0633ef6-fad1-46ef-b797-20db9c902a37"
+task = "16056cc8-b332-4507-8e5b-c0f4034db328"
 gp = "0.1.0"
-made_ms = 1796436442572
-approved_ms = 1796436550691
-outline = 0.9295370749692748
+made_ms = 1796441135271
+approved_ms = 1796441813363
+outline = 0.9101307189542484
 figure_box = "none"
 
 [approved_recipe.settings]

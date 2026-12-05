@@ -8,16 +8,16 @@ Pose and expression, as in @orig: walking, relaxed, a wide open-mouthed grin.
 Only him in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "283ba2f537208b76ddc4fbe2ac1b0ada020ca2641445e5f422cb8082d82b2dbd"
+picked = "74de13fe713414661a59820e9d4866ad82078e6c9f6189a7f64eab11f7a26e18"
 approved = true
-approved_ms = 1796416808797
+approved_ms = 1796441989253
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking, relaxed, a wide open-mouthed grin.
-Only him in the picture: no counter, machine or furniture."""
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drunk, hat low over his eyes, mouth open
+Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline"]
 
 [recipe]
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "283ba2f537208b76ddc4fbe2ac1b0ada020ca2641445e5f422cb8082d82b2dbd"
+candidate = "74de13fe713414661a59820e9d4866ad82078e6c9f6189a7f64eab11f7a26e18"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking, relaxed, a wide open-mouthed grin.
-Only him in the picture: no counter, machine or furniture."""
-call = "enhance:EK02@a6faf3830f167a46"
-task = "21bc290a-b874-48ce-9c54-adf3fe2a95a0"
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: drunk, hat low over his eyes, mouth open
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:EK02@87a292dee987c5d1"
+task = "700a43d4-753a-4b39-9c49-61df5f19dd61"
 gp = "0.1.0"
-made_ms = 1796353221953
-approved_ms = 1796416808797
-outline = 0.9175369103348938
+made_ms = 1796441957132
+approved_ms = 1796441989253
+outline = 0.9608195542774982
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -71,22 +71,22 @@ sha256 = "633b2426047a3b6852ddba486f8444e8c99c0ebf27fc8361616d9bef683abd1f"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
-sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "greyhat"
-pose = "Pose and expression, as in @orig: walking, relaxed, a wide open-mouthed grin."
+pose = "Pose and expression, as in @orig: drunk, hat low over his eyes, mouth open"
 
 [layers]
 scene = "room"
 character = "greyhat"
-pose = "Pose and expression, as in @orig: walking, relaxed, a wide open-mouthed grin."
+pose = "Pose and expression, as in @orig: drunk, hat low over his eyes, mouth open"

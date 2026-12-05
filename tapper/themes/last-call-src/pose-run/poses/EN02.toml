@@ -8,15 +8,15 @@ Pose and expression, as in @orig: walking in, a step on, looking ahead with wide
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "cbaccb31b1a24cfa2e18ecfd8893b2be757dba7e62292934af33816459b633a0"
+picked = "01058f73d034af78c10a3000aaf83d68f100efc318c05aaf71ca392143e49d0a"
 approved = true
-approved_ms = 1796436555500
+approved_ms = 1796441889590
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
 @outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking in, a step on, looking ahead with wide eyes, his mouth hidden under his moustache.
+Pose and expression, as in @orig: looking ahead with wide eyes, his mouth hidden under his moustache.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "cbaccb31b1a24cfa2e18ecfd8893b2be757dba7e62292934af33816459b633a0"
+candidate = "01058f73d034af78c10a3000aaf83d68f100efc318c05aaf71ca392143e49d0a"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
 @outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking in, a step on, looking ahead with wide eyes, his mouth hidden under his moustache.
+Pose and expression, as in @orig: looking ahead with wide eyes, his mouth hidden under his moustache.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:EN02@230b41d2e40c9642"
-task = "05b2fe0e-09c6-4872-834a-8955295c67c3"
+call = "enhance:EN02@ac86cd3f3981fac9"
+task = "aa7e289b-69bd-4c75-b578-61d4e70fd362"
 gp = "0.1.0"
-made_ms = 1796436443230
-approved_ms = 1796436555500
-outline = 0.9019522776572668
+made_ms = 1796441877302
+approved_ms = 1796441889590
+outline = 0.9197396963123644
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -84,9 +84,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "purplehat"
-pose = "Pose and expression, as in @orig: walking in, a step on, looking ahead with wide eyes, his mouth hidden under his moustache."
+pose = "Pose and expression, as in @orig: looking ahead with wide eyes, his mouth hidden under his moustache."
 
 [layers]
 scene = "room"
 character = "purplehat"
-pose = "Pose and expression, as in @orig: walking in, a step on, looking ahead with wide eyes, his mouth hidden under his moustache."
+pose = "Pose and expression, as in @orig: looking ahead with wide eyes, his mouth hidden under his moustache."
