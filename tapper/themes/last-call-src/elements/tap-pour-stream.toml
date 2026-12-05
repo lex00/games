@@ -1,0 +1,61 @@
+format = "gp-element 1"
+id = "tap-pour-stream"
+note = "The beer running from the tap into the glass (sprite-bartender_part-0a), in place of tap-stream's straight line (the owner, 2026-12-04: 'still a straight pixelated line ... the pour should look a bit more like [the ornate spray] inside the mug'): a twisted rope into ornate foam curls, cut from one painting (runway/prompts/pour16.txt), a picture for each level of beer the board stacks under the stream, so the curls sit on the beer as the mug fills."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/tap-pour-stream.py"]
+script_sha256 = "4738e829aff1490a1d1f71e21d30786a334d59cde3ae63c3305b6cdee1f84c1b"
+
+[[step.inputs]]
+name = "pour16.png"
+from = "file:runway/samples/pour16.png"
+sha256 = "dbbbcb916640283119c92a88b1006fd8d9f7d0a5e4303f4fbdf1ebbd49940e1f"
+
+[[step.outputs]]
+name = "pour-0"
+file = "pour-0.png"
+
+[[step.outputs]]
+name = "pour-1"
+file = "pour-1.png"
+
+[[step.outputs]]
+name = "pour-2"
+file = "pour-2.png"
+
+[[step.outputs]]
+name = "pour-3"
+file = "pour-3.png"
+
+[[output]]
+file = "art/obj/pour-0.png"
+from = "pour-0"
+size = [64, 64]
+sha256 = "837d78c096061c72b8e9f5bfce67b2982062f9c94c7633517d18dc331e16db5b"
+feeds = ["pic sprite-bartender_part-0a"]
+
+[[output]]
+file = "art/obj/pour-1.png"
+from = "pour-1"
+size = [64, 64]
+sha256 = "010b9a73618a745de3a51c801c1668803e3a01499696078c40be34bb029fe12a"
+feeds = ["#+ with sprite-bonus_object-7f*1+0"]
+
+[[output]]
+file = "art/obj/pour-2.png"
+from = "pour-2"
+size = [64, 64]
+sha256 = "a0ba4871cf61db6f611dc080efdc13cf91557a3d266015c7db02c050447dbc01"
+feeds = ["#+ with sprite-bonus_object-21*1+0"]
+
+[[output]]
+file = "art/obj/pour-3.png"
+from = "pour-3"
+size = [64, 64]
+sha256 = "f6442c3e3e128a423e861e404594871ee9111e8037c12cfa12bb55a9f4faef9a"
+feeds = ["#+ with sprite-bonus_object-21*2+0"]
