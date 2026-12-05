@@ -2789,7 +2789,11 @@ pic sprite-scene_customer-1e@1 art/sprite-scene_customer-1e-bank1.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@1 art/sprite-customer-22-bank1.png 32 32 0 0
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@1 sprite-scene_customer-1e@1 sprite-scene_customer-1e@1 pic sprite-scene_customer-22@1 art/sprite-scene_customer-22-bank1.png 32 32 0 0
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-bonus_object-22 art/sprite-bonus_object-22-with-customer-1e-bank0.png 32 32 0 0
+# The thumbs-up hand the board draws as bonus_object 22 beside a pushed-back old man (customer 1e): each bank's own,
+# his customer-22 picture (rusthat bank 0, orangehat bank 1, the cowboy bank 3), not one bank's for all three.
+#+ with sprite-customer-1e@0 pic sprite-bonus_object-22 art/sprite-customer-22-bank0.png 32 32 0 0
+#+ with sprite-customer-1e@1 pic sprite-bonus_object-22 art/sprite-customer-22-bank1.png 32 32 0 0
+#+ with sprite-customer-1e@3 pic sprite-bonus_object-22 art/sprite-customer-22-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
