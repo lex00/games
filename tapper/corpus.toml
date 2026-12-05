@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.1.0"
+version = "3.4.0"
 title = "Tapper"
-recipes = "b3:d837fd08a350c2a6eae835b0df9b8aa1e95270ee65341be8e8765e9dfaf0d5e0"
+recipes = "b3:3fc9fab33a436f1d9e2a817d0ce59233f1bdf468377187994a6f0b3e7ec69e16"
 
 [target]
 game = "tapper"
@@ -1012,6 +1012,114 @@ frames = 365
 why = "probe pour-level-1: tapper.l1.001's plan with presses a person makes, bar moves of 2 frames and pours of 7 to 9; it clears on the same frame"
 level = "bar1"
 
+[[clip]]
+id = "tapper.beer-drinks.001"
+name = "probe beer-level-2: Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crowd the bar"
+source = "generated"
+start = "inputs/tapper.beer-drinks.001.start.presses"
+presses = "inputs/tapper.beer-drinks.001.presses"
+frames = 1735
+why = "made by gp mechanic probe beer-level-2 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.002"
+name = "probe beer-level-2: W = 37: Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crowd"
+source = "generated"
+start = "inputs/tapper.beer-drinks.002.start.presses"
+presses = "inputs/tapper.beer-drinks.002.presses"
+frames = 1772
+why = "made by gp mechanic probe beer-level-2 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.003"
+name = "probe beer-level-2: W = 81: Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crowd"
+source = "generated"
+start = "inputs/tapper.beer-drinks.003.start.presses"
+presses = "inputs/tapper.beer-drinks.003.presses"
+frames = 1816
+why = "made by gp mechanic probe beer-level-2 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.004"
+name = "probe beer-level-2: W = 125: Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crow"
+source = "generated"
+start = "inputs/tapper.beer-drinks.004.start.presses"
+presses = "inputs/tapper.beer-drinks.004.presses"
+frames = 1860
+why = "made by gp mechanic probe beer-level-2 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.005"
+name = "probe beer-level-2: W = 170: Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crow"
+source = "generated"
+start = "inputs/tapper.beer-drinks.005.start.presses"
+presses = "inputs/tapper.beer-drinks.005.presses"
+frames = 1905
+why = "made by gp mechanic probe beer-level-2 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.006"
+name = "probe beer-level-2: W = 230: Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crow"
+source = "generated"
+start = "inputs/tapper.beer-drinks.006.start.presses"
+presses = "inputs/tapper.beer-drinks.006.presses"
+frames = 1965
+why = "made by gp mechanic probe beer-level-2 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.007"
+name = "beer-drinks 007: tapper.tip.003 (the saloon again, level 14): a base for the beer probe"
+source = "played"
+start = "inputs/tapper.beer-drinks.007.start.presses"
+presses = "inputs/tapper.beer-drinks.007.presses"
+frames = 360
+why = "a clip of the beer-drinks mechanic session"
+
+[[clip]]
+id = "tapper.beer-drinks.008"
+name = "probe beer-level-14: W = 0: The saloon again at level 14 (tapper.tip.003's start, saved as beer-drinks clip 7), served at every bar in turn after W frames, so t"
+source = "generated"
+start = "inputs/tapper.beer-drinks.008.start.presses"
+presses = "inputs/tapper.beer-drinks.008.presses"
+frames = 1010
+why = "made by gp mechanic probe beer-level-14 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.009"
+name = "probe beer-level-14: W = 60: The saloon again at level 14 (tapper.tip.003's start, saved as beer-drinks clip 7), served at every bar in turn after W frames, so "
+source = "generated"
+start = "inputs/tapper.beer-drinks.009.start.presses"
+presses = "inputs/tapper.beer-drinks.009.presses"
+frames = 1070
+why = "made by gp mechanic probe beer-level-14 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.010"
+name = "probe beer-level-14: W = 150: The saloon again at level 14 (tapper.tip.003's start, saved as beer-drinks clip 7), served at every bar in turn after W frames, so"
+source = "generated"
+start = "inputs/tapper.beer-drinks.010.start.presses"
+presses = "inputs/tapper.beer-drinks.010.presses"
+frames = 1160
+why = "made by gp mechanic probe beer-level-14 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.011"
+name = "probe beer-level-14: W = 300: The saloon again at level 14 (tapper.tip.003's start, saved as beer-drinks clip 7), served at every bar in turn after W frames, so"
+source = "generated"
+start = "inputs/tapper.beer-drinks.011.start.presses"
+presses = "inputs/tapper.beer-drinks.011.presses"
+frames = 1310
+why = "made by gp mechanic probe beer-level-14 --save into the beer-drinks session"
+
+[[clip]]
+id = "tapper.beer-drinks.012"
+name = "probe beer-level-14: W = 450: The saloon again at level 14 (tapper.tip.003's start, saved as beer-drinks clip 7), served at every bar in turn after W frames, so"
+source = "generated"
+start = "inputs/tapper.beer-drinks.012.start.presses"
+presses = "inputs/tapper.beer-drinks.012.presses"
+frames = 1460
+why = "made by gp mechanic probe beer-level-14 --save into the beer-drinks session"
+
 [[changelog]]
 version = "2.1.0"
 date = "2026-11-25"
@@ -1029,3 +1137,21 @@ version = "3.1.0"
 date = "2026-11-28"
 says = "gp corpus import from the mechanic sessions: added tapper.pour-clips-by-hand.001, tapper.pour-clips-by-hand.002, tapper.pour-clips-by-hand.003, tapper.pour-clips-by-hand.004."
 added = ["tapper.pour-clips-by-hand.001", "tapper.pour-clips-by-hand.002", "tapper.pour-clips-by-hand.003", "tapper.pour-clips-by-hand.004"]
+
+[[changelog]]
+version = "3.2.0"
+date = "2026-12-04"
+says = "gp corpus import from the mechanic sessions: added tapper.beer-drinks.001."
+added = ["tapper.beer-drinks.001"]
+
+[[changelog]]
+version = "3.3.0"
+date = "2026-12-04"
+says = "gp corpus import from the mechanic sessions: added tapper.beer-drinks.002, tapper.beer-drinks.003, tapper.beer-drinks.004, tapper.beer-drinks.005, tapper.beer-drinks.006."
+added = ["tapper.beer-drinks.002", "tapper.beer-drinks.003", "tapper.beer-drinks.004", "tapper.beer-drinks.005", "tapper.beer-drinks.006"]
+
+[[changelog]]
+version = "3.4.0"
+date = "2026-12-04"
+says = "gp corpus import from the mechanic sessions: added tapper.beer-drinks.007, tapper.beer-drinks.008, tapper.beer-drinks.009, tapper.beer-drinks.010, tapper.beer-drinks.011, tapper.beer-drinks.012."
+added = ["tapper.beer-drinks.007", "tapper.beer-drinks.008", "tapper.beer-drinks.009", "tapper.beer-drinks.010", "tapper.beer-drinks.011", "tapper.beer-drinks.012"]

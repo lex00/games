@@ -131,3 +131,28 @@ check = [
   { measure = "values send at changes send", expect = [1, 0, 1, 0, 1, 0, 1, 0] },
   { measure = "count lives == 2", expect = 0 },
 ]
+
+# ---- A guest's beer on a crowded level ------------------------------------
+#
+# The owner, 2026-12-04: the theme's beer went wrong on the higher saloon level, where guests stand
+# close; this plays level 2 serving every bar so they crowd in and drink (gp theme look coverage
+# --clip tapper.beer-drinks.001).
+[[probe]]
+id = "beer-level-2"
+session = "beer-drinks"
+clips = [1]
+note = "Level 1 cleared as pour-level-1, then level 2 served at every bar in turn: a full pour and a send, a move up, again, so guests crowd the bars and drink side by side (the owner, 2026-12-04: the beer goes wrong on the higher saloon level)"
+base = { path = "21ed47e590041f18dff29d512bec1e82523f08c01a991955cb2ab4f6a579a230", at = 1099 }
+steps = [". 10", "U 2", ". 5", "U 2", ". 11", "U 2", ". 5", "T 7", ". 2", "U 2", ". 5", "T 9", ". 2", "U 2", ". 5", "T 8", ". 2", "U 2", ". 5", "T 8", "until cleared >= 1 . max 400", "until cleared >= 1 and lives >= 0 . max 1", ". 200", ". {W}", "repeat 60: T 8, . 3, U 2, . 6", ". 60"]
+sweep = { W = [0, 37, 81, 125, 170, 230] }
+check = [
+  { measure = "first cleared >= 1", expect = 1434 },
+]
+
+[[probe]]
+id = "beer-level-14"
+session = "beer-drinks"
+note = "The saloon again at level 14 (tapper.tip.003's start, saved as beer-drinks clip 7), served at every bar in turn after W frames, so the guests drawn only on this level (the grey hat in colour bank 1 among them) drink"
+base = { session = "beer-drinks", clip = 7, at = 22743 }
+steps = [". {W}", "repeat 50: T 8, . 3, U 2, . 6", ". 60"]
+sweep = { W = [0, 60, 150, 300, 450] }

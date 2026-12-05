@@ -32,6 +32,7 @@ from player_beer import beer, inside  # noqa: E402
 BANDS = 6
 EVERY = 7                          # game frames a band stays
 BAND_DX = 12                       # game pixels: the bands from him
+BAND_DX_LEFT = 22                  # facing left, his bands this far left of him (level 14, where)
 
 
 def figure(path):
@@ -108,21 +109,40 @@ def write(theme, glass, fig_path, name):
 BAND = 'sprite-bonus_object-15'
 
 
+GLASS_DX = 32                      # game pixels: his glass from him, either way
+
+
+def glasses(body):
+    """The names his glass can be drawn by: in his bank, and plain."""
+    bank = body.rsplit('@', 1)[1] if '@' in body else None
+    return ([f'sprite-customer-24@{bank}'] if bank else []) + ['sprite-customer-24']
+
+
 def art_lines(body, name):
     """art.txt's lines for one guest in play: the six pictures on his drinking body BODY
     (`sprite-customer-CODE@K`), placed as his glass is (32 right of him, the art drawn from his left),
     picture N while the board draws at least N of his bands. Counted, not timed: a guest drinks at his own
     pace, from 1 frame a band to 11 (where, every clip), and timed lines ran behind a quick drink (the
-    owner, 2026-12-04: 'on a quick drink it looks wrong'). Picture N holds every picture below it, so the
-    ones under it drawn too change nothing."""
-    return ''.join(f'#+ with {BAND}*{n} also {body} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0\n'
-                   for n in range(BANDS, 0, -1))
+    owner, 2026-12-04: 'on a quick drink it looks wrong'). The bands are counted where his own stand, 12
+    right of him (`*N+12`), with his glass 32 right of him (`&...*1+32`): on a crowded level another guest
+    stands nearer them (level 6, two drinkers 2 apart, one took the other's bands; the owner: 'its because
+    of the level speed'). A guest facing left (the second and third saloons, where guests come in from the
+    right) has his glass 32 left of him and his bands 22 left (beer-drinks.008, frame 330): a second set
+    counts those, the picture turning with him. The glass on the same side keeps another guest facing the
+    other way, whose bands stand at his other side, from being counted as his (beer-drinks.008, frame 393).
+    Picture N holds every picture below it, so the ones under it drawn too change nothing."""
+    lines = ''
+    for dx, gx in ((BAND_DX, GLASS_DX), (-BAND_DX_LEFT, -GLASS_DX)):
+        for n in range(BANDS, 0, -1):
+            when = ' '.join(f'{BAND}*{n}{dx:+d}&{g}*1{gx:+d}' for g in glasses(body))
+            lines += f'#+ with {when} also {body} art/drink/beer-{name}-{n}.png {ART_W} 32 0 0\n'
+    return lines
 
 
 def attract_lines(name='guest'):
     """art.txt's lines for the attract mode: one set every drinker shares, on the attract mode's glass
-    (`sprite-scene_customer-24`, in every bank), counted from the bands as in play."""
-    return ''.join(f'#+ with {BAND}*{n} also sprite-scene_customer-24{b} art/drink/beer-{name}-{n}.png {ART_W} 32 -32 0\n'
+    (`sprite-scene_customer-24`, in every bank), counted from the bands as in play, 20 left of the glass."""
+    return ''.join(f'#+ with {BAND}*{n}{BAND_DX - 32:+d} also sprite-scene_customer-24{b} art/drink/beer-{name}-{n}.png {ART_W} 32 -32 0\n'
                    for b in ['', '@0', '@1', '@2', '@3'] for n in range(BANDS, 0, -1))
 
 
