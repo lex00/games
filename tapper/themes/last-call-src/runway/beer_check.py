@@ -64,6 +64,11 @@ def drink(d, clip, px, py, a, b):
     bad = []
     for f in range(a, b + 1):
         im = frame(d, clip, f)
+        # A theme that drew nothing (a look that didn't load, art.txt read mid-write) has no beer and
+        # no bands, which reads as right: it is wrong.
+        if len(np.unique(im.reshape(-1, 3), axis=0)) < 1000:
+            bad.append((f, 'blank', 'blank'))
+            continue
         x0 = px - 12 if way == 'L' else px
         m = beer(im[py:py + 20, max(x0, 0):x0 + 48])
         band, near = (top(m, 37, 42), top(m, 26, 33)) if way == 'R' else (top(m, 1, 7), top(m, 10, 18))
