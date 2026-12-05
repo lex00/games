@@ -10,7 +10,7 @@ model = "seedream5.5"
 refs = ["orig", "outline"]
 picked = "473267fdb6a9f2923afe7acd769f05dc84e29216ccf9c160a9e0edc40f431f3b"
 approved = true
-approved_ms = 1796513378874
+approved_ms = 1796514443160
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a punk in red sunglasses: a tall red flat-top haircut, bristly and cut flat and square across the top, fair peach skin, wraparound sunglasses that hide his eyes, their lenses red as in @orig, not black, a long nose the same peach as his face, a long jutting chin with a wide mouth, a rosy red rouge cheek, a sleeveless dark magenta vest with small orange studs, bare peach arms.
@@ -38,7 +38,7 @@ call = "enhance:AF04@39a56147ae9481b2"
 task = "de66f549-74c7-4bab-a1c5-27c2fe755ac7"
 gp = "0.1.0"
 made_ms = 1796513275993
-approved_ms = 1796513378874
+approved_ms = 1796514443160
 outline = 0.9019245003700962
 figure_box = "none"
 
@@ -89,4 +89,4 @@ pose = "Pose and expression, as in @orig: waiting impatiently, one bare arm rais
 [layers]
 scene = "room"
 character = "flattop"
-pose = "Pose and expression, as in @orig: waiting impatiently, one bare arm raised beside his head with a finger pointing straight up, his head turned to face us, his mouth open and scowling with one white tooth showing, just like @orig."
+pose = "Pose and expression, as in @orig: waiting impatiently, one bare arm raised beside his head with a finger pointing straight up, his head turned to face us, his mouth open and scowling with one white tooth showing, just like @orig. his mowhawk is as tall in front as it is in the back."
