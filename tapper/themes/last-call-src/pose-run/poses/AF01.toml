@@ -1,0 +1,92 @@
+cell = "AF01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk in dark glasses: a tall red flat-top haircut, bristly and cut square across the top, fair peach skin, black wraparound sunglasses that hide his eyes, with a red glint across the lenses, a long nose the same peach as his face, a long jutting chin with a wide mouth, a rosy red rouge cheek, a sleeveless dark magenta vest with small orange studs, bare peach arms.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, seen from the side facing right, his head held high, mouth slightly open one white tooth showing from his upper gum just like @orig
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "2470d723ef31f09462a9099382064f5d656e180e386c64ba6c3f9cecae9ddb46"
+approved = true
+approved_ms = 1796512802548
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk in dark glasses: a tall red flat-top haircut, bristly and cut square across the top, fair peach skin, black wraparound sunglasses that hide his eyes, with a red glint across the lenses, a long nose the same peach as his face, a long jutting chin with a wide mouth, a rosy red rouge cheek, a sleeveless dark magenta vest with small orange studs, bare peach arms.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, seen from the side facing right, his head held high, mouth slightly open one white tooth showing from his upper gum just like @orig
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "2470d723ef31f09462a9099382064f5d656e180e386c64ba6c3f9cecae9ddb46"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk in dark glasses: a tall red flat-top haircut, bristly and cut square across the top, fair peach skin, black wraparound sunglasses that hide his eyes, with a red glint across the lenses, a long nose the same peach as his face, a long jutting chin with a wide mouth, a rosy red rouge cheek, a sleeveless dark magenta vest with small orange studs, bare peach arms.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, seen from the side facing right, his head held high, mouth slightly open one white tooth showing from his upper gum just like @orig
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AF01@e2a1dd0f29aee7d1"
+task = "792eab2f-e0a2-4259-b6c4-7ab6723dae36"
+gp = "0.1.0"
+made_ms = 1796508309829
+approved_ms = 1796512802548
+outline = 0.8787726358148893
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 74, 384, 384]
+fit_to = [90, 74, 240, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "403b44d396f260ace7825dd9efeb579eee32c6cec300678f595c713e67a29b9c"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "10a993a57bab154dde6bed25dc767862f970f6fab89e430e5ce571a9c707637a"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:flattop"
+sha256 = "5218901d00511b9e9fbd819e635699e95f281fd99a3b9387bd08b3b3fd104dc8"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "flattop"
+pose = "Pose and expression, as in @orig: walking toward the server, seen from the side facing right, his head held high, mouth slightly open one white tooth showing from his upper gum just like @orig"
+
+[layers]
+scene = "room"
+character = "flattop"
+pose = "Pose and expression, as in @orig: walking toward the server, seen from the side facing right, his head held high, mouth slightly open one white tooth showing from his upper gum just like @orig"
