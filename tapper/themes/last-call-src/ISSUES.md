@@ -51,6 +51,8 @@ Walk, pour, send, catch: level 1 run 1000 to 1195, every 2nd frame; the loss: di
 
 - [ ] A guest's beer in a crowd (the owner, 2026-12-04: 'layering problem ok to work on next'): where another guest stands over a drinker's glass, the original hides the glass and its bands; ours shows the glass and the beer at his face in front of the other guest while the bands go behind, so his beer reads fuller than his bands. Every drink where no one stands over the glass is right (runway/beer_check.py, tapper.beer-drinks.001 to .012: 18 of the 66 drinks of seven guests have such frames, 1 to 22 each). Hanging the beer on the glass (customer 24) in place of his body changed no frame: the order the bodies are drawn in is not it alone.
 
+- [ ] The second saloon's celebration: the moose head on the wall hides the falling bird (the owner, 2026-12-04: 'the moose on the wall blocks the falling bird during the celebration scene'). The bird should fall in front of it.
+
 ## The room
 
 - [x] Walls bleed into the floor on both sides: room_mask lays the floor on the original's floor pixels in the door and cask cells (level 1 and the idle screen checked beside the original).
