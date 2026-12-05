@@ -2439,7 +2439,6 @@ pic sprite-customer-23@3 art/sprite-customer-23-bank3.png 32 32 0 0
 pic sprite-scene_customer-23@3 art/sprite-scene_customer-23-bank3.png 32 32 0 0
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-bonus_object-22 art/sprite-bonus_object-22-with-customer-1e-bank0.png 32 32 0 0
 
 # The bearded man in the big green hat (bank 0), poses E01, E02, Y01-Y05 as approved on 2026-12-04: fitted by `gp theme fit --large --bank 0`.
 pic sprite-customer-31@0 art/sprite-customer-31-bank0.png 32 32 0 0
@@ -2616,6 +2615,19 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-31@3 art/drink/beer-bluehat-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-31@3 art/drink/beer-bluehat-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-31@3 art/drink/beer-bluehat-1.png 48 32 0 0
+# The old man with the rust hat (colour bank 0, cells DD/EI), drinking as customer 1f@0: guest_beer.py rusthat.
+#+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-1f@0 art/drink/beer-rusthat-6.png 48 32 0 0
+#+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-1f@0 art/drink/beer-rusthat-5.png 48 32 0 0
+#+ with sprite-bonus_object-15*4+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-1f@0 art/drink/beer-rusthat-4.png 48 32 0 0
+#+ with sprite-bonus_object-15*3+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-1f@0 art/drink/beer-rusthat-3.png 48 32 0 0
+#+ with sprite-bonus_object-15*2+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-1f@0 art/drink/beer-rusthat-2.png 48 32 0 0
+#+ with sprite-bonus_object-15*1+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-1f@0 art/drink/beer-rusthat-1.png 48 32 0 0
+#+ with sprite-bonus_object-15*6-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-1f@0 art/drink/beer-rusthat-6.png 48 32 0 0
+#+ with sprite-bonus_object-15*5-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-1f@0 art/drink/beer-rusthat-5.png 48 32 0 0
+#+ with sprite-bonus_object-15*4-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-1f@0 art/drink/beer-rusthat-4.png 48 32 0 0
+#+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-1f@0 art/drink/beer-rusthat-3.png 48 32 0 0
+#+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-1f@0 art/drink/beer-rusthat-2.png 48 32 0 0
+#+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-1f@0 art/drink/beer-rusthat-1.png 48 32 0 0
 # the attract mode, every drinker
 #+ with sprite-bonus_object-15*6-20 also sprite-scene_customer-24 art/drink/beer-guest-6.png 48 32 -32 0
 #+ with sprite-bonus_object-15*5-20 also sprite-scene_customer-24 art/drink/beer-guest-5.png 48 32 -32 0
@@ -2689,3 +2701,36 @@ pic sprite-customer-2f@3 art/sprite-customer-2f-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-32@3 art/sprite-customer-32-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-scene_customer-1f@0 art/drink/glass-1f.png 48 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1a@0 art/sprite-customer-1a-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1b@0 art/sprite-customer-1b-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1c@0 art/sprite-customer-1c-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1d@0 art/sprite-customer-1d-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-20@0 art/sprite-customer-20-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1f@0 art/sprite-customer-1f-bank0.png 32 32 0 0
+pic sprite-scene_customer-1f@0 art/sprite-scene_customer-1f-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1e@0 art/sprite-customer-1e-bank0.png 32 32 0 0
+pic sprite-scene_customer-1e@0 art/sprite-scene_customer-1e-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@0 art/sprite-customer-22-bank0.png 32 32 0 0
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@0 sprite-scene_customer-1e@0 sprite-scene_customer-1e@0 pic sprite-scene_customer-22@0 art/sprite-scene_customer-22-bank0.png 32 32 0 0
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-bonus_object-22 art/sprite-bonus_object-22-with-customer-1e-bank0.png 32 32 0 0

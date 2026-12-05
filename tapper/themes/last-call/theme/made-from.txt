@@ -1,6 +1,10 @@
 gp-made-from 1
-made-with Runway gen4_image gen4_image_turbo gpt_image_2 seedream5.5
+# Where each picture of this theme came from (`gp theme look check` reads it): a cell of
+# the sheets `gp theme sheet` wrote, and the game pictures it was fitted to by
+# `gp theme fit --large`; `placed NAME...` for a picture made for those another way;
+# `fit model|outline NAME...` how fit fitted each (--fit).
 sheets $GP_HOME/work/theme-runs/tapper/last-call/sheets/sheets.json
+made-with Runway gen4_image gen4_image_turbo gpt_image_2 seedream5.5
 placed screen_attract_logo screen_attract_logo-1 screen_attract_logo-2 screen_attract_logo-3 screen_attract_logo-4 screen_attract_logo-5 screen_attract_logo-6 screen_attract_logo-7
 placed sprite-mug-0e sprite-mug-16 sprite-mug-14 sprite-mug-17 sprite-mug-10 sprite-mug-11 sprite-mug-12 sprite-mug-13
 placed sprite-tip-4d sprite-legend-4d sprite-mug-4d sprite-scene_customer-4d sprite-customer-4d sprite-bonus_object-4d letter-x33c letter-x33d
@@ -135,10 +139,6 @@ placed sprite-bar_end-4e
 # trickster (runway/counter_mask.py), not from A01's fitted picture, which is empty.
 cell sheet-01 A03 sprite-bonus_object-6c
 fit model sprite-bonus_object-6c
-# Where each picture of this theme came from (`gp theme look check` reads it): a cell of
-# the sheets `gp theme sheet` wrote, and the game pictures it was fitted to by
-# `gp theme fit --large`; `placed NAME...` for a picture made for those another way;
-# `fit model|outline NAME...` how fit fitted each (--fit).
 cell sheet-23 W03 sprite-bonus_object-5b
 fit model sprite-bonus_object-5b
 cell sheet-23 W02 sprite-bonus_object-5a
@@ -160,7 +160,8 @@ kept sprite-bartender_part-0f (R07's; R14 shares it)
 not placed sprite-scene_customer-24 (not sprite-bartender_part-24's figure)
 kept sprite-bartender_part-0f (R07's; R15 shares it)
 kept sprite-bartender_part-0f (R07's; R16 shares it)
-placed sprite-bonus_object-22
+placed sprite-bonus_object-22 with
+placed with
 fit model sprite-bartender_part-24 sprite-player-41 sprite-scene_customer-24
 placed sprite-scene_customer-1a@3
 fit model sprite-customer-1a@3 sprite-scene_customer-1a@3
@@ -175,8 +176,29 @@ fit model sprite-customer-20@3 sprite-scene_customer-20@3
 placed screen_attract_logo-8 screen_attract_logo-9 screen_attract_logo-10 screen_attract_logo-11 screen_attract_logo-12 screen_attract_logo-13 screen_attract_logo-14
 cell sheet-48 AV02 sprite-tap-09
 fit model sprite-tap-09
-placed sprite-bartender_part-24
+placed sprite-bartender_part-24 with
+placed sprite-bartender_part-24 with sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3
 kept sprite-customer-1e@3 (B02's; B03 shares it)
+placed sprite-bonus_object-22 with sprite-customer-1e@1 sprite-customer-1e@3
+placed sprite-bartender_part-24 with sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-3d@0 sprite-customer-3d@3 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3
+cell sheet-03 C01 sprite-customer-7e@0 sprite-customer-24@0
+placed sprite-bartender_part-24 with sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3
+placed sprite-scene_customer-24@0
+fit model sprite-customer-24@0 sprite-customer-7e@0 sprite-scene_customer-24@0
+cell sheet-03 C02 sprite-customer-7a@0 sprite-customer-23@0
+placed sprite-scene_customer-23@0
+fit model sprite-customer-23@0 sprite-customer-7a@0 sprite-scene_customer-23@0
+cell sheet-27 AA01 sprite-customer-76@0
+fit model sprite-customer-76@0
+cell sheet-27 AA02 sprite-customer-77@0
+fit model sprite-customer-77@0
+cell sheet-27 AA03 sprite-customer-78@0
+placed sprite-legend-78@0
+fit model sprite-customer-78@0 sprite-legend-78@0
+cell sheet-27 AA04 sprite-customer-79@0
+fit model sprite-customer-79@0
+cell sheet-27 AA05 sprite-customer-7c@0
+fit model sprite-customer-7c@0
 kept sprite-customer-24@1 (D01's; DJ01 shares it)
 cell sheet-114 DJ01 sprite-customer-31@1
 fit model sprite-customer-31@1
@@ -193,9 +215,6 @@ cell sheet-141 EK04 sprite-customer-2f@1
 fit model sprite-customer-2f@1
 cell sheet-141 EK05 sprite-customer-32@1
 fit model sprite-customer-32@1
-placed sprite-bartender_part-24 with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3
-placed sprite-bartender_part-24 with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-3d@0 sprite-customer-3d@3 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3
-placed sprite-bartender_part-24 with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3
 kept sprite-customer-24@3 (B01's; DK01 shares it)
 cell sheet-115 DK01 sprite-customer-31@3
 fit model sprite-customer-31@3
@@ -212,3 +231,26 @@ cell sheet-142 EL04 sprite-customer-2f@3
 fit model sprite-customer-2f@3
 cell sheet-142 EL05 sprite-customer-32@3
 fit model sprite-customer-32@3
+cell sheet-139 EI01 sprite-customer-1a@0
+fit model sprite-customer-1a@0
+cell sheet-139 EI02 sprite-customer-1b@0
+fit model sprite-customer-1b@0
+cell sheet-139 EI03 sprite-customer-1c@0
+fit model sprite-customer-1c@0
+cell sheet-139 EI04 sprite-customer-1d@0
+fit model sprite-customer-1d@0
+cell sheet-139 EI05 sprite-customer-20@0
+fit model sprite-customer-20@0
+kept sprite-customer-24@0 (C01's; DD01 shares it)
+cell sheet-108 DD01 sprite-customer-1f@0
+placed sprite-scene_customer-1f@0
+fit model sprite-customer-1f@0 sprite-scene_customer-1f@0
+kept sprite-customer-23@0 (C02's; DD02 shares it)
+cell sheet-108 DD02 sprite-customer-1e@0
+placed sprite-scene_customer-1e@0
+fit model sprite-customer-1e@0 sprite-scene_customer-1e@0
+kept sprite-customer-1e@0 (DD02's; DD03 shares it)
+cell sheet-108 DD03 sprite-customer-22@0
+placed sprite-bonus_object-22 with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3
+placed sprite-scene_customer-22@0
+fit model sprite-customer-22@0 sprite-scene_customer-22@0
