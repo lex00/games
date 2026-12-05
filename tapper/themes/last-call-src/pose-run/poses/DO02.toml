@@ -1,0 +1,106 @@
+cell = "DO02"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a football player in a helmet: a dark blue football helmet with a light blue stripe down its middle and a round ear hole, no face guard, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a dark blue jersey with light blue trim at the collar and shoulders.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: holding his drink out in front of him, pushed back a little, wide-eyed and grinning.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+His fist is closed and empty: no glass, no mug, no handle and no ring in it or beside it."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "4c149cb562a1089b6a7d80e11981dff6c5e0e52b0665f7d2ee9d68392c025882"
+approved = true
+approved_ms = 1796447723076
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a football player in a helmet: a dark blue football helmet with a light blue stripe down its middle and a round ear hole, no face guard, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a dark blue jersey with light blue trim at the collar and shoulders.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: holding his drink out in front of him, pushed back a little, wide-eyed and grinning.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+His fist is closed and empty: no glass, no mug, no handle and no ring in it or beside it."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "4c149cb562a1089b6a7d80e11981dff6c5e0e52b0665f7d2ee9d68392c025882"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a football player in a helmet: a dark blue football helmet with a light blue stripe down its middle and a round ear hole, no face guard, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a dark blue jersey with light blue trim at the collar and shoulders.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: holding his drink out in front of him, pushed back a little, wide-eyed and grinning.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+His fist is closed and empty: no glass, no mug, no handle and no ring in it or beside it."""
+call = "enhance:DO02@1d633faf63e8cba3"
+task = "a7721aa1-5b65-4f7c-afe0-6368c17ed70f"
+gp = "0.1.0"
+made_ms = 1796446064051
+approved_ms = 1796447723076
+outline = 0.9301075268817204
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1280x800"
+
+[approved_recipe.paste]
+rect = [32, 746, 896, 560]
+fit_to = [102, 746, 462, 448]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "7bb9c9b2e53b1fe45fc72f3b3f14d190166d32dcf8177f3a8262b54d382d0027"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "24c63ec5e460fc8803cee69d96a27b9c902971dd44896618a264c20b3250d85e"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:cobalttackle"
+sha256 = "16f313fcbe5227c7df1165946d3e5595ec7d68ef8f00c7559b8481f03cbc5380"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "game_draws"
+sha256 = "126c010a79af2a5a9b65b24e80cd5e0e0ceca61ec2e4f7adc896e7d56ca56500"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "cobalttackle"
+pose = "Pose and expression, as in @orig: holding his drink out in front of him, pushed back a little, wide-eyed and grinning."
+extra = "His fist is closed and empty: no glass, no mug, no handle and no ring in it or beside it."
+game_draws = "glass"
+
+[layers]
+scene = "room"
+character = "cobalttackle"
+pose = "Pose and expression, as in @orig: holding his drink out in front of him, pushed back a little, wide-eyed and grinning."
+extra = "His fist is closed and empty: no glass, no mug, no handle and no ring in it or beside it."
+game_draws = "glass"
