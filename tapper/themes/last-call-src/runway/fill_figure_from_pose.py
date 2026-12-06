@@ -1,6 +1,6 @@
 """Fill the holes the fit's key left in a whole figure's fitted parts from the approved pose picture.
 
-    python3 runway/fill_figure_from_pose.py COPY_ROOT RUN CELL...
+    python3 runway/fill_figure_from_pose.py COPY_ROOT RUN [--apart=N] CELL...
 
 fill_from_pose.py does this for a cell of one picture. A whole-figure cell (the dancers made in one picture,
 the owner 2026-12-06: 'the space dancers seem to separate at their midsection. do they need to be drawn as one
@@ -9,7 +9,8 @@ RUN/sheets/sheets.json. Here the parts are laid together at those places, the ap
 (RUN/poses/CELL/PICKED.png) is cut out by a flood of its background from the border only and its figure's box
 is brought onto the laid figure's box. Where the two agree on the pixels both draw (else the cell is refused),
 each clear pixel the pose draws takes the pose's colour, unless it is the background's colour and open to the
-outside, and the parts are written back. Run runway/other_banks.py after it.
+outside, and the parts are written back. --apart=N lets the drawn pixels differ by more than 60 (a figure the key left little of: AJ05, the
+owner 2026-12-06: 'AJ05 is close to magenta so its being alpha'd'). Run runway/other_banks.py after it.
 """
 import json
 import os
@@ -27,7 +28,8 @@ def box(mask):
 
 
 def main():
-    root, run, cells = sys.argv[1], sys.argv[2], sys.argv[3:]
+    root, run, cells = sys.argv[1], sys.argv[2], [a for a in sys.argv[3:] if not a.startswith('--')]
+    apart = max([int(a[8:]) for a in sys.argv[3:] if a.startswith('--apart=')] + [60])
     theme = os.path.join(root, 'theme')
     pics = {}
     for l in open(os.path.join(theme, 'art.txt')):
@@ -36,6 +38,11 @@ def main():
             pics[m.group(1)] = (m.group(2), int(m.group(3)), int(m.group(4)), int(m.group(5)), int(m.group(6)))
     sheets = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
     parts_of = {c['cell']: c['parts'] for s in sheets['sheets'] for c in s['cells'] if c.get('parts')}
+    for l in open(os.path.join(theme, 'made-from.txt')):
+        w = l.split()
+        if len(w) == 4 and w[0] == 'cell':
+            # a cell of one picture: the one part, at the figure's corner
+            parts_of.setdefault(w[2], [{'picture': w[3], 'at': [0, 0]}])
     for cell in cells:
         picked = tomllib.load(open(os.path.join(run, 'poses', cell + '.toml'), 'rb'))['picked']
         pose = Image.open(os.path.join(run, 'poses', cell, picked + '.png')).convert('RGB')
@@ -70,7 +77,7 @@ def main():
         both = solid & cover
         off = np.abs(small - fit[..., :3].astype(int)).sum(2)[both].mean() if both.any() else 999
         agree = both.sum() / max(1, solid.sum())
-        if off > 60 or agree < 0.9:
+        if off > apart or agree < 0.9:
             print(f'{cell}: refused, the fitted figure is not the pose at its place (colours {off:.0f} apart, {agree:.0%} of it inside the pose)')
             continue
         fill = cover & ~solid & (np.abs(small - a[2, 2]).sum(2) >= 120)
