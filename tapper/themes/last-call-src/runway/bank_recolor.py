@@ -23,7 +23,7 @@ CHARS = {
     'mop':       {'own': 1, 'keep': ['ffffff', DARK, '2492ff'], 0: [('0000b6', 'b6006d'), (DARK, SKIN), ('00b600', 'db0000'), ('6d6d6d', '009200')], 3: [('0000b6', 'ff0000'), (DARK, SKIN), ('00b600', 'b60092'), ('6d6d6d', '004992')]},
     'stalkeye':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('b60092', 'db0000')], 1: [('b60092', '00b600')]},
     'redfin':    {'own': 3, 'keep': ['ffffff', '0092ff'], 0: [('ff0000', 'b6006d')], 1: [('ff0000', '0000b6')]},
-    'bigmouth':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('004992', '009200'), ('6d6d6d', 'db4924')], 1: [('ff0049', 'db0000'), ('004992', '6d6d6d'), ('6d6d6d', 'ff4900')]},
+    'bigmouth':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('004992', '009200'), ('6d6d6d', 'db4924')], 1: [('ff0049', 'db0000', 'strong'), ('004992', '6d6d6d'), ('6d6d6d', 'ff4900')]},
     'crested':   {'own': 1, 'keep': ['ffffff', 'ff0000'], 0: [('6d6d6d', '009200'), ('ff4900', 'db4924')], 3: [('6d6d6d', '004992'), ('ff4900', '6d6d6d')]},
     'dancer':    {'own': 3, 'keep': ['ffffff', '004992', 'ff0049', 'ff9200'], 0: [('b60092', 'db0000'), ('6d6d6d', 'db4924')], 1: [('b60092', '00b600'), ('6d6d6d', 'ff4900')]},
 }
@@ -42,11 +42,12 @@ def hue_d(a, b):
 
 def recolor(im, char, bank):
     spec = CHARS[char]
-    swaps = {hx(a): hx(b) for a, b in spec[bank]}
+    swaps = {hx(p[0]): hx(p[1]) for p in spec[bank]}
+    strong = {hx(p[0]) for p in spec[bank] if len(p) > 2}
     anchors = set(swaps) | {hx(k) for k in spec['keep']}
     for other in (0, 1, 2, 3):                        # colours another bank swaps and this one keeps are his too
-        for a, _ in spec.get(other, []) if other != bank else []:
-            anchors.add(hx(a))
+        for p in spec.get(other, []) if other != bank else []:
+            anchors.add(hx(p[0]))
     chroma = [a for a in anchors if not grey(a)]
     greys = [a for a in anchors if grey(a)] + [hx('000000')]
     im = im.convert('RGBA')
@@ -79,6 +80,10 @@ def recolor(im, char, bank):
                 nh, ns = dh, ds * 0.75
             else:
                 nh, ns = (dh + ((h - sh + 0.5) % 1.0 - 0.5) * 0.5) % 1.0, max(0.0, min(1.0, s * ds / max(ss, 0.2)))
+            if src in strong:                         # a swap our picture's own colour sits too near: the new hue outright, deep
+                if s < 0.4 or l > 0.8:                # the pale shading of his eyes and teeth is not skin
+                    continue
+                nh, ns, nl = dh, max(ns, 0.9), l * 0.78
             r2, g2, b2 = colorsys.hls_to_rgb(nh, nl, ns)
             px[x, y] = (round(r2 * 255), round(g2 * 255), round(b2 * 255), al)
     return im
