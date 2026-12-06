@@ -12,7 +12,7 @@ model = "seedream5.5"
 refs = ["orig", "outline"]
 picked = "ef14b3229cc75df04d24272ac8881f0253854127d4bf930d74aa288ec28a76ed"
 approved = true
-approved_ms = 1796531142423
+approved_ms = 1796531888311
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 It is a small space alien, bright red all over, as in @orig: a big round head with a jagged red fin sticking out at each side, two huge oval white eyes set close together, each with a black pupil and a small blue glint, a small dark mouth under the eyes, a little round body with one small blue navel dot, short red arms and legs, and no nose, hair or clothes.
@@ -46,7 +46,7 @@ call = "enhance:Q03@198fa78e70e2c3ad"
 task = "ed8f2cf7-72b5-4ac8-bf64-eba987929084"
 gp = "0.1.0"
 made_ms = 1796531115602
-approved_ms = 1796531142423
+approved_ms = 1796531888311
 outline = 0.8597464342313788
 figure_box = "none"
 
