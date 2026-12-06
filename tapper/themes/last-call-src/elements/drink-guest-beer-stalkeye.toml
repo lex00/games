@@ -1,0 +1,88 @@
+format = "gp-element 1"
+id = "drink-guest-beer-stalkeye"
+note = "runway/guest_beer.py: the beer in the half of stalkeye's glass at his face (the stalk-eyed space alien, bank 3, pose N01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. art.txt draws picture N on his drinking body while at least N of his bands show (#+ with sprite-bonus_object-15*N)."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/guest-beer-stalkeye.py"]
+script_sha256 = "d862e0b949060c23ce37f466ee447d4054b41f0a2113dc9b7f7a08806fffb2ee"
+
+[[step.inputs]]
+name = "glass-24.png"
+from = "element:drink-glass-guest#art/drink/glass-24.png"
+sha256 = "dedce6e17f08568e502199098cace06722a0a02a11999e95775c30b2146120c1"
+
+[[step.inputs]]
+name = "sprite-customer-d9-bank3.png"
+from = "theme:art/sprite-customer-d9-bank3.png"
+sha256 = "569eeccce71b5946daad77ce20d8d0036d30512e2b76f2b4cdf2a97587596103"
+
+[[step.outputs]]
+name = "beer-1"
+file = "theme/art/drink/beer-stalkeye-1.png"
+
+[[step.outputs]]
+name = "beer-2"
+file = "theme/art/drink/beer-stalkeye-2.png"
+
+[[step.outputs]]
+name = "beer-3"
+file = "theme/art/drink/beer-stalkeye-3.png"
+
+[[step.outputs]]
+name = "beer-4"
+file = "theme/art/drink/beer-stalkeye-4.png"
+
+[[step.outputs]]
+name = "beer-5"
+file = "theme/art/drink/beer-stalkeye-5.png"
+
+[[step.outputs]]
+name = "beer-6"
+file = "theme/art/drink/beer-stalkeye-6.png"
+
+[[output]]
+file = "art/drink/beer-stalkeye-1.png"
+from = "beer-1"
+size = [96, 64]
+sha256 = "c71f7e97842405ab2a0594c695c0cd7e56bb446caceaab287f33bc03c17af39d"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-stalkeye-2.png"
+from = "beer-2"
+size = [96, 64]
+sha256 = "c71f7e97842405ab2a0594c695c0cd7e56bb446caceaab287f33bc03c17af39d"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-stalkeye-3.png"
+from = "beer-3"
+size = [96, 64]
+sha256 = "70a97f3d8df21f39d79b597cf14d791210c2596849aeaf01af3bc0b91d5a629e"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-stalkeye-4.png"
+from = "beer-4"
+size = [96, 64]
+sha256 = "fe78c973709cbf4b5b6f9af6e2e634cc5d3aaa06a127094ffffb4fcb6bdd3f95"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-stalkeye-5.png"
+from = "beer-5"
+size = [96, 64]
+sha256 = "c7b9c61d460ea4db592970569755cdea727d04722b3bc47966ba22f5da7f9f02"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-stalkeye-6.png"
+from = "beer-6"
+size = [96, 64]
+sha256 = "0e7276a2eb6a2f5b8c381bfeb4817cc16185fb8c57deeafc6d8e7294cb8db6fb"
+feeds = ["#+ with sprite-bonus_object-15"]

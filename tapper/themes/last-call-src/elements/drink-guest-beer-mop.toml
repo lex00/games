@@ -1,0 +1,88 @@
+format = "gp-element 1"
+id = "drink-guest-beer-mop"
+note = "runway/guest_beer.py: the beer in the half of mop's glass at her face (the punk with the huge mop of hair, bank 1, pose J01), a picture for each count of the board's bands, cut round her approved drinking picture so her face and fist stay in front. art.txt draws picture N on her drinking body while at least N of her bands show (#+ with sprite-bonus_object-15*N)."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/guest-beer-mop.py"]
+script_sha256 = "064b1cc07a733cd5d9d4c321aade11b59a6dbb18e848471aee9da180b9c29831"
+
+[[step.inputs]]
+name = "glass-24.png"
+from = "element:drink-glass-guest#art/drink/glass-24.png"
+sha256 = "dedce6e17f08568e502199098cace06722a0a02a11999e95775c30b2146120c1"
+
+[[step.inputs]]
+name = "sprite-customer-9d-bank1.png"
+from = "theme:art/sprite-customer-9d-bank1.png"
+sha256 = "1ecf1a5360f095a83d7efb34cedf3e7a377f0db27f8539e3e167d809cfc41c02"
+
+[[step.outputs]]
+name = "beer-1"
+file = "theme/art/drink/beer-mop-1.png"
+
+[[step.outputs]]
+name = "beer-2"
+file = "theme/art/drink/beer-mop-2.png"
+
+[[step.outputs]]
+name = "beer-3"
+file = "theme/art/drink/beer-mop-3.png"
+
+[[step.outputs]]
+name = "beer-4"
+file = "theme/art/drink/beer-mop-4.png"
+
+[[step.outputs]]
+name = "beer-5"
+file = "theme/art/drink/beer-mop-5.png"
+
+[[step.outputs]]
+name = "beer-6"
+file = "theme/art/drink/beer-mop-6.png"
+
+[[output]]
+file = "art/drink/beer-mop-1.png"
+from = "beer-1"
+size = [96, 64]
+sha256 = "c71f7e97842405ab2a0594c695c0cd7e56bb446caceaab287f33bc03c17af39d"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-mop-2.png"
+from = "beer-2"
+size = [96, 64]
+sha256 = "c71f7e97842405ab2a0594c695c0cd7e56bb446caceaab287f33bc03c17af39d"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-mop-3.png"
+from = "beer-3"
+size = [96, 64]
+sha256 = "70a97f3d8df21f39d79b597cf14d791210c2596849aeaf01af3bc0b91d5a629e"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-mop-4.png"
+from = "beer-4"
+size = [96, 64]
+sha256 = "fe78c973709cbf4b5b6f9af6e2e634cc5d3aaa06a127094ffffb4fcb6bdd3f95"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-mop-5.png"
+from = "beer-5"
+size = [96, 64]
+sha256 = "c7b9c61d460ea4db592970569755cdea727d04722b3bc47966ba22f5da7f9f02"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-mop-6.png"
+from = "beer-6"
+size = [96, 64]
+sha256 = "0e7276a2eb6a2f5b8c381bfeb4817cc16185fb8c57deeafc6d8e7294cb8db6fb"
+feeds = ["#+ with sprite-bonus_object-15"]
