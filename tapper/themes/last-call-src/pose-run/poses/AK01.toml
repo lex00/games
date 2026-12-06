@@ -1,0 +1,92 @@
+cell = "AK01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a small space alien, bright red all over, as in @orig: a big round head with a jagged red fin sticking out at each side, two huge oval white eyes set close together, each with a black pupil and a small blue glint, a small dark mouth under the eyes, a little round body with one small blue navel dot, short red arms and legs, and no nose, hair or clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "306ceda694819b4998139b53ce6687422e1f385b4da7e25b9d59e7e5caac28b1"
+approved = true
+approved_ms = 1796520053015
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a small space alien, bright red all over, as in @orig: a big round head with a jagged red fin sticking out at each side, two huge oval white eyes set close together, each with a black pupil and a small blue glint, a small dark mouth under the eyes, a little round body with one small blue navel dot, short red arms and legs, and no nose, hair or clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "306ceda694819b4998139b53ce6687422e1f385b4da7e25b9d59e7e5caac28b1"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a small space alien, bright red all over, as in @orig: a big round head with a jagged red fin sticking out at each side, two huge oval white eyes set close together, each with a black pupil and a small blue glint, a small dark mouth under the eyes, a little round body with one small blue navel dot, short red arms and legs, and no nose, hair or clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AK01@22cc8d2ee7f73db5"
+task = "d7ca1a33-9858-4ba3-bd87-5456cecace6f"
+gp = "0.1.0"
+made_ms = 1796520012391
+approved_ms = 1796520053015
+outline = 0.9382716049382716
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 74, 384, 384]
+fit_to = [90, 74, 324, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "fdea5a43a513d8d2b335e79eae86695e4e28e938815f95278d74f3617dc01a35"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "3cabc3703af34ac793892b55cbb2f4984ebc1e70234179220f7eb1848bf80ffa"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:redfin"
+sha256 = "0f8739b0c3c3ad94ec3d386d385a0547007db947ab53edf402abcbb1b65fde89"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "redfin"
+pose = "Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig."
+
+[layers]
+scene = "room"
+character = "redfin"
+pose = "Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig."
