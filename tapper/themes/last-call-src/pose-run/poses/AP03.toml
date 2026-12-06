@@ -1,0 +1,97 @@
+cell = "AP03"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: only the upper half of the dancer, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging down at the left with its hand low, the other thin arm bent up at the right with its hand raised beside its head, just like @orig. The picture stops at its waist, where the bottom edge cuts straight across the body, as in @orig.
+Only the figure in the picture: no counter, machine or furniture.
+Nothing below the waist is in the picture: no belt, no skirt, no tail and no legs."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "8a3427b36299e9893fc119ae33aa1187d6ffdec739527e5274101cec5df12ad8"
+approved = true
+approved_ms = 1796530065607
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: only the upper half of the dancer, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging down at the left with its hand low, the other thin arm bent up at the right with its hand raised beside its head, just like @orig. The picture stops at its waist, where the bottom edge cuts straight across the body, as in @orig.
+Only the figure in the picture: no counter, machine or furniture.
+Nothing below the waist is in the picture: no belt, no skirt, no tail and no legs."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "8a3427b36299e9893fc119ae33aa1187d6ffdec739527e5274101cec5df12ad8"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: only the upper half of the dancer, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging down at the left with its hand low, the other thin arm bent up at the right with its hand raised beside its head, just like @orig. The picture stops at its waist, where the bottom edge cuts straight across the body, as in @orig.
+Only the figure in the picture: no counter, machine or furniture.
+Nothing below the waist is in the picture: no belt, no skirt, no tail and no legs."""
+call = "enhance:AP03@cc7ef4cf766f93cf"
+task = "18d2b6ff-48c9-4af6-8773-133d1948c9ee"
+gp = "0.1.0"
+made_ms = 1796529750266
+approved_ms = 1796530065607
+outline = 0.8579315421420685
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [32, 634, 448, 448]
+fit_to = [32, 662, 448, 420]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "e09d825451a78e7f4aa9fdb51997a27eb8f39d97c0a6d68d11c7390a33460fea"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "ce82d74aba5b51fa7b3cddb15e287565fc22363a5db093f5c0cadd952183fe8c"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:dancer"
+sha256 = "df6864eb9a5820bdbd0b1d84ee8232dc7a9dccaa9e5b02d5ab704197e73e33f4"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "dancer"
+pose = "Pose and expression, as in @orig: only the upper half of the dancer, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging down at the left with its hand low, the other thin arm bent up at the right with its hand raised beside its head, just like @orig. The picture stops at its waist, where the bottom edge cuts straight across the body, as in @orig."
+extra = "Nothing below the waist is in the picture: no belt, no skirt, no tail and no legs."
+
+[layers]
+scene = "room"
+character = "dancer"
+pose = "Pose and expression, as in @orig: only the upper half of the dancer, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging down at the left with its hand low, the other thin arm bent up at the right with its hand raised beside its head, just like @orig. The picture stops at its waist, where the bottom edge cuts straight across the body, as in @orig."
+extra = "Nothing below the waist is in the picture: no belt, no skirt, no tail and no legs."

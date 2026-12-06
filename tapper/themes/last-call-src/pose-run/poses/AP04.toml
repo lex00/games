@@ -1,0 +1,97 @@
+cell = "AP04"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose, as in @orig: only the lower half of the dancer's body, from the waist down. This picture has NO head, NO face, NO eyes and NO antennae anywhere in it. At the very top is the lower edge of its plain dark blue top, cut off by the top edge of the picture, then a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and rises straight up at the right edge, its end pointing up with an orange tip, just like @orig. At the top left a thin purple forearm hangs down beside the skirt, cut off by the top edge, as in @orig.
+Only the figure in the picture: no counter, machine or furniture.
+The shape above the belt is plain blue cloth, not a head: draw no face on it."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "fe0d5829d9ff7e9ac2160cea7b9033182d2453ce4d561bc243cf19161a7df902"
+approved = true
+approved_ms = 1796530019736
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose, as in @orig: only the lower half of the dancer's body, from the waist down. This picture has NO head, NO face, NO eyes and NO antennae anywhere in it. At the very top is the lower edge of its plain dark blue top, cut off by the top edge of the picture, then a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and rises straight up at the right edge, its end pointing up with an orange tip, just like @orig. At the top left a thin purple forearm hangs down beside the skirt, cut off by the top edge, as in @orig.
+Only the figure in the picture: no counter, machine or furniture.
+The shape above the belt is plain blue cloth, not a head: draw no face on it."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "fe0d5829d9ff7e9ac2160cea7b9033182d2453ce4d561bc243cf19161a7df902"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose, as in @orig: only the lower half of the dancer's body, from the waist down. This picture has NO head, NO face, NO eyes and NO antennae anywhere in it. At the very top is the lower edge of its plain dark blue top, cut off by the top edge of the picture, then a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and rises straight up at the right edge, its end pointing up with an orange tip, just like @orig. At the top left a thin purple forearm hangs down beside the skirt, cut off by the top edge, as in @orig.
+Only the figure in the picture: no counter, machine or furniture.
+The shape above the belt is plain blue cloth, not a head: draw no face on it."""
+call = "enhance:AP04@673c227535ca810e"
+task = "32d204cf-e6ca-4110-9d80-992e86b28e0f"
+gp = "0.1.0"
+made_ms = 1796529815696
+approved_ms = 1796530019736
+outline = 0.7995188452285485
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [528, 634, 448, 448]
+fit_to = [584, 634, 378, 448]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "cf5d401388688e5f9822817dfa4feca820999865848dedbb5e59fcab7c5aa295"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "c14522beff566b460d283527df5e93cd367cc9e45c55d9100e04208a2e55a7da"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:dancer"
+sha256 = "df6864eb9a5820bdbd0b1d84ee8232dc7a9dccaa9e5b02d5ab704197e73e33f4"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "dancer"
+pose = "Pose, as in @orig: only the lower half of the dancer's body, from the waist down. This picture has NO head, NO face, NO eyes and NO antennae anywhere in it. At the very top is the lower edge of its plain dark blue top, cut off by the top edge of the picture, then a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and rises straight up at the right edge, its end pointing up with an orange tip, just like @orig. At the top left a thin purple forearm hangs down beside the skirt, cut off by the top edge, as in @orig."
+extra = "The shape above the belt is plain blue cloth, not a head: draw no face on it."
+
+[layers]
+scene = "room"
+character = "dancer"
+pose = "Pose, as in @orig: only the lower half of the dancer's body, from the waist down. This picture has NO head, NO face, NO eyes and NO antennae anywhere in it. At the very top is the lower edge of its plain dark blue top, cut off by the top edge of the picture, then a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and rises straight up at the right edge, its end pointing up with an orange tip, just like @orig. At the top left a thin purple forearm hangs down beside the skirt, cut off by the top edge, as in @orig."
+extra = "The shape above the belt is plain blue cloth, not a head: draw no face on it."
