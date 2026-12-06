@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.4.0"
+version = "3.5.0"
 title = "Tapper"
-recipes = "b3:3fc9fab33a436f1d9e2a817d0ce59233f1bdf468377187994a6f0b3e7ec69e16"
+recipes = "b3:ad56463a727601d4da1fca2d668c26f837856769f160a73b6fd5680a3be7bbc0"
 
 [target]
 game = "tapper"
@@ -1120,6 +1120,15 @@ presses = "inputs/tapper.beer-drinks.012.presses"
 frames = 1460
 why = "made by gp mechanic probe beer-level-14 --save into the beer-drinks session"
 
+[[clip]]
+id = "tapper.lastcall-roundeyed-drink-legs.001"
+name = "lastcall-roundeyed-drink-legs 001: tapper.l10.001 frames 117 to 517: the round-eyed alien (e3) drinks at frames 163 to 246 and 414 to 510 of the clip"
+source = "played"
+start = "inputs/tapper.lastcall-roundeyed-drink-legs.001.start.presses"
+presses = "inputs/tapper.lastcall-roundeyed-drink-legs.001.presses"
+frames = 400
+why = "a clip of the lastcall-roundeyed-drink-legs mechanic session"
+
 [[changelog]]
 version = "2.1.0"
 date = "2026-11-25"
@@ -1155,3 +1164,9 @@ version = "3.4.0"
 date = "2026-12-04"
 says = "gp corpus import from the mechanic sessions: added tapper.beer-drinks.007, tapper.beer-drinks.008, tapper.beer-drinks.009, tapper.beer-drinks.010, tapper.beer-drinks.011, tapper.beer-drinks.012."
 added = ["tapper.beer-drinks.007", "tapper.beer-drinks.008", "tapper.beer-drinks.009", "tapper.beer-drinks.010", "tapper.beer-drinks.011", "tapper.beer-drinks.012"]
+
+[[changelog]]
+version = "3.5.0"
+date = "2026-12-06"
+says = "gp corpus import from the mechanic sessions: added tapper.lastcall-roundeyed-drink-legs.001."
+added = ["tapper.lastcall-roundeyed-drink-legs.001"]
