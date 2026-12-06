@@ -23,7 +23,7 @@ CHARS = {
     'safetypin': {'own': 3, 'keep': ['ffffff', SKIN, '0092ff'], 0: [('922400', 'ff9200'), ('6d6d6d', 'db4924')], 1: [(SKIN, DARK), ('922400', '000000'), ('6d6d6d', 'ff4900')]},
     'spikes':    {'own': 0, 'keep': ['ffffff', SKIN, 'db0000'], 1: [(SKIN, DARK), ('009200', '6d6d6d'), ('db4924', 'ff4900'), ('db0000', '00b600')], 3: [('009200', '004992'), ('db4924', '6d6d6d'), ('db0000', 'b60092')]},
     'mop':       {'own': 1, 'keep': ['ffffff', DARK, '2492ff'], 0: [('0000b6', 'b6006d'), (DARK, SKIN), ('00b600', 'db0000'), ('6d6d6d', '009200'), ('db0000', 'ff7373')], 3: [('0000b6', 'ff0000'), (DARK, SKIN), ('00b600', 'b60092'), ('6d6d6d', '004992'), ('db0000', 'ff7373')]},
-    'stalkeye':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('b60092', 'db0000')], 1: [('b60092', '00b600')]},
+    'stalkeye':  {'own': 3, 'dark': True, 'keep': ['ffffff', 'ff0049'], 0: [('b60092', 'db0000')], 1: [('b60092', '00b600')]},
     'redfin':    {'own': 3, 'keep': ['ffffff', '0092ff'], 0: [('ff0000', 'b6006d')], 1: [('ff0000', '0000b6')]},
     'bigmouth':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('004992', '009200'), ('6d6d6d', 'db4924')], 1: [('ff0049', 'db0000', 'strong'), ('004992', '6d6d6d'), ('6d6d6d', 'ff4900')]},
     'crested':   {'own': 1, 'keep': ['ffffff', 'ff0000'], 0: [('6d6d6d', '009200'), ('ff4900', 'db4924')], 3: [('6d6d6d', '004992'), ('ff4900', '6d6d6d')]},
@@ -80,7 +80,11 @@ def recolor(im, char, bank, guide=None):
                 continue
             if guide:
                 gx, gy = x * len(guide[0]) // im.width, y * len(guide) // im.height
-                if l < 0.4 and sum(p == (0, 0, 0) for p in near(guide, gx, gy, 1)) >= 7:
+                # `dark`: a figure the pose draws its own skin on where the original is black lines (closed
+                # eyelids, a navel): there a dark pixel of a swapped pen's hue is skin, and is recoloured too
+                # (the owner, 2026-12-06: 'recolors too?', the red and green stalk-eyed guests kept purple lids)
+                skin_here = spec.get('dark') and s > 0.3 and any(hue_d(hls(a)[0], h) < 0.08 for a in swaps)
+                if l < 0.4 and sum(p == (0, 0, 0) for p in near(guide, gx, gy, 1)) >= 7 and not skin_here:
                     continue
                 if l > 0.7 and (1.0, 1.0, 1.0) in near(guide, gx, gy, 1):   # the shading of an eye's or a tooth's white
                     continue
