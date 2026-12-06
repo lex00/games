@@ -1,0 +1,92 @@
+cell = "AH04"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "aa7197387b324b834a622368d7f16a091503789e965ec463e69c465b23966f6b"
+approved = true
+approved_ms = 1796516506618
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "aa7197387b324b834a622368d7f16a091503789e965ec463e69c465b23966f6b"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AH04@11cab6fc3c7987ec"
+task = "f8fe5ed4-583b-4993-8eb7-77dc975ac2b6"
+gp = "0.1.0"
+made_ms = 1796516400092
+approved_ms = 1796516506618
+outline = 0.912217843067001
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 558, 384, 384]
+fit_to = [30, 558, 384, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "04c8c3c57720ab2645890c8f5ed7ee6eed661dbe77202bae1048703923d50803"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "e24006f60c778014690131be1c735d6de73bd2969af55e54294625c1b4bbeaea"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:spikes"
+sha256 = "0a047076ba72afa06b0ed542566b6e06c97d7d235bab12244646d83a9a536773"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "spikes"
+pose = "Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig."
+
+[layers]
+scene = "room"
+character = "spikes"
+pose = "Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig."
