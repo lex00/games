@@ -35,6 +35,11 @@ def grey(c):
     return s < GREY_S or l < 0.06 or l > 0.97
 
 
+def sv(c):
+    """HSV saturation: how far a colour is from white. Skin in shadow has the hair's red hue and is paler."""
+    return (max(c) - min(c)) / max(max(c), 1e-6)
+
+
 def hue_d(a, b):
     d = abs(a - b) % 1.0
     return min(d, 1 - d)
@@ -64,7 +69,7 @@ def recolor(im, char, bank):
             if s < GREY_S:
                 src = min(greys, key=lambda a: abs(hls(a)[1] - l))
             else:
-                src = min(chroma, key=lambda a: hue_d(hls(a)[0], h) + 0.15 * abs(hls(a)[1] - l))
+                src = min(chroma, key=lambda a: hue_d(hls(a)[0], h) + 0.15 * abs(hls(a)[1] - l) + 0.5 * abs(sv(a) - sv(c)))
             dst = swaps.get(src)
             if dst is None:
                 continue
