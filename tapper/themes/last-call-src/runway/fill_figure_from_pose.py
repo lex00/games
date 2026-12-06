@@ -73,12 +73,19 @@ def main():
         if off > 60 or agree < 0.9:
             print(f'{cell}: refused, the fitted figure is not the pose at its place (colours {off:.0f} apart, {agree:.0%} of it inside the pose)')
             continue
-        fill = cover & ~solid & (np.abs(small - a[2, 2]).sum(2) >= 60)
+        fill = cover & ~solid & (np.abs(small - a[2, 2]).sum(2) >= 120)
         # a clear patch the filled figure closes round is skin of the background's colour, not background
         shut = Image.new('L', (W + 2, H + 2), 0)
         shut.paste(Image.fromarray(((solid | fill) * 255).astype('uint8')), (1, 1))
         ImageDraw.floodfill(shut, (0, 0), 128)
         fill |= cover & ~solid & (np.asarray(shut)[1:-1, 1:-1] == 0) & (np.abs(small - a[2, 2]).sum(2) >= 30)
+        # a filled pixel stays only inside the figure: specks along its edge, the pose's soft rim against
+        # its background, are dropped (fewer than 6 of its 8 neighbours drawn)
+        for _ in range(4):
+            drawn = np.pad(solid | fill, 1).astype(int)
+            near = sum(drawn[1 + dy:1 + dy + H, 1 + dx:1 + dx + W]
+                       for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dx, dy) != (0, 0))
+            fill &= near >= 6
         fit[fill, :3] = small[fill]
         fit[fill, 3] = 255
         done = Image.fromarray(fit, 'RGBA')

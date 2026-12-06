@@ -1,0 +1,92 @@
+cell = "GD11"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging straight down at the left with its hand low beside the skirt, the other thin arm bent up at the right with its hand raised beside its head; at its waist a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and its thin end stands straight up at the right with an orange tip, an open curl, not a closed loop, just like @orig. The body, belt, skirt and tail are one continuous figure.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "8d4e5f6b5d9abdcbb085644d39da39e188282d5724ceafb3dab539db48369b72"
+approved = true
+approved_ms = 1796578238306
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging straight down at the left with its hand low beside the skirt, the other thin arm bent up at the right with its hand raised beside its head; at its waist a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and its thin end stands straight up at the right with an orange tip, an open curl, not a closed loop, just like @orig. The body, belt, skirt and tail are one continuous figure.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "8d4e5f6b5d9abdcbb085644d39da39e188282d5724ceafb3dab539db48369b72"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien dancer, as in @orig: purple-magenta skin, a wide flat head ringed with a frill of grey spikes, two thin purple antennae on top, small white eyes, a red mark on each cheek and red lips, thin purple arms, and dark blue clothes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging straight down at the left with its hand low beside the skirt, the other thin arm bent up at the right with its hand raised beside its head; at its waist a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and its thin end stands straight up at the right with an orange tip, an open curl, not a closed loop, just like @orig. The body, belt, skirt and tail are one continuous figure.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:GD11@a3ef6b954565166d"
+task = "6f802499-aa3e-4033-ae79-a8241e6cbd7d"
+gp = "0.1.0"
+made_ms = 1796577766010
+approved_ms = 1796578238306
+outline = 0.8040672663277278
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "720x1440"
+
+[approved_recipe.paste]
+rect = [1222, 706, 128, 256]
+fit_to = [1222, 714, 128, 248]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "81b5725bcfb54390781d7ce7f5097cee776fcaa42954cc390d09b09f8b34b756"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "4a30b0528a67d131ae98dd8308e51209dcfbe5637cb346aac23fe73216db84b1"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:dancer"
+sha256 = "df6864eb9a5820bdbd0b1d84ee8232dc7a9dccaa9e5b02d5ab704197e73e33f4"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "dancer"
+pose = "Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging straight down at the left with its hand low beside the skirt, the other thin arm bent up at the right with its hand raised beside its head; at its waist a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and its thin end stands straight up at the right with an orange tip, an open curl, not a closed loop, just like @orig. The body, belt, skirt and tail are one continuous figure."
+
+[layers]
+scene = "room"
+character = "dancer"
+pose = "Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us, a red mark on each cheek, a small red open mouth, two antennae standing up from its head, the left one bent over at its tip to the left and the right one straight. Grey hair and large open eyes and eyelashes. Its head sits lower in the picture than its antennae, below it a thin neck and its narrow body with a dark blue strap down each side, one thin arm hanging straight down at the left with its hand low beside the skirt, the other thin arm bent up at the right with its hand raised beside its head; at its waist a grey belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick purple-magenta tail that goes down, sweeps round to the right and its thin end stands straight up at the right with an orange tip, an open curl, not a closed loop, just like @orig. The body, belt, skirt and tail are one continuous figure."
