@@ -41752,6 +41752,329 @@
     1024,
     1024
    ]
+  },
+  {
+   "id": "sheet-dancers",
+   "image": "sheet-dancers.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 4,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-dancers.gen4_image.txt",
+    "gpt_image_2": "sheet-dancers.gpt_image_2.txt"
+   },
+   "out": "sheet-dancers.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally5"
+   ],
+   "cells": [
+    {
+     "cell": "GD01",
+     "slot": "entity.npc_031",
+     "label": "dancer",
+     "frames": [],
+     "frame_names": [],
+     "rect": [
+      870,
+      50,
+      264,
+      272
+     ],
+     "body": [
+      874,
+      58,
+      256,
+      256
+     ],
+     "size": [
+      64,
+      64
+     ],
+     "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+     "baseline": 314,
+     "pose": "the second room's dancer, first picture: upper half or dancing in the show; with the second room's dancer, first picture: the piece beside her upper half or dancing in the show; with the second room's dancer, first picture: lower half or dancing in the show, the whole figure in one picture",
+     "keep": [
+      878,
+      58,
+      244,
+      252
+     ],
+     "parts": [
+      {
+       "picture": "sprite-dancer-cc",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-cd",
+       "at": [
+        32,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-ce",
+       "at": [
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "cell": "GD02",
+     "slot": "entity.npc_031",
+     "label": "dancer",
+     "frames": [],
+     "frame_names": [],
+     "rect": [
+      1154,
+      50,
+      264,
+      272
+     ],
+     "body": [
+      1222,
+      58,
+      128,
+      256
+     ],
+     "size": [
+      32,
+      64
+     ],
+     "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+     "baseline": 314,
+     "pose": "the second room's dancer, second picture: upper half or dancing in the show; with the second room's dancer, second picture: lower half or dancing in the show, the whole figure in one picture",
+     "keep": [
+      1238,
+      62,
+      112,
+      252
+     ],
+     "parts": [
+      {
+       "picture": "sprite-dancer-cf",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-d0",
+       "at": [
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "cell": "GD03",
+     "slot": "entity.npc_031",
+     "label": "dancer",
+     "frames": [],
+     "frame_names": [],
+     "rect": [
+      18,
+      374,
+      264,
+      272
+     ],
+     "body": [
+      22,
+      382,
+      256,
+      256
+     ],
+     "size": [
+      64,
+      64
+     ],
+     "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+     "baseline": 638,
+     "pose": "the second room's dancer, third picture: upper half or dancing in the show; with the second room's dancer, third picture: the piece beside her upper half or dancing in the show; with the second room's dancer, third picture: lower half or dancing in the show, the whole figure in one picture",
+     "keep": [
+      22,
+      394,
+      148,
+      208
+     ],
+     "parts": [
+      {
+       "picture": "sprite-dancer-d1",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-d2",
+       "at": [
+        32,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-d3",
+       "at": [
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "cell": "GD04",
+     "slot": "entity.npc_031",
+     "label": "dancer",
+     "frames": [],
+     "frame_names": [],
+     "rect": [
+      302,
+      374,
+      264,
+      272
+     ],
+     "body": [
+      370,
+      382,
+      128,
+      256
+     ],
+     "size": [
+      32,
+      64
+     ],
+     "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+     "baseline": 638,
+     "pose": "the third room's dancer, first picture: upper half or dancing in the show; with the third room's dancer, first picture: lower half or dancing in the show, the whole figure in one picture",
+     "keep": [
+      370,
+      382,
+      124,
+      256
+     ],
+     "parts": [
+      {
+       "picture": "sprite-dancer-a5",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-a6",
+       "at": [
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "cell": "GD05",
+     "slot": "entity.npc_031",
+     "label": "dancer",
+     "frames": [],
+     "frame_names": [],
+     "rect": [
+      586,
+      374,
+      264,
+      272
+     ],
+     "body": [
+      654,
+      382,
+      128,
+      256
+     ],
+     "size": [
+      32,
+      64
+     ],
+     "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+     "baseline": 638,
+     "pose": "the third room's dancer, second picture: upper half or dancing in the show; with the third room's dancer, second picture: lower half or dancing in the show, the whole figure in one picture",
+     "keep": [
+      654,
+      382,
+      128,
+      256
+     ],
+     "parts": [
+      {
+       "picture": "sprite-dancer-a7",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-a8",
+       "at": [
+        0,
+        32
+       ]
+      }
+     ]
+    },
+    {
+     "cell": "GD06",
+     "slot": "entity.npc_031",
+     "label": "dancer",
+     "frames": [],
+     "frame_names": [],
+     "rect": [
+      870,
+      374,
+      264,
+      272
+     ],
+     "body": [
+      938,
+      382,
+      128,
+      256
+     ],
+     "size": [
+      32,
+      64
+     ],
+     "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+     "baseline": 638,
+     "pose": "the third room's dancer, third picture: upper half or dancing in the show; with the third room's dancer, third picture: lower half or dancing in the show, the whole figure in one picture",
+     "keep": [
+      942,
+      382,
+      124,
+      256
+     ],
+     "parts": [
+      {
+       "picture": "sprite-dancer-a9",
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "picture": "sprite-dancer-aa",
+       "at": [
+        0,
+        32
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "style": {
