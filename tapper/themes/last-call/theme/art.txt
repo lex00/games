@@ -3151,7 +3151,6 @@ pic sprite-customer-d7@3 art/sprite-customer-d7-bank3.png 32 32 0 0
 pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
 pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
 pic sprite-customer-e3@3 art/sprite-customer-e3-bank3.png 32 32 0 0
-pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0
 pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
 pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
 pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
@@ -3221,3 +3220,7 @@ pic sprite-dancer-52 art/sprite-dancer-52.png 32 32 0 0
 pic sprite-dancer-54 art/sprite-dancer-54.png 32 32 0 0
 pic sprite-dancer-53 art/sprite-dancer-53.png 32 32 0 0
 pic sprite-dancer-56 art/sprite-dancer-56.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Q03, the round-eyed alien's throw-back: the game joins this right half to Q02's left half (sprite-customer-e2), and the alien's body lies across the join, so a drawing of its own splits it. It draws Q02's right half, 8 pixels lower as Q02 places it, with no glass (the owner, 2026-12-05: 'Reuse Q02's right half').
+pic sprite-customer-e6@3 art/sprite-customer-e7-bank3.png 32 32 0 8
