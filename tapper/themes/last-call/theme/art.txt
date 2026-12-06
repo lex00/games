@@ -3484,24 +3484,14 @@ pic sprite-customer-f8@1 art/sprite-customer-f8-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-legend-f5 art/sprite-legend-f5.png 32 32 0 0
-pic sprite-dancer-fc@3 art/sprite-dancer-fc-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-fd@3 art/sprite-dancer-fd-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-ff@3 art/sprite-dancer-ff-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-fe@3 art/sprite-dancer-fe-bank3.png 32 32 0 0
-pic sprite-dancer-4f art/sprite-dancer-4f.png 32 32 0 0
-pic sprite-dancer-50 art/sprite-dancer-50.png 32 32 0 0
-pic sprite-dancer-51 art/sprite-dancer-51.png 32 32 0 0
-pic sprite-dancer-55 art/sprite-dancer-55.png 32 32 0 0
-pic sprite-dancer-52 art/sprite-dancer-52.png 32 32 0 0
-pic sprite-dancer-54 art/sprite-dancer-54.png 32 32 0 0
-pic sprite-dancer-53 art/sprite-dancer-53.png 32 32 0 0
-pic sprite-dancer-56 art/sprite-dancer-56.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 # Q03, the round-eyed alien's throw-back: the game joins its right half (sprite-customer-e6) to the left half the catch, Q02, also uses (sprite-customer-e2), and the alien's body lies across the join. While e6 is beside it, e2 draws Q03's own left half, cut from Q03's approved picture as the fit cut its right half (the owner, 2026-12-05: 'can the game just draw him together?').
@@ -3527,6 +3517,48 @@ pic sprite-bonus_object-cd art/sprite-bonus_object-cd.png 32 34 0 0
 pic sprite-bonus_object-ce art/sprite-bonus_object-ce.png 32 32 0 0
 pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
 pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
+pic sprite-dancer-cc art/sprite-dancer-cc.png 32 32 0 0
+pic sprite-dancer-cd art/sprite-dancer-cd.png 32 34 0 0
+pic sprite-dancer-ce art/sprite-dancer-ce.png 32 32 0 0
+pic sprite-dancer-a5 art/sprite-dancer-a5.png 32 32 0 0
+pic sprite-dancer-a6 art/sprite-dancer-a6.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-cf art/sprite-dancer-cf.png 32 32 0 0
+pic sprite-dancer-d0 art/sprite-dancer-d0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-a7 art/sprite-dancer-a7.png 32 32 0 0
+pic sprite-dancer-a8 art/sprite-dancer-a8.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-a9 art/sprite-dancer-a9.png 32 32 0 0
+pic sprite-dancer-aa art/sprite-dancer-aa.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-d1 art/sprite-dancer-d1.png 32 32 0 0
+pic sprite-dancer-d2 art/sprite-dancer-d2.png 32 33 0 0
+pic sprite-dancer-d3 art/sprite-dancer-d3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-fc@3 art/sprite-dancer-fc-bank3.png 32 32 0 0
+pic sprite-dancer-fd@3 art/sprite-dancer-fd-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-4f art/sprite-dancer-4f.png 32 32 0 0
+pic sprite-dancer-50 art/sprite-dancer-50.png 32 34 0 0
+pic sprite-dancer-51 art/sprite-dancer-51.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-55 art/sprite-dancer-55.png 32 32 0 0
+pic sprite-dancer-56 art/sprite-dancer-56.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-52 art/sprite-dancer-52.png 32 32 0 0
+pic sprite-dancer-53 art/sprite-dancer-53.png 32 32 0 0
+pic sprite-dancer-54 art/sprite-dancer-54.png 32 32 0 0
 # other-banks: begin (runway/other_banks.py writes this block; do not edit by hand)
 # flattop in bank 1, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@1 art/drink/beer-flattop-6.png 48 32 0 0
@@ -3903,35 +3935,13 @@ pic sprite-customer-f5@3 art/sprite-customer-f5-bank3.png 32 32 0 0
 pic sprite-customer-f4@3 art/sprite-customer-f4-bank3.png 32 32 0 0
 pic sprite-customer-f8@3 art/sprite-customer-f8-bank3.png 32 32 0 0
 # dancer in bank 0, recoloured from his bank 3 pictures.
-pic sprite-dancer-fc@0 art/sprite-dancer-fc-bank0.png 32 32 0 0
-pic sprite-dancer-fd@0 art/sprite-dancer-fd-bank0.png 32 32 0 0
 pic sprite-dancer-ff@0 art/sprite-dancer-ff-bank0.png 32 32 0 0
 pic sprite-dancer-fe@0 art/sprite-dancer-fe-bank0.png 32 32 0 0
+pic sprite-dancer-fc@0 art/sprite-dancer-fc-bank0.png 32 32 0 0
+pic sprite-dancer-fd@0 art/sprite-dancer-fd-bank0.png 32 32 0 0
 # dancer in bank 1, recoloured from his bank 3 pictures.
-pic sprite-dancer-fc@1 art/sprite-dancer-fc-bank1.png 32 32 0 0
-pic sprite-dancer-fd@1 art/sprite-dancer-fd-bank1.png 32 32 0 0
 pic sprite-dancer-ff@1 art/sprite-dancer-ff-bank1.png 32 32 0 0
 pic sprite-dancer-fe@1 art/sprite-dancer-fe-bank1.png 32 32 0 0
+pic sprite-dancer-fc@1 art/sprite-dancer-fc-bank1.png 32 32 0 0
+pic sprite-dancer-fd@1 art/sprite-dancer-fd-bank1.png 32 32 0 0
 # other-banks: end
-pic sprite-dancer-cc art/sprite-dancer-cc.png 32 32 0 0
-pic sprite-dancer-cd art/sprite-dancer-cd.png 32 34 0 0
-pic sprite-dancer-ce art/sprite-dancer-ce.png 32 32 0 0
-pic sprite-dancer-a5 art/sprite-dancer-a5.png 32 32 0 0
-pic sprite-dancer-a6 art/sprite-dancer-a6.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-cf art/sprite-dancer-cf.png 32 32 0 0
-pic sprite-dancer-d0 art/sprite-dancer-d0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-d1 art/sprite-dancer-d1.png 32 32 0 0
-pic sprite-dancer-d2 art/sprite-dancer-d2.png 32 33 0 0
-pic sprite-dancer-d3 art/sprite-dancer-d3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a7 art/sprite-dancer-a7.png 32 32 0 0
-pic sprite-dancer-a8 art/sprite-dancer-a8.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a9 art/sprite-dancer-a9.png 32 32 0 0
-pic sprite-dancer-aa art/sprite-dancer-aa.png 32 32 0 0
