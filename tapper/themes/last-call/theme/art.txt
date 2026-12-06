@@ -1769,8 +1769,14 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 # The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
 # bottom bar); the kegs at the left ends (the middle two) use the mirrored frames (r), which open to the right, since
 # the board draws all four with the same unmirrored tile.
-#+ room_react skeg_left -2 -26 hoverkeg0r:4 hoverkeg1r:4 hoverkeg2r:4 hoverkeg1r:4
-#+ room_react skeg_right -2 -26 hoverkeg0:4 hoverkeg1:4 hoverkeg2:4 hoverkeg1:4
+# The jets flicker slowly and unevenly, and no two kegs together: each step is held 7 to 13 frames (it was 4,
+# all four kegs in step, and the whole screen pulsed with them; the owner, 2026-12-05: 'their flames should be
+# slower and more random'). The left kegs' cycle is 78 frames and the right kegs' 79, so the two pairs slide
+# past each other, and the second keg of each pair is 31 or 43 frames on from the first.
+#+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
+#+ room_react_stagger 31
+#+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
+#+ room_react_stagger 43
 # The bonus round's card: a navy card with the Last Call sign in its middle, where the board shows its logo.
 #+ room screen_bonus_card sets=tapper,tapperg,tappera
 #+ room_cells call tile=0x000-0x3ff
