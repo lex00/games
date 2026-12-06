@@ -1926,6 +1926,10 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 64 64
 #+ room_react_stagger 35 rows
 #+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
 #+ room_react_stagger 35 rows
+# The port's front again, over the bars' light: the light is laid on the bar's first cell too, which lies inside
+# the port, and covered half of the docking collar (the owner, 2026-12-05: 'the top layer of the space bar is
+# covering up part of the joint where it comes out'). One frame, so it never changes.
+#+ room_react sbay_at -246 0 sportfront:60
 # The floating kegs: a steel keg on a ring of thrusters, held up by blue jets that never stop flickering (three
 # pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
 # The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
@@ -3516,6 +3520,13 @@ also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
 pic sprite-customer-9b@1 art/sprite-customer-9b-bank1.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-98@1 art/sprite-customer-98-bank1.png 32 32 0 0
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-37 art/sprite-bartender_part-37.png 32 32 0 0
+pic sprite-player-35 art/sprite-player-35.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
+pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
 # other-banks: begin (runway/other_banks.py writes this block; do not edit by hand)
 # flattop in bank 1, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@1 art/drink/beer-flattop-6.png 48 32 0 0
@@ -3902,11 +3913,3 @@ pic sprite-dancer-fd@1 art/sprite-dancer-fd-bank1.png 32 32 0 0
 pic sprite-dancer-ff@1 art/sprite-dancer-ff-bank1.png 32 32 0 0
 pic sprite-dancer-fe@1 art/sprite-dancer-fe-bank1.png 32 32 0 0
 # other-banks: end
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-37 art/sprite-bartender_part-37.png 32 32 0 0
-pic sprite-player-35 art/sprite-player-35.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
-pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
