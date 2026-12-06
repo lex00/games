@@ -16,11 +16,13 @@ def hx(s): return tuple(int(s[i:i + 2], 16) / 255 for i in (0, 2, 4))
 def hls(c): return colorsys.rgb_to_hls(*c)
 
 SKIN, DARK = 'ff9249', '6d2400'
+# The mop-haired punk's rouge and lips (db0000) go to a light red on her fair-skinned banks: our picture
+# shades them dark on her brown skin, and kept as they are they read as dark blotches on fair skin.
 CHARS = {
     'flattop':   {'own': 0, 'keep': ['ffffff', SKIN, 'ff0049', 'ff9200'], 1: [(SKIN, DARK), ('db0000', '00b600'), ('b6006d', '0000b6')], 3: [('db0000', 'b60092'), ('b6006d', 'ff0000')]},
     'safetypin': {'own': 3, 'keep': ['ffffff', SKIN, '0092ff'], 0: [('922400', 'ff9200'), ('6d6d6d', 'db4924')], 1: [(SKIN, DARK), ('922400', '000000'), ('6d6d6d', 'ff4900')]},
     'spikes':    {'own': 0, 'keep': ['ffffff', SKIN, 'db0000'], 1: [(SKIN, DARK), ('009200', '6d6d6d'), ('db4924', 'ff4900'), ('db0000', '00b600')], 3: [('009200', '004992'), ('db4924', '6d6d6d'), ('db0000', 'b60092')]},
-    'mop':       {'own': 1, 'keep': ['ffffff', DARK, '2492ff'], 0: [('0000b6', 'b6006d'), (DARK, SKIN), ('00b600', 'db0000'), ('6d6d6d', '009200')], 3: [('0000b6', 'ff0000'), (DARK, SKIN), ('00b600', 'b60092'), ('6d6d6d', '004992')]},
+    'mop':       {'own': 1, 'keep': ['ffffff', DARK, '2492ff'], 0: [('0000b6', 'b6006d'), (DARK, SKIN), ('00b600', 'db0000'), ('6d6d6d', '009200'), ('db0000', 'ff7373')], 3: [('0000b6', 'ff0000'), (DARK, SKIN), ('00b600', 'b60092'), ('6d6d6d', '004992'), ('db0000', 'ff7373')]},
     'stalkeye':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('b60092', 'db0000')], 1: [('b60092', '00b600')]},
     'redfin':    {'own': 3, 'keep': ['ffffff', '0092ff'], 0: [('ff0000', 'b6006d')], 1: [('ff0000', '0000b6')]},
     'bigmouth':  {'own': 3, 'keep': ['ffffff', 'ff0049'], 0: [('004992', '009200'), ('6d6d6d', 'db4924')], 1: [('ff0049', 'db0000', 'strong'), ('004992', '6d6d6d'), ('6d6d6d', 'ff4900')]},

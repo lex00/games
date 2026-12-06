@@ -94,7 +94,9 @@ def main():
     path = os.path.join(theme, 'art.txt')
     text = open(path).read()
     if BEGIN in text:
-        text = text[:text.index(BEGIN)].rstrip('\n') + '\n'
+        # What a later fit or approval wrote after the block stays, moved before it, so the block is last.
+        after = text[text.index(END) + len(END):].strip('\n') if END in text else ''
+        text = text[:text.index(BEGIN)].rstrip('\n') + '\n' + (after + '\n' if after else '')
     lines = text.split('\n')
     out, made = [BEGIN], 0
     for char, (kind, codes) in CODES.items():
