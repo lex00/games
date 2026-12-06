@@ -1,0 +1,92 @@
+cell = "AR04"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk with a pin in his hair: a bald, pointed peach head with one giant bright blue safety pin lying flat across the top of it, as in @orig, fair peach skin, big round eyes with heavy black outlines (white eyes with black pupils), a round nose the same peach as his face, a wide mouth with a red tongue, a long-sleeved shirt in grey and red-brown stripes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, his head turned a little to the right, his eyes pointing different directions, his mouth open in a happy grin with his red tongue showing, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "8a488a9d10a6d0bda6381c5a3569117ecdf385d8e4715ac467b8ed0e9671cfef"
+approved = true
+approved_ms = 1796515931830
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk with a pin in his hair: a bald, pointed peach head with one giant bright blue safety pin lying flat across the top of it, as in @orig, fair peach skin, big round eyes with heavy black outlines (white eyes with black pupils), a round nose the same peach as his face, a wide mouth with a red tongue, a long-sleeved shirt in grey and red-brown stripes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, his head turned a little to the right, his eyes pointing different directions, his mouth open in a happy grin with his red tongue showing, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "8a488a9d10a6d0bda6381c5a3569117ecdf385d8e4715ac467b8ed0e9671cfef"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a punk with a pin in his hair: a bald, pointed peach head with one giant bright blue safety pin lying flat across the top of it, as in @orig, fair peach skin, big round eyes with heavy black outlines (white eyes with black pupils), a round nose the same peach as his face, a wide mouth with a red tongue, a long-sleeved shirt in grey and red-brown stripes.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose and expression, as in @orig: walking toward the server, his head turned a little to the right, his eyes pointing different directions, his mouth open in a happy grin with his red tongue showing, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AR04@ff5ed93550852770"
+task = "ce40e9cf-7d00-423b-af34-b276fe23b746"
+gp = "0.1.0"
+made_ms = 1796515746188
+approved_ms = 1796515931830
+outline = 0.9122574955908289
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 558, 384, 384]
+fit_to = [90, 570, 300, 372]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "991d51b4a8401a18c9ab3dbed02e9e0e510a186c6ae0c353729ba765061ee7fc"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "97a0ffb2f2c64694b7bc1989ef071332d1ef6536fc72494b079642c469984576"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:safetypin"
+sha256 = "8c478ae2e379149d46ba51d0d57d60e96636a21ee5a9f107e9a283c0d3ab48b4"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "safetypin"
+pose = "Pose and expression, as in @orig: walking toward the server, his head turned a little to the right, his eyes pointing different directions, his mouth open in a happy grin with his red tongue showing, just like @orig."
+
+[layers]
+scene = "room"
+character = "safetypin"
+pose = "Pose and expression, as in @orig: walking toward the server, his head turned a little to the right, his eyes pointing different directions, his mouth open in a happy grin with his red tongue showing, just like @orig."
