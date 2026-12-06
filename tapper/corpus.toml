@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.5.0"
+version = "3.6.0"
 title = "Tapper"
-recipes = "b3:ad56463a727601d4da1fca2d668c26f837856769f160a73b6fd5680a3be7bbc0"
+recipes = "b3:4e444844e18625fb5fea5872699dc47c18398813cbf107547cb15a377f5266c7"
 
 [target]
 game = "tapper"
@@ -1129,6 +1129,24 @@ presses = "inputs/tapper.lastcall-roundeyed-drink-legs.001.presses"
 frames = 400
 why = "a clip of the lastcall-roundeyed-drink-legs mechanic session"
 
+[[clip]]
+id = "tapper.lastcall-punk-dancers.001"
+name = "lastcall-punk-dancers 001: a tip picked up in the punk club and the dancers' show: tapper.l7.001's log to its frame 565, then the bartender stands 10 frames and"
+source = "played"
+start = "inputs/tapper.lastcall-punk-dancers.001.start.presses"
+presses = "inputs/tapper.lastcall-punk-dancers.001.presses"
+frames = 430
+why = "a clip of the lastcall-punk-dancers mechanic session"
+
+[[clip]]
+id = "tapper.lastcall-sports-dancers.001"
+name = "lastcall-sports-dancers 001: a tip picked up in the ballpark and the dancers' show: tapper.l4.001's log to its frame 190, then the bartender stands 10 frames, s"
+source = "played"
+start = "inputs/tapper.lastcall-sports-dancers.001.start.presses"
+presses = "inputs/tapper.lastcall-sports-dancers.001.presses"
+frames = 437
+why = "a clip of the lastcall-sports-dancers mechanic session"
+
 [[changelog]]
 version = "2.1.0"
 date = "2026-11-25"
@@ -1170,3 +1188,9 @@ version = "3.5.0"
 date = "2026-12-06"
 says = "gp corpus import from the mechanic sessions: added tapper.lastcall-roundeyed-drink-legs.001."
 added = ["tapper.lastcall-roundeyed-drink-legs.001"]
+
+[[changelog]]
+version = "3.6.0"
+date = "2026-12-06"
+says = "two clips of the dancers' show: a tip picked up in the ballpark and in the punk club"
+added = ["tapper.lastcall-punk-dancers.001", "tapper.lastcall-sports-dancers.001"]
