@@ -2732,6 +2732,19 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/drink/beer-redfin-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/drink/beer-redfin-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/drink/beer-redfin-1.png 48 32 0 0
+# The round-eyed alien's legs half, held with each of his beer rules: while a `with ... also` rule holds the page draws no plain `also`, so the legs went missing whenever his beer showed. The page mirrors it with the body when he faces left.
+#+ with sprite-bonus_object-15*6+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*5+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*4+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*3+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*2+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*1+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*6-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*5-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*4-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+#+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
 # The flat-top punk in red glasses, bank 0, drinking as customer-85@0: guest_beer.py flattop.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@0 art/drink/beer-flattop-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-85@0 art/drink/beer-flattop-5.png 48 32 0 0
@@ -3255,7 +3268,6 @@ pic sprite-customer-d7@3 art/sprite-customer-d7-bank3.png 32 32 0 0
 pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
 pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
 # Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
-also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
 pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
 pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
 pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
@@ -3335,6 +3347,7 @@ pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-e3@3 art/sprite-customer-e3-bank3.png 32 32 0 0
+also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
 # other-banks: begin (runway/other_banks.py writes this block; do not edit by hand)
 # flattop in bank 1, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@1 art/drink/beer-flattop-6.png 48 32 0 0
@@ -3557,8 +3570,19 @@ pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/drink/beer-redfin-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/drink/beer-redfin-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/drink/beer-redfin-1.png 48 32 0 0
+#+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*4+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*3+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*2+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*1+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*6-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*5-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*4-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+#+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 pic sprite-customer-e4@0 art/sprite-customer-e4-bank0.png 32 32 0 0
-also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 pic sprite-customer-df@0 art/sprite-customer-df-bank0.png 32 32 0 0
 pic sprite-customer-e1@0 art/sprite-customer-e1-bank0.png 32 32 0 0
 pic sprite-customer-de@0 art/sprite-customer-de-bank0.png 32 32 0 0
@@ -3569,6 +3593,7 @@ also sprite-customer-e7@0 art/obj/mug-23.png 32 32 0 0
 #+ with sprite-customer-e6@0 pic sprite-customer-e2@0 art/sprite-customer-e2-bank0-q03.png 32 32 0 0
 pic sprite-customer-e6@0 art/sprite-customer-e6-bank0.png 32 32 0 0
 pic sprite-customer-e3@0 art/sprite-customer-e3-bank0.png 32 32 0 0
+also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 # redfin in bank 1, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/drink/beer-redfin-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/drink/beer-redfin-5.png 48 32 0 0
@@ -3582,8 +3607,19 @@ pic sprite-customer-e3@0 art/sprite-customer-e3-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/drink/beer-redfin-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/drink/beer-redfin-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/drink/beer-redfin-1.png 48 32 0 0
+#+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*4+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*3+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*2+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*1+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*6-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*5-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*4-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+#+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 pic sprite-customer-e4@1 art/sprite-customer-e4-bank1.png 32 32 0 0
-also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 pic sprite-customer-df@1 art/sprite-customer-df-bank1.png 32 32 0 0
 pic sprite-customer-e1@1 art/sprite-customer-e1-bank1.png 32 32 0 0
 pic sprite-customer-de@1 art/sprite-customer-de-bank1.png 32 32 0 0
@@ -3594,6 +3630,7 @@ also sprite-customer-e7@1 art/obj/mug-23.png 32 32 0 0
 #+ with sprite-customer-e6@1 pic sprite-customer-e2@1 art/sprite-customer-e2-bank1-q03.png 32 32 0 0
 pic sprite-customer-e6@1 art/sprite-customer-e6-bank1.png 32 32 0 0
 pic sprite-customer-e3@1 art/sprite-customer-e3-bank1.png 32 32 0 0
+also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 # bigmouth in bank 0, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-ed@0 art/drink/beer-bigmouth-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-ed@0 art/drink/beer-bigmouth-5.png 48 32 0 0
