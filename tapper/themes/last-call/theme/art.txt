@@ -3254,8 +3254,8 @@ pic sprite-customer-da@3 art/sprite-customer-da-bank3.png 32 32 0 0
 pic sprite-customer-d7@3 art/sprite-customer-d7-bank3.png 32 32 0 0
 pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
 pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
-# Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24), whose plain picture is another guest's. Beside e3 that sprite draws Q01's own right half, cut from Q01's approved picture as the fit cut its left half (the owner, 2026-12-05: 'he has the same problem on his drinking pose').
-#+ with sprite-customer-e3@3 pic sprite-customer-24@3 art/sprite-customer-24-with-e3-bank3.png 32 32 0 0
+# Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
+also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
 pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
 pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
 pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
