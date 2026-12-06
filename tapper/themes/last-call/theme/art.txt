@@ -3151,6 +3151,8 @@ pic sprite-customer-d7@3 art/sprite-customer-d7-bank3.png 32 32 0 0
 pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
 pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
 pic sprite-customer-e3@3 art/sprite-customer-e3-bank3.png 32 32 0 0
+# Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24), whose plain picture is another guest's. Beside e3 that sprite draws Q01's own right half, cut from Q01's approved picture as the fit cut its left half (the owner, 2026-12-05: 'he has the same problem on his drinking pose').
+#+ with sprite-customer-e3@3 pic sprite-customer-24@3 art/sprite-customer-24-with-e3-bank3.png 32 32 0 0
 pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
 pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
 pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
@@ -3223,5 +3225,7 @@ pic sprite-dancer-56 art/sprite-dancer-56.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 # Q03, the round-eyed alien's throw-back: the game joins its right half (sprite-customer-e6) to the left half the catch, Q02, also uses (sprite-customer-e2), and the alien's body lies across the join. While e6 is beside it, e2 draws Q03's own left half, cut from Q03's approved picture as the fit cut its right half (the owner, 2026-12-05: 'can the game just draw him together?').
-pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0
 #+ with sprite-customer-e6@3 pic sprite-customer-e2@3 art/sprite-customer-e2-bank3-q03.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0
