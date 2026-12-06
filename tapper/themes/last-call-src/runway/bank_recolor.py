@@ -68,6 +68,7 @@ def recolor(im, char, bank, guide=None):
     greys = [a for a in anchors if grey(a)] + [hx('000000')]
     im = im.convert('RGBA')
     px = im.load()
+    told = []
     for y in range(im.height):
         for x in range(im.width):
             r, g, b, al = px[x, y]
@@ -103,25 +104,41 @@ def recolor(im, char, bank, guide=None):
                 # Two pens of one hue (his red hair and his red lenses): the original says which is here.
                 rivals = [a for a in chroma if hue_d(hls(a)[0], hls(src)[0]) < 0.1 and abs(sv(a) - sv(src)) < 0.15]
                 src = min(rivals, key=lambda a: (far.get(a, 0.08), a != src))
-            dst = swaps.get(src)
-            if dst is None:
+            if src in swaps:
+                told.append((x, y, src, h, l, s))
+    # A picture drawn duller or darker than the pen it stands for (a navy, shaded mop of hair for the board's
+    # full blue) is lifted to the pen's own lightness and colour first, so every pose of a character lands
+    # on the same colours in another bank.
+    lift = {}
+    for src in swaps:
+        mine = sorted((t[4], t[5]) for t in told if t[2] == src)
+        if len(mine) < 30 or grey(src):
+            continue
+        ml = mine[len(mine) // 2][0]
+        ms = sorted(m[1] for m in mine)[len(mine) // 2]
+        sl, ss = hls(src)[1], hls(src)[2]
+        lift[src] = (min(1.6, sl / ml) if ml < 0.8 * sl else 1.0, min(2.0, 0.7 * ss / ms) if ms < 0.6 * ss else 1.0)
+    for x, y, src, h, l, s in told:
+        al = px[x, y][3]
+        kl, ks = lift.get(src, (1.0, 1.0))
+        l, s = min(0.96, l * kl), min(1.0, s * ks)
+        dst = swaps[src]
+        sh, sl, ss = hls(src)
+        dh, dl, ds = hls(dst)
+        ratio = (max(dl, 0.08) / max(sl, 0.08)) ** 0.7
+        nl = min(0.96, l * ratio)
+        if grey(dst):
+            nh, ns = h, s * 0.12
+            if dl < 0.06:
+                nl = l * 0.3
+        elif grey(src):
+            nh, ns = dh, ds * 0.75
+        else:
+            nh, ns = (dh + ((h - sh + 0.5) % 1.0 - 0.5) * 0.5) % 1.0, max(0.0, min(1.0, s * ds / max(ss, 0.2)))
+        if src in strong:                         # a swap our picture's own colour sits too near: the new hue outright, deep
+            if s < 0.4 or l > 0.8:                # the pale shading of his eyes and teeth is not skin
                 continue
-            sh, sl, ss = hls(src)
-            dh, dl, ds = hls(dst)
-            ratio = (max(dl, 0.08) / max(sl, 0.08)) ** 0.7
-            nl = min(0.96, l * ratio)
-            if grey(dst):
-                nh, ns = h, s * 0.12
-                if dl < 0.06:
-                    nl = l * 0.3
-            elif grey(src):
-                nh, ns = dh, ds * 0.75
-            else:
-                nh, ns = (dh + ((h - sh + 0.5) % 1.0 - 0.5) * 0.5) % 1.0, max(0.0, min(1.0, s * ds / max(ss, 0.2)))
-            if src in strong:                         # a swap our picture's own colour sits too near: the new hue outright, deep
-                if s < 0.4 or l > 0.8:                # the pale shading of his eyes and teeth is not skin
-                    continue
-                nh, ns, nl = dh, max(ns, 0.9), l * 0.78
-            r2, g2, b2 = colorsys.hls_to_rgb(nh, nl, ns)
-            px[x, y] = (round(r2 * 255), round(g2 * 255), round(b2 * 255), al)
+            nh, ns, nl = dh, max(ns, 0.9), l * 0.78
+        r2, g2, b2 = colorsys.hls_to_rgb(nh, nl, ns)
+        px[x, y] = (round(r2 * 255), round(g2 * 255), round(b2 * 255), al)
     return im
