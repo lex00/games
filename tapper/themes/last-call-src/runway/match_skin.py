@@ -53,6 +53,9 @@ def main():
     for name in todo:
         a, h, s, v, m = skin_of(name)
         dh, ks, kv = th - h[m].mean(), ts / s[m].mean(), tv / v[m].mean()
+        if abs(dh) < 2 and abs(ks - 1) < 0.04 and abs(kv - 1) < 0.04:
+            print(f'{name}: already his colour, left as it is')    # so a second run changes nothing
+            continue
         for y, x in zip(*np.nonzero(m)):
             r, g, b = colorsys.hsv_to_rgb(((h[y, x] + dh) % 360) / 360, min(1, s[y, x] * ks), min(1, v[y, x] * kv))
             a[y, x, :3] = (r * 255, g * 255, b * 255)
