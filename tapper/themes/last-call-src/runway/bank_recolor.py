@@ -17,7 +17,7 @@ def hls(c): return colorsys.rgb_to_hls(*c)
 
 SKIN, DARK = 'ff9249', '6d2400'
 CHARS = {
-    'flattop':   {'own': 0, 'keep': ['ffffff', SKIN], 1: [(SKIN, DARK), ('db0000', '00b600'), ('b6006d', '0000b6')], 3: [('db0000', 'b60092'), ('b6006d', 'ff0000')]},
+    'flattop':   {'own': 0, 'keep': ['ffffff', SKIN, 'ff0049', 'ff9200'], 1: [(SKIN, DARK), ('db0000', '00b600'), ('b6006d', '0000b6')], 3: [('db0000', 'b60092'), ('b6006d', 'ff0000')]},
     'safetypin': {'own': 3, 'keep': ['ffffff', SKIN, '0092ff'], 0: [('922400', 'ff9200'), ('6d6d6d', 'db4924')], 1: [(SKIN, DARK), ('922400', '000000'), ('6d6d6d', 'ff4900')]},
     'spikes':    {'own': 0, 'keep': ['ffffff', SKIN, 'db0000'], 1: [(SKIN, DARK), ('009200', '6d6d6d'), ('db4924', 'ff4900'), ('db0000', '00b600')], 3: [('009200', '004992'), ('db4924', '6d6d6d'), ('db0000', 'b60092')]},
     'mop':       {'own': 1, 'keep': ['ffffff', DARK, '2492ff'], 0: [('0000b6', 'b6006d'), (DARK, SKIN), ('00b600', 'db0000'), ('6d6d6d', '009200')], 3: [('0000b6', 'ff0000'), (DARK, SKIN), ('00b600', 'b60092'), ('6d6d6d', '004992')]},
@@ -45,7 +45,16 @@ def hue_d(a, b):
     return min(d, 1 - d)
 
 
-def recolor(im, char, bank):
+def near(guide, gx, gy, r):
+    """The original's pens within r game pixels of (gx, gy): None is clear."""
+    return [guide[y][x] for y in range(max(0, gy - r), min(len(guide), gy + r + 1))
+            for x in range(max(0, gx - r), min(len(guide[0]), gx + r + 1))]
+
+
+def recolor(im, char, bank, guide=None):
+    """guide: the original's own-bank sprite as rows of pens (r, g, b in 0..1, None where clear), one a game
+    pixel. With it a pen the original does not have near a pixel's place counts against that pen, so skin beside the
+    hair stays skin, and where the original is black all round (the inside of a mouth) a dark pixel is left."""
     spec = CHARS[char]
     swaps = {hx(p[0]): hx(p[1]) for p in spec[bank]}
     strong = {hx(p[0]) for p in spec[bank] if len(p) > 2}
@@ -66,10 +75,32 @@ def recolor(im, char, bank):
             h, l, s = hls(c)
             if l < 0.13:
                 continue
-            if s < GREY_S:
-                src = min(greys, key=lambda a: abs(hls(a)[1] - l))
+            if guide:
+                gx, gy = x * len(guide[0]) // im.width, y * len(guide) // im.height
+                if l < 0.4 and sum(p == (0, 0, 0) for p in near(guide, gx, gy, 1)) >= 7:
+                    continue
+                if l > 0.7 and (1.0, 1.0, 1.0) in near(guide, gx, gy, 1):   # the shading of an eye's or a tooth's white
+                    continue
+                far = {}
+                for r, cost in ((1, 0.0), (2, 0.001), (4, 0.03)):
+                    for p in near(guide, gx, gy, r):
+                        far.setdefault(p, cost)
             else:
-                src = min(chroma, key=lambda a: hue_d(hls(a)[0], h) + 0.15 * abs(hls(a)[1] - l) + 0.5 * abs(sv(a) - sv(c)))
+                far = None
+            away = (lambda a: 0.0) if far is None else (lambda a: far.get(a, 0.08))
+            if s < GREY_S:
+                src = min(greys, key=lambda a: abs(hls(a)[1] - l) + away(a) * (a != (0, 0, 0)))
+                here = [a for a in chroma if far is not None and far.get(a, 1) == 0.0]
+                if here and far.get(src, 1) >= 0.03 and l > 0.4:
+                    # A pale highlight on a coloured body, with no white or grey pen near: it is the body's.
+                    src = min(here, key=lambda a: hue_d(hls(a)[0], h))
+                    s = max(s, 0.3)
+            else:
+                src = min(chroma, key=lambda a: hue_d(hls(a)[0], h) + 0.15 * abs(hls(a)[1] - l) + 0.5 * abs(sv(a) - sv(c)) + away(a))
+            if far is not None and s >= GREY_S:
+                # Two pens of one hue (his red hair and his red lenses): the original says which is here.
+                rivals = [a for a in chroma if hue_d(hls(a)[0], hls(src)[0]) < 0.1 and abs(sv(a) - sv(src)) < 0.15]
+                src = min(rivals, key=lambda a: (far.get(a, 0.08), a != src))
             dst = swaps.get(src)
             if dst is None:
                 continue

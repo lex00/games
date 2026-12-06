@@ -1,12 +1,14 @@
 """The punk and space guests and the space dancer in their other colour banks, as recolours of their approved poses.
 
-    python3 runway/other_banks.py COPY
+    python3 runway/other_banks.py COPY [RUN]
 
 COPY is the page's copy of the theme (the folder holding theme/). For each character of bank_recolor.CHARS
 and each of his other two banks: every rule of theme/art.txt whose subject is one of his own pictures in his
 own bank (pic, also, and `#+ with ... pic|also`) is written again for the other bank, and each of his own
 figure pictures the rule draws (art/...-bankK...png) is recoloured by bank_recolor.recolor into
-art/...-bankK2...png. Pictures that are not his figure (a mug, the beer, the glass) are drawn as they are.
+art/...-bankK2...png. RUN is the theme's run folder in gp's home (the default is Last Call's): each cell's original there says which
+pen the board draws where, and the recolour goes by it; the originals are read, never copied.
+Pictures that are not his figure (a mug, the beer, the glass) are drawn as they are.
 Each new game picture is named in theme/made-from.txt as `placed`.
 The rules go in one block at the end of art.txt between two marker lines; a second run replaces the block.
 No call is made. (The owner, 2026-12-05: 'it looks like the rest of the guests are recolors for punk and
@@ -37,8 +39,57 @@ END = '# other-banks: end'
 SUBJECT = re.compile(r'(?:^|\s)(pic|also) (sprite-[a-z_]+-[0-9a-f]{2})@([0-3]) (art/\S+)')
 
 
+def guides(run):
+    """(picture name, bank) -> (cell, the original's 32x32 pens there), from the run's sheets and each cell's original."""
+    import json
+    sheets = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
+    where = {}
+    for sheet in sheets['sheets']:
+        for c in sheet['cells']:
+            if c.get('parts'):
+                parts = [(p['picture'], p['at']) for p in c['parts']]
+            else:
+                parts = [(n, [32 * i, 32 * j]) for j, row in enumerate(c.get('pictures', [])) for i, n in enumerate(row)]
+            for n, at in parts:
+                where.setdefault(n, []).append((c['cell'], at, [m for m, _ in parts]))
+    cache = {}
+
+    def guide(name, cell_has=None, cell=None):
+        for c, at, others in where.get(name, []):
+            if OTHER.match(c) or (cell and c != cell) or (cell_has and cell_has not in others):
+                continue
+            key = (c, tuple(at))
+            if key not in cache:
+                path = os.path.join(run, 'poses', c, 'original.png')
+                if not os.path.exists(path):
+                    return None
+                o = Image.open(path).convert('RGBA')
+                k = 4
+                if o.width < (at[0] + 32) * k or o.height < (at[1] + 32) * k:
+                    return None
+                px = o.load()
+                rows = []
+                for y in range(32):
+                    row = []
+                    for x in range(32):
+                        r, g, b, a = px[(at[0] + x) * k + k // 2, (at[1] + y) * k + k // 2]
+                        row.append(None if a == 0 or (r, g, b) == (255, 0, 255) else (r / 255, g / 255, b / 255))
+                    rows.append(row)
+                cache[key] = rows
+            return cache[key]
+        return None
+    return guide
+
+
+OTHER = re.compile(r'^(D[R-Z]|E[A-G]|E[W-Z]|F[A-L]|FN|FO)\d\d$')
+PART = re.compile(r'(sprite-[a-z_]+-[0-9a-f]{2})(?:-with-([0-9a-f]{2}))?-bank[0-3](?:-(q\d\d))?\.png$')
+
+
 def main():
     copy = sys.argv[1]
+    run = sys.argv[2] if len(sys.argv) > 2 else os.path.expanduser('~/.gameprinter/work/theme-runs/tapper/last-call')
+    guide = guides(run)
+    unguided = 0
     theme = os.path.join(copy, 'theme')
     path = os.path.join(theme, 'art.txt')
     text = open(path).read()
@@ -63,7 +114,15 @@ def main():
                 art = m.group(4)
                 if f'-bank{own}' in art and '/obj/' not in art and '/drink/' not in art:
                     art2 = art.replace(f'-bank{own}', f'-bank{bank}')
-                    recolor(Image.open(os.path.join(theme, art)), char, bank).save(os.path.join(theme, art2))
+                    pm = PART.search(art)
+                    g = None
+                    if pm:
+                        kindname = pm.group(1).rsplit('-', 1)[0]
+                        g = guide(f'{pm.group(1)}@{own}',
+                                  cell_has=f'{kindname}-{pm.group(2)}@{own}' if pm.group(2) else None,
+                                  cell=pm.group(3).upper() if pm.group(3) else None)
+                    unguided += g is None
+                    recolor(Image.open(os.path.join(theme, art)), char, bank, g).save(os.path.join(theme, art2))
                     new = new.replace(art, art2)
                     made += 1
                 block.append(new)
@@ -80,6 +139,7 @@ def main():
         rec = rec.rstrip('\n') + '\n' + ''.join('placed ' + ' '.join(new[i:i + 8]) + '\n' for i in range(0, len(new), 8))
         open(mf, 'w').write(rec)
     print(f'{len(new)} names added to made-from.txt')
+    print(f'{unguided} pictures recoloured with no original to go by')
     print(f'{made} pictures recoloured, {len(out) - 2 - 18} rules written')
 
 
