@@ -3170,6 +3170,8 @@ pic sprite-customer-bf@3 art/sprite-customer-bf-bank3.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-be@3 art/sprite-customer-be-bank3.png 32 32 0 0
 pic sprite-legend-be@3 art/sprite-legend-be-bank3.png 32 32 0 0
+# The get-ready screen draws him in bank 0: his bank 3 picture with the shirt magenta (runway/legend_player_bank0.py).
+pic sprite-legend-be@0 art/sprite-legend-be-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-bd@3 art/sprite-customer-bd-bank3.png 32 32 0 0
