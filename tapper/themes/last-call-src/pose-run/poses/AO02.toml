@@ -1,0 +1,97 @@
+cell = "AO02"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose, as in @orig: only one raised arm of the dancer, on its own, with no head, body or dress in the picture: her bare tan upper arm comes up from the bottom left corner and her forearm and hand, in a long light blue glove, point straight up, just like @orig. The rest of the picture is empty.
+Only the figure in the picture: no counter, machine or furniture.
+One arm only: no face, no hair, no shoulder and no second arm."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "b5b636b75e9b43d51668d2e33cae89ba4d7a5fb4268be8ac0851bdd1d1cfa3a5"
+approved = true
+approved_ms = 1796530680121
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose, as in @orig: only one raised arm of the dancer, on its own, with no head, body or dress in the picture: her bare tan upper arm comes up from the bottom left corner and her forearm and hand, in a long light blue glove, point straight up, just like @orig. The rest of the picture is empty.
+Only the figure in the picture: no counter, machine or furniture.
+One arm only: no face, no hair, no shoulder and no second arm."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "b5b636b75e9b43d51668d2e33cae89ba4d7a5fb4268be8ac0851bdd1d1cfa3a5"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+Pose, as in @orig: only one raised arm of the dancer, on its own, with no head, body or dress in the picture: her bare tan upper arm comes up from the bottom left corner and her forearm and hand, in a long light blue glove, point straight up, just like @orig. The rest of the picture is empty.
+Only the figure in the picture: no counter, machine or furniture.
+One arm only: no face, no hair, no shoulder and no second arm."""
+call = "enhance:AO02@7f856d8cb0950ef8"
+task = "abf48e8e-cbf5-460c-b652-a0746163bfdd"
+gp = "0.1.0"
+made_ms = 1796530549793
+approved_ms = 1796530680121
+outline = 0.8167420814479638
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [388, 70, 320, 320]
+fit_to = [388, 160, 90, 230]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "586022328abb5730d573c5f1b924da030def47e06b61060021020ec2a4211026"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "3a2b2253fe20b5a04e39e667ef1b3cae35be7fd18258b96439789aab6e7f8cd8"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+
+[[approved_recipe.layers]]
+layer = "character:womandancer"
+sha256 = "09a7ad5885113caafa7cb0ef74048be906c0fb92388ca85003f81e31f7dde14e"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "womandancer"
+pose = "Pose, as in @orig: only one raised arm of the dancer, on its own, with no head, body or dress in the picture: her bare tan upper arm comes up from the bottom left corner and her forearm and hand, in a long light blue glove, point straight up, just like @orig. The rest of the picture is empty."
+extra = "One arm only: no face, no hair, no shoulder and no second arm."
+
+[layers]
+scene = "room"
+character = "womandancer"
+pose = "Pose, as in @orig: only one raised arm of the dancer, on its own, with no head, body or dress in the picture: her bare tan upper arm comes up from the bottom left corner and her forearm and hand, in a long light blue glove, point straight up, just like @orig. The rest of the picture is empty."
+extra = "One arm only: no face, no hair, no shoulder and no second arm."
