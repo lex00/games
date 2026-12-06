@@ -11,18 +11,18 @@ Only him in the picture: no counter, machine or furniture.
 pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01"""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "098d191be48f3a1e09909f80b0adbdf470080ef87a08cf03fc3cf0deca826cf7"
+picked = "2d431d4225bc4130f6310a80310c6e77e39b66b59014fc561b3a50fc2a82debd"
 approved = true
-approved_ms = 1796269482376
+approved_ms = 1796538972979
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
 Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand.
-Only him in the picture: no counter, machine or furniture.
-pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01"""
+Only the figure in the picture: no counter, machine or furniture.
+pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01. The rag is closer to his body on @orig."""
 approved_refs = ["orig", "outline", "look", "pose_R01"]
 
 [recipe]
@@ -30,23 +30,23 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "098d191be48f3a1e09909f80b0adbdf470080ef87a08cf03fc3cf0deca826cf7"
+candidate = "2d431d4225bc4130f6310a80310c6e77e39b66b59014fc561b3a50fc2a82debd"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender: big blue eyes close together, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt with a red armband on his right upper arm (only where @orig shows that arm, never on his left arm), brown trousers.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 Match @look's rendering, shading and lighting exactly: take only his look from it (his face, hair, colours, and the way he is drawn and lit).
 Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand.
-Only him in the picture: no counter, machine or furniture.
-pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01"""
-call = "enhance:R02@8a0b90f633d13b48"
-task = "a9418a3d-1e43-44ca-bd97-0f8e5bb41aa8"
+Only the figure in the picture: no counter, machine or furniture.
+pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01. The rag is closer to his body on @orig."""
+call = "enhance:R02@1b9000332f76d9e8"
+task = "bff11cd0-0416-477f-b224-e55c350b437e"
 gp = "0.1.0"
-made_ms = 1796269143636
-approved_ms = 1796269482376
-outline = 0.8531731130304169
+made_ms = 1796538895239
+approved_ms = 1796538972979
+outline = 0.8559546313799622
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -70,10 +70,10 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+sha256 = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
 from = "look"
 pose = "R01"
-candidate = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+candidate = "c066daa36bf8a35edf90d3c64a109f3c8520ebd541cb7c234aadf17e2d9bff8b"
 
 [[approved_recipe.references]]
 tag = "pose_R01"
@@ -91,11 +91,11 @@ sha256 = "dd581ca462a4dacfa4a5db35bac5789f3a3ba009cf86465eb0c98e31c6b1815b"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
 layer = "ref:look"
@@ -107,19 +107,19 @@ sha256 = "3732944bf2824f52f8771a23b8c57ab737a293f4997e03832d23ba825ca36d34"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
-sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "bartender"
 pose = "Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand."
-extra = "pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01"
+extra = "pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01. The rag is closer to his body on @orig."
 
 [layers]
 scene = "room"
 character = "bartender"
 pose = "Pose and expression, as in @orig: at the bar, looking down and wiping it with the red bar rag in his hand."
-extra = "pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01"
+extra = "pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01. The rag is closer to his body on @orig."
 
 [kept]
 by = "owner"
