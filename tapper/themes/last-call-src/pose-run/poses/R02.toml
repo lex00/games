@@ -11,15 +11,15 @@ Only him in the picture: no counter, machine or furniture.
 pay particular attention to the differences in the rag and arm position compared to @pose_R01. The @orig right elbow is bent and his rag has more folds in it compared to @pose_R01"""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "212b7984b63969d822504d4c42e6d5f1b4ef1f789d98604c7bd2a9f8c53692c1"
+picked = "20fa416c9fc63b288c526c06414609408d0b528cd825b42519bfcfdc0861befe"
 approved = true
-approved_ms = 1796682452378
+approved_ms = 1796684009607
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-His head is turned down to the left of the picture, both eyes open with the blue pupils looking down at the rag. He is wiping the bar with a crumpled red bar rag: his open hand lies flat on top of the rag, pressing down on it from above, with the rag under his palm and the back of his hand showing above the rag. The arm that wipes is bent at the elbow and pulled in, so the hand and the rag are close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves.
+This is the second of two frames of him wiping the bar, and between the two frames only his wiping arm moves. His head stays still: it is exactly where @outline and @orig have it, at the same height and the same size, bent forward and turned down to the left of the picture with his chin low, both eyes open with the blue pupils looking down at the rag, and his black hair on top. His shoulders, body, legs and shoes are exactly where @orig has them. The arm that wipes is bent at the elbow and pulled in, so his open hand, lying flat on top of the crumpled red bar rag with the rag under his palm, is close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -28,21 +28,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "212b7984b63969d822504d4c42e6d5f1b4ef1f789d98604c7bd2a9f8c53692c1"
+candidate = "20fa416c9fc63b288c526c06414609408d0b528cd825b42519bfcfdc0861befe"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-His head is turned down to the left of the picture, both eyes open with the blue pupils looking down at the rag. He is wiping the bar with a crumpled red bar rag: his open hand lies flat on top of the rag, pressing down on it from above, with the rag under his palm and the back of his hand showing above the rag. The arm that wipes is bent at the elbow and pulled in, so the hand and the rag are close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves.
+This is the second of two frames of him wiping the bar, and between the two frames only his wiping arm moves. His head stays still: it is exactly where @outline and @orig have it, at the same height and the same size, bent forward and turned down to the left of the picture with his chin low, both eyes open with the blue pupils looking down at the rag, and his black hair on top. His shoulders, body, legs and shoes are exactly where @orig has them. The arm that wipes is bent at the elbow and pulled in, so his open hand, lying flat on top of the crumpled red bar rag with the rag under his palm, is close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:R02@2fd607ff942ad846"
-task = "1376691a-3a14-40e9-a71a-edf0778e4634"
+call = "enhance:R02@58465ec0c6631015"
+task = "459e998f-99a3-4b83-98f1-16ab70924b88"
 gp = "0.1.0"
-made_ms = 1796682318497
-approved_ms = 1796682452378
-outline = 0.9055325555137373
+made_ms = 1796683965309
+approved_ms = 1796684009607
+outline = 0.8802395209580839
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -97,12 +97,12 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "bartender"
-pose = "His head is turned down to the left of the picture, both eyes open with the blue pupils looking down at the rag. He is wiping the bar with a crumpled red bar rag: his open hand lies flat on top of the rag, pressing down on it from above, with the rag under his palm and the back of his hand showing above the rag. The arm that wipes is bent at the elbow and pulled in, so the hand and the rag are close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves."
+pose = "This is the second of two frames of him wiping the bar, and between the two frames only his wiping arm moves. His head stays still: it is exactly where @outline and @orig have it, at the same height and the same size, bent forward and turned down to the left of the picture with his chin low, both eyes open with the blue pupils looking down at the rag, and his black hair on top. His shoulders, body, legs and shoes are exactly where @orig has them. The arm that wipes is bent at the elbow and pulled in, so his open hand, lying flat on top of the crumpled red bar rag with the rag under his palm, is close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves."
 
 [layers]
 scene = "room"
 character = "bartender"
-pose = "His head is turned down to the left of the picture, both eyes open with the blue pupils looking down at the rag. He is wiping the bar with a crumpled red bar rag: his open hand lies flat on top of the rag, pressing down on it from above, with the rag under his palm and the back of his hand showing above the rag. The arm that wipes is bent at the elbow and pulled in, so the hand and the rag are close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves."
+pose = "This is the second of two frames of him wiping the bar, and between the two frames only his wiping arm moves. His head stays still: it is exactly where @outline and @orig have it, at the same height and the same size, bent forward and turned down to the left of the picture with his chin low, both eyes open with the blue pupils looking down at the rag, and his black hair on top. His shoulders, body, legs and shoes are exactly where @orig has them. The arm that wipes is bent at the elbow and pulled in, so his open hand, lying flat on top of the crumpled red bar rag with the rag under his palm, is close against the front of his body at his waist. His other arm hangs at his side with the hand closed, just like @orig. Both hands are bare, in his light peach skin colour like his face: he wears no gloves."
 
 [kept]
 by = "owner"
