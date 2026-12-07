@@ -7,36 +7,38 @@ Keep @orig's proportions exactly: his head, body, arms and legs the same sizes a
 Pose and expression, as in @orig: furious, both fists raised beside his head, his eyes bloodshot red, yelling with his mouth wide open."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "5152635a5c9a65c72aaa06c1423af35ac8749511821e0c5ce4c7e001044a4d4d"
+picked = "3607ee10c493653a3f5cc283797dc9c93f0237d1c962ae036d9360137960b9a9"
 approved = true
-approved_ms = 1796410796174
+approved_ms = 1796677686231
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a rancher in a big hat: a wide green cowboy hat with an orange band, pulled low, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad stubbled jaw with a wide mouth, rosy red rouge cheeks, a purple jacket over an orange shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: furious, both fists raised beside his head, his eyes bloodshot red, yelling with his mouth wide open."""
-approved_refs = ["orig", "outline"]
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: furious, both closed fists raised beside his head at the left and right edges of the picture, his eyes bloodshot red, his mouth wide open yelling with white teeth at the top and the bottom, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a light, soft brown shadow, a little darker than his skin, never black, and not a mask. His eyes show clearly inside it.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "5152635a5c9a65c72aaa06c1423af35ac8749511821e0c5ce4c7e001044a4d4d"
+candidate = "3607ee10c493653a3f5cc283797dc9c93f0237d1c962ae036d9360137960b9a9"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a rancher in a big hat: a wide green cowboy hat with an orange band, pulled low, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad stubbled jaw with a wide mouth, rosy red rouge cheeks, a purple jacket over an orange shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: furious, both fists raised beside his head, his eyes bloodshot red, yelling with his mouth wide open."""
-call = "enhance:Y04@22b542044dcff99d"
-task = "07c21339-02a3-4488-b855-806ddcf38cde"
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: furious, both closed fists raised beside his head at the left and right edges of the picture, his eyes bloodshot red, his mouth wide open yelling with white teeth at the top and the bottom, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a light, soft brown shadow, a little darker than his skin, never black, and not a mask. His eyes show clearly inside it.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:Y04@88c094a584fab0bf"
+task = "7c8092d3-eee6-4aa3-9950-08f986d4dc88"
 gp = "0.1.0"
-made_ms = 1796403640077
-approved_ms = 1796410796174
-outline = 0.9505831798649478
+made_ms = 1796675089980
+approved_ms = 1796677686231
+outline = 0.9624312767257178
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -55,33 +57,45 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "4aae0a48b5ff66ce09f2a0cec6c7853f7b75452aab617ee5ac44e8db2bb78d2c"
+sha256 = "69a81c0fcdb1d8138f0612dcbbe81bc575170d71b824c82f5b6afc3ce01d0337"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "35242af0635a58f00f66591be64d405750e0eff2fdf30e860ff9db2f11802add"
+from = "file"
+file = "hints/3efac8e4617c-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:bighat"
-sha256 = "6313ce717aaa13e1bc73fc469c3785bd8e3810fca4a1ca7af8e6bc2260446180"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:bighat:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "bighat"
-pose = "Pose and expression, as in @orig: furious, both fists raised beside his head, his eyes bloodshot red, yelling with his mouth wide open."
-off = ["scene.only"]
+pose = "Pose and expression, as in @orig: furious, both closed fists raised beside his head at the left and right edges of the picture, his eyes bloodshot red, his mouth wide open yelling with white teeth at the top and the bottom, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a light, soft brown shadow, a little darker than his skin, never black, and not a mask. His eyes show clearly inside it."
 
 [layers]
 scene = "room"
 character = "bighat"
-pose = "Pose and expression, as in @orig: furious, both fists raised beside his head, his eyes bloodshot red, yelling with his mouth wide open."
-off = ["scene.only"]
+pose = "Pose and expression, as in @orig: furious, both closed fists raised beside his head at the left and right edges of the picture, his eyes bloodshot red, his mouth wide open yelling with white teeth at the top and the bottom, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a light, soft brown shadow, a little darker than his skin, never black, and not a mask. His eyes show clearly inside it."
