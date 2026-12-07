@@ -9,7 +9,7 @@ saying who he is ('the curly-haired woman with the navy hat, bank 1'); --her for
 
 It writes COPY/theme/art/drink/beer-NAME-1.png to -6.png (guest_beer.py, cut round his approved drinking
 picture COPY/theme/art/ART), puts guest_beer.art_lines(BODY, NAME) under a line saying who he is after the
-last guest's lines in COPY/theme/art.txt (once: a second run changes nothing there), and writes
+last guest's lines above the other-banks block in COPY/theme/art.txt (once: a second run changes nothing there), and writes
 scripts/leftovers/guest-beer-NAME.py and elements/drink-guest-beer-NAME.toml with every hash set. The six
 pictures often have the same bytes as another guest's for the counts where his figure covers none of the
 glass: that is right. Then copy the pictures and art.txt into the theme with the rest of his (skill step 9)
@@ -58,7 +58,10 @@ def put_lines(art_txt, body, name, who):
     if any(f'beer-{name}-1.png' in l for l in s):
         print(f'{art_txt}: {name}\'s lines are there already')
         return
-    last = max(i for i, l in enumerate(s) if l.startswith('#+ with sprite-bonus_object-15*') and '-22&' in l
+    # Above the block runway/other_banks.py writes: that script writes its block again from nothing, so a line
+    # put inside it would be lost at its next run (2026-12-07, when the block had come to hold the last guest's lines).
+    end = next((i for i, l in enumerate(s) if l.startswith('# other-banks: begin')), len(s))
+    last = max(i for i, l in enumerate(s[:end]) if l.startswith('#+ with sprite-bonus_object-15*') and '-22&' in l
                and 'also sprite-customer-' in l)
     new = [f'# {who[0].upper()}{who[1:]}, drinking as {body.removeprefix("sprite-")}: guest_beer.py {name}.'] \
         + art_lines(body, name).rstrip('\n').split('\n')

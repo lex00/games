@@ -1,0 +1,91 @@
+format = "gp-element 1"
+id = "drink-guest-beer-helmet-bank1"
+note = "runway/guest_beer.py: the beer in the half of helmet-bank1's glass at his face (the second room's helmeted player, bank 1, pose DO01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. art.txt draws picture N on his drinking body while at least N of his bands show (#+ with sprite-bonus_object-15*N)."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/leftovers/guest-beer-helmet-bank1.py"]
+script_sha256 = "5c973003ac047f88138f1fc38a3dfd1dd8e6436b9fc297f5fac30142fa502263"
+
+[step.env]
+THEME_SCALE = "8"
+
+[[step.inputs]]
+name = "glass-24.png"
+from = "element:drink-glass-guest#art/drink/glass-24.png"
+sha256 = "94c121e2a01c88571d09e4a69969ab2db3edcba241298fc5c69e720aa76fe3b2"
+
+[[step.inputs]]
+name = "sprite-customer-b9-bank1.png"
+from = "theme:art/sprite-customer-b9-bank1.png"
+sha256 = "4d1e11de989ed64d620c9b98c1f8e524ce1d44f22756c1a9e5a89bd2ef62b4fb"
+
+[[step.outputs]]
+name = "beer-1"
+file = "theme/art/drink/beer-helmet-bank1-1.png"
+
+[[step.outputs]]
+name = "beer-2"
+file = "theme/art/drink/beer-helmet-bank1-2.png"
+
+[[step.outputs]]
+name = "beer-3"
+file = "theme/art/drink/beer-helmet-bank1-3.png"
+
+[[step.outputs]]
+name = "beer-4"
+file = "theme/art/drink/beer-helmet-bank1-4.png"
+
+[[step.outputs]]
+name = "beer-5"
+file = "theme/art/drink/beer-helmet-bank1-5.png"
+
+[[step.outputs]]
+name = "beer-6"
+file = "theme/art/drink/beer-helmet-bank1-6.png"
+
+[[output]]
+file = "art/drink/beer-helmet-bank1-1.png"
+from = "beer-1"
+size = [384, 256]
+sha256 = "31a48078e9c4ea36429ea0e5d33ebe007d404816a07da464a1b2501307fdf38c"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-helmet-bank1-2.png"
+from = "beer-2"
+size = [384, 256]
+sha256 = "31a48078e9c4ea36429ea0e5d33ebe007d404816a07da464a1b2501307fdf38c"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-helmet-bank1-3.png"
+from = "beer-3"
+size = [384, 256]
+sha256 = "b7c757e04c59dac60f69091fecfaad90b59271558f5a1f8cbcdc5454e6994840"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-helmet-bank1-4.png"
+from = "beer-4"
+size = [384, 256]
+sha256 = "a4f50fbd1616fca6000ab976adfecf72b5676a21a0b50b369e66e0f0364c3d22"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-helmet-bank1-5.png"
+from = "beer-5"
+size = [384, 256]
+sha256 = "13ccd1294a342b5ba939a9150dfc201af2e57dc4999919024d62245af578e9a6"
+feeds = ["#+ with sprite-bonus_object-15"]
+
+[[output]]
+file = "art/drink/beer-helmet-bank1-6.png"
+from = "beer-6"
+size = [384, 256]
+sha256 = "e84994b96c6e5aa999e27a68cb5a5bc9e79399fbdc7abe7d4a21333aa4afe86f"
+feeds = ["#+ with sprite-bonus_object-15"]
