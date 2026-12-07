@@ -8,15 +8,15 @@ Pose and expression, as in @orig: after its drink, a burp, facing us, both big e
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "39a34149f899dfc5f1f6e2bb7c8b5b2df1ff83c4341b40acfc129b828bc5ca39"
+picked = "3bca9f1508986544670ad4eadb7e5e9d3fd3104a151c3fe7d4c2114415b8cbe9"
 approved = true
-approved_ms = 1796522313205
+approved_ms = 1796669965698
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, blue overalls with one round grey badge on the chest, bare pink-red arms.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+It is a cartoon space alien with bright pink-red skin: a wide head that is mostly one huge mouth with thick lips, two big round white eyes on top of its head, blue overalls with one round grey badge on the chest and bare pink-red arms.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: after its drink, a burp, facing us, both big eyes wide open on top of its head, each with a small black pupil in its middle, staring, its huge mouth closed in one wide line from side to side with only the tip of a red tongue showing in the middle, no teeth showing, its arms down, just like @orig.
+Its huge mouth is closed: two thick lips pressed together in a wide flat line, with a small red tongue tip at the middle and no teeth showing. Both eyes are wide open, each with a black pupil at its inner side, so the two pupils sit close together, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "39a34149f899dfc5f1f6e2bb7c8b5b2df1ff83c4341b40acfc129b828bc5ca39"
+candidate = "3bca9f1508986544670ad4eadb7e5e9d3fd3104a151c3fe7d4c2114415b8cbe9"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, blue overalls with one round grey badge on the chest, bare pink-red arms.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+It is a cartoon space alien with bright pink-red skin: a wide head that is mostly one huge mouth with thick lips, two big round white eyes on top of its head, blue overalls with one round grey badge on the chest and bare pink-red arms.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: after its drink, a burp, facing us, both big eyes wide open on top of its head, each with a small black pupil in its middle, staring, its huge mouth closed in one wide line from side to side with only the tip of a red tongue showing in the middle, no teeth showing, its arms down, just like @orig.
+Its huge mouth is closed: two thick lips pressed together in a wide flat line, with a small red tongue tip at the middle and no teeth showing. Both eyes are wide open, each with a black pupil at its inner side, so the two pupils sit close together, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AL05@d268773114f47805"
-task = "51160a9a-f60e-4dfe-9e45-926485f9265d"
+call = "enhance:AL05@e2472ca090cb171c"
+task = "94ad72b6-80e5-4f03-8a77-1e4777356afd"
 gp = "0.1.0"
-made_ms = 1796522033827
-approved_ms = 1796522313205
-outline = 0.9323153115971936
+made_ms = 1796669779338
+approved_ms = 1796669965698
+outline = 0.9513602638087386
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,20 +58,20 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "c6a7b5b277dd4018aa645b5fdfec965717388ece092311cfcce2400eff287c2e"
+sha256 = "15ab1690e2efb5c2337be18cadb275326f5026429da9145a6b4b33e5930c595e"
 from = "outline"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "character:bigmouth"
-sha256 = "bb6e5197b011b71a14d3ee292a8a04fa4c2235b99b60ba6b3e055cefd650a2f1"
+sha256 = "ce3de323d811c7ef557d4372a572d87bd386f8a30b282d906b3703b37bd50a3a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
@@ -84,9 +84,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "bigmouth"
-pose = "Pose and expression, as in @orig: after its drink, a burp, facing us, both big eyes wide open on top of its head, each with a small black pupil in its middle, staring, its huge mouth closed in one wide line from side to side with only the tip of a red tongue showing in the middle, no teeth showing, its arms down, just like @orig."
+pose = "Its huge mouth is closed: two thick lips pressed together in a wide flat line, with a small red tongue tip at the middle and no teeth showing. Both eyes are wide open, each with a black pupil at its inner side, so the two pupils sit close together, just like @orig."
 
 [layers]
 scene = "room"
 character = "bigmouth"
-pose = "Pose and expression, as in @orig: after its drink, a burp, facing us, both big eyes wide open on top of its head, each with a small black pupil in its middle, staring, its huge mouth closed in one wide line from side to side with only the tip of a red tongue showing in the middle, no teeth showing, its arms down, just like @orig."
+pose = "Its huge mouth is closed: two thick lips pressed together in a wide flat line, with a small red tongue tip at the middle and no teeth showing. Both eyes are wide open, each with a black pupil at its inner side, so the two pupils sit close together, just like @orig."
