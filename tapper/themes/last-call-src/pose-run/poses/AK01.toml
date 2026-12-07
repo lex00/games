@@ -8,38 +8,38 @@ Pose and expression, as in @orig: walking toward the server, facing us, both hug
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "306ceda694819b4998139b53ce6687422e1f385b4da7e25b9d59e7e5caac28b1"
+picked = "cdf36d8856db89f3ee8d142c4a11833fc6b96e61dc1a8323b886880145108b48"
 approved = true
-approved_ms = 1796520053015
+approved_ms = 1796669678785
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a small space alien, bright red all over, as in @orig: a big round head with a jagged red fin sticking out at each side, two huge oval white eyes set close together, each with a black pupil and a small blue glint, a small dark mouth under the eyes, a little round body with one small blue navel dot, short red arms and legs, and no nose, hair or clothes.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Each eye has a big black pupil in its middle with a small blue glint, as in @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "306ceda694819b4998139b53ce6687422e1f385b4da7e25b9d59e7e5caac28b1"
+candidate = "cdf36d8856db89f3ee8d142c4a11833fc6b96e61dc1a8323b886880145108b48"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a small space alien, bright red all over, as in @orig: a big round head with a jagged red fin sticking out at each side, two huge oval white eyes set close together, each with a black pupil and a small blue glint, a small dark mouth under the eyes, a little round body with one small blue navel dot, short red arms and legs, and no nose, hair or clothes.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Each eye has a big black pupil in its middle with a small blue glint, as in @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AK01@22cc8d2ee7f73db5"
-task = "d7ca1a33-9858-4ba3-bd87-5456cecace6f"
+call = "enhance:AK01@76ee0824579a0e86"
+task = "6343b572-b7f7-4af9-8294-1d1d18e91ebf"
 gp = "0.1.0"
-made_ms = 1796520012391
-approved_ms = 1796520053015
-outline = 0.9382716049382716
+made_ms = 1796665512399
+approved_ms = 1796669678785
+outline = 0.9527736131934033
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +58,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "3cabc3703af34ac793892b55cbb2f4984ebc1e70234179220f7eb1848bf80ffa"
+sha256 = "2a2e35ceef232dc51dbffb4492488a2a17698180acd323bed950be4dec263cf1"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "8e6b17ce74c48194fdb1a7ebfbe7d6f3d1d0f4568a9c80fd9fa596bc17094299"
+from = "file"
+file = "hints/45a05d8a1a92-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:redfin"
-sha256 = "0f8739b0c3c3ad94ec3d386d385a0547007db947ab53edf402abcbb1b65fde89"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:redfin:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "redfin"
-pose = "Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig."
+pose = "Each eye has a big black pupil in its middle with a small blue glint, as in @orig."
 
 [layers]
 scene = "room"
 character = "redfin"
-pose = "Pose and expression, as in @orig: walking toward the server, facing us, both huge eyes wide open with their black pupils toward the middle, a small dark open mouth under them, one short arm held out to the left and the other raised at the right with a closed fist, its legs apart in a step, just like @orig."
+pose = "Each eye has a big black pupil in its middle with a small blue glint, as in @orig."
