@@ -8,38 +8,38 @@ Pose and expression, as in @orig: waiting for a drink, both eyes open under a sl
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "48f2f13062167d85dc311474e88b25923316cac99a6c729f8e6f7a042a7cd3c2"
+picked = "bbae5fb56e478fb2a14179cf354f7bfdd89cb33343981b6b901b10d70f7a89f3"
 approved = true
-approved_ms = 1796526581389
+approved_ms = 1796670359937
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a space alien with a long beak, as in @orig: grey all over its head and body, the grey fitting round its face like a hood, a crest of two orange leaf-shaped tufts on top of its head, set like a bow, two white eyes with black pupils under a dark slanting brow, a very long, thick orange beak like a short trunk that ends in a round tip with one small red dot, orange hands, and no hair, ears or clothes.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: waiting for a drink, both eyes open under a slanting brow, its beak closed
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+It scowls: a dark slanting brow cuts straight across the top of both white eyes, each with a black pupil at its right side. Both thin grey arms are raised, one up at the far left and one out at the lower right. Its long beak points up to the right, with its open round end at the top right, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "48f2f13062167d85dc311474e88b25923316cac99a6c729f8e6f7a042a7cd3c2"
+candidate = "bbae5fb56e478fb2a14179cf354f7bfdd89cb33343981b6b901b10d70f7a89f3"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a space alien with a long beak, as in @orig: grey all over its head and body, the grey fitting round its face like a hood, a crest of two orange leaf-shaped tufts on top of its head, set like a bow, two white eyes with black pupils under a dark slanting brow, a very long, thick orange beak like a short trunk that ends in a round tip with one small red dot, orange hands, and no hair, ears or clothes.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: waiting for a drink, both eyes open under a slanting brow, its beak closed
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+It scowls: a dark slanting brow cuts straight across the top of both white eyes, each with a black pupil at its right side. Both thin grey arms are raised, one up at the far left and one out at the lower right. Its long beak points up to the right, with its open round end at the top right, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AM03@7f3d03e38e7196a3"
-task = "2d973889-37ef-422a-bc80-a65cddec764a"
+call = "enhance:AM03@8b20fa23e41b165d"
+task = "49fed104-bb7a-4760-84a7-ad08b201f6e1"
 gp = "0.1.0"
-made_ms = 1796526576136
-approved_ms = 1796526581389
-outline = 0.9399048854301773
+made_ms = 1796670148814
+approved_ms = 1796670359937
+outline = 0.9157088122605364
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +58,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "e1cfedb575576fd607ee627386c204fc778ed4f5fed43d7a944321f2d57f461c"
+sha256 = "d6b9148f0a411b403cb2954cb16a70bf3a6a2e56e25d17cc949c184670d93298"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "ba7d79631d8898fa581622b3a063d00e28448e405585b3c56f40cc8998227078"
+from = "file"
+file = "hints/a7b70efbc7b3-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:crested"
-sha256 = "1d7f684d794a47b71f500546d93e705ca7b6937d699b2819cabe207f6d75b620"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:crested:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "crested"
-pose = "Pose and expression, as in @orig: waiting for a drink, both eyes open under a slanting brow, its beak closed"
+pose = "It scowls: a dark slanting brow cuts straight across the top of both white eyes, each with a black pupil at its right side. Both thin grey arms are raised, one up at the far left and one out at the lower right. Its long beak points up to the right, with its open round end at the top right, just like @orig."
 
 [layers]
 scene = "room"
 character = "crested"
-pose = "Pose and expression, as in @orig: waiting for a drink, both eyes open under a slanting brow, its beak closed"
+pose = "It scowls: a dark slanting brow cuts straight across the top of both white eyes, each with a black pupil at its right side. Both thin grey arms are raised, one up at the far left and one out at the lower right. Its long beak points up to the right, with its open round end at the top right, just like @orig."
