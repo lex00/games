@@ -8,38 +8,36 @@ Pose and expression, as in @orig: walking toward the server, the second step of 
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "99e423efcee9ec5f3cf14b8ddf8c7d73f1eb855e3e30c434a80242655e650259"
+picked = "a2d58d63685bd54cf903a9bb13f240a20352e97d154e098d470a885c14570a1a"
 approved = true
-approved_ms = 1796516959131
+approved_ms = 1796663206918
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a punk with a huge mop of hair: an enormous mass of dark blue hair flecked with small grey sparkles, much wider than her head, as in @orig, dark brown skin, heavy-lidded eyes with light blue eyeshadow (white eyes with black pupils), a small nose the same brown as her face, red rouge on her cheeks, red lips, a bright green top with a blue collar.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the server, the second step of her walk, facing us with her head turned a little to the right, her hair round and tall on top and curving down to a point at each side, her eyes half closed under their light blue lids, both pupils looking to the left, her mouth open in a smile with red lips, a red rouge mark on her cheek, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "99e423efcee9ec5f3cf14b8ddf8c7d73f1eb855e3e30c434a80242655e650259"
+candidate = "a2d58d63685bd54cf903a9bb13f240a20352e97d154e098d470a885c14570a1a"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a punk with a huge mop of hair: an enormous mass of dark blue hair flecked with small grey sparkles, much wider than her head, as in @orig, dark brown skin, heavy-lidded eyes with light blue eyeshadow (white eyes with black pupils), a small nose the same brown as her face, red rouge on her cheeks, red lips, a bright green top with a blue collar.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the server, the second step of her walk, facing us with her head turned a little to the right, her hair round and tall on top and curving down to a point at each side, her eyes half closed under their light blue lids, both pupils looking to the left, her mouth open in a smile with red lips, a red rouge mark on her cheek, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AI02@023723a2857eee0e"
-task = "982b37d6-9fc3-42d4-9065-39818769d26a"
+call = "enhance:AI02@354c9c9a5af4cb3d"
+task = "1923f8ce-5a9c-41d2-8d66-4373a1b17ab2"
 gp = "0.1.0"
-made_ms = 1796516836573
-approved_ms = 1796516959131
-outline = 0.9200639488409272
+made_ms = 1796660447328
+approved_ms = 1796663206918
+outline = 0.9192323070771692
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +56,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "d11bb8a957387d1023302e82375d7b9362a85e797adb4f58bdeff873e79b75b6"
+sha256 = "10bc946660e7bdf994aabab05b6909c43e08276f66028ace90d821d61492aec4"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "9ee7f105cf4b82c11b73b1af3f870f04ace219595a9aefa42df2e4b4cf27b74e"
+from = "file"
+file = "hints/e12015e4e68b-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:mop"
-sha256 = "5e33a83d49c784499845ae08ae6943dde08cec4e8e6a7a9e00b81ba75af174ba"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:mop:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +92,7 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "mop"
-pose = "Pose and expression, as in @orig: walking toward the server, the second step of her walk, facing us with her head turned a little to the right, her hair round and tall on top and curving down to a point at each side, her eyes half closed under their light blue lids, both pupils looking to the left, her mouth open in a smile with red lips, a red rouge mark on her cheek, just like @orig."
 
 [layers]
 scene = "room"
 character = "mop"
-pose = "Pose and expression, as in @orig: walking toward the server, the second step of her walk, facing us with her head turned a little to the right, her hair round and tall on top and curving down to a point at each side, her eyes half closed under their light blue lids, both pupils looking to the left, her mouth open in a smile with red lips, a red rouge mark on her cheek, just like @orig."

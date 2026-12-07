@@ -10,42 +10,40 @@ Only the figure in the picture: no counter, machine or furniture.
 His hand is empty: no glass, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "11b7cfd0cc81a24d1d31ec6831b9153015cc4e3e54defbdc4107cdd38f1a51e9"
+picked = "f673a39aaf5d5ff0acd9cd6248bbbb0ff50cb0c991102881242d9e2788c17c48"
 approved = true
-approved_ms = 1796516473870
+approved_ms = 1796663197709
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: one green-sleeved arm stretched straight out in front of him to the right to catch a glass, his bare hand open with the thumb up, his mouth open in a grin with lower lip sticking out, just like @orig. His arms and hands hold nothing.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
 His hand is empty: no glass, no handle and no ring in it or beside it."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "11b7cfd0cc81a24d1d31ec6831b9153015cc4e3e54defbdc4107cdd38f1a51e9"
+candidate = "f673a39aaf5d5ff0acd9cd6248bbbb0ff50cb0c991102881242d9e2788c17c48"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: one green-sleeved arm stretched straight out in front of him to the right to catch a glass, his bare hand open with the thumb up, his mouth open in a grin with lower lip sticking out, just like @orig. His arms and hands hold nothing.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
 His hand is empty: no glass, no handle and no ring in it or beside it."""
-call = "enhance:L02@02f6c5400d82c324"
-task = "f0af7f35-9bc0-4f32-bda4-5ea0ae735f4f"
+call = "enhance:L02@bf9c3ace5af87e15"
+task = "bf5e3842-3229-4124-88fc-ec734d64c5a9"
 gp = "0.1.0"
-made_ms = 1796516435021
-approved_ms = 1796516473870
-outline = 0.9178082191780822
+made_ms = 1796660268196
+approved_ms = 1796663197709
+outline = 0.9054545454545454
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -64,28 +62,38 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "6625a90001c51e97fd5ad16ace0e6dcbe3a01e4ee83195bef78c6ea3fd47de13"
+sha256 = "671899619707a46f764cbc5482fba2023487dbef791c7103ac263c9b098d1468"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "90471a84b5d3b2fea6cd7a5a29609130bc0259edb651081f5b07b822725cc903"
+from = "file"
+file = "hints/ceb790073e88-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:spikes"
-sha256 = "0a047076ba72afa06b0ed542566b6e06c97d7d235bab12244646d83a9a536773"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:spikes:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
 layer = "game_draws"
-sha256 = "126c010a79af2a5a9b65b24e80cd5e0e0ceca61ec2e4f7adc896e7d56ca56500"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -94,13 +102,11 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "spikes"
-pose = "Pose and expression, as in @orig: one green-sleeved arm stretched straight out in front of him to the right to catch a glass, his bare hand open with the thumb up, his mouth open in a grin with lower lip sticking out, just like @orig. His arms and hands hold nothing."
 extra = "His hand is empty: no glass, no handle and no ring in it or beside it."
 game_draws = "glass"
 
 [layers]
 scene = "room"
 character = "spikes"
-pose = "Pose and expression, as in @orig: one green-sleeved arm stretched straight out in front of him to the right to catch a glass, his bare hand open with the thumb up, his mouth open in a grin with lower lip sticking out, just like @orig. His arms and hands hold nothing."
 extra = "His hand is empty: no glass, no handle and no ring in it or beside it."
 game_draws = "glass"

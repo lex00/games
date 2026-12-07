@@ -8,38 +8,36 @@ Pose and expression, as in @orig: waiting impatiently, seen from the side facing
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "aa7197387b324b834a622368d7f16a091503789e965ec463e69c465b23966f6b"
+picked = "9bccf92b78a7bf3e63368e3942178e0c3b9bac6ff910d66b4470aab10ac4ad41"
 approved = true
-approved_ms = 1796516506618
+approved_ms = 1796663185068
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "aa7197387b324b834a622368d7f16a091503789e965ec463e69c465b23966f6b"
+candidate = "9bccf92b78a7bf3e63368e3942178e0c3b9bac6ff910d66b4470aab10ac4ad41"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a punk in black sunglasses: a single row of thin black spikes of hair standing straight up along the top of his head, as in @orig, with bare peach scalp under them, fair peach skin, big solid black sunglasses that hide his eyes, their lenses black as in @orig, a long pointed nose the same peach as his face, a small red heart-shaped mark on his cheek, a red lower lip, a green jacket with a wide rust-brown collar and red buttons.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AH04@11cab6fc3c7987ec"
-task = "f8fe5ed4-583b-4993-8eb7-77dc975ac2b6"
+call = "enhance:AH04@703e08fc149a0312"
+task = "b9aaf615-60e8-4343-954d-feab7f568a2a"
 gp = "0.1.0"
-made_ms = 1796516400092
-approved_ms = 1796516506618
-outline = 0.912217843067001
+made_ms = 1796660228407
+approved_ms = 1796663185068
+outline = 0.9383954154727794
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +56,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "e24006f60c778014690131be1c735d6de73bd2969af55e54294625c1b4bbeaea"
+sha256 = "434455acf85eda90d0addf732a72be24fd7a78e2db0dbc024ac13caf9d0d3a7e"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "90471a84b5d3b2fea6cd7a5a29609130bc0259edb651081f5b07b822725cc903"
+from = "file"
+file = "hints/ceb790073e88-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:spikes"
-sha256 = "0a047076ba72afa06b0ed542566b6e06c97d7d235bab12244646d83a9a536773"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:spikes:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +92,7 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "spikes"
-pose = "Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig."
 
 [layers]
 scene = "room"
 character = "spikes"
-pose = "Pose and expression, as in @orig: waiting impatiently, seen from the side facing right, in @orig one green-sleeved arm is raised behind his head at the left, its elbow pointing straight up and its bare hand hanging down at the lower left, his mouth closed with lower lip sticking out, no teeth showing, just like @orig."

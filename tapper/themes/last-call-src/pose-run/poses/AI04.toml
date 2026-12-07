@@ -8,18 +8,16 @@ Pose and expression, as in @orig: waiting impatiently, shouting, facing us, both
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "383b3f77d43107e70d6346579a508ad549c27e0f655fe2f216af895227ce8402"
+picked = "ce120e859132839d458a10dc2f174720049d9f026e42b27c3d36d2a556e97751"
 approved = true
-approved_ms = 1796536792237
+approved_ms = 1796663215575
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a punk with a huge mop of hair: an enormous mass of dark blue hair flecked with small grey sparkles, much wider than her head, as in @orig, dark brown skin, heavy-lidded eyes with light blue eyeshadow (white eyes with black pupils), a small nose the same brown as her face, red rouge on her cheeks, red lips, a bright green top with a blue collar.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Match @look's rendering, shading and lighting exactly: take only his look from it (his her hair's royal blue colour, its grey sparkles and its smooth solid shading, her brown skin, her eyeshadow and lips, and the flat cartoon drawing style, and the way he is drawn and lit).
-Pose and expression, as in @orig: waiting impatiently, shouting, facing us, a red rouge mark on each cheek, her mouth wide open just like @orig. Her eyes are both closed and triangle shaped, just like @orig.
-Only the figure in the picture: no counter, machine or furniture.
-Her hair is the same hair as in @look: one smooth, solid mass of the same royal blue as @look with the same small grey sparkles, drawn in the same flat cartoon way as @look. It is not darker than @look. No separate strands, spikes or tufts: the jagged edge of the hair in @orig is only the outline of that one mass."""
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Her eyes are shut and her closed eyelids are covered in light blue eyeshadow, as in @orig. Her mouth is wide open, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline", "look"]
 
 [recipe]
@@ -27,23 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "383b3f77d43107e70d6346579a508ad549c27e0f655fe2f216af895227ce8402"
+candidate = "ce120e859132839d458a10dc2f174720049d9f026e42b27c3d36d2a556e97751"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a punk with a huge mop of hair: an enormous mass of dark blue hair flecked with small grey sparkles, much wider than her head, as in @orig, dark brown skin, heavy-lidded eyes with light blue eyeshadow (white eyes with black pupils), a small nose the same brown as her face, red rouge on her cheeks, red lips, a bright green top with a blue collar.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Match @look's rendering, shading and lighting exactly: take only his look from it (his her hair's royal blue colour, its grey sparkles and its smooth solid shading, her brown skin, her eyeshadow and lips, and the flat cartoon drawing style, and the way he is drawn and lit).
-Pose and expression, as in @orig: waiting impatiently, shouting, facing us, a red rouge mark on each cheek, her mouth wide open just like @orig. Her eyes are both closed and triangle shaped, just like @orig.
-Only the figure in the picture: no counter, machine or furniture.
-Her hair is the same hair as in @look: one smooth, solid mass of the same royal blue as @look with the same small grey sparkles, drawn in the same flat cartoon way as @look. It is not darker than @look. No separate strands, spikes or tufts: the jagged edge of the hair in @orig is only the outline of that one mass."""
-call = "enhance:AI04@3f71c2da4a8e83db"
-task = "bbdb1f75-d548-4186-8e10-993e9539c9ae"
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Her eyes are shut and her closed eyelids are covered in light blue eyeshadow, as in @orig. Her mouth is wide open, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AI04@92560d06e760c45c"
+task = "c24c654a-a1c9-4b18-abcd-6f0e72715f96"
 gp = "0.1.0"
-made_ms = 1796536694986
-approved_ms = 1796536792237
-outline = 0.9787398531117124
+made_ms = 1796660624302
+approved_ms = 1796663215575
+outline = 0.9187620889748549
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -62,27 +58,22 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "de5c835d03a4239b014f4c95566da74e5a8319d965db7534a5d886003b9fcff9"
+sha256 = "2529ed6d87aebd9bd3fbe496262cf1e938fedba952a2cf1437ab298a4df3f572"
 from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "e2636d17bd6e81fa038e557dd7a806d41e90b653446e08cfccce7d33b7baef68"
-from = "look"
-pose = "AI03"
-candidate = "e2636d17bd6e81fa038e557dd7a806d41e90b653446e08cfccce7d33b7baef68"
+sha256 = "9ee7f105cf4b82c11b73b1af3f870f04ace219595a9aefa42df2e4b4cf27b74e"
+from = "file"
+file = "hints/e12015e4e68b-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:mop"
-sha256 = "5e33a83d49c784499845ae08ae6943dde08cec4e8e6a7a9e00b81ba75af174ba"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
@@ -90,11 +81,11 @@ sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
 layer = "ref:look"
-sha256 = "c6ac182424d2195c26280e085acba5b6224c6b83fc53ebc5db75018dcb8cfa59"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:mop:look_features"
-sha256 = "ab799cca5eee4d7da4d8b1a7565db5dbf90e05f8972a1d804f644d3490d852c5"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -103,11 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "mop"
-pose = "Pose and expression, as in @orig: waiting impatiently, shouting, facing us, a red rouge mark on each cheek, her mouth wide open just like @orig. Her eyes are both closed and triangle shaped, just like @orig."
-extra = "Her hair is the same hair as in @look: one smooth, solid mass of the same royal blue as @look with the same small grey sparkles, drawn in the same flat cartoon way as @look. It is not darker than @look. No separate strands, spikes or tufts: the jagged edge of the hair in @orig is only the outline of that one mass."
+pose = "Her eyes are shut and her closed eyelids are covered in light blue eyeshadow, as in @orig. Her mouth is wide open, as in @orig."
 
 [layers]
 scene = "room"
 character = "mop"
-pose = "Pose and expression, as in @orig: waiting impatiently, shouting, facing us, a red rouge mark on each cheek, her mouth wide open just like @orig. Her eyes are both closed and triangle shaped, just like @orig."
-extra = "Her hair is the same hair as in @look: one smooth, solid mass of the same royal blue as @look with the same small grey sparkles, drawn in the same flat cartoon way as @look. It is not darker than @look. No separate strands, spikes or tufts: the jagged edge of the hair in @orig is only the outline of that one mass."
+pose = "Her eyes are shut and her closed eyelids are covered in light blue eyeshadow, as in @orig. Her mouth is wide open, as in @orig."

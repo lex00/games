@@ -8,38 +8,38 @@ Pose and expression, as in @orig: walking toward the server, the second step, fa
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "5967020908d87ec6645b177cabe48f07f145f1daaf1198351a383d9eee87e4d3"
+picked = "ddfadc5108ab44ffa9102c783f4484a9adcabc9ef5e2dbbb0006563e805c9d34"
 approved = true
-approved_ms = 1796519875238
+approved_ms = 1796663233536
 approved_prompt = """
-@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a space alien, purple all over, as in @orig: a round body, a long thin neck rising from it, and at the top of the neck no head and no face, only two big white eyes side by side with black pupils. Its wide mouth is in the middle of its round belly, not under its eyes. It has thin purple arms, a small navel mark low on its belly, and no nose, ears, hair or clothes.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the server, the second step, facing us, its neck leaning a little to the right, the mouth in its belly closed in one wide curved smile line, no teeth showing, its arms down at its sides, just like @orig. eyes closed so all we see is purple
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a curved smile line on its belly, as in @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "5967020908d87ec6645b177cabe48f07f145f1daaf1198351a383d9eee87e4d3"
+candidate = "ddfadc5108ab44ffa9102c783f4484a9adcabc9ef5e2dbbb0006563e805c9d34"
 model = "seedream5.5"
 prompt = """
-@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-It is a space alien, purple all over, as in @orig: a round body, a long thin neck rising from it, and at the top of the neck no head and no face, only two big white eyes side by side with black pupils. Its wide mouth is in the middle of its round belly, not under its eyes. It has thin purple arms, a small navel mark low on its belly, and no nose, ears, hair or clothes.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the server, the second step, facing us, its neck leaning a little to the right, the mouth in its belly closed in one wide curved smile line, no teeth showing, its arms down at its sides, just like @orig. eyes closed so all we see is purple
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a curved smile line on its belly, as in @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AJ02@c9c095b42c13c266"
-task = "0c41cf8c-ea6a-4f18-8a92-62f7ead1bc81"
+call = "enhance:AJ02@0386c287c2323f59"
+task = "946d8fba-ea30-45d3-aebf-27acc35199cc"
 gp = "0.1.0"
-made_ms = 1796519841868
-approved_ms = 1796519875238
-outline = 0.8335526315789473
+made_ms = 1796660633120
+approved_ms = 1796663233536
+outline = 0.322021484375
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -53,29 +53,39 @@ placement = "height"
 
 [[approved_recipe.references]]
 tag = "orig"
-sha256 = "37bfff48076a77d8db98566b8cd53dc418444aca98bf8e1b0241197339cd24fe"
+sha256 = "15685c22a227889ce7f57c16fd5a2a94a2440f98ecaa928819770ae562ebfd6d"
 from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "e7b5ba3b24c71a2c5498e431ef898fe07072dc9722f02bca85b6fcc16ca0f1d7"
+sha256 = "bbf1503c7d79dc4cf884f85abe90feb157403ce7d9cf97cb59d21372ff4dd030"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "360022a77fc61f54c1e58f901c9fbcf554c9c8273d82e2ae558275f9a31bf1fe"
+from = "file"
+file = "hints/1c79e0549cea-00ff00.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:stalkeye"
-sha256 = "33b175e5549bda45087747782ab061a737e6521d8eff6663952965cf75ce8f05"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:stalkeye:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "stalkeye"
-pose = "Pose and expression, as in @orig: walking toward the server, the second step, facing us, its neck leaning a little to the right, the mouth in its belly closed in one wide curved smile line, no teeth showing, its arms down at its sides, just like @orig. eyes closed so all we see is purple"
+pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a curved smile line on its belly, as in @orig."
 
 [layers]
 scene = "room"
 character = "stalkeye"
-pose = "Pose and expression, as in @orig: walking toward the server, the second step, facing us, its neck leaning a little to the right, the mouth in its belly closed in one wide curved smile line, no teeth showing, its arms down at its sides, just like @orig. eyes closed so all we see is purple"
+pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a curved smile line on its belly, as in @orig."

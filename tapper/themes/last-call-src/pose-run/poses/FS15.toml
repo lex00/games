@@ -1,0 +1,102 @@
+cell = "FS15"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from behind: the back of his head and shoulders, with no face showing, one hand raised, as in @orig.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "3da0ba91cc625763d68f43b6bdb359d4d70fb300e7594a01768891ac7cc7d980"
+approved = true
+approved_ms = 1796663259651
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from behind: the back of his head and shoulders, with no face showing, one hand raised, as in @orig.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "3da0ba91cc625763d68f43b6bdb359d4d70fb300e7594a01768891ac7cc7d980"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from behind: the back of his head and shoulders, with no face showing, one hand raised, as in @orig.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+call = "enhance:FS15@aafab5b82d4e73d1"
+task = "e33ca26f-8a6b-4632-b16b-f370159dc62a"
+gp = "0.1.0"
+made_ms = 1796661624994
+approved_ms = 1796663259651
+outline = 0.9419781931464174
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [472, 598, 192, 192]
+fit_to = [472, 598, 192, 192]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "1b44ca05b62ff6c073b1f9ad056f4706da17421456453ce8e6a0fe0a23010e43"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "438bd76bb3c9a53f2b1c2154e75559fe1174aeab3805dec9510e998d872000a1"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "1bbbe942102cf440cc0d37965ea09a5e88a732ff3da21f2743c1ca08eaaa5728"
+from = "file"
+file = "hints/d51fa85f4803-ff00ff.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:close-up:proportions"
+sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:flattop:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "scene:close-up:only"
+sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
+
+[approved_recipe.own]
+scene = "close-up"
+character = "flattop"
+pose = "He is seen from behind: the back of his head and shoulders, with no face showing, one hand raised, as in @orig."
+
+[layers]
+scene = "close-up"
+character = "flattop"
+pose = "He is seen from behind: the back of his head and shoulders, with no face showing, one hand raised, as in @orig."
