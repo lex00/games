@@ -7,38 +7,38 @@ Keep @orig's proportions exactly: the figure's head, body, arms and legs the sam
 Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "92b9aabf7a0a89b2746c039bf8c3e55bbd1c36442bb2c4b8fe271f91f875549c"
+picked = "77cdf69b17909267e0c8e6daabdb578f8a25d3e9354e3cbb23613b23eef6b585"
 approved = true
-approved_ms = 1796675836659
+approved_ms = 1796677988804
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a cartoon saloon girl with fair peach skin: a wide plum-purple cowboy hat with a red band, long wavy golden-blonde hair down to her shoulders, big white eyes with black pupils and black lashes, a small round nose, a rosy red cheek, red lips and a red dress.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is calm, not laughing: her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig. At the lower left, behind her hair, there is only her red dress on her shoulder and back: no bare shoulder, no arm and no skin-coloured shape there. Her red dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "92b9aabf7a0a89b2746c039bf8c3e55bbd1c36442bb2c4b8fe271f91f875549c"
+candidate = "77cdf69b17909267e0c8e6daabdb578f8a25d3e9354e3cbb23613b23eef6b585"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a cartoon saloon girl with fair peach skin: a wide plum-purple cowboy hat with a red band, long wavy golden-blonde hair down to her shoulders, big white eyes with black pupils and black lashes, a small round nose, a rosy red cheek, red lips and a red dress.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is calm, not laughing: her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig. At the lower left, behind her hair, there is only her red dress on her shoulder and back: no bare shoulder, no arm and no skin-coloured shape there. Her red dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AA02@83d899cf52dc90fa"
-task = "33aa5a2e-320e-4672-ba7b-3931b2dcd4c7"
+call = "enhance:AA02@d0059cfcd52ab683"
+task = "9d652243-1cb7-46df-8240-6c71250a2559"
 gp = "0.1.0"
-made_ms = 1796674352652
-approved_ms = 1796675836659
-outline = 0.9356005788712012
+made_ms = 1796677954613
+approved_ms = 1796677988804
+outline = 0.9088319088319088
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -60,13 +60,15 @@ tag = "outline"
 sha256 = "432d423c739f84c3d98eebbd6939a844946f9f53a053c1fb2b43cd5e05394418"
 from = "outline"
 
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "7430367919198ee54bae29f8a990f8c7902c5679372e0f46a22be0f8dd167980"
+from = "file"
+file = "hints/b81455f79e08-ff00ff.png"
+
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
-
-[[approved_recipe.layers]]
-layer = "character:rosehat"
-sha256 = "201626735bcba2ab5fe42a70fafb150630c02b26062d0198a2b423a1dd9d05b5"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -77,15 +79,23 @@ layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:rosehat:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
 layer = "scene:room:only"
 sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "rosehat"
-pose = "Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig."
+pose = "She is calm, not laughing: her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig. At the lower left, behind her hair, there is only her red dress on her shoulder and back: no bare shoulder, no arm and no skin-coloured shape there. Her red dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck."
 
 [layers]
 scene = "room"
 character = "rosehat"
-pose = "Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig."
+pose = "She is calm, not laughing: her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig. At the lower left, behind her hair, there is only her red dress on her shoulder and back: no bare shoulder, no arm and no skin-coloured shape there. Her red dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck."
