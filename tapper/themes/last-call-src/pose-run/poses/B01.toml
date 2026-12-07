@@ -8,42 +8,44 @@ Pose and expression, as in @orig: drinking, his right hand raised to his mouth, 
 Draw only him. Do not draw the mug, the glass or the drink: the game draws those itself, over his hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it; his hand stays where it holds the mug's handle."""
 model = "seedream5.5"
 refs = ["orig", "pose_R01", "pose_R09", "pose_B03"]
-picked = "29d97c1e50eaf0abd14c073d1a40d2ea0cc2eb181bc6e3041e50dae30b0e62a9"
+picked = "f3fdec27a154102e859c5f620d62c86b83d23ddf49556cd04f9b71d411f4c7fd"
 approved = true
-approved_ms = 1796404137277
+approved_ms = 1796675789254
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes with heavy black outlines, a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a red bandana, a blue shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: drinking, his right hand raised to his mouth, his head tipped back.
-Do not draw the mug: the game draws it itself, over his hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
-Only him in the picture: no counter, machine or furniture.
-His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
-approved_refs = ["orig", "outline"]
+He is a cartoon cowboy with peach skin: a wide grey cowboy hat with a dark purple band, brown hair over his ear, big white eyes with black pupils, a long round nose, a rosy red cheek, a red bandana tied at his neck and a blue shirt.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open, his arm bent with the closed fist raised in front of his face at the right, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "29d97c1e50eaf0abd14c073d1a40d2ea0cc2eb181bc6e3041e50dae30b0e62a9"
+candidate = "f3fdec27a154102e859c5f620d62c86b83d23ddf49556cd04f9b71d411f4c7fd"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes with heavy black outlines, a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a red bandana, a blue shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: drinking, his right hand raised to his mouth, his head tipped back.
-Do not draw the mug: the game draws it itself, over his hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
-Only him in the picture: no counter, machine or furniture.
-His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
-call = "enhance:B01@e027d8a69596d102"
-task = "175ef214-4289-47f5-b1e9-21f333600408"
+He is a cartoon cowboy with peach skin: a wide grey cowboy hat with a dark purple band, brown hair over his ear, big white eyes with black pupils, a long round nose, a rosy red cheek, a red bandana tied at his neck and a blue shirt.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open, his arm bent with the closed fist raised in front of his face at the right, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+call = "enhance:B01@951a8716476fe421"
+task = "b62ab15a-8205-4071-9392-7164f8d6c552"
 gp = "0.1.0"
-made_ms = 1796403844425
-approved_ms = 1796404137277
-outline = 0.9487359550561798
+made_ms = 1796673768034
+approved_ms = 1796675789254
+outline = 0.9147286821705426
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -62,43 +64,57 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "cf75bf95842db4a3ed19b90dc769d025ff4138d71955a7c7ab55c0c4a6bccc7b"
+sha256 = "c3725cf0fd95f0e482bcc84080151d2c6cc7d4570b7afc04421ee485fff5ece2"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "89994b3357851683834196f840d3d43708443cf45cf5ef351444b0e74af75a1a"
+from = "file"
+file = "hints/95a5417f4cb8-ff00ff-colours.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "character:cowboy"
-sha256 = "30c51904e2e03dee0ffd9d9bff9f31eb75d7319c785daa376b4e8372575ec8fa"
+sha256 = "4689fdc3a0a1a7a8d10f72cbd590e060fe4e7f2202140c7cacbdee4a4ed0b86a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:cowboy:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "game_draws"
-sha256 = "d2cf4e4575665ce8bb6be160a7e0077b57b4aa976bc7edcb16ae77e54cb229b6"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
-sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "cowboy"
-pose = "Pose and expression, as in @orig: drinking, his right hand raised to his mouth, his head tipped back."
-extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."
-game_draws = "mug"
+pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open, his arm bent with the closed fist raised in front of his face at the right, just like @orig."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
 
 [layers]
 scene = "room"
 character = "cowboy"
-pose = "Pose and expression, as in @orig: drinking, his right hand raised to his mouth, his head tipped back."
-extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."
-game_draws = "mug"
+pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open, his arm bent with the closed fist raised in front of his face at the right, just like @orig."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"

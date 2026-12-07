@@ -7,15 +7,16 @@ Keep @orig's proportions exactly: the figure's head, body, arms and legs the sam
 Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "9a6c8a5922d184e2ce566e726874a52d3950efe1f74911ed1c31cf4fb79df565"
+picked = "92b9aabf7a0a89b2746c039bf8c3e55bbd1c36442bb2c4b8fe271f91f875549c"
 approved = true
-approved_ms = 1796413849060
+approved_ms = 1796675836659
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+She is a cartoon saloon girl with fair peach skin: a wide plum-purple cowboy hat with a red band, long wavy golden-blonde hair down to her shoulders, big white eyes with black pupils and black lashes, a small round nose, a rosy red cheek, red lips and a red dress.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
+Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline"]
 
 [recipe]
@@ -23,20 +24,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "9a6c8a5922d184e2ce566e726874a52d3950efe1f74911ed1c31cf4fb79df565"
+candidate = "92b9aabf7a0a89b2746c039bf8c3e55bbd1c36442bb2c4b8fe271f91f875549c"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a saloon girl in a big hat: a wide magenta cowboy hat with a red band, long wavy golden-blonde hair, fair skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a red dress.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+She is a cartoon saloon girl with fair peach skin: a wide plum-purple cowboy hat with a red band, long wavy golden-blonde hair down to her shoulders, big white eyes with black pupils and black lashes, a small round nose, a rosy red cheek, red lips and a red dress.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."""
-call = "enhance:AA02@bc260d26f443b1e3"
-task = "53dae09b-6e24-4904-ab22-4d6520f2e79f"
+Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AA02@83d899cf52dc90fa"
+task = "33aa5a2e-320e-4672-ba7b-3931b2dcd4c7"
 gp = "0.1.0"
-made_ms = 1796412798357
-approved_ms = 1796413849060
-outline = 0.952260397830018
+made_ms = 1796674352652
+approved_ms = 1796675836659
+outline = 0.9356005788712012
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -55,33 +57,35 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "d66b28fcaee94c65bc17c6d03c32f85cccc2989585cfa8e943932f0445e6715a"
+sha256 = "432d423c739f84c3d98eebbd6939a844946f9f53a053c1fb2b43cd5e05394418"
 from = "outline"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "character:rosehat"
-sha256 = "7f46c1e25d817b4c02ad7886025bc51cab89da9524f26811373124c18a05c01b"
+sha256 = "201626735bcba2ab5fe42a70fafb150630c02b26062d0198a2b423a1dd9d05b5"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
 [approved_recipe.own]
 scene = "room"
 character = "rosehat"
-pose = "Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."
-off = ["scene.only"]
+pose = "Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig."
 
 [layers]
 scene = "room"
 character = "rosehat"
-pose = "Pose and expression, as in @orig: walking in, a step on, looking ahead, a happy open-mouthed smile."
-off = ["scene.only"]
+pose = "Pose and expression, as in @orig: calm, her upper eyelids half lowered over her eyes, her red lips closed in a small smile, just like @orig."

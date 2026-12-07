@@ -7,36 +7,38 @@ Match @look's rendering, shading and lighting exactly: take only his look from i
 Pose and expression, as in @orig: belching."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "ffb667321133d14682dd40fd825acd3f3e98c2f37e5c9e0fb328adbe4324a8cd"
+picked = "7a96c21663c4e8dd19d1604efc5ac425b8b804490d0aab28c7265db32a714f72"
 approved = true
-approved_ms = 1796404156351
+approved_ms = 1796675818891
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes with heavy black outlines, a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a red bandana, a blue shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: belching."""
-approved_refs = ["orig", "outline"]
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: belching, his eyes wide open with small pupils looking to the left, his cheek puffed out, his mouth a small round open hole, his open hand held up flat in front of his mouth with the fingers pointing up, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "ffb667321133d14682dd40fd825acd3f3e98c2f37e5c9e0fb328adbe4324a8cd"
+candidate = "7a96c21663c4e8dd19d1604efc5ac425b8b804490d0aab28c7265db32a714f72"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cowboy: a grey cowboy hat with a dark purple band, brown hair, big eyes with heavy black outlines, a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a red bandana, a blue shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: belching."""
-call = "enhance:X05@0840d080b1c6777c"
-task = "87fec13d-0c41-436d-8571-6fa7af978a20"
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: belching, his eyes wide open with small pupils looking to the left, his cheek puffed out, his mouth a small round open hole, his open hand held up flat in front of his mouth with the fingers pointing up, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:X05@dd1d64ec01757040"
+task = "c5ec7822-3f1b-49ea-bdb5-0047111682d5"
 gp = "0.1.0"
-made_ms = 1796403879763
-approved_ms = 1796404156351
-outline = 0.9394831534183841
+made_ms = 1796673716762
+approved_ms = 1796675818891
+outline = 0.9503105590062112
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -55,36 +57,48 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "e0b5c2fc3d7c235d805e834b135b57e7cb00709c8c9de266b0a21c5cbd08e5e6"
+sha256 = "661663c79bd873859c23903dff013f70bf8a6d03225e7881b00f97a85227cf34"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "58b0e11759e03d7e4df20fc99b59f59cb85def6e9be1954827816897d18fc5b0"
+from = "file"
+file = "hints/95a5417f4cb8-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:cowboy"
-sha256 = "30c51904e2e03dee0ffd9d9bff9f31eb75d7319c785daa376b4e8372575ec8fa"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:cowboy:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "cowboy"
-pose = "Pose and expression, as in @orig: belching."
-off = ["scene.only"]
+pose = "Pose and expression, as in @orig: belching, his eyes wide open with small pupils looking to the left, his cheek puffed out, his mouth a small round open hole, his open hand held up flat in front of his mouth with the fingers pointing up, just like @orig."
 
 [layers]
 scene = "room"
 character = "cowboy"
-pose = "Pose and expression, as in @orig: belching."
-off = ["scene.only"]
+pose = "Pose and expression, as in @orig: belching, his eyes wide open with small pupils looking to the left, his cheek puffed out, his mouth a small round open hole, his open hand held up flat in front of his mouth with the fingers pointing up, just like @orig."
 
 [kept]
 by = "owner"
