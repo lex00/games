@@ -13,6 +13,7 @@ import sys
 import numpy as np
 from PIL import Image
 
+K = int(os.environ.get('THEME_SCALE', '2')) // 2   # the pixel distances below were written for the theme's scale 2
 TINT = 0.16                      # how much of the glass's own pale colour is left in its inside
 # bands across the glass: from, to (0 to 1 from wall to wall), colour, how solid (0 to 255)
 SHEEN = [(0.14, 0.30, (255, 255, 255), 150), (0.30, 0.34, (255, 255, 255), 70),
@@ -44,17 +45,25 @@ def clear(path, depth):
         a[inner, 3] = (a[inner, 3] * 0.45).astype(np.uint8)
         return Image.fromarray(a, 'RGBA'), int(inner.sum())
     # specks inside the glass (a last drop, a streak of shade) count as glass, so the inside has a smooth edge
-    body = shrink(shrink(grow(grow(pale)))) & solid
+    body = pale
+    for _ in range(2 * K):
+        body = grow(body)
+    for _ in range(2 * K):
+        body = shrink(body)
+    body = body & solid
     inner = body
     for _ in range(depth):
         inner = shrink(inner)
-    inner = shrink(grow(inner))         # no one-pixel spurs
+    for _ in range(K):
+        inner = grow(inner)
+    for _ in range(K):
+        inner = shrink(inner)         # no one-pixel spurs (grown, then shrunk)
     glass = inner & pale                # a drop left in the glass stays, as a drop
     a[glass, 3] = (a[glass, 3] * TINT).astype(np.uint8)
     # across the glass, by its own lie (a tilted mug's lines tilt with it): a broad sheen left of the middle, a thin
     # one near the far wall, and two dark lines for the glass's facets, as the board's own mug has its lines
     ys, xs = np.nonzero(glass)
-    if len(xs) > 30:
+    if len(xs) > 30 * K * K:
         pts = np.stack([xs - xs.mean(), ys - ys.mean()])
         w, v = np.linalg.eigh(np.cov(pts))
         along = v[:, np.argmax(w)]

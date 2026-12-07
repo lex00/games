@@ -11,6 +11,10 @@ import os
 import numpy as np
 from PIL import Image
 
+# The theme's scale: THEME_SCALE, 2 when it is not set. The sizes above and below are those of scale 2 (a 64-pixel
+# canvas); at another even scale each is multiplied by K and the painting is brought down that much less.
+S = int(os.environ.get('THEME_SCALE', '2'))
+K = S // 2
 IN = os.environ['GP_ELEMENT_IN'] + '/'
 OUT = os.environ['GP_ELEMENT_OUT'] + '/'
 
@@ -27,18 +31,18 @@ def shrink(im, size):
     return Image.fromarray(a)
 
 
-rope = shrink(P.crop((598, 0, 692, 1300)), (5, 72))
-churn = shrink(P.crop((67, 1110, 1212, 1919)), (30, 21))
-LAND, CX = 12, 28
-for k, surf in enumerate([58, 38, 22, 6]):
-    im = Image.new('RGBA', (64, 64))
-    im.alpha_composite(rope.crop((0, 0, 5, max(surf, 1))), (CX - 2, 0))
+rope = shrink(P.crop((598, 0, 692, 1300)), (5 * K, 72 * K))
+churn = shrink(P.crop((67, 1110, 1212, 1919)), (30 * K, 21 * K))
+LAND, CX = 12 * K, 28 * K
+for k, surf in enumerate([58 * K, 38 * K, 22 * K, 6 * K]):
+    im = Image.new('RGBA', (32 * S, 32 * S))
+    im.alpha_composite(rope.crop((0, 0, 5 * K, max(surf, 1))), (CX - 2 * K, 0))
     c, top = churn, surf - LAND
     if top < 0:
-        c, top = c.crop((0, -top, 30, 21)), 0
-    im.alpha_composite(c, (CX - 14, top))
+        c, top = c.crop((0, -top, 30 * K, 21 * K)), 0
+    im.alpha_composite(c, (CX - 14 * K, top))
     a = np.asarray(im).copy()
-    a[59:, :, 3] = 0
-    a[:, :14, 3] = 0
-    a[:, 44:, 3] = 0
+    a[59 * K:, :, 3] = 0
+    a[:, :14 * K, 3] = 0
+    a[:, 44 * K:, 3] = 0
     Image.fromarray(a).save(OUT + f'pour-{k}.png')

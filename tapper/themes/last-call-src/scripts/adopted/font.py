@@ -30,6 +30,7 @@ from PIL import Image
 
 from _adopted import THEME, lay, sample
 
+K = int(os.environ.get('THEME_SCALE', '2')) // 2   # font16.py reads the same name; 1 at the theme's scale 2
 PLATE = (22, 30, 58, 255)
 WARM = 25        # face: red - blue above this
 BRIGHT = 136     # face: green above this
@@ -53,7 +54,10 @@ def holes(a):
     left = np.maximum.accumulate(face, axis=1); right = np.maximum.accumulate(face[:, ::-1], axis=1)[:, ::-1]
     up = np.maximum.accumulate(face, axis=0); down = np.maximum.accumulate(face[::-1], axis=0)[::-1]
     counter = solid & ~face & ((left & right) | (up & down))
-    return counter & ~grow(face)
+    near = face
+    for _ in range(K):          # one pixel from the face at scale 2, K pixels at another
+        near = grow(near)
+    return counter & ~near
 
 
 lay('art/font')

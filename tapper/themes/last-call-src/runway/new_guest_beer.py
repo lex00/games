@@ -21,6 +21,20 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+
+
+def theme_scale(copy):
+    """The `scale` line of COPY/theme/art.txt: the pixels a game pixel the theme is drawn at."""
+    for line in open(os.path.join(copy, 'theme', 'art.txt')):
+        if line.startswith('scale '):
+            return int(line.split()[1])
+    return 2
+
+
+# guest_beer.py takes the scale from THEME_SCALE as it is imported: the theme's own, unless one is set.
+if len(sys.argv) > 1 and 'THEME_SCALE' not in os.environ and os.path.isfile(os.path.join(sys.argv[1], 'theme', 'art.txt')):
+    os.environ['THEME_SCALE'] = str(theme_scale(sys.argv[1]))
+SCALE = int(os.environ.get('THEME_SCALE', '2'))
 from guest_beer import BANDS, art_lines, write  # noqa: E402
 
 SRC = os.path.dirname(HERE)
@@ -99,7 +113,7 @@ file = "theme/art/drink/beer-{name}-{n}.png"
 [[output]]
 file = "art/drink/beer-{name}-{n}.png"
 from = "beer-{n}"
-size = [96, 64]
+size = [{48 * SCALE}, {32 * SCALE}]
 sha256 = "{sha(os.path.join(theme, f'art/drink/beer-{name}-{n}.png'))}"
 feeds = ["#+ with sprite-bonus_object-15"]
 ''' for n in range(1, BANDS + 1))
@@ -116,6 +130,9 @@ kind = "derived"
 op = "script"
 run = ["python3", "scripts/leftovers/guest-beer-{name}.py"]
 script_sha256 = "{sha(wrapper)}"
+
+[step.env]
+THEME_SCALE = "{SCALE}"
 
 [[step.inputs]]
 name = "glass-24.png"

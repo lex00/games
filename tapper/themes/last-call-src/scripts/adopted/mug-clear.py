@@ -11,7 +11,7 @@ which are not this record's pictures and are not made here.
 import os
 
 from _adopted import OUT, THEME
-from _mugs import mugs
+from _mugs import K, mugs
 
 frosted = os.path.join(OUT, 'frosted')
 mugs(['mug-14', 'mug-17', 'mug-10'], frosted)
@@ -19,5 +19,5 @@ import clear_mugs  # noqa: E402  (kept/clear_mugs.py, laid in out/runway by mugs
 
 os.makedirs(os.path.join(THEME, 'art/obj'), exist_ok=True)
 for n in ('mug-17', 'mug-10', 'mug-14'):
-    im, k = clear_mugs.clear(f'{frosted}/{n}.png', 2)
+    im, k = clear_mugs.clear(f'{frosted}/{n}.png', 2 * K)  # the depth in pixels: 2 at scale 2
     im.save(os.path.join(THEME, 'art/obj', f'{n}.png'))

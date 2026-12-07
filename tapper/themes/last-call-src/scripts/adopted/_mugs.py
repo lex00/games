@@ -18,6 +18,10 @@ from PIL import Image
 
 from _adopted import HERE, lay, sample
 
+# The theme's scale (THEME_SCALE, 2 when not set). objects.py's lines read S and K from the scope they run in.
+S = int(os.environ.get('THEME_SCALE', '2'))
+K = S // 2
+
 BOX = {0x0e: (9, 31, 0, 31), 0x16: (7, 31, 2, 31), 0x14: (2, 29, 0, 30), 0x17: (0, 22, 5, 31), 0x10: (2, 28, 4, 31)}
 # the cell of the sheet, the sprite, mirrored (the board's glasses hold their handle on the left): objects.py's want
 WANT = {'mug-0e': (2, 0x0e, True), 'mug-16': (3, 0x16, True), 'mug-14': (4, 0x14, True), 'mug-17': (5, 0x17, True)}
@@ -33,7 +37,7 @@ def kept_lines():
         i = next(i for i, line in enumerate(src) if line.startswith(first))
         j = next(j for j, line in enumerate(src) if j > i and line.startswith(after))
         return '\n'.join(src[i:j])
-    scope = {'np': np, 'Image': Image, 'load': load, 'objects': objects, 'shrink': shrink, 'crop': crop}
+    scope = {'S': S, 'K': K, 'np': np, 'Image': Image, 'load': load, 'objects': objects, 'shrink': shrink, 'crop': crop}
     exec(compile(part('def fit(', 'sprites = '), 'objects.py', 'exec'), scope)
     exec(compile(part('oa, om = load', 'want = {'), 'objects.py', 'exec'), scope)
     exec(compile(part('def clear_handle', 'for name, (k, code, flip)'), 'objects.py', 'exec'), scope)
@@ -57,9 +61,9 @@ def mugs(names, folder):
         _e = Image.open(f'{folder}/mug-17.png').convert('RGBA')
         _e = _e.crop(_e.getbbox()).rotate(-45, expand=True, resample=Image.BICUBIC)
         _e = _e.crop(_e.getbbox())
-        _b = BOX[0x10]; _bw, _bh = (_b[1] - _b[0] + 1) * 2, (_b[3] - _b[2] + 1) * 2
+        _b = BOX[0x10]; _bw, _bh = (_b[1] - _b[0] + 1) * S, (_b[3] - _b[2] + 1) * S
         _k = min(_bw / _e.width, _bh / _e.height)
         _e = _e.resize((round(_e.width * _k), round(_e.height * _k)), Image.LANCZOS)
-        _o = Image.new('RGBA', (64, 64))
-        _o.alpha_composite(_e, (_b[0] * 2 + (_bw - _e.width) // 2, _b[2] * 2 + (_bh - _e.height) // 2))
+        _o = Image.new('RGBA', (32 * S, 32 * S))
+        _o.alpha_composite(_e, (_b[0] * S + (_bw - _e.width) // 2, _b[2] * S + (_bh - _e.height) // 2))
         _o.save(f'{folder}/mug-10.png')

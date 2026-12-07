@@ -3,7 +3,10 @@
 # Each object is fitted into the original sprite's own pixel box (measured
 # from the player's lift, never copied), bottom-aligned, at the theme's
 # scale 2: a 32 by 32 sprite is a 64 by 64 picture.
-import sys, numpy as np, tomllib
+import os, sys, numpy as np, tomllib
+# The theme's scale: THEME_SCALE in the environment, 2 when it is not set. The numbers below were written
+# for scale 2 (a 32 by 32 sprite a 64 by 64 picture); K multiplies each of them for another even scale.
+S = int(os.environ.get('THEME_SCALE', '2')); K = S // 2
 from PIL import Image
 sys.path.insert(0, '/Users/alex/.gameprinter/work/themes/tapper-pixel/runway')
 R = '/Users/alex/.gameprinter/work/themes/tapper-pixel/runway/samples'
@@ -16,13 +19,13 @@ def fit(a, m, sl, box, flip=False):
     # box: the original sprite's pixel box x0, x1, y0, y1 in its 32 by 32.
     ca, cm = crop(a, m, sl)
     h, w = cm.shape
-    bw, bh = (box[1] - box[0] + 1) * 2, (box[3] - box[2] + 1) * 2
+    bw, bh = (box[1] - box[0] + 1) * S, (box[3] - box[2] + 1) * S
     k = min(bw / w, bh / h)
     img = shrink(ca, cm, max(1, round(w * k)), max(1, round(h * k)))
     if flip: img = img.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    out = Image.new('RGBA', (64, 64))
-    x = box[0] * 2 + (bw - img.width) // 2
-    y = (box[3] + 1) * 2 - img.height
+    out = Image.new('RGBA', (32 * S, 32 * S))
+    x = box[0] * S + (bw - img.width) // 2
+    y = (box[3] + 1) * S - img.height
     out.alpha_composite(img, (x, y))
     return out
 
@@ -73,9 +76,9 @@ def clear_handle(img):
                 runs.append((x0, x))
             else:
                 x += 1
-        if len(runs) >= 2 and runs[0][0] <= row[0] + 3:
+        if len(runs) >= 2 and runs[0][0] <= row[0] + 3 * K:
             x0, x1 = runs[1]
-            if 3 <= x1 - x0 <= 8 and x0 - runs[0][1] <= 5:
+            if 3 * K <= x1 - x0 <= 8 * K and x0 - runs[0][1] <= 5 * K:
                 a[y, x0:x1, 3] = 0
     return Image.fromarray(a, 'RGBA')
 for name, (k, code, flip) in want.items():
@@ -91,11 +94,11 @@ for name, (k, code, flip) in want.items():
 _e = Image.open(f'{T}/art/obj/mug-17.png').convert('RGBA')
 _e = _e.crop(_e.getbbox()).rotate(-45, expand=True, resample=Image.BICUBIC)
 _e = _e.crop(_e.getbbox())
-_b = box(0x10); _bw, _bh = (_b[1] - _b[0] + 1) * 2, (_b[3] - _b[2] + 1) * 2
+_b = box(0x10); _bw, _bh = (_b[1] - _b[0] + 1) * S, (_b[3] - _b[2] + 1) * S
 _k = min(_bw / _e.width, _bh / _e.height)
 _e = _e.resize((round(_e.width * _k), round(_e.height * _k)), Image.LANCZOS)
-_o = Image.new('RGBA', (64, 64))
-_o.alpha_composite(_e, (_b[0] * 2 + (_bw - _e.width) // 2, _b[2] * 2 + (_bh - _e.height) // 2))
+_o = Image.new('RGBA', (32 * S, 32 * S))
+_o.alpha_composite(_e, (_b[0] * S + (_bw - _e.width) // 2, _b[2] * S + (_bh - _e.height) // 2))
 _o.save(f'{T}/art/obj/mug-10.png')
 # The tap pulled, over the pose that holds the lever (the bartender's arm
 # at the tap, part 02), at the tap's own place: 13 below the arm's sprite.
@@ -197,34 +200,35 @@ lines.append('pic sprite-legend-17 art/obj/mug-17.png 32 32 0 0')
 # the full mug's beer, inside the empty glass's walls (its body x 11 to 44,
 # its base from row 58), over the rows the board's layer covers.
 fa = np.asarray(full).astype(int)
-patch = full.crop((36, 26, 57, 50))
+patch = full.crop((36 * K, 26 * K, 57 * K, 50 * K))
 def beer(y0, y1, round_bottom):
-    out = Image.new('RGBA', (64, 64))
+    N = 64 * K
+    out = Image.new('RGBA', (N, N))
     # The full mug's beer, column by column (each column its median amber
     # across the mug's middle), so the layers stack with no seams; a few
     # bubbles from the full mug's own, by row.
     am = (fa[..., 0] > 170) & (fa[..., 2] < 90) & (fa[..., 3] > 0)
-    cols = [fa[26:50, x][am[26:50, x]] for x in range(64)]
+    cols = [fa[26 * K:50 * K, x][am[26 * K:50 * K, x]] for x in range(N)]
     med = [np.median(c[:, :3], axis=0) if len(c) else None for c in cols]
-    have = [x for x in range(64) if med[x] is not None]
+    have = [x for x in range(N) if med[x] is not None]
     x0b, x1b = min(have), max(have)
-    t = np.zeros((64, 64, 4), np.uint8)
-    for x in range(64):
+    t = np.zeros((N, N, 4), np.uint8)
+    for x in range(N):
         # The glass's beer columns (15 to 40) across the full mug's own.
-        sx = x0b + round((min(max(x, 15), 40) - 15) * (x1b - x0b) / 25)
+        sx = x0b + round((min(max(x, 15 * K), 41 * K - 1) - 15 * K) * (x1b - x0b) / (26 * K - 1))
         c = med[sx] if med[sx] is not None else med[have[len(have) // 2]]
         t[:, x, :3] = c; t[:, x, 3] = 255
     rng = np.random.default_rng(7)
     for _ in range(18):
         bx, by = rng.integers(18, 38), rng.integers(0, 64)
-        t[by, bx, :3] = np.minimum(t[by, bx, :3].astype(int) + 60, 255)
+        t[by * K:(by + 1) * K, bx * K:(bx + 1) * K, :3] = np.minimum(t[by * K:(by + 1) * K, bx * K:(bx + 1) * K, :3].astype(int) + 60, 255)
     tex = Image.fromarray(t, 'RGBA')
-    m = np.zeros((64, 64), bool)
-    m[y0:y1 + 1, 14:43] = True
+    m = np.zeros((N, N), bool)
+    m[y0 * K:(y1 + 1) * K, 14 * K:43 * K] = True
     if round_bottom:
         for k in range(3):
-            m[y1 - k, 15:15 + 3 - k] = False
-            m[y1 - k, 41 - 3 + k:41] = False
+            m[(y1 - k) * K:(y1 - k + 1) * K, 15 * K:(15 + 3 - k) * K] = False
+            m[(y1 - k) * K:(y1 - k + 1) * K, (41 - 3 + k) * K:41 * K] = False
     a = np.asarray(tex).copy(); a[~m, 3] = 0
     return Image.fromarray(a.astype(np.uint8), 'RGBA')
 # Each layer reaches higher than the board's (one colour, so the overlap
@@ -234,11 +238,11 @@ for code, y0, round_bottom in (('7f', 38, True), ('21', 38, False), ('0b', 45, T
     beer(y0, 57, round_bottom).save(f'{O}/beer-{code}.png')
     lines.append(f'pic sprite-bonus_object-{code} art/obj/beer-{code}.png 32 32 0 0')
 # The foam on top (0D: x 6 to 22, rows 3 to 10): the full mug's head.
-head = full.crop((26, 0, 64, 24))
+head = full.crop((26 * K, 0, 64 * K, 24 * K))
 hb = np.asarray(head)[..., 3] > 0
 ys, xs = np.nonzero(hb)
-head = head.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)).resize((34, 16), Image.LANCZOS)
-fo = Image.new('RGBA', (64, 64)); fo.alpha_composite(head, (12, 6)); fo.save(f'{O}/foam-0d.png')
+head = head.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)).resize((34 * K, 16 * K), Image.LANCZOS)
+fo = Image.new('RGBA', (64 * K, 64 * K)); fo.alpha_composite(head, (12 * K, 6 * K)); fo.save(f'{O}/foam-0d.png')
 lines.append('pic sprite-bartender_part-0d art/obj/foam-0d.png 32 32 0 0')
 # A customer's full mug, its foam spilling (23, x 0 to 23): the full mug
 # with its head, in that box.

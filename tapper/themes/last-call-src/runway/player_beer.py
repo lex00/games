@@ -28,7 +28,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from drinkmug import ART_W, BAND_ROWS, BAND_X  # noqa: E402
+from drinkmug import ART_W, BAND_ROWS, BAND_X, K, S  # noqa: E402  (S: art pixels a game pixel, 2 by default; K: S / 2)
 
 BANDS = 6
 EVERY = 4                          # game frames a band stays
@@ -37,7 +37,9 @@ PART = (32, -2)                    # bartender_part 24 from player 41, game pixe
 
 
 def beer(x, j):
-    """The bands' amber at the mouth's end of a band (drinkmug.write_bands), on row j of a band's four."""
+    """The bands' amber at the mouth's end of a band (drinkmug.write_bands), on row j of a band's four (at
+    scale 2; x and j are art pixels, K of them to one of those)."""
+    x, j = x // K, j // K
     k = 1.04 * (1.1 if j == 0 else 1.0)
     if j == 2 and x % 11 == 5:
         return (255, 214, 120, 255)
@@ -51,14 +53,14 @@ def figure(theme):
     names = (('sprite-player-41', (0, 0)), ('sprite-bartender_part-24', PART))
     if not all(os.path.exists(f'{theme}/art/{n}.png') for n, _ in names):
         return None
-    m = np.zeros((64, ART_W * 2), bool)
+    m = np.zeros((32 * S, ART_W * S), bool)
     for name, (dx, dy) in names:
-        a = Image.open(f'{theme}/art/{name}.png').convert('RGBA').resize((64, 64), Image.NEAREST)
+        a = Image.open(f'{theme}/art/{name}.png').convert('RGBA').resize((32 * S, 32 * S), Image.NEAREST)
         a = np.asarray(a)[..., 3] > 0
-        x0, y0 = dx * 2, dy * 2
-        for y in range(64):
-            if 0 <= y + y0 < 64:
-                w = min(64, ART_W * 2 - x0)
+        x0, y0 = dx * S, dy * S
+        for y in range(32 * S):
+            if 0 <= y + y0 < 32 * S:
+                w = min(32 * S, ART_W * S - x0)
                 m[y + y0, x0:x0 + w] |= a[y, :w]
     return m
 
@@ -75,13 +77,13 @@ def inside(glass):
 def pictures(theme, fig):
     glass = Image.open(f'{theme}/art/drink/glass-player-41.png').convert('RGBA')
     room = inside(glass) & ~fig
-    x1 = BAND_DX * 2 + BAND_X[0]
+    x1 = BAND_DX * S + BAND_X[0]
     out = {}
     for n in range(1, BANDS + 1):
         im = Image.new('RGBA', glass.size, (0, 0, 0, 0))
         p = im.load()
         for k in range(1, n + 1):
-            top = BAND_ROWS[0] - 4 * k
+            top = BAND_ROWS[0] - 2 * S * k
             for j in range(BAND_ROWS[1] - BAND_ROWS[0]):
                 y = top + j
                 if not 0 <= y < glass.size[1]:

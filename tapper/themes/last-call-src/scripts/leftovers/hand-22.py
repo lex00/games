@@ -18,6 +18,8 @@ import os
 
 from PIL import Image
 
+S = int(os.environ.get('THEME_SCALE', '2'))  # the theme's scale: the hand's 32 by 32 tile is 32 * S a side (64 by default)
+N = 32 * S
 IN = os.environ.get('GP_ELEMENT_IN') or os.environ['LEFT_IN']
 OUT = os.environ.get('GP_ELEMENT_OUT') or os.environ['LEFT_OUT']
 
@@ -31,11 +33,11 @@ for y in range(th):
 rgba = t.convert("RGBA"); rgba.putalpha(a)
 # premultiplied downscale
 pm = Image.composite(rgba, Image.new("RGBA", rgba.size, (0, 0, 0, 0)), a)
-small = pm.resize((64, 64), Image.BOX)
+small = pm.resize((N, N), Image.BOX)
 # un-premultiply
-sp = small.load(); out = Image.new("RGBA", (64, 64), (0, 0, 0, 0)); op = out.load()
-for y in range(64):
-    for x in range(64):
+sp = small.load(); out = Image.new("RGBA", (N, N), (0, 0, 0, 0)); op = out.load()
+for y in range(N):
+    for x in range(N):
         r, g, b, al = sp[x, y]
         if al >= 128: op[x, y] = (min(255, r * 255 // al), min(255, g * 255 // al), min(255, b * 255 // al), 255)
 out.save(os.path.join(OUT, 'hand-22.png'))

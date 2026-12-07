@@ -26,7 +26,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from drinkmug import ART_W, BAND_ROWS, BAND_X  # noqa: E402
+from drinkmug import ART_W, BAND_ROWS, BAND_X, HANDLE, K, S  # noqa: E402  (S: art pixels a game pixel, 2 by default; K: S / 2)
 from player_beer import beer, inside  # noqa: E402
 
 BANDS = 6
@@ -38,11 +38,11 @@ BAND_DX_LEFT = 22                  # facing left, his bands this far left of him
 def figure(path):
     """His own pixels in the glass's art (two a game pixel): his 32 by 32 picture at its 0,0. `none`: no
     figure, for the attract mode's one set every drinker shares."""
-    m = np.zeros((64, ART_W * 2), bool)
+    m = np.zeros((32 * S, ART_W * S), bool)
     if path == 'none':
         return m
-    a = Image.open(path).convert('RGBA').resize((64, 64), Image.NEAREST)
-    m[:, :64] = np.asarray(a)[..., 3] > 0
+    a = Image.open(path).convert('RGBA').resize((32 * S, 32 * S), Image.NEAREST)
+    m[:, :32 * S] = np.asarray(a)[..., 3] > 0
     return m
 
 
@@ -64,7 +64,10 @@ def handle(glass):
             if 0 <= yy < h and 0 <= xx < w and not solid[yy, xx] and not out[yy, xx]:
                 out[yy, xx] = True
                 q.append((yy, xx))
-    top = next(y for y in range(10, h) if any(solid[y, x:x + 12].all() for x in range(w // 2, w * 3 // 4 - 12)))
+    # That row is the loop's top (drinkmug.HANDLE), which is where the search for it by the words above ended at
+    # scale 2 (row 22). The row is named, not searched for: at scale 8 the glass's own shading has a line as long
+    # higher up, and the search stopped there and left the beer out of the mouth's end (2026-12-07).
+    top = HANDLE[1] * S
     out[:top] = False
     return out
 
@@ -72,13 +75,13 @@ def handle(glass):
 def pictures(glass_path, fig):
     glass = Image.open(glass_path).convert('RGBA')
     room = inside(glass) & ~fig & ~handle(glass)
-    x1 = BAND_DX * 2 + BAND_X[0]
+    x1 = BAND_DX * S + BAND_X[0]
     out = {}
     for n in range(1, BANDS + 1):
         im = Image.new('RGBA', glass.size, (0, 0, 0, 0))
         p = im.load()
         for k in range(1, n + 1):
-            top = BAND_ROWS[0] - 4 * (k - 1)
+            top = BAND_ROWS[0] - 2 * S * (k - 1)
             for j in range(BAND_ROWS[1] - BAND_ROWS[0]):
                 y = top + j
                 if not 0 <= y < glass.size[1]:

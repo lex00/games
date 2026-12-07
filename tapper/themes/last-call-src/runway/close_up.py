@@ -24,6 +24,10 @@ import sys
 import numpy as np
 from PIL import Image
 
+S = int(os.environ.get('THEME_SCALE', '2'))   # the theme's scale; the sizes below were written for 2
+K = S // 2
+N = 64 * S                 # the picture's side: 64 game pixels (128 at scale 2)
+H = 32 * S                 # a piece's side
 POSES = {                      # top piece, lower left, lower right
     'A04': ('5c', '5d', '5e'),
     'A05': ('5f', '60', '61'),
@@ -57,7 +61,7 @@ def refit(src, pose, parts, known):
         paste = json.load(f)['paste']
     rx, ry, rw, rh = paste['rect']
     fx, fy, fw, fh = paste['fit_to']
-    k = 128 / rw
+    k = N / rw
     box = (round((fx - rx) * k), round((fy - ry) * k), round(fw * k), round(fh * k))
     img = Image.open(picked(src, pose)).convert('RGBA')
     a = np.asarray(img).copy()
@@ -70,10 +74,10 @@ def refit(src, pose, parts, known):
     for w, h in ((box[2], box[3]), (round(cw * box[3] / ch), box[3]), (box[2], round(ch * box[2] / cw))):
         small = np.asarray(crop.resize((w, h), Image.BOX)).astype(int)
         small[..., 3] = np.where(small[..., 3] >= 128, 255, 0)
-        for ox in range(box[0] - 6, box[0] + box[2] - w + 7):
-            for oy in range(box[1] - 4, box[1] + box[3] - h + 5):
-                canvas = np.zeros((128, 128, 4), int)
-                x0, y0, x1, y1 = max(ox, 0), max(oy, 0), min(ox + w, 128), min(oy + h, 128)
+        for ox in range(box[0] - 6 * K, box[0] + box[2] - w + 6 * K + 1):
+            for oy in range(box[1] - 4 * K, box[1] + box[3] - h + 4 * K + 1):
+                canvas = np.zeros((N, N, 4), int)
+                x0, y0, x1, y1 = max(ox, 0), max(oy, 0), min(ox + w, N), min(oy + h, N)
                 canvas[y0:y1, x0:x1] = small[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
                 miss = ((canvas[..., 3] > 0) != (parts[..., 3] > 0))[known].sum()
                 if best is None or miss < best[0]:
@@ -86,12 +90,12 @@ def main():
     art = os.path.join(theme, 'art')
     os.makedirs(os.path.join(art, 'close'), exist_ok=True)
     for pose, (head, left, right) in POSES.items():
-        parts = np.zeros((128, 128, 4), int)
-        parts[:64, :64] = load(os.path.join(art, f'sprite-bonus_object-{head}.png'))
-        parts[64:, :64] = load(os.path.join(art, f'sprite-bonus_object-{left}.png'))
-        parts[64:, 64:] = load(os.path.join(art, f'sprite-bonus_object-{right}.png'))
-        known = np.ones((128, 128), bool)
-        known[:64, 64:] = False
+        parts = np.zeros((N, N, 4), int)
+        parts[:H, :H] = load(os.path.join(art, f'sprite-bonus_object-{head}.png'))
+        parts[H:, :H] = load(os.path.join(art, f'sprite-bonus_object-{left}.png'))
+        parts[H:, H:] = load(os.path.join(art, f'sprite-bonus_object-{right}.png'))
+        known = np.ones((N, N), bool)
+        known[:H, H:] = False
         miss, whole = refit(src, pose, parts, known)
         # The whole figure from the picked picture alone, placed where the fit put the pieces:
         # pieces fitted on their own can sit a few pixels apart from it, and a top left taken
@@ -99,7 +103,7 @@ def main():
         fig = whole.copy()
         # Where the fitted lower pieces are empty (the can the game draws itself) stays empty,
         # and so does any pixel of the picture's magenta backdrop left at its edge.
-        fig[64:, :][parts[64:, :, 3] == 0] = 0
+        fig[H:, :][parts[H:, :, 3] == 0] = 0
         pink = (fig[..., 0] > 150) & (fig[..., 2] > 150) & (fig[..., 1] < fig[..., 0] - 60)
         fig[pink] = 0
         out = os.path.join(art, 'close', f'bartender-{pose}.png')

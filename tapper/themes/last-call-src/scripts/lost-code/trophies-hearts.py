@@ -15,7 +15,9 @@ never taken into the theme and is left out, with the lines that edited the copy'
 """
 from PIL import Image
 import numpy as np
+import os
 from _lost import OUT, runway
+K = int(os.environ.get('THEME_SCALE', '2')) // 2   # the widths below are in the pixels of scale 2; K multiplies them
 runway('jackalope16.png', 'jackalope16-drool.png', 'moose16.png', 'moose16-hearts.png')
 from object16 import cut, down
 H=OUT
@@ -24,6 +26,6 @@ def fit(base,face,base_w):
     return down(f,max(2,round(f.shape[1]*k)),max(2,round(f.shape[0]*k))), down(b,base_w,round(b.shape[0]*k))
 # jackalope on the bars' wall (124 wide) and in the bonus room (152 wide); the moose (150 wide, stored turned round)
 for out,base,face,w,flip in (('buck_right_hearts','jackalope16','jackalope16-drool',124,False),('moose_hearts','moose16','moose16-hearts',150,True)):
-    f,b=fit(base,face,w)
+    f,b=fit(base,face,w*K)
     # line the face up with the base by the plaque's right edge and top: paste into a canvas the face's size
     im=Image.fromarray(f[:, ::-1] if flip else f,'RGBA'); im.save(H+out+'.png')

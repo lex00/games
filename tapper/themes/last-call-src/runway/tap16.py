@@ -32,6 +32,28 @@ import sys
 
 from PIL import Image, ImageDraw
 
+# The theme's scale: THEME_SCALE in the environment, 2 when it is not set. Every number of the drawing below is
+# in the pixels of scale 2 (a 64 by 64 cell); at another even scale each is multiplied by K, so the shapes are
+# drawn at that size and not enlarged from the small picture.
+S = int(os.environ.get('THEME_SCALE', '2'))
+K = S // 2
+
+
+def bx(b):
+    """A box of scale-2 pixels, both ends counted, in this scale's pixels."""
+    return (b[0] * K, b[1] * K, b[2] * K + K - 1, b[3] * K + K - 1)
+
+
+def pt(p):
+    """A point of scale-2 pixels (a pixel's middle) in this scale's pixels."""
+    return (p[0] * K + (K - 1) / 2, p[1] * K + (K - 1) / 2)
+
+
+def thick():
+    """A line one scale-2 pixel wide."""
+    return {'width': K} if K > 1 else {}
+
+
 O = (38, 24, 18, 255)
 B_HI, B_MID, B_LO, B_DK = (255, 236, 150, 255), (232, 190, 80, 255), (193, 136, 36, 255), (128, 82, 16, 255)
 W_HI, W_MID, W_LO = (214, 120, 44, 255), (160, 72, 18, 255), (108, 44, 12, 255)
@@ -43,7 +65,7 @@ PULLED = (3, 32)       # and with it pulled, about 25 degrees above level, so th
 
 def brass_v(d, box):
     """A brass bar lit from above: light, mid, low, dark bands down its height."""
-    x0, y0, x1, y1 = box
+    x0, y0, x1, y1 = bx(box)
     h = y1 - y0 + 1
     for i in range(h):
         c = B_HI if i < h * 0.2 else B_MID if i < h * 0.5 else B_LO if i < h * 0.8 else B_DK
@@ -54,31 +76,36 @@ W = 4.5           # the handle's half-width at its top, outline included: thinne
 
 
 def tap(knob):
-    im = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    im = Image.new('RGBA', (32 * S, 32 * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     # the flange on the barrel's face: a disc seen from the side
-    d.ellipse((45, 35, 58, 61), fill=O)
-    d.ellipse((47, 37, 56, 59), fill=B_LO)
-    d.ellipse((47, 37, 53, 57), fill=B_MID)
-    d.ellipse((48, 39, 50, 46), fill=B_HI)
+    d.ellipse(bx((45, 35, 58, 61)), fill=O)
+    d.ellipse(bx((47, 37, 56, 59)), fill=B_LO)
+    d.ellipse(bx((47, 37, 53, 57)), fill=B_MID)
+    d.ellipse(bx((48, 39, 50, 46)), fill=B_HI)
     # the pipe from it to the valve
-    d.rectangle((32, 43, 48, 53), fill=O)
+    d.rectangle(bx((32, 43, 48, 53)), fill=O)
     brass_v(d, (32, 44, 48, 52))
     # the valve's body and the spout down from it
     # the spout's middle stands at cell x 14, where the board's own is: the board never flips the stream, so only that
     # place puts the stream under the spout in a room it draws mirrored
-    d.rounded_rectangle((22, 39, 35, 57), radius=4, fill=O)
-    d.rounded_rectangle((23, 40, 34, 56), radius=3, fill=B_MID)
-    d.rectangle((24, 41, 26, 54), fill=B_HI)
-    d.rectangle((32, 42, 33, 55), fill=B_LO)
-    d.polygon([(23, 56), (34, 56), (32, 63), (25, 63)], fill=O)
-    d.polygon([(24, 56), (33, 56), (31, 62), (26, 62)], fill=B_LO)
-    d.line((25, 57, 26, 61), fill=B_MID)
-    d.line((27, 63, 30, 63), fill=(20, 14, 12, 255))
+    d.rounded_rectangle(bx((22, 39, 35, 57)), radius=4 * K, fill=O)
+    d.rounded_rectangle(bx((23, 40, 34, 56)), radius=3 * K, fill=B_MID)
+    d.rectangle(bx((24, 41, 26, 54)), fill=B_HI)
+    d.rectangle(bx((32, 42, 33, 55)), fill=B_LO)
+    if K == 1:
+        d.polygon([(23, 56), (34, 56), (32, 63), (25, 63)], fill=O)
+        d.polygon([(24, 56), (33, 56), (31, 62), (26, 62)], fill=B_LO)
+    else:                 # the same two shapes, their corners at the pixels' outer corners
+        d.polygon([(23 * K, 56 * K), (35 * K - 1, 56 * K), (33 * K - 1, 64 * K - 1), (25 * K, 64 * K - 1)], fill=O)
+        d.polygon([(24 * K, 56 * K), (34 * K - 1, 56 * K), (32 * K - 1, 63 * K - 1), (26 * K, 63 * K - 1)], fill=B_LO)
+    d.line(pt((25, 57)) + pt((26, 61)), fill=B_MID, **thick())
+    d.line(pt((27, 63)) + pt((30, 63)), fill=(20, 14, 12, 255), **thick())
     # the handle: a wooden grip on a brass collar, narrow at its base and widening to a rounded top, so the base is
     # narrower than his fist that holds it (the owner, 2026-12-04)
-    px, py = PIVOT
-    kx, ky = knob
+    px, py = pt(PIVOT)
+    kx, ky = pt(knob)
+    W = globals()['W'] * K
     ang = math.atan2(ky - py, kx - px)
     nx, ny = -math.sin(ang), math.cos(ang)
     def quad(t0, t1, h0, h1, fill):
@@ -88,19 +115,19 @@ def tap(knob):
                    (b[0] - nx * h1, b[1] - ny * h1), (a[0] - nx * h0, a[1] - ny * h0)], fill=fill)
     def cap(r, fill):
         d.ellipse((kx - r, ky - r, kx + r, ky + r), fill=fill)
-    quad(0.0, 1.0, 3.0, W, O)
+    quad(0.0, 1.0, 3.0 * K, W, O)
     cap(W, O)
-    quad(0.0, 0.2, 2.0, 2.4, B_MID)             # the collar
-    quad(0.2, 1.0, 2.0, W - 1, W_MID)             # the grip, widening to the top
-    cap(W - 1, W_MID)
-    quad(0.25, 0.95, 0.6, (W - 1) * 0.36, W_HI)            # its light
-    d.ellipse((kx - W * 0.5, ky - W * 0.66, kx, ky - 1), fill=W_HI)
+    quad(0.0, 0.2, 2.0 * K, 2.4 * K, B_MID)             # the collar
+    quad(0.2, 1.0, 2.0 * K, W - K, W_MID)             # the grip, widening to the top
+    cap(W - K, W_MID)
+    quad(0.25, 0.95, 0.6 * K, (W - K) * 0.36, W_HI)            # its light
+    d.ellipse((kx - W * 0.5, ky - W * 0.66, kx, ky - K), fill=W_HI)
     return im
 
 
 def shifted(im, dy):
     out = Image.new('RGBA', im.size, (0, 0, 0, 0))
-    out.paste(im, (0, dy))
+    out.paste(im, (0, dy * K))      # dy in scale-2 pixels
     return out
 
 
@@ -108,7 +135,7 @@ def keep(im, boxes):
     """Only the pixels inside the boxes (game pixels, both ends counted)."""
     out = Image.new('RGBA', im.size, (0, 0, 0, 0))
     for x0, y0, x1, y1 in boxes:
-        b = (x0 * 2, y0 * 2, x1 * 2 + 2, y1 * 2 + 2)
+        b = (x0 * S, y0 * S, x1 * S + S, y1 * S + S)
         out.paste(im.crop(b), b[:2])
     return out
 
@@ -160,7 +187,7 @@ def main():
     end = keep(shifted(up, -52), BOX_02)
     for part in ('02', '05'):
         his = Image.open(f'{t}/art/sprite-bartender_part-{part}.png').convert('RGBA')
-        pour = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+        pour = Image.new('RGBA', (32 * S, 32 * S), (0, 0, 0, 0))
         pour.alpha_composite(behind(glass, his))
         pour.alpha_composite(end)
         pour.save(f'{t}/art/obj/pour-{part}.png')

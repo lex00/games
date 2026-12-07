@@ -15,6 +15,8 @@ import os
 from collections import deque
 import numpy as np
 from PIL import Image
+S = int(os.environ.get('THEME_SCALE', '2'))  # the theme's scale; the pixel numbers below were written for 2
+K = S // 2                                   # and are multiplied by K at another even scale
 IN = (os.environ.get('GP_ELEMENT_IN') or os.environ['LOST_IN']) + '/'
 OUT = (os.environ.get('GP_ELEMENT_OUT') or os.environ['LOST_OUT']) + '/'
 
@@ -59,7 +61,7 @@ FULL=182                                  # game pixels from the can's mouth to 
 heights=[34,60,84,108,132,158,FULL]
 for i,hh in enumerate(heights):
     ww=max(2,int(round(hh*FW/FH)))
-    down(ww*2,hh*2).save(OUT+f'fountain-{i+1}.png')
+    down(ww*S,hh*S).save(OUT+f'fountain-{i+1}.png')
 
 # ---- B
 n=0

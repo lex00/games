@@ -24,6 +24,13 @@ IN = os.environ['GP_ELEMENT_IN']
 OUT = os.environ['GP_ELEMENT_OUT']
 RUNWAY = os.path.join(OUT, 'runway')
 THEME = os.path.join(OUT, 'theme')
+# The theme's scale: THEME_SCALE, 2 when it is not set. A wrapper that gives a kept script its sizes gives them
+# in the pixels of scale 2 through px(), which multiplies them for another even scale.
+K = int(os.environ.get('THEME_SCALE', '2')) // 2
+
+
+def px(n):
+    return str(n * K)
 
 
 def lay(*folders):

@@ -19,8 +19,10 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_lib import crop, load, objects, shrink  # noqa: E402
 
+S = int(os.environ.get('THEME_SCALE', '2'))   # the theme's scale: a letter's cell is 16 by 16 game pixels
+K = S // 2                    # the sizes below were written for scale 2 (a cell of 32)
 PLATE = (22, 30, 58, 255)     # a deep navy, the sign's board in shadow
-CAP = 30                      # a capital's height in the cell
+CAP = 30 * K                  # a capital's height in the cell
 WIDER = 1.34
 
 
@@ -44,16 +46,16 @@ def main():
         ca, cm = crop(la, lm, sl)
         h, w = cm.shape
         if name == 'glass':            # the lives' glass keeps its own shape, on the same plate
-            kk = min(28 / cap, 31 / h, 31 / w)
+            kk = min(28 * K / cap, (32 * K - 1) / h, (32 * K - 1) / w)
             gh, gw = max(1, round(h * kk)), max(1, round(w * kk))
         else:
-            gh = max(1, min(31, round(h * k)))
-            gw = max(1, min(31, round(w * k * WIDER)))
+            gh = max(1, min(32 * K - 1, round(h * k)))
+            gw = max(1, min(32 * K - 1, round(w * k * WIDER)))
         img = shrink(ca, cm, gw, gh)
-        out = Image.new('RGBA', (32, 32), PLATE)
+        out = Image.new('RGBA', (32 * K, 32 * K), PLATE)
         # on the row's line: 31 is the bottom of a letter
-        y = 31 - round((bottom[id(sl)] - sl[0].stop) * k) - img.height
-        out.alpha_composite(img, ((32 - img.width) // 2, max(0, y)))
+        y = 32 * K - 1 - round((bottom[id(sl)] - sl[0].stop) * k) - img.height
+        out.alpha_composite(img, ((32 * K - img.width) // 2, max(0, y)))
         out.save(f'{theme}/art/font/{name}.png')
     print(len(names), 'pictures in', f'{theme}/art/font')
 

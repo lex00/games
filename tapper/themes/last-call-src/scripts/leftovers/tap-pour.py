@@ -26,7 +26,7 @@ glass = Image.open(f'{t}/art/obj/glass-pour.png').convert('RGBA')
 end = tap16.keep(tap16.shifted(up, -52), tap16.BOX_02)
 for part in ('02', '05'):
     his = Image.open(f'{t}/art/sprite-bartender_part-{part}.png').convert('RGBA')
-    pour = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+    pour = Image.new('RGBA', (32 * tap16.S, 32 * tap16.S), (0, 0, 0, 0))  # tap16.S: the theme's scale, THEME_SCALE, 2 by default
     pour.alpha_composite(tap16.behind(glass, his))
     pour.alpha_composite(end)
     pour.save(f'{t}/art/obj/pour-{part}.png')

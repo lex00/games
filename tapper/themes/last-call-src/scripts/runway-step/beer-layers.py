@@ -15,5 +15,6 @@ from _step import HERE, IN
 src = open(os.path.join(HERE, 'kept', 'objects.py')).read().split('\n')
 first = next(i for i, line in enumerate(src) if line.startswith('fa = np.asarray(full)'))
 last = next(i for i, line in enumerate(src) if 'foam-0d.png' in line and '.save(' in line)
-scope = {'np': np, 'Image': Image, 'full': Image.open(os.path.join(IN, 'mug-0e.png')).convert('RGBA'), 'O': '.', 'lines': []}
+K = int(os.environ.get('THEME_SCALE', '2')) // 2  # objects.py's lines read K: 1 at the theme's scale 2
+scope = {'K': K, 'np': np, 'Image': Image, 'full': Image.open(os.path.join(IN, 'mug-0e.png')).convert('RGBA'), 'O': '.', 'lines': []}
 exec(compile('\n'.join(src[first:last + 1]), 'objects.py', 'exec'), scope)
