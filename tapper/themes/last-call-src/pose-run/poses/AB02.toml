@@ -8,38 +8,38 @@ Pose and expression, as in @orig: walking toward the bar, his orange wooden bat 
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "4461c86dfedcef54f6c777a59b7d1ba493c417cdc323fab62fb65a6f564b4552"
+picked = "5424bb8eca54313a663535d3086ce174d489e3e3a1d1de76f0050d1f75be4dec"
 approved = true
-approved_ms = 1796678408110
+approved_ms = 1796679568834
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cartoon baseball player with light peach skin: a dark blue baseball cap with a red badge on its front, brown hair under it, big white eyes with black pupils, a long round nose, a broad jaw with a wide mouth, a rosy red cheek, a dark blue baseball uniform with red trim and red buttons, and an orange wooden bat.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "4461c86dfedcef54f6c777a59b7d1ba493c417cdc323fab62fb65a6f564b4552"
+candidate = "5424bb8eca54313a663535d3086ce174d489e3e3a1d1de76f0050d1f75be4dec"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cartoon baseball player with light peach skin: a dark blue baseball cap with a red badge on its front, brown hair under it, big white eyes with black pupils, a long round nose, a broad jaw with a wide mouth, a rosy red cheek, a dark blue baseball uniform with red trim and red buttons, and an orange wooden bat.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AB02@5f5fced6425d64ad"
-task = "26b060f5-a2b2-47f1-ab20-2f9381c2e72d"
+call = "enhance:AB02@3dc29d5a5e2781f0"
+task = "fb05c719-d092-461e-a029-7501c4eb8408"
 gp = "0.1.0"
-made_ms = 1796674592393
-approved_ms = 1796678408110
-outline = 0.9094427244582043
+made_ms = 1796679216182
+approved_ms = 1796679568834
+outline = 0.9214175654853621
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -61,13 +61,15 @@ tag = "outline"
 sha256 = "9cc50a6f71c5ab7d07c5e2500343bba7b1c8cfaa71674a07fc5e7f160b200fdb"
 from = "outline"
 
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "ea82dcde218cb43f84d90e0db322dbf9dcbd2caf4a1d91b8a885c84b8529bc4c"
+from = "file"
+file = "hints/48a4257c228c-ff00ff.png"
+
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
-
-[[approved_recipe.layers]]
-layer = "character:navyslugger"
-sha256 = "c196779b2ea5c994c4caa638cc9ee50d10eaa859fccf40bb4421f790beda1c38"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -78,15 +80,23 @@ layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:navyslugger:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
 layer = "scene:room:only"
 sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "navyslugger"
-pose = "Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig."
+pose = "Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig."
 
 [layers]
 scene = "room"
 character = "navyslugger"
-pose = "Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig."
+pose = "Pose and expression, as in @orig: relaxed, his upper eyelids half shut over his eyes, his mouth in a small smile, his orange wooden bat resting over his shoulder at the left with his hand holding its handle at the lower right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig."

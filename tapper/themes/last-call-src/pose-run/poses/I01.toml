@@ -10,16 +10,16 @@ Only the figure in the picture: no counter, machine or furniture.
 His fist is closed and empty: no glass, no mug, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "8f1ec96a1e1527b6ae679325a118f0bd0feb0284e3fc3876ed1f0f04d9b3eb32"
+picked = "245d8757376698734e15cc8a68bda9df97f64b0207b3c931f6138b186b6bc266"
 approved = true
-approved_ms = 1796678396030
+approved_ms = 1796679556398
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cartoon baseball player with light peach skin: a dark blue baseball cap with a red badge on its front, brown hair under it, big white eyes with black pupils, a long round nose, a broad jaw with a wide mouth, a rosy red cheek, a dark blue baseball uniform with red trim and red buttons, and an orange wooden bat.
+He is a cartoon baseball player with light peach skin: a dark blue baseball cap with a red badge on its front, brown hair under it, big white eyes with black pupils, a long round nose, a broad jaw with a wide mouth, a rosy red cheek, a plain dark blue baseball uniform with a dark blue collar, one red dot on its chest and one red armband, and an orange wooden bat.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig.
+He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig.
 Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
 The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
@@ -30,24 +30,24 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "8f1ec96a1e1527b6ae679325a118f0bd0feb0284e3fc3876ed1f0f04d9b3eb32"
+candidate = "245d8757376698734e15cc8a68bda9df97f64b0207b3c931f6138b186b6bc266"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cartoon baseball player with light peach skin: a dark blue baseball cap with a red badge on its front, brown hair under it, big white eyes with black pupils, a long round nose, a broad jaw with a wide mouth, a rosy red cheek, a dark blue baseball uniform with red trim and red buttons, and an orange wooden bat.
+He is a cartoon baseball player with light peach skin: a dark blue baseball cap with a red badge on its front, brown hair under it, big white eyes with black pupils, a long round nose, a broad jaw with a wide mouth, a rosy red cheek, a plain dark blue baseball uniform with a dark blue collar, one red dot on its chest and one red armband, and an orange wooden bat.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig.
+He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig.
 Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
 The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
-call = "enhance:I01@8b19807a878ffe91"
-task = "6b1f0178-3099-4268-8525-4bb88e11a143"
+call = "enhance:I01@3c6d2a8d37430ad4"
+task = "161a45bb-5c06-4dd8-9226-ed108d977cae"
 gp = "0.1.0"
-made_ms = 1796674731128
-approved_ms = 1796678396030
-outline = 0.9090189873417721
+made_ms = 1796679286584
+approved_ms = 1796679556398
+outline = 0.8824415975885456
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -71,9 +71,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "1cedff4ffad779b01c92689dce08341d3aa5b7610b3be9b0121f32190455306c"
+sha256 = "b9792809edd579abe086f4dd17f97392fda70136413d2d3576da25328c5134c6"
 from = "file"
-file = "hints/4461c86dfedc-ff00ff-colours.png"
+file = "hints/48a4257c228c-ff00ff-colours.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -81,7 +81,7 @@ sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "character:navyslugger"
-sha256 = "c196779b2ea5c994c4caa638cc9ee50d10eaa859fccf40bb4421f790beda1c38"
+sha256 = "63f7cd27eec7a81c5efbab40238172d2e636ceac144a3337cf503b4ae01c3db7"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -110,13 +110,13 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "navyslugger"
-pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig."
+pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig."
 extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
 game_draws = "glass"
 
 [layers]
 scene = "room"
 character = "navyslugger"
-pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig."
+pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his head tipped back, his mouth open in a grin, his arm bent with the closed fist raised in front of his face at the right, just like @orig. His uniform is plain dark blue: its collar and neckline are dark blue, with no red trim anywhere on the collar. The only red on his uniform is one round red dot at the centre of his chest and one red band round his upper arm, as in @orig."
 extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
 game_draws = "glass"
