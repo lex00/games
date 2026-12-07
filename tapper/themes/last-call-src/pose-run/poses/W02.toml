@@ -10,16 +10,16 @@ Pose and expression, as in @orig: his head turned to to the side and both eyes f
 His hair is very thin on top like his hair in @A05, his eyes are blue, and his moustache is wavy like @A0t5"""
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "33d5be977363acef334b4b85facb7c2f9b6824ea175292f34ff9c075051fc6bb"
+picked = "8e412bf46835cc05b50d1b0d07fb04e25deb3d1be77fd89c7b9b721e516f8708"
 approved = true
-approved_ms = 1796250157963
+approved_ms = 1796682528197
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a bartender: big eyes close together, black hair thin on top, a thick black moustache.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig.
-His hair is very thin on top like his hair in @look, his eyes are blue, and his moustache is wavy like @look."""
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 approved_refs = ["orig", "outline", "look"]
 
 [recipe]
@@ -27,25 +27,26 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "33d5be977363acef334b4b85facb7c2f9b6824ea175292f34ff9c075051fc6bb"
+candidate = "8e412bf46835cc05b50d1b0d07fb04e25deb3d1be77fd89c7b9b721e516f8708"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a bartender: big eyes close together, black hair thin on top, a thick black moustache.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig.
-His hair is very thin on top like his hair in @look, his eyes are blue, and his moustache is wavy like @look."""
-call = "enhance:W02@f77c9c03d2f1fca0"
-task = "c6549838-21a1-48de-86e0-fa19c72240b1"
-gp = "unknown"
-made_ms = 1796249276798
-approved_ms = 1796250157963
-outline = 0.9127544661404238
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig.
+Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
+call = "enhance:W02@45822f619549c52d"
+task = "b946a3dd-0374-48d6-ab54-1fdecffcfd82"
+gp = "0.1.0"
+made_ms = 1796682001354
+approved_ms = 1796682528197
+outline = 0.8673091178650852
 figure_box = "none"
 
 [approved_recipe.settings]
 ratio = "auto_1k"
+size = "1024x1024"
 
 [approved_recipe.paste]
 rect = [353, 68, 288, 288]
@@ -59,47 +60,48 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "fbd609289646ad3d74e6695038c6bc7f6d8f3c1aa1f0c36de0aae9c9386adf40"
+sha256 = "3ebf1fb1a2cb8eddb227cd08fdcb837dee950d03836545c719ab47cd3f1a1637"
 from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "a28499eb3ef743fdf296ba52ec94c78cb283b5e502281d73a607653b55aedf37"
-from = "look"
-pose = "A05"
-candidate = "a28499eb3ef743fdf296ba52ec94c78cb283b5e502281d73a607653b55aedf37"
+sha256 = "6fc9b530b1eab6f736c1294b5b71dbbcf87f09e4126578701af87b467dabddc8"
+from = "file"
+file = "hints/1f840a4a7ff9-ff00ff-head.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:close-up:proportions"
 sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
 
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:bartender:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "scene:close-up:only"
+sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
+
 [approved_recipe.own]
 scene = "close-up"
 character = "bartender"
-pose = "Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig."
-extra = "His hair is very thin on top like his hair in @look, his eyes are blue, and his moustache is wavy like @look."
-off = ["ref.look", "scene.only"]
-
-[approved_recipe.own.replace]
-character = "He is a bartender: big eyes close together, black hair thin on top, a thick black moustache."
+pose = "Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig."
 
 [layers]
 scene = "close-up"
 character = "bartender"
-pose = "Pose and expression, as in @orig: his head turned to to the side and both eyes facing that direction and up to the corner, a small smile; only his head and shoulders show, as in @orig."
-extra = "His hair is very thin on top like his hair in @look, his eyes are blue, and his moustache is wavy like @look."
-off = ["ref.look", "scene.only"]
-
-[layers.replace]
-character = "He is a bartender: big eyes close together, black hair thin on top, a thick black moustache."
+pose = "Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig."
 
 [kept]
 by = "owner"

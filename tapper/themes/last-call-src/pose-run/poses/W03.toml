@@ -9,16 +9,15 @@ Pose and expression, as in @orig: standing turned partly away, one arm at his si
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "6b2a91743f8ad651a21c52f5dead4609f230ad56f71be838d5f141c4237fd21e"
+picked = "c2c0dfa670d46531bfb43e14175ea230fe3a306491412d20842c1900c19ac2d9"
 approved = true
-approved_ms = 1796250160578
+approved_ms = 1796682533407
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
 Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig.
-Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig.
+This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -27,26 +26,26 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "6b2a91743f8ad651a21c52f5dead4609f230ad56f71be838d5f141c4237fd21e"
+candidate = "c2c0dfa670d46531bfb43e14175ea230fe3a306491412d20842c1900c19ac2d9"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
 Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig.
-Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig.
+This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
-call = "enhance:W03@59bfadba2a990688"
-task = "23a26145-6df7-46c9-9cd5-cd4a4b69c76b"
-gp = "unknown"
-made_ms = 1796249314699
-approved_ms = 1796250160578
-outline = 0.9322478991596639
+call = "enhance:W03@adbeaf747e6b6a71"
+task = "9152bd0d-4201-4b4f-b418-9ed5260e6e41"
+gp = "0.1.0"
+made_ms = 1796682023113
+approved_ms = 1796682533407
+outline = 0.9725058915946583
 figure_box = "none"
 
 [approved_recipe.settings]
 ratio = "auto_1k"
+size = "1024x1024"
 
 [approved_recipe.paste]
 rect = [679, 68, 288, 288]
@@ -60,23 +59,22 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "b2926533c130e0cff583249a2a1d289f25343f766d8cee36a140d347bd559cc3"
+sha256 = "2df19421ed79b8c5978ac239e9450aaceddfc01a0eeac701e77444c013337114"
 from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
-from = "look"
-pose = "R01"
-candidate = "20abfdf120136c73261b47f9cd2a21b67ba968c13c2549765f528b3550c7a11d"
+sha256 = "9f34456ab9ed551ae901730b05dbe934b553078093b5ee0a3c3c87cd5655ddab"
+from = "file"
+file = "hints/1f840a4a7ff9-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:close-up:proportions"
@@ -89,19 +87,17 @@ sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
 [approved_recipe.own]
 scene = "close-up"
 character = "bartender"
-pose = "Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig."
+pose = "This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
 
 [approved_recipe.own.replace]
-character = "He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one."
 "ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
 
 [layers]
 scene = "close-up"
 character = "bartender"
-pose = "Pose and expression, as in @orig: standing turned partly away; only his right arm shows (on the left side of the picture, the arm with the red armband), hanging at his side with the hand closed; his other arm is hidden behind his body and does not show at all; this picture is only his middle, from the chest to the waist, with no head: cut off flat at the top and bottom edges exactly as in @orig."
+pose = "This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
 
 [layers.replace]
-character = "He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one."
 "ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
 
 [kept]
