@@ -9,9 +9,9 @@ Only the figure in the picture: no counter, machine or furniture.
 Nothing below the top of the dress is in the picture: no skirt and no legs."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "74d01233322d401248084f8bbfb0e74d181ccafb2c8bab7258b28134e2b56834"
+picked = "b671acaf97124be49da8423a18d1258be83b2b6d9786260c576b2a8cca475447"
 approved = true
-approved_ms = 1796680197819
+approved_ms = 1796685156253
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
@@ -26,7 +26,7 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "74d01233322d401248084f8bbfb0e74d181ccafb2c8bab7258b28134e2b56834"
+candidate = "b671acaf97124be49da8423a18d1258be83b2b6d9786260c576b2a8cca475447"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -35,12 +35,12 @@ Keep @orig's proportions exactly: the figure's head, body, arms and legs the sam
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
 Pose and expression, as in @orig: only her head and shoulders, large, facing us with her head tipped a little to the left: her hair fills the top of the picture with the flower at the left, both eyes open with the dark pupils looking to the right, her red-lipped mouth open in a smile with no teeth showing; below, her bare neck and shoulders and the red ruffled top edge of her strapless dress. The picture stops at her chest, where the bottom edge cuts straight across, just like @orig. She wears no necklace and no earrings.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AO01@cbf2f4aec7be35c7"
-task = "74745bfa-2031-439c-93c5-5ab8115443af"
+call = "enhance:AO01@7540042dfbe8fa79"
+task = "98c5fa64-349b-4517-937a-852ee617856e"
 gp = "0.1.0"
-made_ms = 1796680050956
-approved_ms = 1796680197819
-outline = 0.9483734087694484
+made_ms = 1796684967335
+approved_ms = 1796685156253
+outline = 0.9350833628946434
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -64,9 +64,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "4da2f833950490f1858f5be5a4bf6e3be08e6190fb17acdf8a65abfa7a5a44ab"
+sha256 = "e330c32b4eab88e1eb08fc24a8b1e60e1fce056bd4dde13d410e3e76e870fcd5"
 from = "file"
-file = "hints/7272c3ed5ea4-ff00ff.png"
+file = "hints/c070cafeef65-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"

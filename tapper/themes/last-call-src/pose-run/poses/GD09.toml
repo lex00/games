@@ -8,15 +8,15 @@ Pose and expression, as in @orig: the whole figure from head to feet in one pict
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "dba05f4ac3d8e0b5fbdddc6439e23fc37bf36e8aa10516711c7da55e939cafce"
+picked = "e04496e82b150605a238d5b52de8833ca248777969b89c64e2f92bfcb1f98d2e"
 approved = true
-approved_ms = 1796680242221
+approved_ms = 1796685149740
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long light blue glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low light blue shoes, their toes pointing right, just like @orig.
+Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long white glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low black shoes, their toes pointing right, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "dba05f4ac3d8e0b5fbdddc6439e23fc37bf36e8aa10516711c7da55e939cafce"
+candidate = "e04496e82b150605a238d5b52de8833ca248777969b89c64e2f92bfcb1f98d2e"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long light blue glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low light blue shoes, their toes pointing right, just like @orig.
+Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long white glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low black shoes, their toes pointing right, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:GD09@c108e5f33f419a54"
-task = "ae13f59e-65ca-4425-a877-a727f50ec536"
+call = "enhance:GD09@d05a347d82d2039e"
+task = "78afb338-1177-4392-b19e-e3782628ea65"
 gp = "0.1.0"
-made_ms = 1796680135471
-approved_ms = 1796680242221
-outline = 0.9194214876033058
+made_ms = 1796685049635
+approved_ms = 1796685149740
+outline = 0.8688999172870141
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -63,9 +63,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "4da2f833950490f1858f5be5a4bf6e3be08e6190fb17acdf8a65abfa7a5a44ab"
+sha256 = "e330c32b4eab88e1eb08fc24a8b1e60e1fce056bd4dde13d410e3e76e870fcd5"
 from = "file"
-file = "hints/7272c3ed5ea4-ff00ff.png"
+file = "hints/c070cafeef65-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -94,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "womandancer"
-pose = "Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long light blue glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low light blue shoes, their toes pointing right, just like @orig."
+pose = "Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long white glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low black shoes, their toes pointing right, just like @orig."
 
 [layers]
 scene = "room"
 character = "womandancer"
-pose = "Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long light blue glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low light blue shoes, their toes pointing right, just like @orig."
+pose = "Pose and expression, as in @orig: the whole figure from head to feet, standing upright and still, facing us with her head upright; she winks: her eye at the left of the picture is open with its dark pupil looking at us, and her eye at the right of the picture is shut, a closed lid drawn as one dark curved line with lashes, with no white and no pupil; her red-lipped mouth closed in a smile; her arm on the left hanging straight down at her side in its long white glove, no other arm visible; her dress narrow and straight down to her ankles, and below it both feet in low black shoes, their toes pointing right, just like @orig."
