@@ -9,40 +9,38 @@ Only the figure in the picture: no counter, machine or furniture.
 One leg only: no face, no hair, no skirt and no second leg."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "b7b2992c530e19209d6d46da3c85f0e0e2fb6c0502f5997a9eb435c731cf7694"
+picked = "35d44629881173557ebc089a991f5ba7c7d97b1621bad12e84ace6f4b6444035"
 approved = true
-approved_ms = 1796530893583
+approved_ms = 1796680220601
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose, as in @orig: only one raised leg of the dancer, on its own, with no head, body or dress in the picture: her bare tan shin comes down from the top left corner and ends in a light blue boot, its toe pointing to the right, just like @orig. The rest of the picture is empty.
-Only the figure in the picture: no counter, machine or furniture.
-One leg only: no face, no hair, no skirt and no second leg."""
-approved_refs = ["orig", "outline"]
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose, as in @orig: only one part of her, small at the left edge of the picture: her bare tan shin hanging straight down from the top left corner and ending in one low light blue shoe with its toe pointing right, just like @orig. Nothing else is in the picture: no face, no hand, no body, no skirt, and the rest is plain background.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "b7b2992c530e19209d6d46da3c85f0e0e2fb6c0502f5997a9eb435c731cf7694"
+candidate = "35d44629881173557ebc089a991f5ba7c7d97b1621bad12e84ace6f4b6444035"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose, as in @orig: only one raised leg of the dancer, on its own, with no head, body or dress in the picture: her bare tan shin comes down from the top left corner and ends in a light blue boot, its toe pointing to the right, just like @orig. The rest of the picture is empty.
-Only the figure in the picture: no counter, machine or furniture.
-One leg only: no face, no hair, no skirt and no second leg."""
-call = "enhance:AO06@63d1c83b8ad376da"
-task = "77652ffe-91bb-4652-b01c-70df0fc91ff0"
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose, as in @orig: only one part of her, small at the left edge of the picture: her bare tan shin hanging straight down from the top left corner and ending in one low light blue shoe with its toe pointing right, just like @orig. Nothing else is in the picture: no face, no hand, no body, no skirt, and the rest is plain background.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AO06@29aaf19e02602ed8"
+task = "2057ffb2-0952-4a3b-86f2-612d0c91fde9"
 gp = "0.1.0"
-made_ms = 1796530586811
-approved_ms = 1796530893583
-outline = 0.7780373831775701
+made_ms = 1796680096813
+approved_ms = 1796680220601
+outline = 0.8055555555555556
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -61,24 +59,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "668449e66703db4010e8c67ba8f072f4180160c8463a6c1191f3fd1a79181aef"
+sha256 = "2bc0127ab95cda2576aaebcfeb0e6f01eb0d0cb620de4909e4daa8ab4e687375"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "4da2f833950490f1858f5be5a4bf6e3be08e6190fb17acdf8a65abfa7a5a44ab"
+from = "file"
+file = "hints/7272c3ed5ea4-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:womandancer"
-sha256 = "09a7ad5885113caafa7cb0ef74048be906c0fb92388ca85003f81e31f7dde14e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:womandancer:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -87,11 +95,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "womandancer"
-pose = "Pose, as in @orig: only one raised leg of the dancer, on its own, with no head, body or dress in the picture: her bare tan shin comes down from the top left corner and ends in a light blue boot, its toe pointing to the right, just like @orig. The rest of the picture is empty."
-extra = "One leg only: no face, no hair, no skirt and no second leg."
+pose = "Pose, as in @orig: only one part of her, small at the left edge of the picture: her bare tan shin hanging straight down from the top left corner and ending in one low light blue shoe with its toe pointing right, just like @orig. Nothing else is in the picture: no face, no hand, no body, no skirt, and the rest is plain background."
 
 [layers]
 scene = "room"
 character = "womandancer"
-pose = "Pose, as in @orig: only one raised leg of the dancer, on its own, with no head, body or dress in the picture: her bare tan shin comes down from the top left corner and ends in a light blue boot, its toe pointing to the right, just like @orig. The rest of the picture is empty."
-extra = "One leg only: no face, no hair, no skirt and no second leg."
+pose = "Pose, as in @orig: only one part of her, small at the left edge of the picture: her bare tan shin hanging straight down from the top left corner and ending in one low light blue shoe with its toe pointing right, just like @orig. Nothing else is in the picture: no face, no hand, no body, no skirt, and the rest is plain background."

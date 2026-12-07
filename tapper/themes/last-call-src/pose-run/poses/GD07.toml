@@ -8,15 +8,15 @@ Pose and expression, as in @orig: the whole figure from head to feet in one pict
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "b950abf7ef925343f937a7aa1df6d7edc6ed97d70348c327ed40bc7f480cad9a"
+picked = "7272c3ed5ea49aacd2a477c0f008a35ffed8e5e03ae9ae6d35af6a46e5b0ebd8"
 approved = true
-approved_ms = 1796577993963
+approved_ms = 1796680192161
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+She is a cartoon dance-hall dancer with warm tan skin: big wavy brown hair with one small flower at its left side that has a blue centre and four orange petals, big dark eyes with heavy black lashes, a round red mark on each cheek, red lips, a strapless ruffled dress striped red and brown, long light blue gloves and low light blue shoes.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: her big wavy brown hair, a blue and orange flower in it at the left, her eyes looking to the right under heavy black lashes, a red mark on each cheek, her red-lipped mouth open in a smile; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her ruffled red and brown dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a light blue boot at the bottom left, its toe pointing right, just like @orig.
+Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: both eyes open with the dark pupils looking to the right, her red-lipped mouth open in a smile with no teeth showing; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her strapless dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a low light blue shoe at the bottom left, its toe pointing right, just like @orig. She wears no necklace, no earrings and no bracelet.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "b950abf7ef925343f937a7aa1df6d7edc6ed97d70348c327ed40bc7f480cad9a"
+candidate = "7272c3ed5ea49aacd2a477c0f008a35ffed8e5e03ae9ae6d35af6a46e5b0ebd8"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a dance-hall dancer, as in @orig: warm tan skin, big wavy brown hair with a blue and orange flower in it at one side, dark eyes with heavy black lashes, a red mark on each cheek and red lips, a ruffled red and brown dress, long light blue gloves and light blue boots.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+She is a cartoon dance-hall dancer with warm tan skin: big wavy brown hair with one small flower at its left side that has a blue centre and four orange petals, big dark eyes with heavy black lashes, a round red mark on each cheek, red lips, a strapless ruffled dress striped red and brown, long light blue gloves and low light blue shoes.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: her big wavy brown hair, a blue and orange flower in it at the left, her eyes looking to the right under heavy black lashes, a red mark on each cheek, her red-lipped mouth open in a smile; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her ruffled red and brown dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a light blue boot at the bottom left, its toe pointing right, just like @orig.
+Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: both eyes open with the dark pupils looking to the right, her red-lipped mouth open in a smile with no teeth showing; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her strapless dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a low light blue shoe at the bottom left, its toe pointing right, just like @orig. She wears no necklace, no earrings and no bracelet.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:GD07@81212b89181eafa9"
-task = "ee716763-d267-4ec5-8302-12ba8b96cd3e"
+call = "enhance:GD07@3d91b3f727974017"
+task = "eaf6a7cb-3bdb-4d52-a85a-c8142d5d89b9"
 gp = "0.1.0"
-made_ms = 1796577307567
-approved_ms = 1796577993963
-outline = 0.909156976744186
+made_ms = 1796679959113
+approved_ms = 1796680192161
+outline = 0.9300801165331392
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,20 +58,20 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "c68896656bf57e9872f5e67e84ff8e38b68462bfd92ea875be951758ff97545c"
+sha256 = "abd222a758b38fd504cd88a1945914483c6a066aa4a5e2638f731b7bd94e47c9"
 from = "outline"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "character:womandancer"
-sha256 = "09a7ad5885113caafa7cb0ef74048be906c0fb92388ca85003f81e31f7dde14e"
+sha256 = "6d610de8d93ce7ad02b33a5f453bc4f24cd0fac7553ebeaabaeabdd8535f98c7"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
@@ -84,9 +84,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "womandancer"
-pose = "Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: her big wavy brown hair, a blue and orange flower in it at the left, her eyes looking to the right under heavy black lashes, a red mark on each cheek, her red-lipped mouth open in a smile; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her ruffled red and brown dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a light blue boot at the bottom left, its toe pointing right, just like @orig."
+pose = "Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: both eyes open with the dark pupils looking to the right, her red-lipped mouth open in a smile with no teeth showing; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her strapless dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a low light blue shoe at the bottom left, its toe pointing right, just like @orig. She wears no necklace, no earrings and no bracelet."
 
 [layers]
 scene = "room"
 character = "womandancer"
-pose = "Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: her big wavy brown hair, a blue and orange flower in it at the left, her eyes looking to the right under heavy black lashes, a red mark on each cheek, her red-lipped mouth open in a smile; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her ruffled red and brown dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a light blue boot at the bottom left, its toe pointing right, just like @orig."
+pose = "Pose and expression, as in @orig: the whole figure from head to feet in one picture, facing us with her head tipped a little to the left: both eyes open with the dark pupils looking to the right, her red-lipped mouth open in a smile with no teeth showing; her arm on the right raised straight up and out to the upper right in its long light blue glove, the hand above the height of her head, her arm on the left hanging down and out to the lower left in its long light blue glove; her strapless dress in one piece from her chest down to her shins, its skirt swirling, and below it one bare tan leg ending in a low light blue shoe at the bottom left, its toe pointing right, just like @orig. She wears no necklace, no earrings and no bracelet."
