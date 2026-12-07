@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/adopted/mug-clear.py"]
-script_sha256 = "82c677a6dd029afad5f24bdf38b57d366e7890ca29385b7420d970272d04be42"
+script_sha256 = "7c9b028cd5a9c6359f1b8d6884e6ab2054ae35b3f9a8769ef6f5857273496edb"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "objects.png"
@@ -31,20 +34,20 @@ file = "theme/art/obj/mug-17.png"
 [[output]]
 file = "art/obj/mug-10.png"
 from = "mug-10"
-size = [64, 64]
-sha256 = "8828bc3e39cbbf71f3c91eaf49b2b9cff58d61a8c0bcd5cc5838d7530e532840"
+size = [256, 256]
+sha256 = "a53a554e61cc53138a3710111f59048369c81bcef355fd2af12c31390a8ebc46"
 feeds = ["pic sprite-mug-10", "pic sprite-bonus_object-10"]
 
 [[output]]
 file = "art/obj/mug-14.png"
 from = "mug-14"
-size = [64, 64]
-sha256 = "4f46189e7f608f7b7a875ee082a02b2a4bded76ec28073c0f76156ed1eb01ab2"
+size = [256, 256]
+sha256 = "0f913c1dda244dab48b98107794e3bb593e6ce25d2d073496e137c97f6948c3d"
 feeds = ["pic sprite-mug-14", "pic sprite-bonus_object-14"]
 
 [[output]]
 file = "art/obj/mug-17.png"
 from = "mug-17"
-size = [64, 64]
-sha256 = "a2dd88d7dd1bf805d416e7b8ee68297d5690c50889ab568ce87fa6398dda444d"
+size = [256, 256]
+sha256 = "a80faf87165aefcb6c6c9fd0abdc2a03ccc7d76d9c341d6b92d90fb80cc70061"
 feeds = ["pic sprite-mug-17", "pic sprite-bonus_object-17", "pic sprite-legend-17", "#+ on screen_69a1 pic sprite-bonus_object-17"]

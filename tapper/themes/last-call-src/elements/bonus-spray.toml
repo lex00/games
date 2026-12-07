@@ -8,7 +8,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/bonus-spray.py"]
-script_sha256 = "eb758f1b4f412f6ee60e83563fc72a56db3f9deea4d0315116de1e04168c6732"
+script_sha256 = "cf6efc5c9fe6ac5b4439d3e61be314d133bd66f6cfd3a9b33bbf5ccfa851b6c9"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.outputs]]
 name = "spray-69"
@@ -21,13 +24,13 @@ file = "blank.png"
 [[output]]
 file = "art/obj/spray-69.png"
 from = "spray-69"
-size = [64, 64]
-sha256 = "d6243a407c14d580a2b0d23f3bb1c1e93b656b8b9bcf87ca8b4be71cc34421b3"
+size = [256, 256]
+sha256 = "34fb58e3c76cfe38536a524f777086aae232de47447af52e08bcd7fd11653006"
 feeds = ["pic sprite-bonus_object-69"]
 
 [[output]]
 file = "art/obj/blank.png"
 from = "blank"
-size = [64, 64]
-sha256 = "8d447892b6efbc450beab391a7003090694cfcd0014d20766150112cab1675a0"
+size = [256, 256]
+sha256 = "83ad06173db1ef7ed428f6e0f17b28052cee1fce557b717b71613dd400841d72"
 feeds = ["pic sprite-bonus_object-68", "pic sprite-bonus_object-5c", "pic sprite-bonus_object-5e", "pic sprite-bonus_object-5f", "pic sprite-bonus_object-61", "pic sprite-bonus_object-62", "pic sprite-bonus_object-64", "pic sprite-bonus_object-65", "pic sprite-bonus_object-67"]

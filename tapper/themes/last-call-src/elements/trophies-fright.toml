@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/trophies-fright.py"]
 script_sha256 = "20e92933e4232c86030ca21c58254bbf1cf55b20b8d6c9c1c6f858b7d9fac5d4"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "jackalope16.png"
 from = "file:runway/samples/jackalope16.png"
@@ -34,12 +37,12 @@ sha256 = "3c19355b651c8379e1bdc57a510dbfb3abd44360d6622830a617a714fafa3687"
 [[step.inputs]]
 name = "buck_right.png"
 from = "element:trophies#pieces/saloon/buck_right.png"
-sha256 = "947abc0a5e16ca25da2311edf18949bbb6bbaf9e824d66c6072e44d87cde5bf6"
+sha256 = "1648c01a4f11e0ae1bd668bbeb007bb88b563abaa28bb3a8158196d2c13675dd"
 
 [[step.inputs]]
 name = "moose.png"
 from = "element:trophies#pieces/saloon/moose.png"
-sha256 = "58b925c5d159ae6b34ed668ca1578267f892f15a29e94f34a1781fa7272666cf"
+sha256 = "719367f6f209abf9061bed8e6fc40ee15f087f8082b1092312129a464f767680"
 
 [[step.outputs]]
 name = "buck_right_oh"
@@ -52,13 +55,13 @@ file = "theme/pieces/saloon/moose_oh.png"
 [[output]]
 file = "pieces/saloon/buck_right_oh.png"
 from = "buck_right_oh"
-size = [124, 196]
-sha256 = "e972c60ce1185a9c333fe5b0c2cb2d31d6fbd9333209faa7ea1e39bbd738bb4f"
+size = [496, 784]
+sha256 = "72a2bfee11ce797adeb117b31cb145a729a4c745347f8763636906102a8d6290"
 feeds = ["stage_piece buck_right_oh"]
 
 [[output]]
 file = "pieces/saloon/moose_oh.png"
 from = "moose_oh"
-size = [150, 166]
-sha256 = "12a232b863f777f8b4feddccee37a57fe956f75e8ce5c572db85195a708dcb8d"
+size = [600, 664]
+sha256 = "52d65012286c957e4e1ebe50818c109968cb0435847daa733c67e63386429acd"
 feeds = ["stage_piece moose_oh"]

@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "break-burst"
-note = "Replaces half of the adopted record break-glass. The call already made: gp theme generate --picture break-burst --model gpt_image_2 --quality medium --ratio 1:1 --ref mug=runway/refs/our-mug.png on 2026-11-30, 5 credits, ledger key free:break-burst@45e63fc0a6816c3b (pose-run/ledger.jsonl, whose prompt hash is this prompt's and whose result hash is this result's). The result as it came back is pose-run/free/break-burst.png, kept here as elements/kept/85407f68. The steps are what gp theme look cut --size 152x152 --key magenta did to it (loop step s182267e2e9ab, 2026-12-01 02:03 UTC; games commit 9087edb): every pixel within 48 of ff00ff cleared with the soft rim, the 22 objects that are a fiftieth of the largest or more kept and the smaller specks dropped, all cropped together, shrunk by area_hard. gp has no step that crops several objects together, so each object is cut by its number and laid back at its place in the result less the corner of the box that holds them all (102,126, 1753x1645): the 22 places are numbers read from the kept result, none from the shipped picture, and they hold for this result only. The reference's hash is of the file in the source folder, unchanged since 2026-11-27 (games 3d38d14); the ledger keeps no reference hash. No model call is needed to check this record: gp theme element check builds it from the kept result. Proof by making, 2026-12-03: a new call from this record (round 2, kept) gives an equivalent picture with 18 shards where the approved one has 22. The steps first named each shard by number and refused it; they now cut every object at once (objects = \"all\", gp 11784806), which gives the shipped picture byte for byte from the approved one and builds from the new one too."
+note = """Replaces half of the adopted record break-glass. The call already made: gp theme generate --picture break-burst --model gpt_image_2 --quality medium --ratio 1:1 --ref mug=runway/refs/our-mug.png on 2026-11-30, 5 credits, ledger key free:break-burst@45e63fc0a6816c3b (pose-run/ledger.jsonl, whose prompt hash is this prompt's and whose result hash is this result's). The result as it came back is pose-run/free/break-burst.png, kept here as elements/kept/85407f68. The steps are what gp theme look cut --size 152x152 --key magenta did to it (loop step s182267e2e9ab, 2026-12-01 02:03 UTC; games commit 9087edb): every pixel within 48 of ff00ff cleared with the soft rim, the 22 objects that are a fiftieth of the largest or more kept and the smaller specks dropped, all cropped together, shrunk by area_hard. gp has no step that crops several objects together, so each object is cut by its number and laid back at its place in the result less the corner of the box that holds them all (102,126, 1753x1645): the 22 places are numbers read from the kept result, none from the shipped picture, and they hold for this result only. The reference's hash is of the file in the source folder, unchanged since 2026-11-27 (games 3d38d14); the ledger keeps no reference hash. No model call is needed to check this record: gp theme element check builds it from the kept result. Proof by making, 2026-12-03: a new call from this record (round 2, kept) gives an equivalent picture with 18 shards where the approved one has 22. The steps first named each shard by number and refused it; they now cut every object at once (objects = "all", gp 11784806), which gives the shipped picture byte for byte from the approved one and builds from the new one too."""
 class = "item"
 
 [source]
@@ -38,14 +38,14 @@ objects = "all"
 op = "scale"
 on = "object"
 as = "small"
-size = [152, 152]
+size = [608, 608]
 filter = "area_hard"
 
 [[output]]
 file = "art/obj/break-burst.png"
 from = "small"
-size = [152, 152]
-sha256 = "3be115af32403c869be293f17de4a8e5f1d8e65b854ac6ea3a7faad3924fd29d"
+size = [608, 608]
+sha256 = "2a2121b84aa24907325c1b538ec478a7dea4697351509ed65e8d0b2cd1641999"
 feeds = ["pic sprite-mug-12", "timed sprite-mug-11 0 2", "timed sprite-mug-11 2 99", "pic sprite-bonus_object-12", "timed sprite-bonus_object-11 0 2", "timed sprite-bonus_object-11 2 99"]
 
 [approved]

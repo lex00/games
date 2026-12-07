@@ -11,20 +11,23 @@ op = "script"
 run = ["python3", "scripts/leftovers/tap.py"]
 script_sha256 = "e001af644d7d85ff7571873c82760d5322ebcc895d63a2ef620eb5e72fa53e0b"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "sprite-bartender_part-03.png"
 from = "theme:art/sprite-bartender_part-03.png"
-sha256 = "861409b1dd16abae9003f829570f13cb37a8e5c8618db1b624f08ad995495f6d"
+sha256 = "b1a4561d5a7f273f928602b765954f135c08ffb1340ef02fc510e3da2a18ea01"
 
 [[step.inputs]]
 name = "tap-ai-up.png"
 from = "element:tap-up#art/obj/tap-ai-up.png"
-sha256 = "1380ef8582ebc20d802a084b86ded164fdb09b327a41237991818ac96c4c3570"
+sha256 = "4a3fb0c8c246d378ce51cc154524b3286ff9bb50f0f657f08c58c1a7cbd017b9"
 
 [[step.inputs]]
 name = "tap-ai-pulled.png"
 from = "element:tap-pulled#art/obj/tap-ai-pulled.png"
-sha256 = "fcd283d1d72ed347c3e1603925f24698fdd9c8dadd0f799b349b3a6093731866"
+sha256 = "2c904cb50563d72862c61a9b0225661b5f4017a356edd589c728abe86a8f38ec"
 
 [[step.outputs]]
 name = "tap-09"
@@ -45,27 +48,27 @@ file = "theme/art/obj/tap-03.png"
 [[output]]
 file = "art/obj/tap-09.png"
 from = "tap-09"
-size = [64, 64]
-sha256 = "81fe70c9f59480413650f7a7f19a79826b31e58b1d16c6dab93cbcbe27db774f"
+size = [256, 256]
+sha256 = "e523725987cb52cf1b07f54ddb89bd8e0bc35e62d265e0d6603fe30fae8fb515"
 feeds = ["pic sprite-tap-09"]
 
 [[output]]
 file = "pieces/saloon/idle_tap.png"
 from = "idle_tap"
-size = [64, 64]
-sha256 = "81fe70c9f59480413650f7a7f19a79826b31e58b1d16c6dab93cbcbe27db774f"
+size = [256, 256]
+sha256 = "e523725987cb52cf1b07f54ddb89bd8e0bc35e62d265e0d6603fe30fae8fb515"
 feeds = ["stage_piece idle_tap"]
 
 [[output]]
 file = "art/obj/tap-06.png"
 from = "tap-06"
-size = [64, 64]
-sha256 = "a8ce0369bd212e86ca84c70731ebdf378970944a52d9f5cc86ec376b5c8da506"
+size = [256, 256]
+sha256 = "f4c1f434f3c0bdf0316fda5f72354fb800d47509d2862d0f9c128bec215dfda3"
 feeds = ["also sprite-bartender_part-06"]
 
 [[output]]
 file = "art/obj/tap-03.png"
 from = "tap-03"
-size = [64, 64]
-sha256 = "4194b45d1cd0c55195bad7d1ed945fa4e0f4cc84ff86361d841b141c2406c00b"
+size = [256, 256]
+sha256 = "3af042e08abc433ff8fa2b012290caa1f0530f27713adaf1fbbafe3dc459f03f"
 feeds = ["also sprite-bartender_part-03"]

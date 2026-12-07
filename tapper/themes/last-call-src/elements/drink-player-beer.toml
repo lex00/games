@@ -11,20 +11,23 @@ op = "script"
 run = ["python3", "scripts/leftovers/player-beer.py"]
 script_sha256 = "90231d4911946947b389a228486c8428de2422743c26acbb3b88272369718b16"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "glass-player-41.png"
 from = "element:drink-glass#art/drink/glass-player-41.png"
-sha256 = "d326b5ca8153507e95ba463ab5e9b3ac132b3ab2b7a8d4453e6a500ab00b17e1"
+sha256 = "53f5443d378bbd73bf29b61c73e54e56c960c948c14d5cfc103841a827512278"
 
 [[step.inputs]]
 name = "sprite-player-41.png"
 from = "theme:art/sprite-player-41.png"
-sha256 = "67787de7b677f4b28837164e2c8f2aae1cbe2c0177b31a5a92b45ee7eeacbb70"
+sha256 = "2c86df5d150fd335c6e93f4c1aef60e52af2aa2e36341f543d754906fd50a8f7"
 
 [[step.inputs]]
 name = "sprite-bartender_part-24.png"
 from = "theme:art/sprite-bartender_part-24.png"
-sha256 = "083741d641161b94378913bec07cbbcf88cf4c91f3a8ec807841a1c1572fd90b"
+sha256 = "831a3e5c36b241e0b2ccfb8ca3d7dc700551360ccc66cf93b37e8c47c9a0e259"
 
 [[step.outputs]]
 name = "beer-1"
@@ -53,41 +56,41 @@ file = "theme/art/drink/beer-player-41-6.png"
 [[output]]
 file = "art/drink/beer-player-41-1.png"
 from = "beer-1"
-size = [96, 64]
-sha256 = "63a2ad7e2c4dda6add931afb0b3643c65cdc75684ad203ac4b1c2719030ba1e4"
+size = [384, 256]
+sha256 = "af66914618efecf2102147f77e4b504fb9bf78e2a6113ce8c1cd8190bac62f64"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-2.png"
 from = "beer-2"
-size = [96, 64]
-sha256 = "5bcb471f2595d4b1579e2c7f381b5b16aee68d7c4802f29dd1f06eee6b4fbd1f"
+size = [384, 256]
+sha256 = "698f6efeba49a659fecf1ef1eba6298b2f7f69ca435a37a9bd0c6fbd0f6afdb8"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-3.png"
 from = "beer-3"
-size = [96, 64]
-sha256 = "4186ad3d61327c808be326f139a323852d2b40295cfd440d5270e791b1740ce9"
+size = [384, 256]
+sha256 = "bdeb3ab7fd5d3f45eeb4ced5b231d76d26f6de7967db64f421f190aa208a7e3b"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-4.png"
 from = "beer-4"
-size = [96, 64]
-sha256 = "e7f1fd3aa16a8b746cc30c39d2978c0e2e76c8d26a2d6c1ae3fde2f401cf2d04"
+size = [384, 256]
+sha256 = "f3913305b014f6c01397443059a674f18211b44c5567e8f8c4e30080c97ebfa3"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-5.png"
 from = "beer-5"
-size = [96, 64]
-sha256 = "4c6b12162faff85f6d0cbce3ef3e50846243e24bac5923a5ed67d2591f04f611"
+size = [384, 256]
+sha256 = "9da9b92e4960b781329709358866d82f7eed68ee1221cc1525ccaabb3316f807"
 feeds = ["#+ also sprite-player-41"]
 
 [[output]]
 file = "art/drink/beer-player-41-6.png"
 from = "beer-6"
-size = [96, 64]
-sha256 = "8ffd7778737bbbec13991147d22b1e2aefcfdb8398445c1fd170b294a00f8547"
+size = [384, 256]
+sha256 = "56a69a5e3709a998e66c064b7d7af6e8d9b21e42e6683e08314070e1f6a5bf3c"
 feeds = ["#+ also sprite-player-41"]

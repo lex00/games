@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/adopted/font.py"]
-script_sha256 = "2561cbc09fdd9a74578b77dc7cacef206718d64b083d7563eb631313fcf331c9"
+script_sha256 = "2959f5edac8eb92aa090b57567a66f64bcb50820467dc03a36721348036e3295"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "lettering.png"
@@ -167,258 +170,258 @@ file = "theme/art/font/letter-Z.png"
 [[output]]
 file = "art/font/copyright.png"
 from = "copyright"
-size = [32, 32]
-sha256 = "97152ede889a158397fdd9f51eee7152e4d8c849ab1a78e3efe988420bf83270"
+size = [128, 128]
+sha256 = "aa19b348b8f26b428d6b86ea9d8a104a6fdc9867036b786f1cf0aaa2c4e3e106"
 feeds = ["pic letter-x03a"]
 
 [[output]]
 file = "art/font/glass.png"
 from = "glass"
-size = [32, 32]
-sha256 = "2cb892a19b9c0ddc52360c21f2683fdcd1d049cc5f609b19ae48444854ddb2af"
+size = [128, 128]
+sha256 = "907ff6dbf8fc54a7589fd6651c515521a17231d5612a031e14a331cb1c587cc4"
 feeds = ["pic counter-lives_shown"]
 
 [[output]]
 file = "art/font/letter-0.png"
 from = "letter-0"
-size = [32, 32]
-sha256 = "4a73d22528e3165ec73eaa7d6cd06e7f509a4bf0ab867d9859d079a8f0241a10"
+size = [128, 128]
+sha256 = "bf8dd50a16e64074dc34587483000b99c64dccb8eb7062758cc1d1f9dc073742"
 feeds = ["pic counter-table_1_b-0", "pic counter-table_2_b-0", "pic letter-0", "pic counter-score-0", "pic counter-score_2-0", "pic counter-cleared-0", "pic counter-credits_shown-0", "pic counter-cleared_shown-0", "pic counter-extra_first-0", "pic counter-extra_every-0", "pic counter-table_1_place-0", "pic counter-table_1_score-0", "pic counter-table_2_place-0", "pic counter-table_2_score-0", "pic counter-table_3_place-0", "pic counter-table_3_score-0", "pic counter-table_4_place-0", "pic counter-table_4_score-0", "pic counter-table_5_place-0", "pic counter-table_5_score-0", "pic counter-table_6_place-0", "pic counter-table_6_score-0", "pic counter-table_7_place-0", "pic counter-table_7_score-0", "pic counter-table_8_place-0", "pic counter-table_8_score-0", "pic counter-table_9_place-0", "pic counter-table_9_score-0", "pic counter-table_10_place-0", "pic counter-table_10_score-0"]
 
 [[output]]
 file = "art/font/letter-1.png"
 from = "letter-1"
-size = [32, 32]
-sha256 = "7b4fa21f7e2ca072645b3d00774b91b61b2b79dd8f5011faf822fc4b6b4fc4d6"
+size = [128, 128]
+sha256 = "0f4d520785fd6c4578eed7079f6f1fcac3932a67c3821001fa0ac43cf298474b"
 feeds = ["pic letter-1", "pic counter-score-1", "pic counter-score_2-1", "pic counter-cleared-1", "pic counter-credits_shown-1", "pic counter-cleared_shown-1", "pic counter-extra_first-1", "pic counter-extra_every-1", "pic counter-table_1_place-1", "pic counter-table_1_score-1", "pic counter-table_2_place-1", "pic counter-table_2_score-1", "pic counter-table_3_place-1", "pic counter-table_3_score-1", "pic counter-table_4_place-1", "pic counter-table_4_score-1", "pic counter-table_5_place-1", "pic counter-table_5_score-1", "pic counter-table_6_place-1", "pic counter-table_6_score-1", "pic counter-table_7_place-1", "pic counter-table_7_score-1", "pic counter-table_8_place-1", "pic counter-table_8_score-1", "pic counter-table_9_place-1", "pic counter-table_9_score-1", "pic counter-table_10_place-1", "pic counter-table_10_score-1"]
 
 [[output]]
 file = "art/font/letter-2.png"
 from = "letter-2"
-size = [32, 32]
-sha256 = "3c079ca54af93ed4a89f0ae941e985e3669085104957b11a9099a67aa4d12830"
+size = [128, 128]
+sha256 = "a45b6fc4ed63d5f5a45b84cf20bce1935834da849aa84da6b03840c2fa0c52d0"
 feeds = ["pic letter-2", "pic counter-score-2", "pic counter-score_2-2", "pic counter-cleared-2", "pic counter-credits_shown-2", "pic counter-cleared_shown-2", "pic counter-extra_first-2", "pic counter-extra_every-2", "pic counter-table_1_place-2", "pic counter-table_1_score-2", "pic counter-table_2_place-2", "pic counter-table_2_score-2", "pic counter-table_3_place-2", "pic counter-table_3_score-2", "pic counter-table_4_place-2", "pic counter-table_4_score-2", "pic counter-table_5_place-2", "pic counter-table_5_score-2", "pic counter-table_6_place-2", "pic counter-table_6_score-2", "pic counter-table_7_place-2", "pic counter-table_7_score-2", "pic counter-table_8_place-2", "pic counter-table_8_score-2", "pic counter-table_9_place-2", "pic counter-table_9_score-2", "pic counter-table_10_place-2", "pic counter-table_10_score-2"]
 
 [[output]]
 file = "art/font/letter-3.png"
 from = "letter-3"
-size = [32, 32]
-sha256 = "b5164ce5564e33050ded1bc591f1c44732ea909094c7bd3cf8e362d0205e34ee"
+size = [128, 128]
+sha256 = "d0df356d02698d0566d82327f1481414bc646337fd2376c274f3ebb969e03a38"
 feeds = ["pic letter-3", "pic counter-score-3", "pic counter-score_2-3", "pic counter-cleared-3", "pic counter-credits_shown-3", "pic counter-cleared_shown-3", "pic counter-extra_first-3", "pic counter-extra_every-3", "pic counter-table_1_place-3", "pic counter-table_1_score-3", "pic counter-table_2_place-3", "pic counter-table_2_score-3", "pic counter-table_3_place-3", "pic counter-table_3_score-3", "pic counter-table_4_place-3", "pic counter-table_4_score-3", "pic counter-table_5_place-3", "pic counter-table_5_score-3", "pic counter-table_6_place-3", "pic counter-table_6_score-3", "pic counter-table_7_place-3", "pic counter-table_7_score-3", "pic counter-table_8_place-3", "pic counter-table_8_score-3", "pic counter-table_9_place-3", "pic counter-table_9_score-3", "pic counter-table_10_place-3", "pic counter-table_10_score-3"]
 
 [[output]]
 file = "art/font/letter-4.png"
 from = "letter-4"
-size = [32, 32]
-sha256 = "b349723fa4d9e6d9d49544e73ba76ced6cda78b7331229d87dbfd42e0ba6f5e5"
+size = [128, 128]
+sha256 = "c116837acacd30d5a7c85c3386054fb8730f8024284ac306935f7dc1911cba45"
 feeds = ["pic counter-score-4", "pic counter-score_2-4", "pic counter-cleared-4", "pic counter-credits_shown-4", "pic counter-cleared_shown-4", "pic counter-extra_first-4", "pic counter-extra_every-4", "pic counter-table_1_place-4", "pic counter-table_1_score-4", "pic counter-table_2_place-4", "pic counter-table_2_score-4", "pic counter-table_3_place-4", "pic counter-table_3_score-4", "pic counter-table_4_place-4", "pic counter-table_4_score-4", "pic counter-table_5_place-4", "pic counter-table_5_score-4", "pic counter-table_6_place-4", "pic counter-table_6_score-4", "pic counter-table_7_place-4", "pic counter-table_7_score-4", "pic counter-table_8_place-4", "pic counter-table_8_score-4", "pic counter-table_9_place-4", "pic counter-table_9_score-4", "pic counter-table_10_place-4", "pic counter-table_10_score-4"]
 
 [[output]]
 file = "art/font/letter-5.png"
 from = "letter-5"
-size = [32, 32]
-sha256 = "7557657c9a58ec2f040ae27fd5104d3db413f730ad7e120b22abc27e31be95c1"
+size = [128, 128]
+sha256 = "b4ac48ee07c8633fa44f75d6cfdbcd586f8ad933fe5956d7162d7c99a3235728"
 feeds = ["pic letter-5", "pic counter-score-5", "pic counter-score_2-5", "pic counter-cleared-5", "pic counter-credits_shown-5", "pic counter-cleared_shown-5", "pic counter-extra_first-5", "pic counter-extra_every-5", "pic counter-table_1_place-5", "pic counter-table_1_score-5", "pic counter-table_2_place-5", "pic counter-table_2_score-5", "pic counter-table_3_place-5", "pic counter-table_3_score-5", "pic counter-table_4_place-5", "pic counter-table_4_score-5", "pic counter-table_5_place-5", "pic counter-table_5_score-5", "pic counter-table_6_place-5", "pic counter-table_6_score-5", "pic counter-table_7_place-5", "pic counter-table_7_score-5", "pic counter-table_8_place-5", "pic counter-table_8_score-5", "pic counter-table_9_place-5", "pic counter-table_9_score-5", "pic counter-table_10_place-5", "pic counter-table_10_score-5"]
 
 [[output]]
 file = "art/font/letter-6.png"
 from = "letter-6"
-size = [32, 32]
-sha256 = "02ceb22266bf4d4e6cfa3c38383c6271d5745848347e36c0671886a2b6fa0d33"
+size = [128, 128]
+sha256 = "10d10f354b5b6a8420bf5cbd9da563e47ef5ed03c793ced251b082eb4bf83098"
 feeds = ["pic counter-score-6", "pic counter-score_2-6", "pic counter-cleared-6", "pic counter-credits_shown-6", "pic counter-cleared_shown-6", "pic counter-extra_first-6", "pic counter-extra_every-6", "pic counter-table_1_place-6", "pic counter-table_1_score-6", "pic counter-table_2_place-6", "pic counter-table_2_score-6", "pic counter-table_3_place-6", "pic counter-table_3_score-6", "pic counter-table_4_place-6", "pic counter-table_4_score-6", "pic counter-table_5_place-6", "pic counter-table_5_score-6", "pic counter-table_6_place-6", "pic counter-table_6_score-6", "pic counter-table_7_place-6", "pic counter-table_7_score-6", "pic counter-table_8_place-6", "pic counter-table_8_score-6", "pic counter-table_9_place-6", "pic counter-table_9_score-6", "pic counter-table_10_place-6", "pic counter-table_10_score-6"]
 
 [[output]]
 file = "art/font/letter-7.png"
 from = "letter-7"
-size = [32, 32]
-sha256 = "35ce4af394e10aa71339d1aed16d58a830e9797812cfe32e935d862c758c0b5a"
+size = [128, 128]
+sha256 = "1d92ad73adb7e61672450a3b19981b279bd1346fae444224e16dfa0f569849e3"
 feeds = ["pic letter-7", "pic counter-score-7", "pic counter-score_2-7", "pic counter-cleared-7", "pic counter-credits_shown-7", "pic counter-cleared_shown-7", "pic counter-extra_first-7", "pic counter-extra_every-7", "pic counter-table_1_place-7", "pic counter-table_1_score-7", "pic counter-table_2_place-7", "pic counter-table_2_score-7", "pic counter-table_3_place-7", "pic counter-table_3_score-7", "pic counter-table_4_place-7", "pic counter-table_4_score-7", "pic counter-table_5_place-7", "pic counter-table_5_score-7", "pic counter-table_6_place-7", "pic counter-table_6_score-7", "pic counter-table_7_place-7", "pic counter-table_7_score-7", "pic counter-table_8_place-7", "pic counter-table_8_score-7", "pic counter-table_9_place-7", "pic counter-table_9_score-7", "pic counter-table_10_place-7", "pic counter-table_10_score-7"]
 
 [[output]]
 file = "art/font/letter-8.png"
 from = "letter-8"
-size = [32, 32]
-sha256 = "3dd21221c8c983d08f60e0c2d392d0892e11930359f17f85fbd4441cb5539178"
+size = [128, 128]
+sha256 = "dd8de724f5faa74644215612f41663209ae84825ad5039aa260e0c9f25cb2543"
 feeds = ["pic counter-score-8", "pic counter-score_2-8", "pic counter-cleared-8", "pic counter-credits_shown-8", "pic counter-cleared_shown-8", "pic counter-extra_first-8", "pic counter-extra_every-8", "pic counter-table_1_place-8", "pic counter-table_1_score-8", "pic counter-table_2_place-8", "pic counter-table_2_score-8", "pic counter-table_3_place-8", "pic counter-table_3_score-8", "pic counter-table_4_place-8", "pic counter-table_4_score-8", "pic counter-table_5_place-8", "pic counter-table_5_score-8", "pic counter-table_6_place-8", "pic counter-table_6_score-8", "pic counter-table_7_place-8", "pic counter-table_7_score-8", "pic counter-table_8_place-8", "pic counter-table_8_score-8", "pic counter-table_9_place-8", "pic counter-table_9_score-8", "pic counter-table_10_place-8", "pic counter-table_10_score-8"]
 
 [[output]]
 file = "art/font/letter-9.png"
 from = "letter-9"
-size = [32, 32]
-sha256 = "9f5b8fb245e5065eaf937564a80ccc3cd559b341132385e85e03fe476f9ab178"
+size = [128, 128]
+sha256 = "9870b4ebad5ede8504011474503415611e916822286ed0fb92720ea5d7402c18"
 feeds = ["pic counter-score-9", "pic counter-score_2-9", "pic counter-cleared-9", "pic counter-credits_shown-9", "pic counter-cleared_shown-9", "pic counter-extra_first-9", "pic counter-extra_every-9", "pic counter-table_1_place-9", "pic counter-table_1_score-9", "pic counter-table_2_place-9", "pic counter-table_2_score-9", "pic counter-table_3_place-9", "pic counter-table_3_score-9", "pic counter-table_4_place-9", "pic counter-table_4_score-9", "pic counter-table_5_place-9", "pic counter-table_5_score-9", "pic counter-table_6_place-9", "pic counter-table_6_score-9", "pic counter-table_7_place-9", "pic counter-table_7_score-9", "pic counter-table_8_place-9", "pic counter-table_8_score-9", "pic counter-table_9_place-9", "pic counter-table_9_score-9", "pic counter-table_10_place-9", "pic counter-table_10_score-9"]
 
 [[output]]
 file = "art/font/letter-A.png"
 from = "letter-A"
-size = [32, 32]
-sha256 = "b1c322868c94a96e00bfbef5c247c195e37bfdd4a329febe89169a0467800257"
+size = [128, 128]
+sha256 = "7fbe592857b0ea3131a9023ab30c47ab1614ea933bb95e4fcf67a4ac5a1439ed"
 feeds = ["pic letter-A"]
 
 [[output]]
 file = "art/font/letter-B.png"
 from = "letter-B"
-size = [32, 32]
-sha256 = "65f337aaf2420a3ea5376ce3f74869dfeb873989c7dff965b38c9b39c3eb8fd2"
+size = [128, 128]
+sha256 = "8fc4d51a89ea49e3f33a4e57992762fc271234bc2ec4f0f7f7c4a845c93e55ec"
 feeds = ["pic letter-B"]
 
 [[output]]
 file = "art/font/letter-C.png"
 from = "letter-C"
-size = [32, 32]
-sha256 = "50741faf022145edc05dd8d3d4b852c0dc0b3cd81265a0c01b362c7f6be19069"
+size = [128, 128]
+sha256 = "c02abd47703eabf2018e0eb9345dc393d86a426dda944cb6e222db2d298b0c76"
 feeds = ["pic letter-C"]
 
 [[output]]
 file = "art/font/letter-D.png"
 from = "letter-D"
-size = [32, 32]
-sha256 = "dd3f31fa45e127d467e25c902b3717caffa34b6eebcfe51791feb8c66a8f50b6"
+size = [128, 128]
+sha256 = "7170037623d7e8c55d0563e4c79d787fd95d12f5b5bda69dd255e875793b0d8f"
 feeds = ["pic letter-D"]
 
 [[output]]
 file = "art/font/letter-E.png"
 from = "letter-E"
-size = [32, 32]
-sha256 = "05fc70dab3f1a30604aef438cfaff04f2d1f78f9a0fcacf03c5bfa3f8e979100"
+size = [128, 128]
+sha256 = "f9eb31f0b9336b5ded9bac122c6d4e535e3c67624e971ff2630186ea754344e7"
 feeds = ["pic letter-E"]
 
 [[output]]
 file = "art/font/letter-F.png"
 from = "letter-F"
-size = [32, 32]
-sha256 = "32123ea5ee07b8049dbac17cc2c51aa474500ebbb31b8e731013d1171f9cc4dd"
+size = [128, 128]
+sha256 = "2fdcea0339847881936dc4fab21a7c1c23631018f1ae96500bc01f9b62ab9ffa"
 feeds = ["pic letter-F"]
 
 [[output]]
 file = "art/font/letter-G.png"
 from = "letter-G"
-size = [32, 32]
-sha256 = "3b78f2edea086cd02d5325b39e0fbece515ae56158ce2f6267eececef14c6952"
+size = [128, 128]
+sha256 = "0f78be6b2ee39d9bac1003249d5c574f89df2928e1de0134eea7ece3e3d00af9"
 feeds = ["pic letter-G"]
 
 [[output]]
 file = "art/font/letter-H.png"
 from = "letter-H"
-size = [32, 32]
-sha256 = "0a96f589f839138babc3e9fd0f9aab7f0ac77f9f38d57ced925eaa779df57752"
+size = [128, 128]
+sha256 = "162d7debee1de474cd9e05c1ca83b01b695b40cf82d54b923e18b36793936d41"
 feeds = ["pic letter-H"]
 
 [[output]]
 file = "art/font/letter-I.png"
 from = "letter-I"
-size = [32, 32]
-sha256 = "2f20610e7255416df21d0cd7209d6cd70a5f0b99dd1a39cf7f014bbd046db36e"
+size = [128, 128]
+sha256 = "862085cb6191750aaef8267a2566170d37d07506ed70c74d740d91f96423bd47"
 feeds = ["pic letter-I"]
 
 [[output]]
 file = "art/font/letter-J.png"
 from = "letter-J"
-size = [32, 32]
-sha256 = "a1f9045cf0eecaddf201f6da8bfc54ce675ffa48ff919467466c44373601a1c5"
+size = [128, 128]
+sha256 = "043ba19ae67256ffe020b04dfe1e21ec60eb18c0a3b9d9416dddae2488a51047"
 feeds = ["pic letter-J"]
 
 [[output]]
 file = "art/font/letter-K.png"
 from = "letter-K"
-size = [32, 32]
-sha256 = "d9f4429c864a049fcc42336b3218ecbcf144dfd67632a8ff1b4e643387cc4290"
+size = [128, 128]
+sha256 = "3b9dce5fcd2d2b683eef15fe46dbb1df91cefa969da85c5ee21150e4d2c22295"
 feeds = ["pic letter-K"]
 
 [[output]]
 file = "art/font/letter-L.png"
 from = "letter-L"
-size = [32, 32]
-sha256 = "95a2800c33e10004701dd6110bd9799267683d064471df35f7b39276bb7690ea"
+size = [128, 128]
+sha256 = "b2b586111989f13fef9236d1a66351c506d1f299c088355599428507064eeefd"
 feeds = ["pic letter-L"]
 
 [[output]]
 file = "art/font/letter-M.png"
 from = "letter-M"
-size = [32, 32]
-sha256 = "e999f82190db371d34e259bbfda7ed24ad91066a14c5e65c93a90dbbf08b7dfd"
+size = [128, 128]
+sha256 = "8eb10ec685d630cef99314445aa0c34f50592a9871f04878e01e1312b47234a2"
 feeds = ["pic letter-M"]
 
 [[output]]
 file = "art/font/letter-N.png"
 from = "letter-N"
-size = [32, 32]
-sha256 = "7c5ce1a80e35005b0453c30e47a7b3a0b8a2ac1ea027830bd28ce5a9fa73ae5d"
+size = [128, 128]
+sha256 = "d850ad8bea1c66bb88796c4047a5dcd42696d8d77e16469ad10b921371f9873b"
 feeds = ["pic letter-N"]
 
 [[output]]
 file = "art/font/letter-O.png"
 from = "letter-O"
-size = [32, 32]
-sha256 = "7879d07f20d7171256c7c047f7cbcf2478c4a21a40cacef5d714bd2b535ba5af"
+size = [128, 128]
+sha256 = "65adff1236811079fd03204441035cfc185504f03fdfa75950854e13b1ca8801"
 feeds = ["pic letter-O"]
 
 [[output]]
 file = "art/font/letter-P.png"
 from = "letter-P"
-size = [32, 32]
-sha256 = "7353cde034d8e59b89dece4c91f92a0a04d41ee716c55adb549a26c19b5990f9"
+size = [128, 128]
+sha256 = "ff93066cb1ee8bc74e10a680d4d1b68ec08336730533a6bd6f81b07d192f2d7a"
 feeds = ["pic letter-P"]
 
 [[output]]
 file = "art/font/letter-R.png"
 from = "letter-R"
-size = [32, 32]
-sha256 = "2f9929820b5409c91c4cf1b9eed9154f0abb22b976ba2366d262f06301c9569a"
+size = [128, 128]
+sha256 = "5ae798e0ebe6712e5d8b954f3d4ab5d524e9a122b7ff5c1dce9143bd652fc7fe"
 feeds = ["pic letter-R"]
 
 [[output]]
 file = "art/font/letter-S.png"
 from = "letter-S"
-size = [32, 32]
-sha256 = "ffce2f9839d6e16ca5fe13297972c939b5985da4a3528b3171889705dce4a558"
+size = [128, 128]
+sha256 = "9164e6e8f68f45dc9f01099ecd9ec93145033a9a3f1693147f6ee18db99f0ff4"
 feeds = ["pic letter-S"]
 
 [[output]]
 file = "art/font/letter-T.png"
 from = "letter-T"
-size = [32, 32]
-sha256 = "0913eb59580dbd656419741ef57230d37295994e7b2191340a1d2dcf2c110b01"
+size = [128, 128]
+sha256 = "d5712bd994bc0d80865e9c5f1e3b2a13e5495b9d86a15e0a589f7c343000c572"
 feeds = ["pic letter-T"]
 
 [[output]]
 file = "art/font/letter-U.png"
 from = "letter-U"
-size = [32, 32]
-sha256 = "ce53ff762ccb47ba8dc892ff67c7c7aab0b825429d46d52736e33f993a8553aa"
+size = [128, 128]
+sha256 = "adf94932eed6fdfe13e625971f64884bcd47341eb53cde4a75a668955e0eb9f8"
 feeds = ["pic letter-U"]
 
 [[output]]
 file = "art/font/letter-V.png"
 from = "letter-V"
-size = [32, 32]
-sha256 = "40c3e890670ce97d2b9427a9a9b5774c2e14751086fecc7231888911e8c8d3bf"
+size = [128, 128]
+sha256 = "2c9314d613eab061e72805a08fa5bbcb330137ea555e4001de63d3e9f8724fa6"
 feeds = ["pic letter-V"]
 
 [[output]]
 file = "art/font/letter-W.png"
 from = "letter-W"
-size = [32, 32]
-sha256 = "f3bd96d4acbf918b23015f55f407e32bf93bc42832e8df1b8143b681d1c72d44"
+size = [128, 128]
+sha256 = "4bbc44dc46888ad5602efd76c54e47ecd93aa2d193f2163b1219ae5b9e2868ac"
 feeds = ["pic letter-W"]
 
 [[output]]
 file = "art/font/letter-X.png"
 from = "letter-X"
-size = [32, 32]
-sha256 = "fbbfbe9f04075b7d50fed8c5b7135e0122e9a260b6ec02a731fe728af54001cb"
+size = [128, 128]
+sha256 = "5fa368b2b8dea533b085ece23457b9c877c696543e5bda347324891d24a80175"
 feeds = ["pic letter-X"]
 
 [[output]]
 file = "art/font/letter-Y.png"
 from = "letter-Y"
-size = [32, 32]
-sha256 = "d92ff3675a4c04777c1b4b4eeecd2ca595b9e7a3166dc0357be3e303fb29618f"
+size = [128, 128]
+sha256 = "57c751611c97617781c773c85e614305dd8c6781965f6ccbde15564e6c6885d3"
 feeds = ["pic letter-Y"]
 
 [[output]]
 file = "art/font/letter-Z.png"
 from = "letter-Z"
-size = [32, 32]
-sha256 = "89f7b8df988461f4371ff5159963247611174f24c201cf6bc3e3e1d5cd45e5bd"
+size = [128, 128]
+sha256 = "47d32930a39b40c0e53ce5557aab58fc3f6e6b300ff7737fd5cf00c8070c2e02"
 feeds = ["pic letter-Z"]

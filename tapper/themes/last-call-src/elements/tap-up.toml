@@ -49,21 +49,21 @@ object = 1
 [[step]]
 op = "fit_box"
 as = "boxed"
-size = [37, 53]
+size = [148, 212]
 by = "stretch"
 stand = "bottom"
 
 [[step]]
 op = "pad"
 as = "placed"
-size = [64, 64]
-at = [22, 11]
+size = [256, 256]
+at = [88, 44]
 
 [[output]]
 file = "art/obj/tap-ai-up.png"
 from = "placed"
-size = [64, 64]
-sha256 = "1380ef8582ebc20d802a084b86ded164fdb09b327a41237991818ac96c4c3570"
+size = [256, 256]
+sha256 = "4a3fb0c8c246d378ce51cc154524b3286ff9bb50f0f657f08c58c1a7cbd017b9"
 feeds = []
 
 [approved]

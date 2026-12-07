@@ -34,7 +34,7 @@ from = "outline:orig:pieces/saloon/cask.png"
 source_sha256 = "820a7bd864606d677d3c9c2b96e31f0459c652b1d978e9882edd1ab5bb1c6c6c"
 
 [source.nudge]
-by = [-10, 0]
+by = [-40, 0]
 scale = 100
 
 [[step]]
@@ -51,26 +51,26 @@ object = 1
 [[step]]
 op = "fit_box"
 as = "boxed"
-size = [94, 118]
+size = [376, 472]
 by = "stretch"
 stand = "centre"
 
 [[step]]
 op = "pad"
 as = "placed"
-size = [106, 128]
-at = [11, 5]
+size = [424, 512]
+at = [44, 20]
 
 [[output]]
 file = "pieces/saloon/cask.png"
 from = "placed"
-size = [106, 128]
-sha256 = "16ea8b7c8ed39c91808a5c4b318c64e22edcf15f1e2902d85b64f933c5762347"
+size = [424, 512]
+sha256 = "91dc7032db82034f3eb322cc1fc633f163365f09b822f7a96f94cee45c545bca"
 feeds = ["stage_piece cask"]
 
 [[shown_with]]
 picture = "pieces/saloon/idle_tap.png"
-at = [-32, 15]
+at = [-128, 60]
 
 [approved]
 at_ms = 1796410543042

@@ -11,15 +11,18 @@ op = "script"
 run = ["python3", "scripts/leftovers/guest-beer-stalkeye.py"]
 script_sha256 = "d862e0b949060c23ce37f466ee447d4054b41f0a2113dc9b7f7a08806fffb2ee"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "glass-24.png"
 from = "element:drink-glass-guest#art/drink/glass-24.png"
-sha256 = "dedce6e17f08568e502199098cace06722a0a02a11999e95775c30b2146120c1"
+sha256 = "94c121e2a01c88571d09e4a69969ab2db3edcba241298fc5c69e720aa76fe3b2"
 
 [[step.inputs]]
 name = "sprite-customer-d9-bank3.png"
 from = "theme:art/sprite-customer-d9-bank3.png"
-sha256 = "569eeccce71b5946daad77ce20d8d0036d30512e2b76f2b4cdf2a97587596103"
+sha256 = "4a807fb53de6a8ec5c2734638e6719c156f0ec0e0cac408839b7a0be004f1e53"
 
 [[step.outputs]]
 name = "beer-1"
@@ -48,41 +51,41 @@ file = "theme/art/drink/beer-stalkeye-6.png"
 [[output]]
 file = "art/drink/beer-stalkeye-1.png"
 from = "beer-1"
-size = [96, 64]
-sha256 = "c71f7e97842405ab2a0594c695c0cd7e56bb446caceaab287f33bc03c17af39d"
+size = [384, 256]
+sha256 = "0a8041a149267481431ab43769bc1ea9329c694df0847657f20af735ada32908"
 feeds = ["#+ with sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/beer-stalkeye-2.png"
 from = "beer-2"
-size = [96, 64]
-sha256 = "c71f7e97842405ab2a0594c695c0cd7e56bb446caceaab287f33bc03c17af39d"
+size = [384, 256]
+sha256 = "0a8041a149267481431ab43769bc1ea9329c694df0847657f20af735ada32908"
 feeds = ["#+ with sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/beer-stalkeye-3.png"
 from = "beer-3"
-size = [96, 64]
-sha256 = "70a97f3d8df21f39d79b597cf14d791210c2596849aeaf01af3bc0b91d5a629e"
+size = [384, 256]
+sha256 = "57d7ae7762227b13e237a219c5cb992542841832e80040a7320f546eac3a475d"
 feeds = ["#+ with sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/beer-stalkeye-4.png"
 from = "beer-4"
-size = [96, 64]
-sha256 = "fe78c973709cbf4b5b6f9af6e2e634cc5d3aaa06a127094ffffb4fcb6bdd3f95"
+size = [384, 256]
+sha256 = "f6b3dcc26bcd2dc3c4d69c99184c9cd7fa56ecb33dced1f9d70e8445f716db15"
 feeds = ["#+ with sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/beer-stalkeye-5.png"
 from = "beer-5"
-size = [96, 64]
-sha256 = "c7b9c61d460ea4db592970569755cdea727d04722b3bc47966ba22f5da7f9f02"
+size = [384, 256]
+sha256 = "cbc7bc6a97e21caddb3ebc6aeeaa71f1ebd6b6df9c4e7f329006b847be5dc5ec"
 feeds = ["#+ with sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/beer-stalkeye-6.png"
 from = "beer-6"
-size = [96, 64]
-sha256 = "0e7276a2eb6a2f5b8c381bfeb4817cc16185fb8c57deeafc6d8e7294cb8db6fb"
+size = [384, 256]
+sha256 = "2ddfca0143f8a89bfaf7a971cd21b0158f820fff1cc676d55d0d9e968ba5d990"
 feeds = ["#+ with sprite-bonus_object-15"]

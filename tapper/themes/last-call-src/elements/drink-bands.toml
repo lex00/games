@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/drink-bands.py"]
 script_sha256 = "daeed9ad65c8ba16af12f1d331aa47b50f1c2ccee2f7e38a382fdc8a7de3266d"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.outputs]]
 name = "band"
 file = "theme/art/drink/band.png"
@@ -22,13 +25,13 @@ file = "theme/art/drink/band-left.png"
 [[output]]
 file = "art/drink/band.png"
 from = "band"
-size = [64, 64]
-sha256 = "08481b3302339e34aa9affda3eb6c355073a7635c7b82382dc761efc7c688644"
+size = [256, 256]
+sha256 = "221e40c339e0984fae0d95e69d1643b6ed597d58e420a4645845b4aa0e603dde"
 feeds = ["pic sprite-bonus_object-15"]
 
 [[output]]
 file = "art/drink/band-left.png"
 from = "band-left"
-size = [64, 64]
-sha256 = "664e245a45d6e522d9eb22a06807ddc7bd7acab9836459c66751af5b2409baa1"
+size = [256, 256]
+sha256 = "6c57ad5aded6ac6b11af3d8d374f8a07d480056c83b896970363cdb666b56178"
 feeds = ["#+ on screen_69a1 pic sprite-bonus_object-15"]

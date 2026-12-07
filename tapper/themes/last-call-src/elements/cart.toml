@@ -34,26 +34,26 @@ object = 1
 [[step]]
 op = "fit_box"
 as = "boxed"
-size = [148, 180]
+size = [592, 720]
 by = "box"
 stand = "bottom"
 
 [[step]]
 op = "pad"
 as = "placed"
-size = [175, 201]
-at = [5, 21]
+size = [700, 804]
+at = [20, 84]
 
 [[output]]
 file = "pieces/sports/cart.png"
 from = "placed"
-size = [175, 201]
-sha256 = "42b8a34fb4ff1c2eaa4ae75427673ba2bd66ae0200e8df91bf42da6a84adbea8"
+size = [700, 804]
+sha256 = "6c608af37daa851abf9b2e6b0dcf4da36a8e45b331d9d9485309d6e508248694"
 feeds = ["stage_piece cart"]
 
 [[shown_with]]
 picture = "art/obj/tap-09.png"
-at = [100, 38]
+at = [400, 152]
 flip = true
 
 [approved]

@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/adopted-items/bonus-cans.py"]
-script_sha256 = "e4fd373f29dcac444e624971693276189c29709ca1b1b79a991140a8cedff52d"
+script_sha256 = "2de1b07c2d110ff54ca32962023248dcb23ea8dd93bc70e99b65637db6336638"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.outputs]]
 name = "can-57"
@@ -26,20 +29,20 @@ file = "can-59.png"
 [[output]]
 file = "art/obj/can-57.png"
 from = "can-57"
-size = [64, 64]
-sha256 = "48ef6cb19166138231b0d8c548264f95ef64a6366864de07e4ec9e9e1425e8ab"
+size = [256, 256]
+sha256 = "0dc07e578762e3aa48bf638b82d85adeb199b4248887331dadf55c04bafd5886"
 feeds = ["pic sprite-bonus_object-57"]
 
 [[output]]
 file = "art/obj/can-58.png"
 from = "can-58"
-size = [64, 64]
-sha256 = "470b57aa861c1f94e4c5e9a019f09ad57d3fe669eb33b3d0825f83e8f2a7a842"
+size = [256, 256]
+sha256 = "fb476ebac2dc56e2ae7ce3c8d971aec50ea7785a7bdca75eeade524d4a2a6dce"
 feeds = ["pic sprite-bonus_object-58"]
 
 [[output]]
 file = "art/obj/can-59.png"
 from = "can-59"
-size = [64, 64]
-sha256 = "46c4fa8d72488c125f8b4a71ed45985497bfeb0b6b8492451b94dd0342660502"
+size = [256, 256]
+sha256 = "6240a16aeb770c0d99d1879e271afdeb2fa41ebc8d2fcb54bc9a96ed7250ce37"
 feeds = ["pic sprite-bonus_object-59"]

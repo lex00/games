@@ -11,20 +11,23 @@ op = "script"
 run = ["python3", "scripts/adopted-items/drink-glass.py"]
 script_sha256 = "8c330b069a8c0cc5f0e88bf594185982a023714602f0f3da24b57bbc161360ab"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "mug-23.png"
 from = "theme:art/obj/mug-23.png"
-sha256 = "d98e6afcae0531dcfd695b2b263ac2fb1c136095a855a787910c9bcf79e903a9"
+sha256 = "931d02efc638bc9708445d20805a940a4f08760ae05bd185618ae7afd3271cfd"
 
 [[step.inputs]]
 name = "sprite-player-41.png"
 from = "theme:art/sprite-player-41.png"
-sha256 = "67787de7b677f4b28837164e2c8f2aae1cbe2c0177b31a5a92b45ee7eeacbb70"
+sha256 = "2c86df5d150fd335c6e93f4c1aef60e52af2aa2e36341f543d754906fd50a8f7"
 
 [[step.inputs]]
 name = "sprite-bartender_part-24.png"
 from = "theme:art/sprite-bartender_part-24.png"
-sha256 = "083741d641161b94378913bec07cbbcf88cf4c91f3a8ec807841a1c1572fd90b"
+sha256 = "831a3e5c36b241e0b2ccfb8ca3d7dc700551360ccc66cf93b37e8c47c9a0e259"
 
 [[step.outputs]]
 name = "glass"
@@ -33,6 +36,6 @@ file = "glass-player-41.png"
 [[output]]
 file = "art/drink/glass-player-41.png"
 from = "glass"
-size = [96, 64]
-sha256 = "d326b5ca8153507e95ba463ab5e9b3ac132b3ab2b7a8d4453e6a500ab00b17e1"
+size = [384, 256]
+sha256 = "53f5443d378bbd73bf29b61c73e54e56c960c948c14d5cfc103841a827512278"
 feeds = ["also sprite-player-41"]

@@ -8,41 +8,41 @@ kind = "derived"
 
 [[source.input]]
 name = "mug"
-sha256 = "d98e6afcae0531dcfd695b2b263ac2fb1c136095a855a787910c9bcf79e903a9"
+sha256 = "931d02efc638bc9708445d20805a940a4f08760ae05bd185618ae7afd3271cfd"
 from = "theme:art/obj/mug-23.png"
 
 [[step]]
 op = "cut"
 on = "mug"
 as = "right"
-box = [12, 0, 52, 64]
+box = [48, 0, 208, 256]
 
 [[step]]
 op = "cut"
 on = "mug"
 as = "above"
-box = [0, 0, 12, 30]
+box = [0, 0, 48, 120]
 
 [[step]]
 op = "cut"
 on = "mug"
 as = "below"
-box = [0, 46, 12, 18]
+box = [0, 184, 48, 72]
 
 [[step]]
 op = "cut"
 on = "mug"
 as = "notch"
-box = [6, 30, 2, 2]
+box = [24, 120, 8, 8]
 
 [[step]]
 op = "compose"
 as = "held"
-size = [64, 64]
+size = [256, 256]
 
 [[step.layer]]
 picture = "right"
-at = [12, 0]
+at = [48, 0]
 
 [[step.layer]]
 picture = "above"
@@ -50,15 +50,15 @@ at = [0, 0]
 
 [[step.layer]]
 picture = "below"
-at = [0, 46]
+at = [0, 184]
 
 [[step.layer]]
 picture = "notch"
-at = [6, 30]
+at = [24, 120]
 
 [[output]]
 file = "art/obj/mug-held.png"
 from = "held"
-size = [64, 64]
-sha256 = "74ccb73a14da5d5a9f9166176c057f5e6bd2e9e9a9e4d35da82c12897f0f9f42"
+size = [256, 256]
+sha256 = "9afdc2c36e2428320e04bbea81902f81d8d58e681dd715c687aa7d51e7501891"
 feeds = ["also sprite-customer-23", "also sprite-customer-dd", "also sprite-customer-f1", "also sprite-customer-fb", "also sprite-scene_customer-23", "also sprite-bonus_object-23", "#+ with sprite-customer-1e@3 also sprite-customer-23@3", "#+ with sprite-customer-1e@3 sprite-scene_customer-1e@3 also sprite-scene_customer-23@3"]

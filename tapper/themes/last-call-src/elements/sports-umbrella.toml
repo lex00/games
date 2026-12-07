@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/sports-umbrella.py"]
-script_sha256 = "dcf8efce35e1c042198ddf8f33cf2b37bd3ba0693cfd5fc61522611f1a513ce0"
+script_sha256 = "f66944f1c0d741c9ce11f5790913b7626217f7536a48b04be31e9422975a950d"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "umbrella16.png"
@@ -23,6 +26,6 @@ file = "umbrella.png"
 [[output]]
 file = "pieces/sports/umbrella.png"
 from = "umbrella"
-size = [128, 172]
-sha256 = "a2d18bfaa0a4badc750b28eccac9f55daf9cdd4e81b5596b95ace48b4a8e5ce8"
+size = [512, 688]
+sha256 = "1e638be31f599ae3cf74e9bd55ca93eac945368235069e2688d078995f4562aa"
 feeds = ["stage_piece umbrella"]

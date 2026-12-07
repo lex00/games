@@ -30,6 +30,47 @@ They fall into four kinds:
 - Drawing a piece by rule, with no image model: `bar.py`, `pbar.py`, `bleachers.py`, `hood.py`, `hull.py`, `door.py`, `keg.py`, `lamp.py`, `neon.py`, `pulse.py`, `tap16.py`, `clear_mugs.py`, `drinkmug.py`, `heldmug.py`, `port.py`, `portfront.py`, `posters.py`, `tunnel_lamps.py`, `leftovers.py`, and the ones that write rules into `art.txt` (`wire_*.py`, `under.py`, `ride.py`, `behind.py`, `centre_sign.py`, `barends.py`, `bays.py`, `housekeep.py`).
 - Looking at the game to measure it: where a clip draws a picture and what is near it (`find_codes.py`, `codes_over.py`, `near.py`, `near_code.py`, `who.py`, `legs.py`, `runs.py`, `pours.py`, `drink_timing.py`), a room's tiles (`pads.py`, `tunnel_ids.py`, `cycles.py`), and shots laid side by side (`strip.py`, `mkmoments.py`, `find_loud.py`, `probe_fill.py`, `preview_space.py`, `drinkers.py`, `cell_text.py`, `shared_part.py`).
 
+## The scale
+
+Last Call is drawn at 8 pixels a game pixel since 2026-12-07 (the owner, after playing a copy at 8: "i approve 8x!"; gameprinter issue 228). The rooms keep their own scale, `stage 2`. The scale is said in these places and nowhere else:
+
+- `../last-call/theme/art.txt`, the line `scale 8`. The page draws by it, and `gp theme fit`, the pose editor's APPROVE and `gp theme pose approve` fit a pose at it. No file of this folder is an art list: art.txt is kept by gp's commands and by hand.
+- The 59 element records named in `scripts/scale/records-at-scale.txt`, which make the pictures of the sprite layer that are not poses (mugs, taps, the pour, the tip, letters, glass and beer overlays, the close-ups, the breaking glass) and the room items a script draws from the same samples. The record format (gp-element 1) has no scale of its own, so a record with a script step passes it to the script (`[step.env] THEME_SCALE = "8"`), and every size, place and box in these records is in the picture's pixels at 8.
+- The scripts read `THEME_SCALE` from the environment and take 2 when it is not set, which gives the pictures the theme had at 2 byte for byte. Run by hand, a script needs `THEME_SCALE=8`. `runway/new_guest_beer.py` reads the scale from COPY's art.txt and writes it into the record it makes.
+- Every other record (the rooms' walls, floors, tiles and painted pieces) is as it was, at the stage's scale. `sports-props-made` reads the two mugs it draws on the scoreboard from `lost-inputs/scale2/`, the theme's own mug pictures as they were at 2, since the theme's are now at 8.
+
+To make the script-made pictures again in the theme, from this folder's records:
+
+```sh
+gp theme element build tapper last-call --run-scripts --write $(cat scripts/scale/records-at-scale.txt)
+```
+
+Without `--write` it lists what differs and writes nothing. With every record (no ids) it read 463 outputs equal on 2026-12-07 and 10 different, all of bonus-counter, saloon-bar-tiles and saloon-tiles, which differed the same way before the change of scale; do not give `--write` with no ids, or those ten are written too.
+
+To make the whole theme again from the run into another folder (after the scale changes again, or to prove this one):
+
+1. `gp theme refit tapper last-call --scale 8 -o OUT` fits each approved pose's picked picture at the scale under its own colour bank and copies the rest (gameprinter docs/theme-kit.md, A theme at another scale). `OUT/refit.txt` says of each picture whether it was fitted, built or stayed, and why.
+2. `python3 scripts/scale/unrecorded.py OUT/theme 8`, then the build above with `--theme-dir OUT/theme`.
+3. `python3 runway/other_banks.py OUT` recolours the punk and space guests into their other banks.
+4. `python3 scripts/mug_check.py OUT` (below).
+
+`scripts/scale/build_at_scale.py` is how the records came to 8: it rewrote the records as they were at scale 2 (the commit before this section was written) and built them outside the theme. It multiplies by the scale over 2, so it is not to be run on the records as they are now.
+
+What the sprite layer still draws at 2, 17 pictures, each drawn smoothed up by the page:
+
+- Eight catching hands (`art/sprite-customer-23-with-*.png`) and three drinking fists (`art/sprite-customer-24-with-e3-bank*.png`) of the second-room guests and the red-finned guest. An earlier gp wrote them as a pose's own copy of a hand another pose owns; the fit no longer writes that copy for a pose that shares the part, so nothing makes them at 8 yet.
+- `art/sprite-customer-e2-bank*-q03.png`, the round-eyed guest's throw-back, placed by hand in three banks.
+- `art/sprite-legend-be-bank0.png` (`runway/legend_player_bank0.py`, which has no scale) and `art/sprite-bar_end-4e.png` (cell T01, never approved).
+- `art/obj/counter-4e.png`, the counter top over the rising trickster: it is cut from a room piece and matches the counter at the stage's scale.
+
+A pose approved from now on is fitted at 8. One opened again and not yet approved keeps its last picture.
+
+## The glass check
+
+`python3 scripts/mug_check.py ../last-call` (or the page's copy, or several folders to read one against another; `--table FILE` writes the table) checks every guest pose that holds a glass, the catch and the drink, in every colour bank, by the rules as the page reads them: that an `also` rule lays the glass over the hand or the body, that the file is there and at the theme's scale, and for a drink that the six beer pictures are there facing each way. Run it after any rebuild and after a guest's approval.
+
+On 2026-12-07 it read 90 poses. At scale 2 and in the first copy at 8, 23 were wrong the same way in both: 11 guests of colour bank 3 caught a glass with no glass drawn (the fitted hand `sprite-customer-23@3` had a `pic` line of its own since an approval of 2026-12-04, and the glass's `also` line for bank 3 held only beside the long-nosed guest), and 12 drinks of the second-room guests (bodies b1, b9, c1 and c9 in three banks) have no beer pictures. The first is mended in art.txt (`also sprite-customer-23@3 art/obj/mug-held.png`, and the attract mode's). The second is as it was: `runway/new_guest_beer.py` makes a guest's six pictures, lines, wrapper and record with no paid call (A new character, below), and it has not been run for those twelve.
+
 ## Paths the scripts expect
 
 They were run from `~/.gameprinter/work/themes/tapper-pixel/`, as `python3 runway/NAME.py`, on a copy of the theme at `~/.gameprinter/work/themes/tapper-pixel/repo/theme`. Some name those places in full, and some read:

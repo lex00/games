@@ -1,0 +1,38 @@
+format = "gp-element 1"
+id = "break-fall"
+note = "Written by scripts/scale/build_at_scale.py: the breaking glass's fall, cut from its kept result (pose-run/free/break-fall.png) by break-burst's steps."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[source.input]]
+name = "fall"
+sha256 = "d1e776ae8a17f684a67d265ca19988e1eb9844bde94c283e29adfd7fe5ae3579"
+from = "file:pose-run/free/break-fall.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "object"
+objects = "all"
+
+[[step]]
+op = "scale"
+on = "object"
+as = "small"
+size = [640, 448]
+filter = "area_hard"
+
+[[output]]
+file = "art/obj/break-fall.png"
+from = "small"
+size = [640, 448]
+sha256 = "73127e98b0473205f299e654dd47a2f13b06ac581ac9f585530e6d912f93f458"
+feeds = []

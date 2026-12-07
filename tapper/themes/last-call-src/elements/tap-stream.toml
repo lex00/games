@@ -17,9 +17,16 @@ shape = "rect"
 at = [28, 0, 1, 60]
 color = "d57d04be"
 
+[[step]]
+op = "scale"
+on = "source"
+as = "source-x4"
+size = [256, 256]
+filter = "nearest"
+
 [[output]]
 file = "art/obj/stream-0a.png"
-from = "source"
-size = [64, 64]
-sha256 = "c79add07c115ef517ec42728d5afd4eaa2ce41be98a074d4fd800e1958b74f83"
+from = "source-x4"
+size = [256, 256]
+sha256 = "0919b9364c4857a4b7370eb3afc51db401f1a3d404e3b00bb27a983610b3ab5d"
 feeds = ["pic sprite-bartender_part-0a"]

@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/leftovers/hand-22.py"]
-script_sha256 = "349ebd66c16bdcbeb6ce23ecf1b9835e9080ec1cdf07cd157b57e002ff50d010"
+script_sha256 = "ac4e44cea534e7835063009f93bf0650d7905ad76c867f52645e10085cf0f2b5"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "picked.png"
@@ -23,6 +26,6 @@ file = "hand-22.png"
 [[output]]
 file = "art/obj/hand-22.png"
 from = "hand"
-size = [64, 64]
-sha256 = "254b3d502d19773b34566f8c3a54abad593ca78041e2d2e974e004792c2116d5"
+size = [256, 256]
+sha256 = "3a6e01e18a404bd2a5056efeceb25eb0f1626be95d1e4f79c197c8582762cb27"
 feeds = ["pic sprite-bonus_object-22"]

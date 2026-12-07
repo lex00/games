@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/trophies-hearts.py"]
-script_sha256 = "3f0e7ca947a164044b365c8189b0910f2c915e373d9dfbb779ab61f69179ff40"
+script_sha256 = "4c83fbf9de27e12c67251e08fb2787b47c8ed7df1d3dee9596403109725d6247"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "jackalope16.png"
@@ -42,13 +45,13 @@ file = "moose_hearts.png"
 [[output]]
 file = "pieces/saloon/buck_right_hearts.png"
 from = "buck_right_hearts"
-size = [124, 202]
-sha256 = "494dd9a9cd4eed4e38e2059a89f2261c48267dbf1d2ec0fbf7485e546a0216c3"
+size = [495, 807]
+sha256 = "389f1867800d32b6504b99aa2b535191da3ff9c051638cc6032c2fc2ea14bb80"
 feeds = ["stage_piece buck_right_hearts"]
 
 [[output]]
 file = "pieces/saloon/moose_hearts.png"
 from = "moose_hearts"
-size = [150, 206]
-sha256 = "d18bff5b50c47a3e9216615da18640060657ab729da8bc9fc2d8b27e49de5d7f"
+size = [599, 823]
+sha256 = "361c383235cbbf2a34e67fdf11963c40a82a5d0918a773adad6395489c599f07"
 feeds = ["stage_piece moose_hearts"]

@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/tip.py"]
-script_sha256 = "ab7f0a7dd376322025c178a304b2538591aed92d5c4a65ea4c859849bc49eb5f"
+script_sha256 = "5f2c9296026a5bea582b0053d3b727284dc4961d1ee65a58e938d1ce18f192a7"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "tip16.png"
@@ -23,6 +26,6 @@ file = "tip-4d.png"
 [[output]]
 file = "art/obj/tip-4d.png"
 from = "tip-4d"
-size = [64, 64]
-sha256 = "d92f9e36d8f9313150e824f7795f403698723b0180142cca8e4f22228cf8fe5b"
+size = [256, 256]
+sha256 = "e0a5941337060a2cadf2b39cb4a1c47fdd061e110faa512e15a1ea48a3c18c0b"
 feeds = ["pic sprite-tip-4d", "pic sprite-legend-4d", "pic sprite-mug-4d", "pic sprite-scene_customer-4d", "pic sprite-customer-4d", "pic sprite-bonus_object-4d"]

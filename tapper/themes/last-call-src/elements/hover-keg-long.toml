@@ -40,39 +40,39 @@ object = 1
 [[step]]
 op = "fit_box"
 as = "boxed"
-size = [72, 144]
+size = [288, 576]
 by = "stretch"
 stand = "bottom"
 
 [[step]]
 op = "pad"
 as = "placed"
-size = [72, 190]
-at = [0, 46]
+size = [288, 760]
+at = [0, 184]
 
 [[step]]
 op = "cut"
 on = "placed"
 as = "barrel"
-box = [0, 0, 72, 137]
+box = [0, 0, 288, 548]
 
 [[step]]
 op = "cut"
 on = "placed"
 as = "jets"
-box = [0, 137, 72, 51]
+box = [0, 548, 288, 204]
 
 [[step]]
 op = "scale"
 on = "jets"
 as = "jets-mid"
-size = [72, 30]
+size = [288, 120]
 filter = "box"
 
 [[step]]
 op = "compose"
 as = "frame-mid"
-size = [72, 190]
+size = [288, 760]
 
 [[step.layer]]
 picture = "barrel"
@@ -80,19 +80,19 @@ at = [0, 0]
 
 [[step.layer]]
 picture = "jets-mid"
-at = [0, 137]
+at = [0, 548]
 
 [[step]]
 op = "scale"
 on = "jets"
 as = "jets-short"
-size = [72, 12]
+size = [288, 48]
 filter = "box"
 
 [[step]]
 op = "compose"
 as = "frame-short"
-size = [72, 190]
+size = [288, 760]
 
 [[step.layer]]
 picture = "barrel"
@@ -100,8 +100,7 @@ at = [0, 0]
 
 [[step.layer]]
 picture = "jets-short"
-at = [0, 137]
-
+at = [0, 548]
 
 [[step]]
 op = "flip"
@@ -124,59 +123,59 @@ across = "x"
 [[output]]
 file = "pieces/space/hoverkeg2.png"
 from = "placed"
-size = [72, 190]
-sha256 = "a05f5aed6e7cc5fa90d9370eb441e24e948dfec61015c02e8e4c699efd4365e3"
+size = [288, 760]
+sha256 = "08f0d095c7a6ed64d69b3e836266293fb7be8f9c89fcff1d778e503248e253d5"
 feeds = ["stage_piece hoverkeg2"]
 
 [[output]]
 file = "pieces/space/hoverkeg1.png"
 from = "frame-mid"
-size = [72, 190]
-sha256 = "d842be535e98502bf4bc157402952cb4ea08c104743503fae0a9baa330538d1e"
+size = [288, 760]
+sha256 = "fc10a0a769016b0f0c17add011b4fac94acccbf873f626fc03d302d8a786609e"
 feeds = ["stage_piece hoverkeg1"]
 
 [[output]]
 file = "pieces/space/hoverkeg0.png"
 from = "frame-short"
-size = [72, 190]
-sha256 = "13f3e4ab8e39c276b96c7026ebb2d4c46a489b64b24dced39d2868813ae20ec6"
+size = [288, 760]
+sha256 = "ebfbd59749b83187459374647dd6c19f12b87f4b94b67e474aa1707c6edffc5e"
 feeds = ["stage_piece hoverkeg0"]
 
 [[output]]
 file = "pieces/space/hoverkeg2r.png"
 from = "long-r"
-size = [72, 190]
-sha256 = "a64a05a30a47a8b415a8e87aa601c63b7e99f53dd8a86795f4ff935abbe2443b"
+size = [288, 760]
+sha256 = "3e68edf22bb85f3028ef8bdc1d7afc0d4933738945c17e2e954d3174a8365e83"
 feeds = ["stage_piece hoverkeg2r"]
 
 [[output]]
 file = "pieces/space/hoverkeg1r.png"
 from = "mid-r"
-size = [72, 190]
-sha256 = "caa9b8d107da8a75df716d6ee4394c0b94893d370fcaaf8b8c143b0ff548538c"
+size = [288, 760]
+sha256 = "b4c9de63e423a231a8088ece02aabeaad085eec8537610feba88453543905e90"
 feeds = ["stage_piece hoverkeg1r"]
 
 [[output]]
 file = "pieces/space/hoverkeg0r.png"
 from = "short-r"
-size = [72, 190]
-sha256 = "401ba63c8e99838c2ad65676f7bfb53703e1d2f0c084de3c1252d22016a6e267"
+size = [288, 760]
+sha256 = "1fd45672f7894ad9a504ec3e49c16431a8442702307e26d9cf03ecec45c51357"
 feeds = ["stage_piece hoverkeg0r"]
 
 [[shown_with]]
 output = "pieces/space/hoverkeg2.png"
 picture = "art/obj/tap-09.png"
-at = [-36, 4]
+at = [-144, 16]
 
 [[shown_with]]
 output = "pieces/space/hoverkeg1.png"
 picture = "art/obj/tap-09.png"
-at = [-36, 4]
+at = [-144, 16]
 
 [[shown_with]]
 output = "pieces/space/hoverkeg0.png"
 picture = "art/obj/tap-09.png"
-at = [-36, 4]
+at = [-144, 16]
 
 [approved]
 at_ms = 1796364166312

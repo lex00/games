@@ -8,7 +8,7 @@
 # round the fist read from the approved pictures: the cowboy's at his own pixels
 # x 25 to 34, y 12 to 18, the bartender's at x 24 to 31, y 9 to 15.
 #
-# Each glass picture (48 by 32 game pixels at 2 art pixels each) must show the
+# Each glass picture (48 by 32 game pixels at the theme's scale, S art pixels each) must show the
 # loop's lit glass above the fist and right of it, and nothing under the
 # glass's far end where the old handle hung. The loop's parts over his fist are
 # cut out (his fingers are drawn in front), so they are not looked for.
@@ -23,6 +23,8 @@ from PIL import Image
 
 DRINK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'last-call', 'theme', 'art', 'drink')
 RIM = (58, 74, 100)
+# The theme's scale, from its art.txt: 8 since 2026-12-07. The counts below were written at 2 and grow with it.
+S = next((int(l.split()[1]) for l in open(os.path.join(DRINK, '..', '..', 'art.txt')) if l.startswith('scale ')), 2)
 # name: the fist's box in his own pixels
 FISTS = {
     'glass-1f': (25, 12, 34, 18),
@@ -41,18 +43,18 @@ class Glass(unittest.TestCase):
     def test_the_loop_is_round_the_fist_and_nothing_hangs_under_the_glass(self):
         for name, (x0, y0, x1, y1) in FISTS.items():
             im = Image.open(os.path.join(DRINK, f'{name}.png')).convert('RGBA')
-            self.assertEqual(im.size, (96, 64), name)
+            self.assertEqual(im.size, (48 * S, 32 * S), name)
             px = im.load()
             count = lambda xs, ys: sum(1 for y in ys for x in xs if lit(px[x, y]))
             # the loop's top bar: the game pixel above the fist, over its columns
-            above = count(range(x0 * 2, x1 * 2 + 2), range(y0 * 2 - 2, y0 * 2))
+            above = count(range(x0 * S, x1 * S + S), range(y0 * S - S, y0 * S))
             # its right bar: the game pixel right of the fist, down its rows
-            right = count(range(x1 * 2 + 2, x1 * 2 + 4), range(y0 * 2, y1 * 2 + 2))
-            self.assertGreaterEqual(above, 8, f"{name}: no loop above the fist ({above} pixels of lit glass)")
-            self.assertGreaterEqual(right, 4, f"{name}: no loop right of the fist ({right} pixels of lit glass)")
+            right = count(range(x1 * S + S, x1 * S + 2 * S), range(y0 * S, y1 * S + S))
+            self.assertGreaterEqual(above, 2 * S * S, f"{name}: no loop above the fist ({above} pixels of lit glass)")
+            self.assertGreaterEqual(right, S * S, f"{name}: no loop right of the fist ({right} pixels of lit glass)")
             # nothing of the glass two game pixels or more below the loop, where the old
             # handle hung under the glass's far end
-            below = sum(1 for y in range(y1 * 2 + 6, 64) for x in range(96) if px[x, y][3] > 0)
+            below = sum(1 for y in range(y1 * S + 3 * S, 32 * S) for x in range(48 * S) if px[x, y][3] > 0)
             self.assertEqual(below, 0, f'{name}: {below} pixels of glass hang below it')
 
 

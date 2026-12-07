@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/sports-blimp.py"]
-script_sha256 = "44520da4c68f86124fdf9b997e9751b5e76c99b2b0de3bafef2d961f2e840902"
+script_sha256 = "58951c53ef00de0e537af91ae26f956fd2e713c79a3a7b7c6cde16d9d7124a9d"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "blimp16.png"
@@ -24,19 +27,19 @@ file = "blimp.png"
 op = "pad"
 on = "blimp"
 as = "strip"
-size = [1344, 960]
-at = [388, 8]
+size = [5376, 3840]
+at = [1552, 32]
 
 [[output]]
 file = "pieces/sports/blimp.png"
 from = "blimp"
-size = [224, 104]
-sha256 = "38f5e4ee2de7fa07ca2a1cc787578c457b9ce76c76357978f9ea886dffd63717"
+size = [896, 416]
+sha256 = "fa22fad6f65227867ea8e65b2d36659c01e8c509aac7aa3a6bfa1d0ec86d1a6f"
 feeds = ["stage_piece blimp"]
 
 [[output]]
 file = "pieces/sports/blimp_strip.png"
 from = "strip"
-size = [1344, 960]
-sha256 = "9ee530c71beb7be381fbf00561653e445bb14fd5a34350e9cec5ae1c506047b6"
+size = [5376, 3840]
+sha256 = "c980b4a04a73d5e64718a82e514b66ad14764e4eded42e2f4b56fd906013578d"
 feeds = ["stage_piece blimp_strip"]

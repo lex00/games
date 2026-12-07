@@ -42,27 +42,26 @@ object = 1
 [[step]]
 op = "fit_box"
 as = "boxed"
-size = [62, 189]
+size = [248, 756]
 by = "stretch"
 stand = "bottom"
 
 [[step]]
 op = "pad"
 as = "placed"
-size = [104, 204]
-at = [29, 5]
+size = [416, 816]
+at = [116, 20]
 
 [[output]]
 file = "pieces/punk/keg.png"
 from = "placed"
-size = [104, 204]
-sha256 = "a5eb0fe2040dfbab5887fd6fb563adbe44633d5708a9a5d00f197ba6eb5f8a87"
+size = [416, 816]
+sha256 = "716277dabf1a77097e35e119fa84b7212216d83ef970e7e400207306229b7eed"
 feeds = ["stage_piece pkegpic"]
 
 [[shown_with]]
 picture = "art/obj/tap-09.png"
-at = [-8, -36]
-
+at = [-32, -144]
 
 [approved]
 at_ms = 1796277738676

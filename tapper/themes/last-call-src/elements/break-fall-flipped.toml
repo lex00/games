@@ -8,8 +8,8 @@ kind = "derived"
 
 [[source.input]]
 name = "fall"
-sha256 = "0ef580353b1bb1045b76d786d2fb46fa30510564768905ce180351d29b0b1a50"
-from = "theme:art/obj/break-fall.png"
+sha256 = "73127e98b0473205f299e654dd47a2f13b06ac581ac9f585530e6d912f93f458"
+from = "element:break-fall#art/obj/break-fall.png"
 
 [[step]]
 op = "flip"
@@ -20,6 +20,6 @@ across = "y"
 [[output]]
 file = "art/obj/break-fall-flipped.png"
 from = "flipped"
-size = [160, 112]
-sha256 = "4c18e15d3180594784c8be719eba24cb1b08ec09678f15d00495095e0ab9d3b2"
+size = [640, 448]
+sha256 = "31d850a7a31ad73f43129f427e994e1fe8767b1c2fc6462eb4ead6da144b47ef"
 feeds = ["timed sprite-mug-12 0 99", "timed sprite-mug-13 0 99", "timed sprite-bonus_object-12 0 99", "timed sprite-bonus_object-13 0 99"]

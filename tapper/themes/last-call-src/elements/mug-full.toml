@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/adopted/mug-full.py"]
 script_sha256 = "8abee1b672ffef897436bb522b7cf3cbbb1592cfd495761272cb5df2bc67d4bb"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "objects.png"
 from = "file:runway/samples/objects.png"
@@ -27,13 +30,13 @@ file = "theme/art/obj/mug-16.png"
 [[output]]
 file = "art/obj/mug-0e.png"
 from = "mug-0e"
-size = [64, 64]
-sha256 = "c3f560e38ff6b7620f91291556d943b9a41014f9260bd4e13addac1c9170776a"
+size = [256, 256]
+sha256 = "303f2d9cd7eb8c3bc8e760ed13f8c6645924855e9f3d19c912076ec2c1018cd3"
 feeds = ["pic sprite-mug-0e"]
 
 [[output]]
 file = "art/obj/mug-16.png"
 from = "mug-16"
-size = [64, 64]
-sha256 = "ceb46e10b57c95bc654d9d89736b0be0557f91a95ac46f6c25c9276f1ab5a9e4"
+size = [256, 256]
+sha256 = "25437b87d95d5ae98c1945315f2c35c0239b53ca4d9f2582513814a778533f3a"
 feeds = ["pic sprite-mug-16"]

@@ -2,7 +2,7 @@ gp-art 1
 # Last Call: the rules for a large-art theme of Tapper (site docs, themes.md, lists every rule).
 # Each picture the game's theme kit lists is below, marked TO DRAW. Draw it into art/,
 # then write its `pic` lines (`gp theme look check` names the game's pictures for each pose).
-scale 2
+scale 8
 # The idle panel's lines, centred in its frame; the bonus round's win
 # line in the theme's own words. Rows 4 and 7 are left where the game puts them: on the extra life screen those
 # rows are a number and two short texts side by side (20000 PTS), and centring each piece by itself laid one over
@@ -11,7 +11,6 @@ scale 2
 #+ text_center 8 22 5 6
 #+ text_say bonus_text_win_1 ONE FOR THE ROAD
 # --- objects (runway/objects.py) ---
-pic sprite-tap-09 art/obj/tap-09.png 32 32 0 0
 pic sprite-mug-0e art/obj/mug-0e.png 32 32 0 0
 pic sprite-mug-16 art/obj/mug-16.png 32 32 0 0
 pic sprite-mug-14 art/obj/mug-14.png 32 32 0 0
@@ -1984,11 +1983,6 @@ stage_piece logo14 pieces/logo/fill-14.png 832 320
 #+ room_react_when logo13 attract_frames < 89
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-scene_customer-1a@3 art/sprite-scene_customer-1a-bank3.png 32 32 0 0
-pic sprite-scene_customer-1b@3 art/sprite-scene_customer-1b-bank3.png 32 32 0 0
-pic sprite-scene_customer-1c@3 art/sprite-scene_customer-1c-bank3.png 32 32 0 0
-pic sprite-scene_customer-1d@3 art/sprite-scene_customer-1d-bank3.png 32 32 0 0
-pic sprite-scene_customer-20@3 art/sprite-scene_customer-20-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2109,7 +2103,9 @@ pic sprite-scene_customer-20@3 art/sprite-scene_customer-20-bank3.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-#+ with sprite-customer-1e@3 also sprite-customer-23@3 art/obj/mug-held.png 32 32 0 0
+# Every bank-3 guest's caught glass, as in banks 0 and 1: the fitted hand 23@3 has a pic line of its own, so the plain
+# name's glass above no longer holds in bank 3, and until 2026-12-07 this line held only beside the long-nosed guest (1e@3).
+also sprite-customer-23@3 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2456,87 +2452,48 @@ pic sprite-scene_customer-20@3 art/sprite-scene_customer-20-bank3.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-45 art/sprite-bartender_part-45.png 32 33 0 -1
-pic sprite-bartender_part-46 art/sprite-bartender_part-46.png 32 32 0 0
-pic sprite-player-44 art/sprite-player-44.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-47 art/sprite-bartender_part-47.png 32 32 0 0
-pic sprite-bartender_part-48 art/sprite-bartender_part-48.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-49 art/sprite-bartender_part-49.png 32 33 0 -1
-pic sprite-bartender_part-4a art/sprite-bartender_part-4a.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-4b art/sprite-bartender_part-4b.png 32 33 0 -1
-pic sprite-bartender_part-4c art/sprite-bartender_part-4c.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-02 art/sprite-bartender_part-02.png 32 32 0 0
-pic sprite-bartender_part-03 art/sprite-bartender_part-03.png 32 32 0 0
-pic sprite-bartender_part-0f art/sprite-bartender_part-0f.png 32 32 0 0
-pic sprite-player-01 art/sprite-player-01.png 32 33 0 -1
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-05 art/sprite-bartender_part-05.png 32 32 0 0
-pic sprite-bartender_part-06 art/sprite-bartender_part-06.png 32 32 0 0
-pic sprite-player-04 art/sprite-player-04.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-08 art/sprite-bartender_part-08.png 32 32 0 0
-pic sprite-bartender_part-25 art/sprite-bartender_part-25.png 32 32 0 0
-pic sprite-player-07 art/sprite-player-07.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-27 art/sprite-bartender_part-27.png 32 32 0 0
-pic sprite-player-26 art/sprite-player-26.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-3f art/sprite-bartender_part-3f.png 32 32 0 0
-pic sprite-player-33 art/sprite-player-33.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-19 art/sprite-bartender_part-19.png 32 32 0 0
-pic sprite-player-18 art/sprite-player-18.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-40 art/sprite-player-40.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-42 art/sprite-player-42.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-43 art/sprite-player-43.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-72 art/sprite-bartender_part-72.png 32 32 0 0
-pic sprite-player-71 art/sprite-player-71.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-a2 art/sprite-bartender_part-a2.png 32 32 0 0
-pic sprite-player-a1 art/sprite-player-a1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-a4 art/sprite-bartender_part-a4.png 32 32 0 0
-pic sprite-player-a3 art/sprite-player-a3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1a@3 art/sprite-customer-1a-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1b@3 art/sprite-customer-1b-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1c@3 art/sprite-customer-1c-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1d@3 art/sprite-customer-1d-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-20@3 art/sprite-customer-20-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2553,15 +2510,10 @@ pic sprite-customer-20@3 art/sprite-customer-20-bank3.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1f@3 art/sprite-customer-1f-bank3.png 32 32 0 0
-pic sprite-scene_customer-1f@3 art/sprite-scene_customer-1f-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1e@3 art/sprite-customer-1e-bank3.png 32 32 0 0
-pic sprite-scene_customer-1e@3 art/sprite-scene_customer-1e-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-41 art/sprite-player-41.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-bar_end-4e art/sprite-bar_end-4e.png 32 32 0 0
@@ -2569,14 +2521,10 @@ pic sprite-bar_end-4e art/sprite-bar_end-4e.png 32 32 0 0
 # lets the counter show through, so he comes up from behind the counter. Ours is the counter top itself
 # (runway/counter_mask.py, from pieces/saloon/btop2.png at x 10 of a cell, where every 4e lands).
 pic sprite-bonus_object-4e art/obj/counter-4e.png 32 32 0 0
-pic sprite-bonus_object-6a art/sprite-bonus_object-6a.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bonus_object-6c art/sprite-bonus_object-6c.png 32 32 0 0
-pic sprite-bonus_object-5b art/sprite-bonus_object-5b.png 32 32 0 0
-pic sprite-bonus_object-5a art/sprite-bonus_object-5a.png 32 32 0 0
 
 # The bonus round's close-up bartender (A04 at a can, A05 opening it, A06 cheering, A07 sprayed), one picture a pose
 # (runway/close_up.py, from the approved poses). The board draws him as a top piece at x 0 and again at x 32 flipped,
@@ -2596,27 +2544,14 @@ pic sprite-bonus_object-66 art/close/bartender-A07.png 64 64 0 -32
 pic sprite-bonus_object-65 art/obj/blank.png 32 32 0 0
 pic sprite-bonus_object-67 art/obj/blank.png 32 32 0 0
 also sprite-scene_customer-1f@3 art/drink/glass-1f.png 48 32 0 0
-#+ with sprite-customer-1e@3 sprite-scene_customer-1e@3 also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
-#+ with sprite-bartender_part-0f sprite-player-41 pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
+also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
 pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
 pic sprite-customer-24@3 art/sprite-customer-24-bank3.png 32 32 0 0
 pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
-pic sprite-scene_customer-24 art/sprite-scene_customer-24.png 32 32 0 0
 #+ with sprite-customer-1e@3 pic sprite-customer-23@3 art/sprite-customer-23-bank3.png 32 32 0 0
 #+ with sprite-customer-1e@3 sprite-scene_customer-1e@3 pic sprite-scene_customer-23@3 art/sprite-scene_customer-23-bank3.png 32 32 0 0
-pic sprite-customer-23@3 art/sprite-customer-23-bank3.png 32 32 0 0
-pic sprite-scene_customer-23@3 art/sprite-scene_customer-23-bank3.png 32 32 0 0
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0
 
 # The bearded man in the big green hat (bank 0), poses E01, E02, Y01-Y05 as approved on 2026-12-04: fitted by `gp theme fit --large --bank 0`.
-pic sprite-customer-31@0 art/sprite-customer-31-bank0.png 32 32 0 0
-pic sprite-customer-30@0 art/sprite-customer-30-bank0.png 32 32 0 0
-pic sprite-customer-2c@0 art/sprite-customer-2c-bank0.png 32 32 0 0
-pic sprite-customer-2d@0 art/sprite-customer-2d-bank0.png 32 32 0 0
-pic sprite-customer-2e@0 art/sprite-customer-2e-bank0.png 32 32 0 0
-pic sprite-customer-2f@0 art/sprite-customer-2f-bank0.png 32 32 0 0
-pic sprite-customer-32@0 art/sprite-customer-32-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2646,27 +2581,18 @@ also sprite-scene_customer-23@1 art/obj/mug-held.png 32 32 0 0
 #+ with sprite-customer-c0@3 pic sprite-customer-23@3 art/sprite-customer-23-with-c0-bank3.png 32 32 0 0
 #+ with sprite-customer-c8@3 pic sprite-customer-23@3 art/sprite-customer-23-with-c8-bank3.png 32 32 0 0
 
-pic sprite-customer-3d@1 art/sprite-customer-3d-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-23@1 art/sprite-customer-23-bank1.png 32 32 0 0
-pic sprite-customer-3c@1 art/sprite-customer-3c-bank1.png 32 32 0 0
-pic sprite-scene_customer-23@1 art/sprite-scene_customer-23-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-38@1 art/sprite-customer-38-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-39@1 art/sprite-customer-39-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3a@1 art/sprite-customer-3a-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3b@1 art/sprite-customer-3b-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3e@1 art/sprite-customer-3e-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -2685,28 +2611,18 @@ also sprite-scene_customer-23@0 art/obj/mug-held.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-7e@0 art/sprite-customer-7e-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-23@0 art/sprite-customer-23-bank0.png 32 32 0 0
-pic sprite-customer-7a@0 art/sprite-customer-7a-bank0.png 32 32 0 0
-pic sprite-scene_customer-23@0 art/sprite-scene_customer-23-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-76@0 art/sprite-customer-76-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-77@0 art/sprite-customer-77-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-78@0 art/sprite-customer-78-bank0.png 32 32 0 0
-pic sprite-legend-78@0 art/sprite-legend-78-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-79@0 art/sprite-customer-79-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 
 
 # Each guest's beer from the face to the bands, a picture for each count of bands on the frames the game shows it (runway/guest_beer.py; records drink-guest-beer-*). In play on the guest's own drinking body; in the attract mode one shared set on the attract mode's glass.
@@ -3016,19 +2932,339 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*1-20 also sprite-scene_customer-24@3 art/drink/beer-guest-1.png 48 32 -32 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-31@1 art/sprite-customer-31-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-scene_customer-1f@0 art/drink/glass-1f.png 48 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-scene_customer-1f@1 art/drink/glass-1f.png 48 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# The thumbs-up hand the board draws as bonus_object 22 beside a pushed-back old man (customer 1e): each bank's own,
+# his customer-22 picture (rusthat bank 0, orangehat bank 1, the cowboy bank 3), not one bank's for all three.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# fit-cut recolor sprite-customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+# fit-cut recolor sprite-scene_customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# The get-ready screen draws him in bank 0: his bank 3 picture with the shirt magenta (runway/legend_player_bank0.py).
+pic sprite-legend-be@0 art/sprite-legend-be-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c2 art/sprite-customer-c2.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-customer-dd@3 art/obj/mug-held.png 32 32 0 0
+# Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# The round-eyed alien's catching picture holds the board's full glass too: Last Call's mug is drawn in its place.
+also sprite-customer-e7@3 art/obj/mug-23.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-customer-f1@3 art/obj/mug-held.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ef art/sprite-customer-ef.png 32 32 0 0
+also sprite-customer-fb@1 art/obj/mug-held.png 32 32 0 0
+pic sprite-customer-f9 art/sprite-customer-f9.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Q03, the round-eyed alien's throw-back: the game joins its right half (sprite-customer-e6) to the left half the catch, Q02, also uses (sprite-customer-e2), and the alien's body lies across the join. While e6 is beside it, e2 draws Q03's own left half, cut from Q03's approved picture as the fit cut its right half (the owner, 2026-12-05: 'can the game just draw him together?').
+#+ with sprite-customer-e6@3 pic sprite-customer-e2@3 art/sprite-customer-e2-bank3-q03.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8f art/sprite-customer-8f.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bonus_object-6a art/sprite-bonus_object-6a.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-tap-09 art/obj/tap-09.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-30@1 art/sprite-customer-30-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-2c@1 art/sprite-customer-2c-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-2d@1 art/sprite-customer-2d-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-2e@1 art/sprite-customer-2e-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-2f@1 art/sprite-customer-2f-bank1.png 32 32 0 0
@@ -3040,27 +3276,10 @@ pic sprite-customer-32@1 art/sprite-customer-32-bank1.png 32 32 0 0
 pic sprite-customer-31@3 art/sprite-customer-31-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-30@3 art/sprite-customer-30-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-2c@3 art/sprite-customer-2c-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-2d@3 art/sprite-customer-2d-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-2e@3 art/sprite-customer-2e-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-2f@3 art/sprite-customer-2f-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-32@3 art/sprite-customer-32-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-scene_customer-1f@0 art/drink/glass-1f.png 48 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-1a@0 art/sprite-customer-1a-bank0.png 32 32 0 0
@@ -3090,16 +3309,10 @@ pic sprite-scene_customer-1e@0 art/sprite-scene_customer-1e-bank0.png 32 32 0 0
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@0 sprite-scene_customer-1e@0 sprite-scene_customer-1e@0 pic sprite-scene_customer-22@0 art/sprite-scene_customer-22-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-scene_customer-1f@1 art/drink/glass-1f.png 48 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-1a@1 art/sprite-customer-1a-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-1b@1 art/sprite-customer-1b-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1c@1 art/sprite-customer-1c-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-1d@1 art/sprite-customer-1d-bank1.png 32 32 0 0
@@ -3112,16 +3325,12 @@ pic sprite-customer-1f@1 art/sprite-customer-1f-bank1.png 32 32 0 0
 pic sprite-scene_customer-1f@1 art/sprite-scene_customer-1f-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1e@1 art/sprite-customer-1e-bank1.png 32 32 0 0
-pic sprite-scene_customer-1e@1 art/sprite-scene_customer-1e-bank1.png 32 32 0 0
+pic sprite-customer-1e@1 art/sprite-customer-1e-bank1.png 32 33 0 0
+pic sprite-scene_customer-1e@1 art/sprite-scene_customer-1e-bank1.png 32 33 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@1 art/sprite-customer-22-bank1.png 32 32 0 0
 #+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@1 sprite-scene_customer-1e@1 sprite-scene_customer-1e@1 pic sprite-scene_customer-22@1 art/sprite-scene_customer-22-bank1.png 32 32 0 0
-# The thumbs-up hand the board draws as bonus_object 22 beside a pushed-back old man (customer 1e): each bank's own,
-# his customer-22 picture (rusthat bank 0, orangehat bank 1, the cowboy bank 3), not one bank's for all three.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-38@0 art/sprite-customer-38-bank0.png 32 32 0 0
@@ -3130,30 +3339,19 @@ pic sprite-customer-38@0 art/sprite-customer-38-bank0.png 32 32 0 0
 pic sprite-customer-39@0 art/sprite-customer-39-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3a@0 art/sprite-customer-3a-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3b@0 art/sprite-customer-3b-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3e@0 art/sprite-customer-3e-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-3d@0 art/sprite-customer-3d-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-3c@0 art/sprite-customer-3c-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-3a@0 art/sprite-customer-3a-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-38@3 art/sprite-customer-38-bank3.png 32 32 0 0
+pic sprite-customer-3e@0 art/sprite-customer-3e-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-39@3 art/sprite-customer-39-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-3a@3 art/sprite-customer-3a-bank3.png 32 32 0 0
+pic sprite-customer-3b@0 art/sprite-customer-3b-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-3b@3 art/sprite-customer-3b-bank3.png 32 32 0 0
@@ -3168,22 +3366,11 @@ pic sprite-customer-3d@3 art/sprite-customer-3d-bank3.png 32 32 0 0
 pic sprite-customer-3c@3 art/sprite-customer-3c-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-76@1 art/sprite-customer-76-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-77@1 art/sprite-customer-77-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-78@1 art/sprite-customer-78-bank1.png 32 32 0 0
 pic sprite-legend-78@1 art/sprite-legend-78-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-79@1 art/sprite-customer-79-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-7c@1 art/sprite-customer-7c-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-7e@1 art/sprite-customer-7e-bank1.png 32 32 0 0
@@ -3192,6 +3379,26 @@ pic sprite-customer-7e@1 art/sprite-customer-7e-bank1.png 32 32 0 0
 pic sprite-customer-7a@1 art/sprite-customer-7a-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-78@3 art/sprite-customer-78-bank3.png 32 32 0 0
+pic sprite-legend-78@3 art/sprite-legend-78-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7e@3 art/sprite-customer-7e-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7a@3 art/sprite-customer-7a-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-3a@3 art/sprite-customer-3a-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-77@1 art/sprite-customer-77-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-76@1 art/sprite-customer-76-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7c@1 art/sprite-customer-7c-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-76@3 art/sprite-customer-76-bank3.png 32 32 0 0
@@ -3200,37 +3407,139 @@ pic sprite-customer-76@3 art/sprite-customer-76-bank3.png 32 32 0 0
 pic sprite-customer-77@3 art/sprite-customer-77-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-78@3 art/sprite-customer-78-bank3.png 32 32 0 0
-pic sprite-legend-78@3 art/sprite-legend-78-bank3.png 32 32 0 0
+pic sprite-customer-7c@3 art/sprite-customer-7c-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-30@3 art/sprite-customer-30-bank3.png 32 33 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2e@3 art/sprite-customer-2e-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-32@3 art/sprite-customer-32-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-79@3 art/sprite-customer-79-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-7c@3 art/sprite-customer-7c-bank3.png 32 32 0 0
+pic sprite-customer-2d@3 art/sprite-customer-2d-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-7e@3 art/sprite-customer-7e-bank3.png 32 32 0 0
+pic sprite-customer-31@1 art/sprite-customer-31-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-7a@3 art/sprite-customer-7a-bank3.png 32 32 0 0
+pic sprite-customer-38@3 art/sprite-customer-38-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2e@1 art/sprite-customer-2e-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-39@3 art/sprite-customer-39-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2d@1 art/sprite-customer-2d-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1c@1 art/sprite-customer-1c-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bonus_object-6c art/sprite-bonus_object-6c.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-b2@1 art/sprite-customer-b2-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-af@1 art/sprite-customer-af-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-ae@1 art/sprite-customer-ae-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-ad@1 art/sprite-customer-ad-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-ac@1 art/sprite-customer-ac-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-b1@1 art/sprite-customer-b1-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-b0@1 art/sprite-customer-b0-bank1.png 32 32 0 0
-# fit-cut recolor sprite-customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-scene_customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-pic sprite-customer-c8@0 art/sprite-customer-c8-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b8@0 art/sprite-customer-b8-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b4@0 art/sprite-customer-b4-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b9@0 art/sprite-customer-b9-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b5@0 art/sprite-customer-b5-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b6@0 art/sprite-customer-b6-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b7@0 art/sprite-customer-b7-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b8@1 art/sprite-customer-b8-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b9@1 art/sprite-customer-b9-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b4@1 art/sprite-customer-b4-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b5@1 art/sprite-customer-b5-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b7@1 art/sprite-customer-b7-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ba@0 art/sprite-customer-ba-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b6@1 art/sprite-customer-b6-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-bc@1 art/sprite-customer-bc-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-bd@1 art/sprite-customer-bd-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-be@1 art/sprite-customer-be-bank1.png 32 32 0 0
+pic sprite-legend-be@1 art/sprite-legend-be-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c5@0 art/sprite-customer-c5-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c7@0 art/sprite-customer-c7-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c4@0 art/sprite-customer-c4-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c1@1 art/sprite-customer-c1-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c0@1 art/sprite-customer-c0-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c8@0 art/sprite-customer-c8-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c9@1 art/sprite-customer-c9-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c4@1 art/sprite-customer-c4-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-c5@1 art/sprite-customer-c5-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
@@ -3249,137 +3558,57 @@ pic sprite-customer-c6@0 art/sprite-customer-c6-bank0.png 32 32 0 0
 pic sprite-customer-c8@1 art/sprite-customer-c8-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b8@0 art/sprite-customer-b8-bank0.png 32 32 0 0
-pic sprite-customer-b8@1 art/sprite-customer-b8-bank1.png 32 32 0 0
-pic sprite-customer-b9@0 art/sprite-customer-b9-bank0.png 32 32 0 0
-pic sprite-customer-b9@1 art/sprite-customer-b9-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b4@0 art/sprite-customer-b4-bank0.png 32 32 0 0
-pic sprite-customer-b4@1 art/sprite-customer-b4-bank1.png 32 32 0 0
-pic sprite-customer-b5@0 art/sprite-customer-b5-bank0.png 32 32 0 0
-pic sprite-customer-b5@1 art/sprite-customer-b5-bank1.png 32 32 0 0
-pic sprite-customer-b6@0 art/sprite-customer-b6-bank0.png 32 32 0 0
-pic sprite-customer-b6@1 art/sprite-customer-b6-bank1.png 32 32 0 0
-pic sprite-customer-b7@0 art/sprite-customer-b7-bank0.png 32 32 0 0
-pic sprite-customer-b7@1 art/sprite-customer-b7-bank1.png 32 32 0 0
-pic sprite-customer-ba@0 art/sprite-customer-ba-bank0.png 32 32 0 0
-pic sprite-customer-bc@1 art/sprite-customer-bc-bank1.png 32 32 0 0
-pic sprite-customer-bd@1 art/sprite-customer-bd-bank1.png 32 32 0 0
-pic sprite-customer-be@1 art/sprite-customer-be-bank1.png 32 32 0 0
-pic sprite-legend-be@1 art/sprite-legend-be-bank1.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ac@3 art/sprite-customer-ac-bank3.png 32 32 0 0
-pic sprite-customer-ad@3 art/sprite-customer-ad-bank3.png 32 32 0 0
-pic sprite-customer-ae@3 art/sprite-customer-ae-bank3.png 32 32 0 0
-pic sprite-customer-af@3 art/sprite-customer-af-bank3.png 32 32 0 0
-pic sprite-customer-b0@3 art/sprite-customer-b0-bank3.png 32 32 0 0
-pic sprite-customer-b1@3 art/sprite-customer-b1-bank3.png 32 32 0 0
-pic sprite-customer-b2@3 art/sprite-customer-b2-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b4@3 art/sprite-customer-b4-bank3.png 32 32 0 0
-pic sprite-customer-b5@3 art/sprite-customer-b5-bank3.png 32 32 0 0
-pic sprite-customer-b6@3 art/sprite-customer-b6-bank3.png 32 32 0 0
-pic sprite-customer-b7@3 art/sprite-customer-b7-bank3.png 32 32 0 0
-pic sprite-customer-b8@3 art/sprite-customer-b8-bank3.png 32 32 0 0
-pic sprite-customer-b9@3 art/sprite-customer-b9-bank3.png 32 32 0 0
-pic sprite-customer-ba@3 art/sprite-customer-ba-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-c4@3 art/sprite-customer-c4-bank3.png 32 32 0 0
-pic sprite-customer-c5@3 art/sprite-customer-c5-bank3.png 32 32 0 0
-pic sprite-customer-c6@3 art/sprite-customer-c6-bank3.png 32 32 0 0
-pic sprite-customer-c7@3 art/sprite-customer-c7-bank3.png 32 32 0 0
-pic sprite-customer-c8@3 art/sprite-customer-c8-bank3.png 32 32 0 0
-pic sprite-customer-c9@3 art/sprite-customer-c9-bank3.png 32 32 0 0
-pic sprite-customer-ca@3 art/sprite-customer-ca-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-bf@3 art/sprite-customer-bf-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-be@3 art/sprite-customer-be-bank3.png 32 32 0 0
-pic sprite-legend-be@3 art/sprite-legend-be-bank3.png 32 32 0 0
-# The get-ready screen draws him in bank 0: his bank 3 picture with the shirt magenta (runway/legend_player_bank0.py).
-pic sprite-legend-be@0 art/sprite-legend-be-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-bd@3 art/sprite-customer-bd-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-bc@3 art/sprite-customer-bc-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-c1@3 art/sprite-customer-c1-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-c0@3 art/sprite-customer-c0-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-bf@1 art/sprite-customer-bf-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c2@1 art/sprite-customer-c2-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ef@0 art/sprite-customer-ef-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-c2 art/sprite-customer-c2.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-mug-73 art/sprite-mug-73.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-mug-75 art/sprite-mug-75.png 32 32 0 0
-pic sprite-customer-80@0 art/sprite-customer-80-bank0.png 32 32 0 0
-pic sprite-customer-83@0 art/sprite-customer-83-bank0.png 32 32 0 0
-pic sprite-customer-86@0 art/sprite-customer-86-bank0.png 32 32 0 0
-pic sprite-customer-81@0 art/sprite-customer-81-bank0.png 32 32 0 0
-pic sprite-customer-85@0 art/sprite-customer-85-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f9@3 art/sprite-customer-f9-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-82@0 art/sprite-customer-82-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-86@0 art/sprite-customer-86-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-85@0 art/sprite-customer-85-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-84@0 art/sprite-customer-84-bank0.png 32 32 0 0
-pic sprite-customer-88@3 art/sprite-customer-88-bank3.png 32 32 0 0
-pic sprite-customer-89@3 art/sprite-customer-89-bank3.png 32 32 0 0
-pic sprite-customer-8a@3 art/sprite-customer-8a-bank3.png 32 32 0 0
-pic sprite-customer-8b@3 art/sprite-customer-8b-bank3.png 32 32 0 0
-pic sprite-customer-8c@3 art/sprite-customer-8c-bank3.png 32 32 0 0
-pic sprite-customer-8e@3 art/sprite-customer-8e-bank3.png 32 32 0 0
-pic sprite-customer-8d@3 art/sprite-customer-8d-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-88@3 art/sprite-customer-88-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-89@3 art/sprite-customer-89-bank3.png 32 32 0 0
+pic sprite-legend-89@3 art/sprite-legend-89-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8a@3 art/sprite-customer-8a-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8b@3 art/sprite-customer-8b-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8e@3 art/sprite-customer-8e-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-89 art/sprite-customer-89.png 32 32 0 0
 pic sprite-legend-89 art/sprite-legend-89.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8d@3 art/sprite-customer-8d-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8c@3 art/sprite-customer-8c-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-90@0 art/sprite-customer-90-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-95@0 art/sprite-customer-95-bank0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-94@0 art/sprite-customer-94-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-91@0 art/sprite-customer-91-bank0.png 32 32 0 0
@@ -3392,46 +3621,101 @@ pic sprite-customer-93@0 art/sprite-customer-93-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-96@0 art/sprite-customer-96-bank0.png 32 32 0 0
-pic sprite-customer-9c@1 art/sprite-customer-9c-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-95@0 art/sprite-customer-95-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-94@0 art/sprite-customer-94-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-98@1 art/sprite-customer-98-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-99@1 art/sprite-customer-99-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-9a@1 art/sprite-customer-9a-bank1.png 32 32 0 0
-pic sprite-customer-9d@1 art/sprite-customer-9d-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-9b@1 art/sprite-customer-9b-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-9e@1 art/sprite-customer-9e-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-9d@1 art/sprite-customer-9d-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-9c@1 art/sprite-customer-9c-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-d4@3 art/sprite-customer-d4-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-d6@3 art/sprite-customer-d6-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-d7@3 art/sprite-customer-d7-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-da@3 art/sprite-customer-da-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-d9@3 art/sprite-customer-d9-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-d8@3 art/sprite-customer-d8-bank3.png 32 32 0 0
 pic sprite-customer-dd@3 art/sprite-customer-dd-bank3.png 32 32 0 0
-also sprite-customer-dd@3 art/obj/mug-held.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-dc@3 art/sprite-customer-dc-bank3.png 32 32 0 0
-pic sprite-customer-d6@3 art/sprite-customer-d6-bank3.png 32 32 0 0
-pic sprite-customer-da@3 art/sprite-customer-da-bank3.png 32 32 0 0
-pic sprite-customer-d7@3 art/sprite-customer-d7-bank3.png 32 32 0 0
-pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
-# Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
-pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
-pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
-pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
-pic sprite-customer-e0@3 art/sprite-customer-e0-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-87@0 art/sprite-customer-87-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8f@3 art/sprite-customer-8f-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-e2@3 art/sprite-customer-e2-bank3.png 32 36 0 0
 pic sprite-customer-e7@3 art/sprite-customer-e7-bank3.png 32 36 0 -4
-# The round-eyed alien's catching picture holds the board's full glass too: Last Call's mug is drawn in its place.
-also sprite-customer-e7@3 art/obj/mug-23.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-9f@1 art/sprite-customer-9f-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e0@3 art/sprite-customer-e0-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e3@3 art/sprite-customer-e3-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-e5@3 art/sprite-customer-e5-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ee@3 art/sprite-customer-ee-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-e8@3 art/sprite-customer-e8-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ed@3 art/sprite-customer-ed-bank3.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ec@3 art/sprite-customer-ec-bank3.png 32 32 0 0
-pic sprite-customer-f1@3 art/sprite-customer-f1-bank3.png 32 32 0 0
-also sprite-customer-f1@3 art/obj/mug-held.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-f0@3 art/sprite-customer-f0-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-e9@3 art/sprite-customer-e9-bank3.png 32 32 0 0
@@ -3443,23 +3727,55 @@ pic sprite-customer-ea@3 art/sprite-customer-ea-bank3.png 32 32 0 0
 pic sprite-customer-eb@3 art/sprite-customer-eb-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ee@3 art/sprite-customer-ee-bank3.png 32 32 0 0
+pic sprite-customer-ed@3 art/sprite-customer-ed-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ef art/sprite-customer-ef.png 32 32 0 0
-pic sprite-customer-f2@1 art/sprite-customer-f2-bank1.png 32 32 0 0
+pic sprite-customer-ec@3 art/sprite-customer-ec-bank3.png 32 32 0 0
+pic sprite-customer-f1@3 art/sprite-customer-f1-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f0@3 art/sprite-customer-f0-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ef@3 art/sprite-customer-ef-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-97@0 art/sprite-customer-97-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-db@3 art/sprite-customer-db-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-f3@1 art/sprite-customer-f3-bank1.png 32 32 0 0
-pic sprite-customer-f7@1 art/sprite-customer-f7-bank1.png 32 32 0 0
-pic sprite-customer-f6@1 art/sprite-customer-f6-bank1.png 32 32 0 0
-pic sprite-customer-fb@1 art/sprite-customer-fb-bank1.png 32 32 0 0
-also sprite-customer-fb@1 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-fa@1 art/sprite-customer-fa-bank1.png 32 32 0 0
-pic sprite-customer-f5@1 art/sprite-customer-f5-bank1.png 32 32 0 0
-pic sprite-customer-f9 art/sprite-customer-f9.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f2@1 art/sprite-customer-f2-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-f4@1 art/sprite-customer-f4-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f5@1 art/sprite-customer-f5-bank1.png 32 32 0 0
+pic sprite-legend-f5@1 art/sprite-legend-f5-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-f8@1 art/sprite-customer-f8-bank1.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-fa@1 art/sprite-customer-fa-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f9@1 art/sprite-customer-f9-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f6@1 art/sprite-customer-f6-bank1.png 32 32 0 0
+pic sprite-customer-fb@1 art/sprite-customer-fb-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f7@1 art/sprite-customer-f7-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f5 art/sprite-customer-f5.png 32 32 0 0
 pic sprite-legend-f5 art/sprite-legend-f5.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
@@ -3469,48 +3785,236 @@ pic sprite-legend-f5 art/sprite-legend-f5.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# Q03, the round-eyed alien's throw-back: the game joins its right half (sprite-customer-e6) to the left half the catch, Q02, also uses (sprite-customer-e2), and the alien's body lies across the join. While e6 is beside it, e2 draws Q03's own left half, cut from Q03's approved picture as the fit cut its right half (the owner, 2026-12-05: 'can the game just draw him together?').
-#+ with sprite-customer-e6@3 pic sprite-customer-e2@3 art/sprite-customer-e2-bank3-q03.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0
+pic sprite-customer-80@0 art/sprite-customer-80-bank0.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e3@3 art/sprite-customer-e3-bank3.png 32 32 0 0
-also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+pic sprite-customer-81@0 art/sprite-customer-81-bank0.png 32 32 0 0
+
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-9b@1 art/sprite-customer-9b-bank1.png 32 32 0 0
+pic sprite-customer-83@0 art/sprite-customer-83-bank0.png 32 32 0 0
+
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-98@1 art/sprite-customer-98-bank1.png 32 32 0 0
+pic sprite-customer-1f@3 art/sprite-customer-1f-bank3.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@3 art/sprite-customer-24-bank3.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 also sprite-customer-24@3 art/drink/glass-24.png 48 32 -32 0
+pic sprite-scene_customer-1f@3 art/sprite-scene_customer-1f-bank3.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@3 sprite-scene_customer-1f@3 sprite-scene_customer-1f@3 pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
+
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-37 art/sprite-bartender_part-37.png 32 32 0 0
-pic sprite-player-35 art/sprite-player-35.png 32 32 0 0
+pic sprite-customer-1e@3 art/sprite-customer-1e-bank3.png 32 32 0 0
+pic sprite-customer-23@3 art/sprite-customer-23-bank3.png 32 32 0 0
+pic sprite-scene_customer-1e@3 art/sprite-scene_customer-1e-bank3.png 32 32 0 0
+pic sprite-scene_customer-23@3 art/sprite-scene_customer-23-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-bonus_object-22 art/sprite-bonus_object-22-with-customer-1e-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1a@3 art/sprite-customer-1a-bank3.png 32 32 0 0
+pic sprite-scene_customer-1a@3 art/sprite-scene_customer-1a-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1b@3 art/sprite-customer-1b-bank3.png 32 32 0 0
+pic sprite-scene_customer-1b@3 art/sprite-scene_customer-1b-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1c@3 art/sprite-customer-1c-bank3.png 32 32 0 0
+pic sprite-scene_customer-1c@3 art/sprite-scene_customer-1c-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1d@3 art/sprite-customer-1d-bank3.png 32 32 0 0
+pic sprite-scene_customer-1d@3 art/sprite-scene_customer-1d-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-20@3 art/sprite-customer-20-bank3.png 32 32 0 0
+pic sprite-scene_customer-20@3 art/sprite-scene_customer-20-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-6e@3 art/sprite-customer-6e-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-23@0 art/sprite-customer-23-bank0.png 32 32 0 0
+pic sprite-customer-7a@0 art/sprite-customer-7a-bank0.png 32 32 0 0
+pic sprite-scene_customer-23@0 art/sprite-scene_customer-23-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-78@0 art/sprite-customer-78-bank0.png 32 32 0 0
+pic sprite-legend-78@0 art/sprite-legend-78-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-79@0 art/sprite-customer-79-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7d@0 art/sprite-customer-7d-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c1@3 art/sprite-customer-c1-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c0@3 art/sprite-customer-c0-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-bc@3 art/sprite-customer-bc-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-bd@3 art/sprite-customer-bd-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-be@3 art/sprite-customer-be-bank3.png 32 32 0 0
+pic sprite-legend-be@3 art/sprite-legend-be-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-bf@3 art/sprite-customer-bf-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c3@3 art/sprite-customer-c3-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b3@3 art/sprite-customer-b3-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2c@0 art/sprite-customer-2c-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2d@0 art/sprite-customer-2d-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2e@0 art/sprite-customer-2e-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-2f@0 art/sprite-customer-2f-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-32@0 art/sprite-customer-32-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-6f@0 art/sprite-customer-6f-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ba@3 art/sprite-customer-ba-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c5@3 art/sprite-customer-c5-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-76@0 art/sprite-customer-76-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@0 art/sprite-customer-24-bank0.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 also sprite-customer-24@0 art/drink/glass-24.png 48 32 -32 0
+pic sprite-customer-7e@0 art/sprite-customer-7e-bank0.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@0 sprite-scene_customer-1f@0 sprite-scene_customer-1f@0 pic sprite-scene_customer-24@0 art/sprite-scene_customer-24-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-3e@1 art/sprite-customer-3e-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-77@0 art/sprite-customer-77-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-38@1 art/sprite-customer-38-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-39@1 art/sprite-customer-39-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-3a@1 art/sprite-customer-3a-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-3b@1 art/sprite-customer-3b-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-70@1 art/sprite-customer-70-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b9@3 art/sprite-customer-b9-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b8@3 art/sprite-customer-b8-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b4@3 art/sprite-customer-b4-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b5@3 art/sprite-customer-b5-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b6@3 art/sprite-customer-b6-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b7@3 art/sprite-customer-b7-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-bb@3 art/sprite-customer-bb-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c9@3 art/sprite-customer-c9-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c8@3 art/sprite-customer-c8-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c4@3 art/sprite-customer-c4-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c7@3 art/sprite-customer-c7-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ca@3 art/sprite-customer-ca-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-cb@3 art/sprite-customer-cb-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-c6@3 art/sprite-customer-c6-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b1@3 art/sprite-customer-b1-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b0@3 art/sprite-customer-b0-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ad@3 art/sprite-customer-ad-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ae@3 art/sprite-customer-ae-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-af@3 art/sprite-customer-af-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ac@3 art/sprite-customer-ac-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b2@3 art/sprite-customer-b2-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-bonus_object-cc art/sprite-bonus_object-cc.png 32 32 0 0
 pic sprite-bonus_object-cd art/sprite-bonus_object-cd.png 32 34 0 0
 pic sprite-bonus_object-ce art/sprite-bonus_object-ce.png 32 32 0 0
-pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
-pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
 pic sprite-dancer-cc art/sprite-dancer-cc.png 32 32 0 0
 pic sprite-dancer-cd art/sprite-dancer-cd.png 32 34 0 0
 pic sprite-dancer-ce art/sprite-dancer-ce.png 32 32 0 0
-pic sprite-dancer-a5 art/sprite-dancer-a5.png 32 32 0 0
-pic sprite-dancer-a6 art/sprite-dancer-a6.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-cf art/sprite-dancer-cf.png 32 32 0 0
 pic sprite-dancer-d0 art/sprite-dancer-d0.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a7 art/sprite-dancer-a7.png 32 32 0 0
-pic sprite-dancer-a8 art/sprite-dancer-a8.png 32 32 0 0
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a9 art/sprite-dancer-a9.png 32 32 0 0
-pic sprite-dancer-aa art/sprite-dancer-aa.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-d1 art/sprite-dancer-d1.png 32 32 0 0
@@ -3522,26 +4026,165 @@ pic sprite-dancer-fc@3 art/sprite-dancer-fc-bank3.png 32 32 0 0
 pic sprite-dancer-fd@3 art/sprite-dancer-fd-bank3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-fe@3 art/sprite-dancer-fe-bank3.png 32 32 0 0
+pic sprite-dancer-ff@3 art/sprite-dancer-ff-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-a9 art/sprite-dancer-a9.png 32 32 0 0
+pic sprite-dancer-aa art/sprite-dancer-aa.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-a5 art/sprite-dancer-a5.png 32 32 0 0
+pic sprite-dancer-a6 art/sprite-dancer-a6.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-a7 art/sprite-dancer-a7.png 32 32 0 0
+pic sprite-dancer-a8 art/sprite-dancer-a8.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-mug-73 art/sprite-mug-73.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-mug-75 art/sprite-mug-75.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-08 art/sprite-bartender_part-08.png 32 32 0 0
+pic sprite-bartender_part-25 art/sprite-bartender_part-25.png 32 32 0 0
+pic sprite-player-07 art/sprite-player-07.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
+pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-45 art/sprite-bartender_part-45.png 32 34 0 -2
+pic sprite-bartender_part-46 art/sprite-bartender_part-46.png 32 32 0 0
+pic sprite-player-44 art/sprite-player-44.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-47 art/sprite-bartender_part-47.png 32 33 0 -1
+pic sprite-bartender_part-48 art/sprite-bartender_part-48.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-49 art/sprite-bartender_part-49.png 32 34 0 -2
+pic sprite-bartender_part-4a art/sprite-bartender_part-4a.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-4b art/sprite-bartender_part-4b.png 32 33 0 -1
+pic sprite-bartender_part-4c art/sprite-bartender_part-4c.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-02 art/sprite-bartender_part-02.png 32 32 0 0
+pic sprite-bartender_part-03 art/sprite-bartender_part-03.png 32 32 0 0
+pic sprite-bartender_part-0f art/sprite-bartender_part-0f.png 32 32 0 0
+pic sprite-player-01 art/sprite-player-01.png 32 33 0 -1
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-05 art/sprite-bartender_part-05.png 32 32 0 0
+pic sprite-bartender_part-06 art/sprite-bartender_part-06.png 32 32 0 0
+pic sprite-player-04 art/sprite-player-04.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-27 art/sprite-bartender_part-27.png 32 32 0 0
+pic sprite-player-26 art/sprite-player-26.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-player-40 art/sprite-player-40.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-bartender_part-0f sprite-player-41 pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
+pic sprite-player-41 art/sprite-player-41.png 32 32 0 0
+pic sprite-scene_customer-24 art/sprite-scene_customer-24.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-player-42 art/sprite-player-42.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-player-43 art/sprite-player-43.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-72 art/sprite-bartender_part-72.png 32 32 0 0
+pic sprite-player-71 art/sprite-player-71.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-a2 art/sprite-bartender_part-a2.png 32 32 0 0
+pic sprite-player-a1 art/sprite-player-a1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-a4 art/sprite-bartender_part-a4.png 32 32 0 0
+pic sprite-player-a3 art/sprite-player-a3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bonus_object-5a art/sprite-bonus_object-5a.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bonus_object-5b art/sprite-bonus_object-5b.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-19 art/sprite-bartender_part-19.png 32 32 0 0
+pic sprite-player-18 art/sprite-player-18.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-3f art/sprite-bartender_part-3f.png 32 32 0 0
+pic sprite-player-33 art/sprite-player-33.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-4f art/sprite-dancer-4f.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-50 art/sprite-dancer-50.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-51 art/sprite-dancer-51.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-52 art/sprite-dancer-52.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-53 art/sprite-dancer-53.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-54 art/sprite-dancer-54.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-55 art/sprite-dancer-55.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-dancer-56 art/sprite-dancer-56.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-52 art/sprite-dancer-52.png 32 32 0 0
-pic sprite-dancer-53 art/sprite-dancer-53.png 32 32 0 0
-pic sprite-dancer-54 art/sprite-dancer-54.png 32 32 0 0
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-fe@3 art/sprite-dancer-fe-bank3.png 32 32 0 0
-pic sprite-dancer-ff@3 art/sprite-dancer-ff-bank3.png 32 32 0 0
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bartender_part-37 art/sprite-bartender_part-37.png 32 32 0 0
+pic sprite-player-35 art/sprite-player-35.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-30@0 art/sprite-customer-30-bank0.png 32 33 0 0
+
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
+pic sprite-customer-31@0 art/sprite-customer-31-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-23@1 art/sprite-customer-23-bank1.png 32 32 0 0
+pic sprite-customer-3c@1 art/sprite-customer-3c-bank1.png 32 32 0 0
+pic sprite-scene_customer-23@1 art/sprite-scene_customer-23-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@1 art/sprite-customer-24-bank1.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 also sprite-customer-24@1 art/drink/glass-24.png 48 32 -32 0
+pic sprite-customer-3d@1 art/sprite-customer-3d-bank1.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@1 sprite-scene_customer-1f@1 sprite-scene_customer-1f@1 pic sprite-scene_customer-24@1 art/sprite-scene_customer-24-bank1.png 32 32 0 0
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-bartender_part-24 art/sprite-bartender_part-24-with-customer-1f-bank0.png 32 32 0 0
 # other-banks: begin (runway/other_banks.py writes this block; do not edit by hand)
 # flattop in bank 1, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@1 art/drink/beer-flattop-6.png 48 32 0 0
@@ -3556,13 +4199,13 @@ pic sprite-customer-d5@3 art/sprite-customer-d5-bank3.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-85@1 art/drink/beer-flattop-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-85@1 art/drink/beer-flattop-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-85@1 art/drink/beer-flattop-1.png 48 32 0 0
-pic sprite-customer-80@1 art/sprite-customer-80-bank1.png 32 32 0 0
-pic sprite-customer-83@1 art/sprite-customer-83-bank1.png 32 32 0 0
-pic sprite-customer-86@1 art/sprite-customer-86-bank1.png 32 32 0 0
-pic sprite-customer-81@1 art/sprite-customer-81-bank1.png 32 32 0 0
-pic sprite-customer-85@1 art/sprite-customer-85-bank1.png 32 32 0 0
 pic sprite-customer-82@1 art/sprite-customer-82-bank1.png 32 32 0 0
+pic sprite-customer-86@1 art/sprite-customer-86-bank1.png 32 32 0 0
+pic sprite-customer-85@1 art/sprite-customer-85-bank1.png 32 32 0 0
 pic sprite-customer-84@1 art/sprite-customer-84-bank1.png 32 32 0 0
+pic sprite-customer-80@1 art/sprite-customer-80-bank1.png 32 32 0 0
+pic sprite-customer-81@1 art/sprite-customer-81-bank1.png 32 32 0 0
+pic sprite-customer-83@1 art/sprite-customer-83-bank1.png 32 32 0 0
 # flattop in bank 3, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@3 art/drink/beer-flattop-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-85@3 art/drink/beer-flattop-5.png 48 32 0 0
@@ -3576,13 +4219,13 @@ pic sprite-customer-84@1 art/sprite-customer-84-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-85@3 art/drink/beer-flattop-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-85@3 art/drink/beer-flattop-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-85@3 art/drink/beer-flattop-1.png 48 32 0 0
-pic sprite-customer-80@3 art/sprite-customer-80-bank3.png 32 32 0 0
-pic sprite-customer-83@3 art/sprite-customer-83-bank3.png 32 32 0 0
-pic sprite-customer-86@3 art/sprite-customer-86-bank3.png 32 32 0 0
-pic sprite-customer-81@3 art/sprite-customer-81-bank3.png 32 32 0 0
-pic sprite-customer-85@3 art/sprite-customer-85-bank3.png 32 32 0 0
 pic sprite-customer-82@3 art/sprite-customer-82-bank3.png 32 32 0 0
+pic sprite-customer-86@3 art/sprite-customer-86-bank3.png 32 32 0 0
+pic sprite-customer-85@3 art/sprite-customer-85-bank3.png 32 32 0 0
 pic sprite-customer-84@3 art/sprite-customer-84-bank3.png 32 32 0 0
+pic sprite-customer-80@3 art/sprite-customer-80-bank3.png 32 32 0 0
+pic sprite-customer-81@3 art/sprite-customer-81-bank3.png 32 32 0 0
+pic sprite-customer-83@3 art/sprite-customer-83-bank3.png 32 32 0 0
 # safetypin in bank 0, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-8d@0 art/drink/beer-safetypin-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-8d@0 art/drink/beer-safetypin-5.png 48 32 0 0
@@ -3600,9 +4243,9 @@ pic sprite-customer-88@0 art/sprite-customer-88-bank0.png 32 32 0 0
 pic sprite-customer-89@0 art/sprite-customer-89-bank0.png 32 32 0 0
 pic sprite-customer-8a@0 art/sprite-customer-8a-bank0.png 32 32 0 0
 pic sprite-customer-8b@0 art/sprite-customer-8b-bank0.png 32 32 0 0
-pic sprite-customer-8c@0 art/sprite-customer-8c-bank0.png 32 32 0 0
 pic sprite-customer-8e@0 art/sprite-customer-8e-bank0.png 32 32 0 0
 pic sprite-customer-8d@0 art/sprite-customer-8d-bank0.png 32 32 0 0
+pic sprite-customer-8c@0 art/sprite-customer-8c-bank0.png 32 32 0 0
 # safetypin in bank 1, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-8d@1 art/drink/beer-safetypin-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-8d@1 art/drink/beer-safetypin-5.png 48 32 0 0
@@ -3620,9 +4263,9 @@ pic sprite-customer-88@1 art/sprite-customer-88-bank1.png 32 32 0 0
 pic sprite-customer-89@1 art/sprite-customer-89-bank1.png 32 32 0 0
 pic sprite-customer-8a@1 art/sprite-customer-8a-bank1.png 32 32 0 0
 pic sprite-customer-8b@1 art/sprite-customer-8b-bank1.png 32 32 0 0
-pic sprite-customer-8c@1 art/sprite-customer-8c-bank1.png 32 32 0 0
 pic sprite-customer-8e@1 art/sprite-customer-8e-bank1.png 32 32 0 0
 pic sprite-customer-8d@1 art/sprite-customer-8d-bank1.png 32 32 0 0
+pic sprite-customer-8c@1 art/sprite-customer-8c-bank1.png 32 32 0 0
 # spikes in bank 1, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-95@1 art/drink/beer-spikes-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-95@1 art/drink/beer-spikes-5.png 48 32 0 0
@@ -3637,12 +4280,12 @@ pic sprite-customer-8d@1 art/sprite-customer-8d-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-95@1 art/drink/beer-spikes-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-95@1 art/drink/beer-spikes-1.png 48 32 0 0
 pic sprite-customer-90@1 art/sprite-customer-90-bank1.png 32 32 0 0
-pic sprite-customer-95@1 art/sprite-customer-95-bank1.png 32 32 0 0
-pic sprite-customer-94@1 art/sprite-customer-94-bank1.png 32 32 0 0
 pic sprite-customer-91@1 art/sprite-customer-91-bank1.png 32 32 0 0
 pic sprite-customer-92@1 art/sprite-customer-92-bank1.png 32 32 0 0
 pic sprite-customer-93@1 art/sprite-customer-93-bank1.png 32 32 0 0
 pic sprite-customer-96@1 art/sprite-customer-96-bank1.png 32 32 0 0
+pic sprite-customer-95@1 art/sprite-customer-95-bank1.png 32 32 0 0
+pic sprite-customer-94@1 art/sprite-customer-94-bank1.png 32 32 0 0
 # spikes in bank 3, recoloured from his bank 0 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-95@3 art/drink/beer-spikes-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-95@3 art/drink/beer-spikes-5.png 48 32 0 0
@@ -3657,12 +4300,12 @@ pic sprite-customer-96@1 art/sprite-customer-96-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-95@3 art/drink/beer-spikes-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-95@3 art/drink/beer-spikes-1.png 48 32 0 0
 pic sprite-customer-90@3 art/sprite-customer-90-bank3.png 32 32 0 0
-pic sprite-customer-95@3 art/sprite-customer-95-bank3.png 32 32 0 0
-pic sprite-customer-94@3 art/sprite-customer-94-bank3.png 32 32 0 0
 pic sprite-customer-91@3 art/sprite-customer-91-bank3.png 32 32 0 0
 pic sprite-customer-92@3 art/sprite-customer-92-bank3.png 32 32 0 0
 pic sprite-customer-93@3 art/sprite-customer-93-bank3.png 32 32 0 0
 pic sprite-customer-96@3 art/sprite-customer-96-bank3.png 32 32 0 0
+pic sprite-customer-95@3 art/sprite-customer-95-bank3.png 32 32 0 0
+pic sprite-customer-94@3 art/sprite-customer-94-bank3.png 32 32 0 0
 # mop in bank 0, recoloured from his bank 1 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-9d@0 art/drink/beer-mop-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-9d@0 art/drink/beer-mop-5.png 48 32 0 0
@@ -3676,13 +4319,13 @@ pic sprite-customer-96@3 art/sprite-customer-96-bank3.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-9d@0 art/drink/beer-mop-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-9d@0 art/drink/beer-mop-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-9d@0 art/drink/beer-mop-1.png 48 32 0 0
-pic sprite-customer-9c@0 art/sprite-customer-9c-bank0.png 32 32 0 0
+pic sprite-customer-98@0 art/sprite-customer-98-bank0.png 32 32 0 0
 pic sprite-customer-99@0 art/sprite-customer-99-bank0.png 32 32 0 0
 pic sprite-customer-9a@0 art/sprite-customer-9a-bank0.png 32 32 0 0
-pic sprite-customer-9d@0 art/sprite-customer-9d-bank0.png 32 32 0 0
-pic sprite-customer-9e@0 art/sprite-customer-9e-bank0.png 32 32 0 0
 pic sprite-customer-9b@0 art/sprite-customer-9b-bank0.png 32 32 0 0
-pic sprite-customer-98@0 art/sprite-customer-98-bank0.png 32 32 0 0
+pic sprite-customer-9e@0 art/sprite-customer-9e-bank0.png 32 32 0 0
+pic sprite-customer-9d@0 art/sprite-customer-9d-bank0.png 32 32 0 0
+pic sprite-customer-9c@0 art/sprite-customer-9c-bank0.png 32 32 0 0
 # mop in bank 3, recoloured from his bank 1 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-9d@3 art/drink/beer-mop-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-9d@3 art/drink/beer-mop-5.png 48 32 0 0
@@ -3696,13 +4339,13 @@ pic sprite-customer-98@0 art/sprite-customer-98-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-9d@3 art/drink/beer-mop-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-9d@3 art/drink/beer-mop-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-9d@3 art/drink/beer-mop-1.png 48 32 0 0
-pic sprite-customer-9c@3 art/sprite-customer-9c-bank3.png 32 32 0 0
+pic sprite-customer-98@3 art/sprite-customer-98-bank3.png 32 32 0 0
 pic sprite-customer-99@3 art/sprite-customer-99-bank3.png 32 32 0 0
 pic sprite-customer-9a@3 art/sprite-customer-9a-bank3.png 32 32 0 0
-pic sprite-customer-9d@3 art/sprite-customer-9d-bank3.png 32 32 0 0
-pic sprite-customer-9e@3 art/sprite-customer-9e-bank3.png 32 32 0 0
 pic sprite-customer-9b@3 art/sprite-customer-9b-bank3.png 32 32 0 0
-pic sprite-customer-98@3 art/sprite-customer-98-bank3.png 32 32 0 0
+pic sprite-customer-9e@3 art/sprite-customer-9e-bank3.png 32 32 0 0
+pic sprite-customer-9d@3 art/sprite-customer-9d-bank3.png 32 32 0 0
+pic sprite-customer-9c@3 art/sprite-customer-9c-bank3.png 32 32 0 0
 # stalkeye in bank 0, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-d9@0 art/drink/beer-stalkeye-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-d9@0 art/drink/beer-stalkeye-5.png 48 32 0 0
@@ -3716,16 +4359,17 @@ pic sprite-customer-98@3 art/sprite-customer-98-bank3.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-d9@0 art/drink/beer-stalkeye-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-d9@0 art/drink/beer-stalkeye-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-d9@0 art/drink/beer-stalkeye-1.png 48 32 0 0
+also sprite-customer-dd@0 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-d4@0 art/sprite-customer-d4-bank0.png 32 32 0 0
+pic sprite-customer-d5@0 art/sprite-customer-d5-bank0.png 32 32 0 0
+pic sprite-customer-d6@0 art/sprite-customer-d6-bank0.png 32 32 0 0
+pic sprite-customer-d7@0 art/sprite-customer-d7-bank0.png 32 32 0 0
+pic sprite-customer-da@0 art/sprite-customer-da-bank0.png 32 32 0 0
 pic sprite-customer-d9@0 art/sprite-customer-d9-bank0.png 32 32 0 0
 pic sprite-customer-d8@0 art/sprite-customer-d8-bank0.png 32 32 0 0
 pic sprite-customer-dd@0 art/sprite-customer-dd-bank0.png 32 32 0 0
-also sprite-customer-dd@0 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-dc@0 art/sprite-customer-dc-bank0.png 32 32 0 0
-pic sprite-customer-d6@0 art/sprite-customer-d6-bank0.png 32 32 0 0
-pic sprite-customer-da@0 art/sprite-customer-da-bank0.png 32 32 0 0
-pic sprite-customer-d7@0 art/sprite-customer-d7-bank0.png 32 32 0 0
-pic sprite-customer-d5@0 art/sprite-customer-d5-bank0.png 32 32 0 0
+pic sprite-customer-db@0 art/sprite-customer-db-bank0.png 32 32 0 0
 # stalkeye in bank 1, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-d9@1 art/drink/beer-stalkeye-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-d9@1 art/drink/beer-stalkeye-5.png 48 32 0 0
@@ -3739,16 +4383,17 @@ pic sprite-customer-d5@0 art/sprite-customer-d5-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-d9@1 art/drink/beer-stalkeye-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-d9@1 art/drink/beer-stalkeye-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-d9@1 art/drink/beer-stalkeye-1.png 48 32 0 0
+also sprite-customer-dd@1 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-d4@1 art/sprite-customer-d4-bank1.png 32 32 0 0
+pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
+pic sprite-customer-d6@1 art/sprite-customer-d6-bank1.png 32 32 0 0
+pic sprite-customer-d7@1 art/sprite-customer-d7-bank1.png 32 32 0 0
+pic sprite-customer-da@1 art/sprite-customer-da-bank1.png 32 32 0 0
 pic sprite-customer-d9@1 art/sprite-customer-d9-bank1.png 32 32 0 0
 pic sprite-customer-d8@1 art/sprite-customer-d8-bank1.png 32 32 0 0
 pic sprite-customer-dd@1 art/sprite-customer-dd-bank1.png 32 32 0 0
-also sprite-customer-dd@1 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-dc@1 art/sprite-customer-dc-bank1.png 32 32 0 0
-pic sprite-customer-d6@1 art/sprite-customer-d6-bank1.png 32 32 0 0
-pic sprite-customer-da@1 art/sprite-customer-da-bank1.png 32 32 0 0
-pic sprite-customer-d7@1 art/sprite-customer-d7-bank1.png 32 32 0 0
-pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
+pic sprite-customer-db@1 art/sprite-customer-db-bank1.png 32 32 0 0
 # redfin in bank 0, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/drink/beer-redfin-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/drink/beer-redfin-5.png 48 32 0 0
@@ -3774,18 +4419,19 @@ pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-pic sprite-customer-e4@0 art/sprite-customer-e4-bank0.png 32 32 0 0
-pic sprite-customer-df@0 art/sprite-customer-df-bank0.png 32 32 0 0
-pic sprite-customer-e1@0 art/sprite-customer-e1-bank0.png 32 32 0 0
-pic sprite-customer-de@0 art/sprite-customer-de-bank0.png 32 32 0 0
-pic sprite-customer-e0@0 art/sprite-customer-e0-bank0.png 32 32 0 0
-pic sprite-customer-e2@0 art/sprite-customer-e2-bank0.png 32 36 0 0
-pic sprite-customer-e7@0 art/sprite-customer-e7-bank0.png 32 32 0 0
 also sprite-customer-e7@0 art/obj/mug-23.png 32 32 0 0
 #+ with sprite-customer-e6@0 pic sprite-customer-e2@0 art/sprite-customer-e2-bank0-q03.png 32 32 0 0
-pic sprite-customer-e6@0 art/sprite-customer-e6-bank0.png 32 32 0 0
-pic sprite-customer-e3@0 art/sprite-customer-e3-bank0.png 32 32 0 0
 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+pic sprite-customer-e2@0 art/sprite-customer-e2-bank0.png 32 36 0 0
+pic sprite-customer-e7@0 art/sprite-customer-e7-bank0.png 32 36 0 -4
+pic sprite-customer-e6@0 art/sprite-customer-e6-bank0.png 32 32 0 0
+pic sprite-customer-de@0 art/sprite-customer-de-bank0.png 32 32 0 0
+pic sprite-customer-df@0 art/sprite-customer-df-bank0.png 32 32 0 0
+pic sprite-customer-e0@0 art/sprite-customer-e0-bank0.png 32 32 0 0
+pic sprite-customer-e1@0 art/sprite-customer-e1-bank0.png 32 32 0 0
+pic sprite-customer-e4@0 art/sprite-customer-e4-bank0.png 32 32 0 0
+pic sprite-customer-e3@0 art/sprite-customer-e3-bank0.png 32 32 0 0
+pic sprite-customer-e5@0 art/sprite-customer-e5-bank0.png 32 32 0 0
 # redfin in bank 1, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/drink/beer-redfin-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/drink/beer-redfin-5.png 48 32 0 0
@@ -3811,18 +4457,19 @@ also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-pic sprite-customer-e4@1 art/sprite-customer-e4-bank1.png 32 32 0 0
-pic sprite-customer-df@1 art/sprite-customer-df-bank1.png 32 32 0 0
-pic sprite-customer-e1@1 art/sprite-customer-e1-bank1.png 32 32 0 0
-pic sprite-customer-de@1 art/sprite-customer-de-bank1.png 32 32 0 0
-pic sprite-customer-e0@1 art/sprite-customer-e0-bank1.png 32 32 0 0
-pic sprite-customer-e2@1 art/sprite-customer-e2-bank1.png 32 36 0 0
-pic sprite-customer-e7@1 art/sprite-customer-e7-bank1.png 32 32 0 0
 also sprite-customer-e7@1 art/obj/mug-23.png 32 32 0 0
 #+ with sprite-customer-e6@1 pic sprite-customer-e2@1 art/sprite-customer-e2-bank1-q03.png 32 32 0 0
-pic sprite-customer-e6@1 art/sprite-customer-e6-bank1.png 32 32 0 0
-pic sprite-customer-e3@1 art/sprite-customer-e3-bank1.png 32 32 0 0
 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+pic sprite-customer-e2@1 art/sprite-customer-e2-bank1.png 32 36 0 0
+pic sprite-customer-e7@1 art/sprite-customer-e7-bank1.png 32 36 0 -4
+pic sprite-customer-e6@1 art/sprite-customer-e6-bank1.png 32 32 0 0
+pic sprite-customer-de@1 art/sprite-customer-de-bank1.png 32 32 0 0
+pic sprite-customer-df@1 art/sprite-customer-df-bank1.png 32 32 0 0
+pic sprite-customer-e0@1 art/sprite-customer-e0-bank1.png 32 32 0 0
+pic sprite-customer-e1@1 art/sprite-customer-e1-bank1.png 32 32 0 0
+pic sprite-customer-e4@1 art/sprite-customer-e4-bank1.png 32 32 0 0
+pic sprite-customer-e3@1 art/sprite-customer-e3-bank1.png 32 32 0 0
+pic sprite-customer-e5@1 art/sprite-customer-e5-bank1.png 32 32 0 0
 # bigmouth in bank 0, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-ed@0 art/drink/beer-bigmouth-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-ed@0 art/drink/beer-bigmouth-5.png 48 32 0 0
@@ -3836,16 +4483,16 @@ also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-ed@0 art/drink/beer-bigmouth-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-ed@0 art/drink/beer-bigmouth-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-ed@0 art/drink/beer-bigmouth-1.png 48 32 0 0
-pic sprite-customer-e8@0 art/sprite-customer-e8-bank0.png 32 32 0 0
-pic sprite-customer-ed@0 art/sprite-customer-ed-bank0.png 32 32 0 0
-pic sprite-customer-ec@0 art/sprite-customer-ec-bank0.png 32 32 0 0
-pic sprite-customer-f1@0 art/sprite-customer-f1-bank0.png 32 32 0 0
 also sprite-customer-f1@0 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-f0@0 art/sprite-customer-f0-bank0.png 32 32 0 0
+pic sprite-customer-ee@0 art/sprite-customer-ee-bank0.png 32 32 0 0
+pic sprite-customer-e8@0 art/sprite-customer-e8-bank0.png 32 32 0 0
 pic sprite-customer-e9@0 art/sprite-customer-e9-bank0.png 32 32 0 0
 pic sprite-customer-ea@0 art/sprite-customer-ea-bank0.png 32 32 0 0
 pic sprite-customer-eb@0 art/sprite-customer-eb-bank0.png 32 32 0 0
-pic sprite-customer-ee@0 art/sprite-customer-ee-bank0.png 32 32 0 0
+pic sprite-customer-ed@0 art/sprite-customer-ed-bank0.png 32 32 0 0
+pic sprite-customer-ec@0 art/sprite-customer-ec-bank0.png 32 32 0 0
+pic sprite-customer-f1@0 art/sprite-customer-f1-bank0.png 32 32 0 0
+pic sprite-customer-f0@0 art/sprite-customer-f0-bank0.png 32 32 0 0
 # bigmouth in bank 1, recoloured from his bank 3 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-ed@1 art/drink/beer-bigmouth-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-ed@1 art/drink/beer-bigmouth-5.png 48 32 0 0
@@ -3859,16 +4506,16 @@ pic sprite-customer-ee@0 art/sprite-customer-ee-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-ed@1 art/drink/beer-bigmouth-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-ed@1 art/drink/beer-bigmouth-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-ed@1 art/drink/beer-bigmouth-1.png 48 32 0 0
-pic sprite-customer-e8@1 art/sprite-customer-e8-bank1.png 32 32 0 0
-pic sprite-customer-ed@1 art/sprite-customer-ed-bank1.png 32 32 0 0
-pic sprite-customer-ec@1 art/sprite-customer-ec-bank1.png 32 32 0 0
-pic sprite-customer-f1@1 art/sprite-customer-f1-bank1.png 32 32 0 0
 also sprite-customer-f1@1 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-f0@1 art/sprite-customer-f0-bank1.png 32 32 0 0
+pic sprite-customer-ee@1 art/sprite-customer-ee-bank1.png 32 32 0 0
+pic sprite-customer-e8@1 art/sprite-customer-e8-bank1.png 32 32 0 0
 pic sprite-customer-e9@1 art/sprite-customer-e9-bank1.png 32 32 0 0
 pic sprite-customer-ea@1 art/sprite-customer-ea-bank1.png 32 32 0 0
 pic sprite-customer-eb@1 art/sprite-customer-eb-bank1.png 32 32 0 0
-pic sprite-customer-ee@1 art/sprite-customer-ee-bank1.png 32 32 0 0
+pic sprite-customer-ed@1 art/sprite-customer-ed-bank1.png 32 32 0 0
+pic sprite-customer-ec@1 art/sprite-customer-ec-bank1.png 32 32 0 0
+pic sprite-customer-f1@1 art/sprite-customer-f1-bank1.png 32 32 0 0
+pic sprite-customer-f0@1 art/sprite-customer-f0-bank1.png 32 32 0 0
 # crested in bank 0, recoloured from his bank 1 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-f7@0 art/drink/beer-crested-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-f7@0 art/drink/beer-crested-5.png 48 32 0 0
@@ -3882,16 +4529,16 @@ pic sprite-customer-ee@1 art/sprite-customer-ee-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-f7@0 art/drink/beer-crested-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-f7@0 art/drink/beer-crested-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-f7@0 art/drink/beer-crested-1.png 48 32 0 0
-pic sprite-customer-f2@0 art/sprite-customer-f2-bank0.png 32 32 0 0
+also sprite-customer-fb@0 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-f3@0 art/sprite-customer-f3-bank0.png 32 32 0 0
-pic sprite-customer-f7@0 art/sprite-customer-f7-bank0.png 32 32 0 0
+pic sprite-customer-f2@0 art/sprite-customer-f2-bank0.png 32 32 0 0
+pic sprite-customer-f4@0 art/sprite-customer-f4-bank0.png 32 32 0 0
+pic sprite-customer-f5@0 art/sprite-customer-f5-bank0.png 32 32 0 0
+pic sprite-customer-f8@0 art/sprite-customer-f8-bank0.png 32 32 0 0
+pic sprite-customer-fa@0 art/sprite-customer-fa-bank0.png 32 32 0 0
 pic sprite-customer-f6@0 art/sprite-customer-f6-bank0.png 32 32 0 0
 pic sprite-customer-fb@0 art/sprite-customer-fb-bank0.png 32 32 0 0
-also sprite-customer-fb@0 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-fa@0 art/sprite-customer-fa-bank0.png 32 32 0 0
-pic sprite-customer-f5@0 art/sprite-customer-f5-bank0.png 32 32 0 0
-pic sprite-customer-f4@0 art/sprite-customer-f4-bank0.png 32 32 0 0
-pic sprite-customer-f8@0 art/sprite-customer-f8-bank0.png 32 32 0 0
+pic sprite-customer-f7@0 art/sprite-customer-f7-bank0.png 32 32 0 0
 # crested in bank 3, recoloured from his bank 1 pictures.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-f7@3 art/drink/beer-crested-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-f7@3 art/drink/beer-crested-5.png 48 32 0 0
@@ -3905,16 +4552,16 @@ pic sprite-customer-f8@0 art/sprite-customer-f8-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-f7@3 art/drink/beer-crested-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-f7@3 art/drink/beer-crested-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-f7@3 art/drink/beer-crested-1.png 48 32 0 0
-pic sprite-customer-f2@3 art/sprite-customer-f2-bank3.png 32 32 0 0
+also sprite-customer-fb@3 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-f3@3 art/sprite-customer-f3-bank3.png 32 32 0 0
-pic sprite-customer-f7@3 art/sprite-customer-f7-bank3.png 32 32 0 0
+pic sprite-customer-f2@3 art/sprite-customer-f2-bank3.png 32 32 0 0
+pic sprite-customer-f4@3 art/sprite-customer-f4-bank3.png 32 32 0 0
+pic sprite-customer-f5@3 art/sprite-customer-f5-bank3.png 32 32 0 0
+pic sprite-customer-f8@3 art/sprite-customer-f8-bank3.png 32 32 0 0
+pic sprite-customer-fa@3 art/sprite-customer-fa-bank3.png 32 32 0 0
 pic sprite-customer-f6@3 art/sprite-customer-f6-bank3.png 32 32 0 0
 pic sprite-customer-fb@3 art/sprite-customer-fb-bank3.png 32 32 0 0
-also sprite-customer-fb@3 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-fa@3 art/sprite-customer-fa-bank3.png 32 32 0 0
-pic sprite-customer-f5@3 art/sprite-customer-f5-bank3.png 32 32 0 0
-pic sprite-customer-f4@3 art/sprite-customer-f4-bank3.png 32 32 0 0
-pic sprite-customer-f8@3 art/sprite-customer-f8-bank3.png 32 32 0 0
+pic sprite-customer-f7@3 art/sprite-customer-f7-bank3.png 32 32 0 0
 # dancer in bank 0, recoloured from his bank 3 pictures.
 pic sprite-dancer-fc@0 art/sprite-dancer-fc-bank0.png 32 32 0 0
 pic sprite-dancer-fd@0 art/sprite-dancer-fd-bank0.png 32 32 0 0
@@ -3926,32 +4573,3 @@ pic sprite-dancer-fd@1 art/sprite-dancer-fd-bank1.png 32 32 0 0
 pic sprite-dancer-fe@1 art/sprite-dancer-fe-bank1.png 32 32 0 0
 pic sprite-dancer-ff@1 art/sprite-dancer-ff-bank1.png 32 32 0 0
 # other-banks: end
-pic sprite-customer-89 art/sprite-customer-89.png 32 32 0 0
-pic sprite-customer-87@0 art/sprite-customer-87-bank0.png 32 32 0 0
-pic sprite-customer-8f art/sprite-customer-8f.png 32 32 0 0
-pic sprite-customer-9f@1 art/sprite-customer-9f-bank1.png 32 32 0 0
-pic sprite-customer-e5@3 art/sprite-customer-e5-bank3.png 32 32 0 0
-pic sprite-customer-ef@3 art/sprite-customer-ef-bank3.png 32 32 0 0
-pic sprite-customer-97@0 art/sprite-customer-97-bank0.png 32 32 0 0
-pic sprite-customer-db@3 art/sprite-customer-db-bank3.png 32 32 0 0
-pic sprite-customer-f9@1 art/sprite-customer-f9-bank1.png 32 32 0 0
-pic sprite-customer-f5 art/sprite-customer-f5.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@3 art/sprite-customer-24-bank3.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 also sprite-customer-24@3 art/drink/glass-24.png 48 32 -32 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@3 sprite-scene_customer-1f@3 sprite-scene_customer-1f@3 pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-bartender_part-24 art/sprite-bartender_part-24-with-customer-1f-bank0.png 32 32 0 0
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-bonus_object-22 art/sprite-bonus_object-22-with-customer-1e-bank0.png 32 32 0 0
-pic sprite-customer-6e@3 art/sprite-customer-6e-bank3.png 32 32 0 0
-pic sprite-customer-7d@0 art/sprite-customer-7d-bank0.png 32 32 0 0
-pic sprite-customer-c3@3 art/sprite-customer-c3-bank3.png 32 32 0 0
-pic sprite-customer-b3@3 art/sprite-customer-b3-bank3.png 32 32 0 0
-pic sprite-customer-6f@0 art/sprite-customer-6f-bank0.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@0 art/sprite-customer-24-bank0.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 also sprite-customer-24@0 art/drink/glass-24.png 48 32 -32 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@0 sprite-scene_customer-1f@0 sprite-scene_customer-1f@0 pic sprite-scene_customer-24@0 art/sprite-scene_customer-24-bank0.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@1 art/sprite-customer-24-bank1.png 32 32 0 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 also sprite-customer-24@1 art/drink/glass-24.png 48 32 -32 0
-#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@1 sprite-scene_customer-1f@1 sprite-scene_customer-1f@1 pic sprite-scene_customer-24@1 art/sprite-scene_customer-24-bank1.png 32 32 0 0
-pic sprite-customer-70@1 art/sprite-customer-70-bank1.png 32 32 0 0
-pic sprite-customer-bb@3 art/sprite-customer-bb-bank3.png 32 32 0 0
-pic sprite-customer-cb@3 art/sprite-customer-cb-bank3.png 32 32 0 0

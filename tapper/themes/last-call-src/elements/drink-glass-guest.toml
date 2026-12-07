@@ -11,15 +11,18 @@ op = "script"
 run = ["python3", "scripts/adopted-items/drink-glass-guest.py"]
 script_sha256 = "db9412faffbc7e145a80b70d2c52e1631dd642a7f87ea06e8f74acf5de51f741"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "mug-23.png"
 from = "theme:art/obj/mug-23.png"
-sha256 = "d98e6afcae0531dcfd695b2b263ac2fb1c136095a855a787910c9bcf79e903a9"
+sha256 = "931d02efc638bc9708445d20805a940a4f08760ae05bd185618ae7afd3271cfd"
 
 [[step.inputs]]
 name = "cowboy.png"
 from = "theme:art/sprite-customer-1f-bank3.png"
-sha256 = "fa4078d2e013ce3c53146e6ac2b9f79914a0a143cf49deb19ad4d985befd6169"
+sha256 = "a3e02f3833f4b45896bdf21aeda19988515228de0a7235e7e7a8d819552f09ae"
 
 [[step.outputs]]
 name = "glass-1f"
@@ -32,13 +35,13 @@ file = "glass-24.png"
 [[output]]
 file = "art/drink/glass-1f.png"
 from = "glass-1f"
-size = [96, 64]
-sha256 = "9c9c55591ae0a38ff5f31101cc3284a05b83d42a8c470eb6f97687d58aa0033d"
+size = [384, 256]
+sha256 = "f109ce9c675a1dbf031b5cfad9dab351978d1c7db9c58a2d1a0d952273c97770"
 feeds = ["also sprite-scene_customer-1f", "also sprite-bonus_object-1f", "also sprite-scene_customer-1f@3"]
 
 [[output]]
 file = "art/drink/glass-24.png"
 from = "glass-24"
-size = [96, 64]
-sha256 = "dedce6e17f08568e502199098cace06722a0a02a11999e95775c30b2146120c1"
+size = [384, 256]
+sha256 = "94c121e2a01c88571d09e4a69969ab2db3edcba241298fc5c69e720aa76fe3b2"
 feeds = ["also sprite-customer-24", "#+ with sprite-customer-1f@3 also sprite-customer-24@3"]
