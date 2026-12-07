@@ -8,15 +8,15 @@ Pose and expression, as in @orig: waiting impatiently, one bare arm raised besid
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "fb1a05a8e36d7e86c15678a69d22289ff033102654d00be267ec1a2e3145b99c"
+picked = "52586af745952605e840f27b2d4ed168097cfa6ecd7641ddcedbd7b6e272c549"
 approved = true
-approved_ms = 1796663127250
+approved_ms = 1796673228610
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-His mouth is open in an angry shout, corners turned down, as in @orig. He is not smiling.
+His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "fb1a05a8e36d7e86c15678a69d22289ff033102654d00be267ec1a2e3145b99c"
+candidate = "52586af745952605e840f27b2d4ed168097cfa6ecd7641ddcedbd7b6e272c549"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-His mouth is open in an angry shout, corners turned down, as in @orig. He is not smiling.
+His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AF04@3808bee09f31f2d7"
-task = "5d93a95c-2429-41d1-8f5b-608abc521687"
+call = "enhance:AF04@85d4c404070467bb"
+task = "71a72df1-a469-483c-ba95-87f4794299e6"
 gp = "0.1.0"
-made_ms = 1796620550679
-approved_ms = 1796663127250
-outline = 0.9305657604702424
+made_ms = 1796673170971
+approved_ms = 1796673228610
+outline = 0.9277286135693216
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -63,9 +63,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "1bbbe942102cf440cc0d37965ea09a5e88a732ff3da21f2743c1ca08eaaa5728"
+sha256 = "4d351f79c5b805bb2c3d6aba0a3f31b6a9f86904ea6cfe7ca5c3b4b3c2657866"
 from = "file"
-file = "hints/d51fa85f4803-ff00ff.png"
+file = "hints/5d32c6f9c41a-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -94,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "flattop"
-pose = "His mouth is open in an angry shout, corners turned down, as in @orig. He is not smiling."
+pose = "His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up."
 
 [layers]
 scene = "room"
 character = "flattop"
-pose = "His mouth is open in an angry shout, corners turned down, as in @orig. He is not smiling."
+pose = "His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up."
