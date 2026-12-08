@@ -1,0 +1,125 @@
+cell = "EB02"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat cyan background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, green overalls with one round orange badge on the chest, bare pink-red arms.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+It is as small as in @orig, with plain background above its head. Its mouth is wide open in a laugh with a red tongue inside, both eyes wide open with small blue pupils, and one arm reaches straight out to the right with an open hand, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat cyan background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+Its hands hold nothing: no glass, no mug and no foam."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "4b14736f38201c35f66da97d5fea1403e6dbca50b0f8ba2ee7dfe6c99dbf2c9a"
+approved = true
+approved_ms = 1796761787883
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat cyan background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, green overalls with one round orange badge on the chest, bare pink-red arms.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+It is as small as in @orig, with plain background above its head. Its mouth is wide open in a laugh with a red tongue inside, both eyes wide open with small blue pupils, and one arm reaches straight out to the right with an open hand, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat cyan background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+Its hands hold nothing: no glass, no mug and no foam."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "4b14736f38201c35f66da97d5fea1403e6dbca50b0f8ba2ee7dfe6c99dbf2c9a"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat cyan background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, green overalls with one round orange badge on the chest, bare pink-red arms.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+It is as small as in @orig, with plain background above its head. Its mouth is wide open in a laugh with a red tongue inside, both eyes wide open with small blue pupils, and one arm reaches straight out to the right with an open hand, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat cyan background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+Its hands hold nothing: no glass, no mug and no foam."""
+call = "enhance:EB02@25aed1ada7eb0012"
+task = "d537836b-7062-4b39-966a-0b76291393c5"
+gp = "0.1.0"
+made_ms = 1796758025476
+approved_ms = 1796761787883
+outline = 0.251708984375
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1280x800"
+
+[approved_recipe.paste]
+rect = [708, 70, 640, 400]
+fit_to = [758, 80, 330, 310]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "6e42e5d1a964db1e07418214f8abae26a7b308ce4ae73e44aa7132f3902a5772"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "5107e61a45cb1bd0200ac4876f53cbcd4a2dd9fcc8ac5db279d3e69499479387"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "693c926411c91d16c2be3610fe0c89dd4fedcdf81856baae5b1da6b4f1f674d6"
+from = "file"
+file = "hints/92f52b7f366d-00ffff-colours.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:greengrin:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "game_draws"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "greengrin"
+pose = "It is as small as in @orig, with plain background above its head. Its mouth is wide open in a laugh with a red tongue inside, both eyes wide open with small blue pupils, and one arm reaches straight out to the right with an open hand, just like @orig."
+extra = "Its hands hold nothing: no glass, no mug and no foam."
+game_draws = "glass"
+
+[approved_recipe.own.replace]
+character = "It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, green overalls with one round orange badge on the chest, bare pink-red arms."
+
+[layers]
+scene = "room"
+character = "greengrin"
+pose = "It is as small as in @orig, with plain background above its head. Its mouth is wide open in a laugh with a red tongue inside, both eyes wide open with small blue pupils, and one arm reaches straight out to the right with an open hand, just like @orig."
+extra = "Its hands hold nothing: no glass, no mug and no foam."
+game_draws = "glass"
+
+[layers.replace]
+character = "It is a space alien with a huge mouth, as in @orig: bright pink-red skin, a wide head that is mostly mouth, thick pink-red lips and square white teeth, two big round white eyes sitting on top of its head, each with a small blue pupil, no nose, ears or hair, green overalls with one round orange badge on the chest, bare pink-red arms."
