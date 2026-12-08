@@ -10,7 +10,7 @@ model = "seedream5.5"
 refs = ["orig", "outline"]
 picked = "ddfadc5108ab44ffa9102c783f4484a9adcabc9ef5e2dbbb0006563e805c9d34"
 approved = true
-approved_ms = 1796663233536
+approved_ms = 1796753647873
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
@@ -38,7 +38,7 @@ call = "enhance:AJ02@0386c287c2323f59"
 task = "946d8fba-ea30-45d3-aebf-27acc35199cc"
 gp = "0.1.0"
 made_ms = 1796660633120
-approved_ms = 1796663233536
+approved_ms = 1796753647873
 outline = 0.322021484375
 figure_box = "none"
 
@@ -99,4 +99,4 @@ pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. 
 [layers]
 scene = "room"
 character = "stalkeye"
-pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a curved smile line on its belly, as in @orig."
+pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. The mouth in its belly is open a little in a smile: a small open mouth, curved up at the corners, dark inside with a row of small white teeth at its top, much smaller than the wide laugh of @look, where @orig has its mouth."
