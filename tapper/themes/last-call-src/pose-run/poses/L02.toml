@@ -10,17 +10,19 @@ Only the figure in the picture: no counter, machine or furniture.
 His hand is empty: no glass, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "f673a39aaf5d5ff0acd9cd6248bbbb0ff50cb0c991102881242d9e2788c17c48"
+picked = "621279afc48ccb1fdc65e69bb91accaf6a189bcd7c5d261dce6b270f76dd8638"
 approved = true
-approved_ms = 1796663197709
+approved_ms = 1796706611002
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon punk with peach skin: a row of thin black spikes of hair standing up on his bald head, black sunglasses that hide his eyes, a long pointed nose, one soft round patch of rosy red blush on his cheek like rouge, a red lower lip, and a green jacket with a wide brown collar and red buttons.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. His mouth is closed in a small smile, his arm held straight out to the right with the closed fist at the right edge, just like @orig. The red on his cheek is one plain round blush of colour with soft edges, like rouge, as the red pixels of @orig are.
 Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
-His hand is empty: no glass, no handle and no ring in it or beside it."""
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
 approved_refs = ["orig", "outline", "look"]
 
 [recipe]
@@ -28,22 +30,24 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "f673a39aaf5d5ff0acd9cd6248bbbb0ff50cb0c991102881242d9e2788c17c48"
+candidate = "621279afc48ccb1fdc65e69bb91accaf6a189bcd7c5d261dce6b270f76dd8638"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon punk with peach skin: a row of thin black spikes of hair standing up on his bald head, black sunglasses that hide his eyes, a long pointed nose, one soft round patch of rosy red blush on his cheek like rouge, a red lower lip, and a green jacket with a wide brown collar and red buttons.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. His mouth is closed in a small smile, his arm held straight out to the right with the closed fist at the right edge, just like @orig. The red on his cheek is one plain round blush of colour with soft edges, like rouge, as the red pixels of @orig are.
 Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
-His hand is empty: no glass, no handle and no ring in it or beside it."""
-call = "enhance:L02@bf9c3ace5af87e15"
-task = "bf5e3842-3229-4124-88fc-ec734d64c5a9"
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+call = "enhance:L02@6da909c420ef72c3"
+task = "38389e6a-ce5e-46be-aff2-09d2672d2c29"
 gp = "0.1.0"
-made_ms = 1796660268196
-approved_ms = 1796663197709
-outline = 0.9054545454545454
+made_ms = 1796706251779
+approved_ms = 1796706611002
+outline = 0.9147005444646098
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -67,9 +71,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "90471a84b5d3b2fea6cd7a5a29609130bc0259edb651081f5b07b822725cc903"
+sha256 = "238bd3b520e5739d73c3f0a7b981486ebb3b953b097fe4520fa023a51cfb7b28"
 from = "file"
-file = "hints/ceb790073e88-ff00ff.png"
+file = "hints/a056ca7c5bda-ff00ff-colours.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -102,11 +106,19 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "spikes"
-extra = "His hand is empty: no glass, no handle and no ring in it or beside it."
+pose = "He is as small as in @orig, with plain background above his head. His mouth is closed in a small smile, his arm held straight out to the right with the closed fist at the right edge, just like @orig. The red on his cheek is one plain round blush of colour with soft edges, like rouge, as the red pixels of @orig are."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
 game_draws = "glass"
+
+[approved_recipe.own.replace]
+character = "He is a cartoon punk with peach skin: a row of thin black spikes of hair standing up on his bald head, black sunglasses that hide his eyes, a long pointed nose, one soft round patch of rosy red blush on his cheek like rouge, a red lower lip, and a green jacket with a wide brown collar and red buttons."
 
 [layers]
 scene = "room"
 character = "spikes"
-extra = "His hand is empty: no glass, no handle and no ring in it or beside it."
+pose = "He is as small as in @orig, with plain background above his head. His mouth is closed in a small smile, his arm held straight out to the right with the closed fist at the right edge, just like @orig. The red on his cheek is one plain round blush of colour with soft edges, like rouge, as the red pixels of @orig are."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
 game_draws = "glass"
+
+[layers.replace]
+character = "He is a cartoon punk with peach skin: a row of thin black spikes of hair standing up on his bald head, black sunglasses that hide his eyes, a long pointed nose, one soft round patch of rosy red blush on his cheek like rouge, a red lower lip, and a green jacket with a wide brown collar and red buttons."
