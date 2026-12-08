@@ -1,0 +1,34 @@
+format = "gp-element 1"
+id = "credits-car"
+note = "Made 2026-12-08 for the ending credits scene (approved by the owner, trial 3e; README.md, The ending credits). Its first result is used, read by the scene's scripts from elements/kept; no candidate was approved through gp, so call and result stay unknown and a build names it not built. The car of the ending credits scene, one picture seen from the front with empty seats, which scripts/credits/credits_car.py cuts into the layers the scene draws behind and in front of the figures. The reference is the theme's own close-up of the bartender (art/close/bartender-A06.png on a magenta ground), sent for the drawing style only. From the original: nothing."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "2560:1440"
+quality = "medium"
+prompt = """
+One cartoon car alone on a flat pure magenta (#FF00FF) background, drawn as smooth, detailed hand-painted cartoon art for a video game, in the drawing style of @style: clean dark outlines, smooth shading, crisp edges, a soft warm light from the upper left. Take only the drawing style from @style; do not draw the man.
+The car is a big cherry red 1950s American convertible with its soft top folded down, seen exactly from the front, straight on and symmetrical, from a little above the height of its bonnet, so that we look over the low windscreen into the open cabin. The car is wide and fills most of the picture's width, with a margin of background on every side; the whole car is inside the picture, down to the bottoms of its front tyres.
+From bottom to top: a chrome front bumper, a wide chrome grille with two round headlights at each side, a long rounded red bonnet, then a very low, wide windscreen that is only a thin chrome frame around perfectly clear glass with no tint, no reflections and no glare lines, so the cabin behind it is seen plainly. Behind the windscreen is the dashboard's top edge and, at the right side of the picture, a thin steering wheel. Behind them are two wide separate front seats of cream leather with tall backs, one at the left and one at the right with a gap between them, each seat back plainly visible above the windscreen and empty. Behind the front seats and higher up is the rear bench of cream leather and behind that the folded cream soft top lying flat across the whole width of the car like a broad cushion. A small round chrome mirror stands on each door. White wall tyres show under the bumper at each side.
+The car is empty: no driver, no passengers, no people, no animals. No road, no ground, no shadow on the background, no smoke, no text, no number plate letters, no border. Sharp fine detail: no large square pixels, no pixel art, no blur, no photograph. Use no magenta, pink or purple anywhere on the car."""
+call = "unknown"
+result = "unknown"
+
+[[source.reference]]
+tag = "style"
+from = "file:refs/bartender-a06.png"
+sha256 = "57a79c13c000fb2c7e7960255ad6e916635d657d8fda373074205920c6886e12"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [2560, 1440]
+filter = "lanczos3"
+
+[[output]]
+file = "scenes/car-sample.png"
+from = "sized"
+size = [2560, 1440]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"

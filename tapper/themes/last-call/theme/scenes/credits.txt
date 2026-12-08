@@ -1,0 +1,63 @@
+gp-scene 1
+# Last Call's ending credits: the bartender drives home at dusk, the space dancer beside him.
+# Places are game pixels of the 512 by 480 screen. 60 frames are a second.
+clear 20 12 48
+before 300
+still 0 0 512 480 scenes/road.png
+# The cabin: seats, folded top, the inside of the doors.
+still 6 214 500 281 scenes/car-back.png
+# The space dancer's upper half in the passenger seat, 4.0 times her size in the game.
+cycle 81 139 176 192 scenes/space-1.png:100 scenes/space-2.png:60
+# The bartender at the wheel: waves, both hands on the wheel, a glance at her. No can-opening pose.
+cycle 234 187 200 128 scenes/tender-wave.png:110 scenes/tender-drive-1.png:70 scenes/tender-drive-2.png:60
+# The steering wheel over him, then his hands over the wheel's rim (the same box and timing as
+# his cycle, so each step's hands are on its own picture), then the rest of the car's front.
+still 6 214 500 281 scenes/car-wheel.png
+cycle 234 187 200 128 scenes/tender-hands-wave.png:110 scenes/tender-hands-drive-1.png:70 scenes/tender-hands-drive-2.png:60
+# The bonnet, the low windscreen, over the figures' lower edges and his hands.
+still 6 214 500 281 scenes/car-front.png
+# The roll: role words small over names, each block on a box of the sky's own dark blue at half,
+# a name on two lines so no box is wider than two thirds of the screen. No hold: a hold stops the
+# last block at the middle of the screen, over the two faces, so the last credit rolls off the top
+# and the empty lines after it leave the car alone on the road for a moment before the end.
+roll 16 496 14 scale=2 small=1 gap=6 back=22,14,64,128 pad=5
+text TAPPER
+text
+text
+small PROGRAMMING
+text STEVE
+text MEYER
+text
+text
+small GRAPHICS
+text SCOTT
+text MORRISON
+text
+text
+small SOUNDS
+text RICK
+text HICARO
+text
+text
+small SUPPORT
+text ELAINE
+text DITTON
+text
+text
+text MARVIN
+text GLASS AND
+text ASSOCIATES
+text
+text
+text BALLY
+text MIDWAY
+text 1983
+text
+text
+text LAST CALL
+small A THEME FOR
+small GAME PRINTER
+text
+text
+text
+text

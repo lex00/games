@@ -15,6 +15,7 @@ Nothing here is from the ROM. A picture of the original game is never kept here;
 | `runway/spend.jsonl` | Each call: its name, model, credits and task id |
 | `runway/gen16.sh` | The twelve paintings' calls in a row |
 | `runway/po-moments.toml` | The play the theme's shots are taken from: power-on, then the presses of a run through the levels (`gp theme look play --moments`) |
+| `scripts/credits/`, `refs/`, `prompts/` | The ending credits scene: its scripts and `rebuild.sh`, the paid pictures it was cut from and the references sent, and the words of each call (The ending credits, below) |
 | `pose-run/` | The pose editor's run for the characters, and the truth for every approved pose and every keep decision: gp's ladder, catalogue, recipe check and pose editor read the records here, and gp's home (`$GP_HOME/work/theme-runs/tapper/last-call`) is working space that gp makes from this folder when it is missing. It holds `poses/CELL.toml` (each pose's words, model, refs, the picked picture's sha256, whether it is approved, its approved recipe and any keep decision), `poses/CELL.candidates.jsonl` (the pictures made for the cell, with their words and credits), `kept/SHA.png` (the picked pictures, the look references and other candidates kept), `refs/` (four pictures of the theme's own that poses send), `free/` (the breaking glass as it came back), `prompts/` (the shared layers of the poses' words and their history), `ledger.jsonl` (every paid call), `plan.json`, `sheets/sheets.json` (the sheets' plan) and `style/last-call.toml` (the style card). A record changes here only through gp: an approval's landing, or `gp theme pose keep`, `gp theme pose recipe-fill` and `gp theme pose land` with `--write`, each of which leaves a patch for the model gate; nothing is copied by hand. `gp theme pose drift tapper last-call` says what differs between this folder and the home, and read no difference on 2026-12-03. A candidate made for a pose that is not approved again stays in the home until it is. Never here, as they show the original's pictures or its shape: each pose's `orig` and outline, each cell's `original.png`, `pieces/`, `requests/` and the sheets' images (see the table of the original's pictures below) |
 
 `../last-call/theme/made-from.txt` says, for each picture of the theme, where it came from.
@@ -113,6 +114,69 @@ All four rounds now have their bar's own scene.
 In the saloon's playing rooms (`screen_saloon`, `screen_a5a1`, `screen_9e21`) the back wall carries one of the bonus room's thirteen paintings with a brass lamp each side, and the LAST CALL sign hangs on the left wall where the wall painting was (the owner, 2026-12-08: "i want to try making the saloon back wall like the saloon bonus level with the painting and the lamps / and the last call sign on the left wall", and of the centred trial: "saloon approved"). The record is saloon-wall and its script `scripts/saloon-wall/saloon-wall.py`, which draws the sixteen pictures from the theme's own pieces with no model call: the paintings at 0.44 (110 by 72 game pixels), the lamps at 0.6 (12 by 38), and the sign's plank sheared to the left wall's lines (58 by 144.75).
 
 The painting and lamps sit on the back wall's centre, which is x 239.75 in `screen_saloon` and `screen_a5a1` (the wall runs from 128 to 351.5) and x 256.25 in `screen_9e21` (144.5 to 368): the lines at the `sign_at` cell differ by 16 between them. The painting is no higher than 72 because the guests' and the bartender's heads reach y 80 along the top bar; the dancers of the show stand in front of its lower half, as they stood in front of the sign. The attract loop's how-to-play room (`screen_attract_demo`) gets the sign on its left wall in place of the wall painting, by the same `#+ room_at picture_top sign_wall -44 14` line, and no painting or lamps, because its back wall is the instruction board edge to edge (x 112 to 384); the attract loop's demo play is drawn in `screen_saloon` and has the whole wall (the owner, 2026-12-08: "attract loop saloon needs painting updates"). The pieces `picture`, `painting01` to `painting12` and `sign` are still in the theme: no room draws the first thirteen now, and the script reads `sign`.
+
+## The ending credits
+
+`../last-call/theme/scenes/credits.txt` is a scene (gp-scene 1, gameprinter docs/formats/theme.md, Scenes; gameprinter issue 234): at dusk the bartender drives a red convertible down a desert road, seen from the front, with the space dancer's upper half in the seat beside him, while the credits roll up the screen in the theme's own letters, each block on a box of the sky's dark blue at half. It lasts 2470 frames (41 s). The bartender waves (110 frames), drives with both hands on the wheel (70) and glances at her (60), over and over; the dancer sits with her arm on the door (100) and blows a kiss (60). The roll names programming Steve Meyer, graphics Scott Morrison, sounds Rick Hicaro, support Elaine Ditton, Marvin Glass and Associates, Bally Midway 1983, then this theme (the owner named them; no one the sources do not). Two lines at the end of art.txt start it: `#+ scene credits scenes/credits.txt settings Credits` (a Credits line on the settings screen, under the Scale line) and `#+ scene_when credits once after bonus == 1 then bonus == 0 shown == 3` (once a page is opened, as the bonus round after the space port ends). Five `pic letter-` lines above them give the roll the digits 4, 6, 8, 9 and Q, whose pictures were in `art/font` already (Q at 32 by 32, the rest at the theme's scale).
+
+The owner approved trial 3e on 2026-12-08 ("trail 3e ... approved"). It landed as that trial made it, byte for byte.
+
+The layers, bottom to top: `road.png`, `car-back.png` (seats, folded top, the doors' insides), the dancer (`space-1.png`, `space-2.png`), the bartender (`tender-wave.png`, `tender-drive-1.png`, `tender-drive-2.png`), `car-wheel.png`, his hands alone (`tender-hands-*.png`, a cycle in his box with his timing, so his fists are over the rim), `car-front.png` (bonnet, grille, bumper, the lowered windscreen frame), then the roll.
+
+To make it again, from this folder alone and with no paid call (Python 3 with PIL and numpy):
+
+```sh
+sh scripts/credits/rebuild.sh OUT          # OUT/scenes: credits.txt and its twelve pictures
+```
+
+With OUT a scratch folder, compare `OUT/scenes` with `../last-call/theme/scenes` byte for byte; on 2026-12-08 all thirteen files were equal. The steps it runs, each script in `scripts/credits/` saying what it does at its top:
+
+| File | Script | From |
+|---|---|---|
+| `credits.txt` | `credits_scene.py` | the places, timings and roll in the script |
+| `road.png` | `credits_backdrop.py` | paid picture credits-road (`elements/kept/7512f8d2...png`) |
+| `car-back.png`, `car-wheel.png`, `car-front.png` | `credits_car.py` | paid picture credits-car (`elements/kept/71f04511...png`): keyed, the cabin cut from the rest, the wheel on its own layer, the windscreen frame lowered, the left half of the grille and bumper mirrored onto the right |
+| `tender-wave.png`, `tender-drive-1.png`, `tender-drive-2.png` | `credits_figures.py` | paid pictures `refs/credits-wave.png`, `refs/credits-drive-1.png`, `refs/credits-drive-2.png`, placed by his eyes, bow tie and hair |
+| `tender-hands-wave.png`, `-drive-1.png`, `-drive-2.png` | `credits_hands.py` | the three pictures above: his hands at the wheel alone |
+| `space-2.png` | `credits_dancer.py` | GD11's approved candidate (`pose-run/kept/c312d39e...png`), placed by the theme's fitted `art/sprite-dancer-fe/ff-bank3.png` |
+| `space-1.png` | `credits_dancer.py` | paid picture `refs/credits-dancer-1.png`, her head made 1.093 larger about the neck and placed by her face against `space-2.png` |
+
+The dancer's place is read from the theme's fitted pictures of her (`CREDITS_PLACE`, or `rebuild.sh OUT THEME`). Only their figure's box is used; the pictures at games commit 28b4cec8 and those of the trial, which differ in pixels, gave the same files. If a refit moves her box, read them from that commit.
+
+The paid pictures, all on the run's ledger (`$GP_HOME/work/theme-runs/tapper/last-call/ledger.jsonl`), 30 credits in all:
+
+| Call | Model | Credits | Kept here | Used |
+|---|---|---|---|---|
+| element:credits-car#r1 | gpt_image_2, medium | 5 | `elements/kept/71f04511...png` (record `elements/credits-car.toml`) | yes |
+| element:credits-road#r1 | gpt_image_2, medium | 5 | `elements/kept/7512f8d2...png` (record `elements/credits-road.toml`) | yes |
+| free:credits-drink-1 | seedream5.5 | 5 | `refs/credits-drink-1.png` | no, drinking was dropped |
+| free:credits-drink-2 | seedream5.5 | 3 | `refs/credits-drink-2.png` | no |
+| free:credits-wave | seedream5.5 | 3 | `refs/credits-wave.png` | yes |
+| free:credits-dancer-1 | seedream5.5 | 3 | `refs/credits-dancer-1.png` | yes |
+| free:credits-drive-1 | seedream5.5 | 3 | `refs/credits-drive-1.png` | yes |
+| free:credits-drive-2 | seedream5.5 | 3 | `refs/credits-drive-2.png` | yes |
+
+The two element records were made with `gp theme element generate` and their first result taken by the script; none was approved through gp, so their `call` and `result` are `unknown` and a build names them not built. Their words are in the records. The words of the six free pictures are in `prompts/` (`tender-wave.txt`, `tender-drive-1.txt`, `tender-drive-2.txt`, `dancer-seat-1.txt`, and `tender-drink-1.txt`, `-2.txt` for the dropped ones). They were made one at a time, like this:
+
+```sh
+gp theme generate tapper --style last-call --picture credits-drive-1 --prompt prompts/tender-drive-1.txt \
+  --ratio 3:2 --model seedream5.5 --character tender=refs/credits-wave.png --no-fit --budget 6 --yes
+```
+
+The references sent, all the theme's own pictures: `refs/bartender-a06.png` (the close-up A06 on magenta, for the style of the car and the road), `refs/a06-candidate.png` (for the wave), `refs/credits-wave.png` (for the two driving pictures), `refs/dancer-gd10-upper.png` (the top of GD10's candidate, for the seated dancer), `refs/mug.png` (`art/obj/mug-0e.png` on magenta, for the dropped drinking pictures). Nothing from the ROM was sent or is in any of these files.
+
+What the owner said, trial by trial, that shaped it:
+
+- The start: the car seen from the front, the bartender driving, and the names above.
+- Trial 1: "unfortunately their sprites as is cannot fit in the seats. instead i think we can have tapper driving alone. btw it makes no sense for him to open a can and then drink out of a glass after that, also drinking and driving might not be the message i want here. I think the alien dancer in the seat next to him would be funny if its just her upper half and scale her up a tiny bit more. The credits rolling need some background color behind them at like 50% transparency for readability", and "his hand got the fingers cut off on right side". So: no drinking, the dancer's upper half larger, a box behind each block of the roll (gp's roll gained `back` and `pad` for it), a new waving picture.
+- Trial 2: the last credit must not stop over their faces (so no `hold`: the last block rolls off the top and the car is alone for about 3 seconds); the dancer larger, her head near the size of his; the seam down the middle of the bumper and grille (mirrored away); narrower boxes (names on two lines).
+- Trial 3: "purple alien dancer has bad face and chest coloring" (her pixels from her candidates, not the fitted pictures, whose paste had cleared patches of her skin).
+- Trial 3b: "first pose her right arm is bent weirdly, does not look like she is resting on the car door" (the seated picture credits-dancer-1).
+- Trial 3c: "i see 4 frames where he still appears to be opening a can those have to change" (the close-ups A04 and A05 taken out, the two driving pictures made), and "dancer 3c approved".
+- Trial 3d: "the steering wheel is rendered on top of his hands" (the wheel on its own layer under his hands, and the gap in the lowered windscreen bar filled).
+- Trial 3e: approved.
+
+Known and approved as they are: no held last card (a hold stops the last block at the screen's middle, over the faces; a card in the sky needs a place for the hold in gp's format); a three-line block covers a face while it passes, and the last credit's box crosses the moon; the dancer's head is 3 screen pixels higher in her first frame than in her second, and the curled antenna's top is flat where the paid picture's edge cut it; the road does not move.
 
 ## The glass check
 

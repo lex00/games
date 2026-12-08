@@ -1,0 +1,36 @@
+format = "gp-element 1"
+id = "credits-road"
+note = "Made 2026-12-08 for the ending credits scene (approved by the owner, trial 3e; README.md, The ending credits). Its first result is used, read by the scene's scripts from elements/kept; no candidate was approved through gp, so call and result stay unknown and a build names it not built. The backdrop of the ending credits scene, a desert highway at dusk seen from the road, behind the car. scripts/credits/credits_backdrop.py sizes it to the screen. The reference is the theme's own close-up of the bartender, sent for the drawing style only. From the original: nothing."
+class = "block"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "2048:1920"
+quality = "medium"
+prompt = """
+A painted backdrop for a cartoon video game, in the drawing style of @style: smooth, detailed hand-painted cartoon art with clean dark outlines, smooth shading and crisp edges. Take only the drawing style from @style; do not draw the man. No people, no cars, no animals.
+A straight empty desert highway at dusk, seen from the middle of the road at the height of a car's bonnet, looking along the road to the horizon. The horizon is a level straight line across the whole picture, exactly two thirds of the way down from the top.
+Above the horizon, the sky: deep indigo at the top with many small stars, turning violet and then a warm orange glow just above the horizon. A large pale full moon is high in the upper left. Two or three thin long clouds lie high in the sky, lit pink from below. The lower sky, just above the skyline, is plain and smooth with no clouds and no stars.
+Standing on the horizon all the way across, a far skyline in dark purple silhouette, low, no taller than a tenth of the picture's height: desert mesas and buttes, tall saguaro cacti, a few telegraph poles, and at one place the tiny warm lit windows and one small neon sign of a far roadside town. The skyline's foot is the straight horizon line.
+Below the horizon, flat dusky desert sand with a few small dark bushes, and the asphalt highway: it is very wide at the bottom edge of the picture, where it fills most of the width, and narrows evenly to a point at the middle of the horizon. The road is dark blue-grey asphalt with a white line along each edge and a row of short yellow dashes down its middle.
+Sharp fine detail: no large square pixels, no pixel art, no blur, no photograph. No text, no border, no frame."""
+call = "unknown"
+result = "unknown"
+
+[[source.reference]]
+tag = "style"
+from = "file:refs/bartender-a06.png"
+sha256 = "57a79c13c000fb2c7e7960255ad6e916635d657d8fda373074205920c6886e12"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [2048, 1920]
+filter = "lanczos3"
+
+[[output]]
+file = "scenes/road-sample.png"
+from = "sized"
+size = [2048, 1920]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"

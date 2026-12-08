@@ -4781,3 +4781,16 @@ pic sprite-customer-70@0 art/sprite-customer-70-bank0.png 32 32 0 0
 pic sprite-customer-70@3 art/sprite-customer-70-bank3.png 32 32 0 0
 pic sprite-customer-7d@1 art/sprite-customer-7d-bank1.png 32 32 0 0
 pic sprite-customer-7d@3 art/sprite-customer-7d-bank3.png 32 32 0 0
+# --- the ending credits scene, approved by the owner on 2026-12-08 (trial 3e; last-call-src/scripts/credits, and
+# last-call-src/README.md, The ending credits) ---
+# The letters the roll needs that no board text of the game uses. Their pictures were in art/font already
+# (the font record, runway/font16.py): the digits at the theme's scale, Q at 32 by 32.
+pic letter-4 art/font/letter-4.png 16 16 0 0
+pic letter-6 art/font/letter-6.png 16 16 0 0
+pic letter-8 art/font/letter-8.png 16 16 0 0
+pic letter-9 art/font/letter-9.png 16 16 0 0
+pic letter-Q art/font/letter-Q.png 16 16 0 0
+# The scene: after the space port's bonus round ends (bonus back to 0 with the fourth bar shown), once,
+# and from the settings screen's Credits line.
+#+ scene credits scenes/credits.txt settings Credits
+#+ scene_when credits once after bonus == 1 then bonus == 0 shown == 3
