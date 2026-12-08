@@ -3,48 +3,42 @@
   "calls": [
     {
       "background": null,
-      "credits": 2,
-      "id": "free:tender-first",
+      "credits": 4,
+      "id": "enhance:EP01",
       "in_ledger": false,
-      "kind": "free",
+      "kind": "cell",
       "model": "seedream5.5",
-      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/free/tender-first.png",
-      "prompt_chars": 1459,
-      "prompt_sha256": "99ec075130d5d3d63aade4780fce96cd9e8631c39f85b40d020a3ff818ea37b2",
+      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets/cells/EP01.enhanced.png",
+      "prompt_chars": 1705,
+      "prompt_sha256": "dd6d32c06f253c32af15e57e4a01ff1ec25ab4b5866a95309dd2a6da84e402f9",
       "quality": null,
-      "ratio": "800:1424",
+      "ratio": "auto_1k",
       "references": [
         {
           "from": {
-            "file": "/private/tmp/claude-501/s/737483194565/scratchpad/regen2/one/orig.png"
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/EP01.png"
           },
           "tag": "orig"
         },
         {
           "from": {
-            "file": "/private/tmp/claude-501/s/737483194565/scratchpad/regen2/one/outline.png"
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/EP01.outline.png"
           },
           "tag": "outline"
-        },
-        {
-          "from": {
-            "file": "/private/tmp/claude-501/s/737483194565/scratchpad/regen2/one/look.png"
-          },
-          "tag": "look"
         }
       ]
     }
   ],
-  "cap": 8069,
+  "cap": 8160,
   "code": [],
-  "credits": 2,
-  "dollars": 0.02,
+  "credits": 4,
+  "dollars": 0.04,
   "game": "tapper",
-  "ledger_credits": 8066,
+  "ledger_credits": 8155,
   "problems": [],
   "retries": 2,
   "run": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
-  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
+  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets",
   "style": "last-call",
   "to_make": 1
 }
