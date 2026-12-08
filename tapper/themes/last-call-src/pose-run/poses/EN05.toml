@@ -8,38 +8,38 @@ Pose and expression, as in @orig: sullen, his eyes closed all the way, no eyebal
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "f066011416df252f4124c39408e98adc7970543d01b2bde3f214cdf6641adcb9"
+picked = "54d6bcc11cac2ea23731c9d5beac5e32e8a392f0b37e847a2a346b16000c8a8a"
 approved = true
-approved_ms = 1796436567765
+approved_ms = 1796704619230
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: sullen, his eyes closed all the way, no eyeballs visible, his arm lowered and held out to his side.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He burps: his mouth is open in a round O under his moustache, dark inside, and both eyes are shut, each a closed lid drawn as one dark curved line with no white and no pupil, just like @orig. His skin is the same peach as in @look, on his face and on every part of him that shows.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "f066011416df252f4124c39408e98adc7970543d01b2bde3f214cdf6641adcb9"
+candidate = "54d6bcc11cac2ea23731c9d5beac5e32e8a392f0b37e847a2a346b16000c8a8a"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: sullen, his eyes closed all the way, no eyeballs visible, his arm lowered and held out to his side.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He burps: his mouth is open in a round O under his moustache, dark inside, and both eyes are shut, each a closed lid drawn as one dark curved line with no white and no pupil, just like @orig. His skin is the same peach as in @look, on his face and on every part of him that shows.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:EN05@93ebbd9ead02c0d8"
-task = "3e27bcff-0a4c-435d-92d5-b64663af3bf6"
+call = "enhance:EN05@86707681a84bf38c"
+task = "483586d9-60b6-4abf-812b-66dd28d13980"
 gp = "0.1.0"
-made_ms = 1796436481122
-approved_ms = 1796436567765
-outline = 0.933417614833544
+made_ms = 1796704262121
+approved_ms = 1796704619230
+outline = 0.8954909397387274
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +58,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "af1322caf7522826676ff66095e64e424d3d49681749f7da471f8a5d42302514"
+sha256 = "4461a69f2f7a691364541ec90a42e2263e7163cf096cf978de4f05200afc1ca5"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "d003242615d572fc06de4db437a70fc225e8c08215977fc0f866fa0420573dd2"
+from = "file"
+file = "hints/15d00c1c014b-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:purplehat"
-sha256 = "de145897d47fb5798cbc6bd5a36dbdac2d3e7887a1c8fe8a36916c34f4980634"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:purplehat:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "purplehat"
-pose = "Pose and expression, as in @orig: sullen, his eyes closed all the way, no eyeballs visible, his arm lowered and held out to his side."
+pose = "He burps: his mouth is open in a round O under his moustache, dark inside, and both eyes are shut, each a closed lid drawn as one dark curved line with no white and no pupil, just like @orig. His skin is the same peach as in @look, on his face and on every part of him that shows."
 
 [layers]
 scene = "room"
 character = "purplehat"
-pose = "Pose and expression, as in @orig: sullen, his eyes closed all the way, no eyeballs visible, his arm lowered and held out to his side."
+pose = "He burps: his mouth is open in a round O under his moustache, dark inside, and both eyes are shut, each a closed lid drawn as one dark curved line with no white and no pupil, just like @orig. His skin is the same peach as in @look, on his face and on every part of him that shows."
