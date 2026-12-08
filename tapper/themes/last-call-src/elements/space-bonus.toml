@@ -1,0 +1,82 @@
+format = "gp-element 1"
+id = "space-bonus"
+note = "The bonus round's scene after the space port: the stars with a planet and a pale band of nebula, the starship at twice its size to drift across, and over them the deck and the port's metal bar as the round's counter, with the counter top drawn over the bandit as he rises there. The owner on 2026-12-07: 'space bar, like sports bar just in front of one of them with space behind and maybe the last call starship flying by'; they chose the starship drifting across behind the bar with stars and a planet. Of a first trial with a band of hull behind the figures: 'space bonus bar does not need the metal strip behind him it just looks weird'; of the one without it, on 2026-12-08: 'space bar bonus approved'. scripts/bonus-scenes/space-bonus.py draws the four pictures by rule from the port's own pieces, with no model call; its first lines say what is in them. The planet is drawn by rule, and the nebula band is there so the bandit, who is black, reads where he stands. art.txt lays the back, the ship (drifting left) and the front over the saloon's bonus room while the model's counter shown is 3, so the counter keeps the saloon counter's outline: that outline is numbers in the script (TOP, LIP, FRONT, FLOOR), measured on the saloon's bonus room as gp theme look coverage --rooms paints it. No picture of that room is an input, so nothing here says when it changes: if the saloon's bonus room changes its shape, measure again, change the numbers and build this record again. It must also be built again when a space piece it reads changes (the check names that). The mask is drawn by the line '#+ when shown == 3 pic sprite-bonus_object-4e', which needs gameprinter 37fdc351 or later. Python 3.14, Pillow 12.1.0, numpy 2.4.4."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/bonus-scenes/space-bonus.py"]
+script_sha256 = "b2430bff643d548ea19354c6759cfe466ea65b7a7e744a3185963ee31cdddd37"
+timeout_s = 600
+
+[[step.inputs]]
+name = "stars_far.png"
+from = "theme:pieces/space/stars_far.png"
+sha256 = "f7b6fff91f1d628cfaafdf9116891060f7dec9390e3c46b89ef6cb79ad83cb3b"
+
+[[step.inputs]]
+name = "stars_near.png"
+from = "theme:pieces/space/stars_near.png"
+sha256 = "cbb4694c666207fa00f7bec0b155cf0d4e41c515bb372dbfc71680431af0111f"
+
+[[step.inputs]]
+name = "ship.png"
+from = "theme:pieces/space/ship.png"
+sha256 = "ad920b37c8a21a9eb1470ace966ba3e8f5fb0a6073cbee7a33b2c0f6f349d73c"
+
+[[step.inputs]]
+name = "bar.png"
+from = "theme:pieces/space/bar.png"
+sha256 = "6dc119c8fab21bb105bedebc5108ae6a2ca80a135709dbe232cd39f17ea1d586"
+
+[[step.inputs]]
+name = "glow_blue2.png"
+from = "theme:pieces/space/glow_blue2.png"
+sha256 = "a068a5d4550ababb17639fe1e8c85df918c0ccdabacf2f2eabee3c3bea738242"
+
+[[step.outputs]]
+name = "back"
+file = "bonus_back.png"
+
+[[step.outputs]]
+name = "ship"
+file = "bonus_ship.png"
+
+[[step.outputs]]
+name = "front"
+file = "bonus_front.png"
+
+[[step.outputs]]
+name = "mask"
+file = "counter-4e-space.png"
+
+[[output]]
+file = "pieces/space/bonus_back.png"
+from = "back"
+size = [4096, 3840]
+sha256 = "b2b7b46ee99e5b61282f7bef71a7462ef10beef2e9720a78709f3eb95110c934"
+feeds = ["stage_piece bonus_space_back"]
+
+[[output]]
+file = "pieces/space/bonus_ship.png"
+from = "ship"
+size = [1536, 680]
+sha256 = "15457d41c7b3c927b3f1d81de8aba6bc64dfe87ff0b65cc1d167350463bf46c6"
+feeds = ["stage_piece bonus_space_ship"]
+
+[[output]]
+file = "pieces/space/bonus_front.png"
+from = "front"
+size = [4096, 3840]
+sha256 = "d65a980123debb7ddd1c9a5015c25ffea8959868b13c653840feb9fbe56c65da"
+feeds = ["stage_piece bonus_space_front"]
+
+[[output]]
+file = "art/obj/counter-4e-space.png"
+from = "mask"
+size = [256, 256]
+sha256 = "6ca5256d0048fed47216dfec4025f9b7a7f11450d4f6af33599f28308715e434"
+feeds = ["#+ when shown == 3 pic sprite-bonus_object-4e"]

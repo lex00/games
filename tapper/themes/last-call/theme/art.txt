@@ -754,6 +754,9 @@ stage_piece pfloor pieces/punk/floor.png 4096 3840
 stage_piece bonus_punk pieces/punk/bonus_room.png 4096 3840
 stage_piece bonus_sports_sky pieces/sports/bonus_sky.png 4096 1536
 stage_piece bonus_sports_front pieces/sports/bonus_front.png 4096 3840
+stage_piece bonus_space_back pieces/space/bonus_back.png 4096 3840
+stage_piece bonus_space_ship pieces/space/bonus_ship.png 1536 680
+stage_piece bonus_space_front pieces/space/bonus_front.png 4096 3840
 stage_piece pw922400 pieces/punk/sw/pw922400.png 128 128
 stage_piece pw494949 pieces/punk/sw/pw494949.png 128 128
 stage_piece pwff0000 pieces/punk/sw/pwff0000.png 128 128
@@ -1441,6 +1444,17 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_react_drift -1 0 6
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_sports_front shown == 1
+# After the space port (the bar shown is 3) the round is at one of its bars, in three layers over the whole room:
+# the stars, a planet and a pale band of nebula, the starship drifting left behind the counter (a game pixel
+# every 2 frames, round again once it has left), then the deck and the port's metal bar, with nothing behind
+# the counter (last-call-src/scripts/bonus-scenes/space-bonus.py).
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_back shown == 3
+#+ room_react logo_top 32 24 snone:1
+#+ room_react_when bonus_space_ship shown == 3
+#+ room_react_drift -1 0 2
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_front shown == 3
 # The ballpark bar (levels 3 to 5), built back to front. So far: the sky with its clouds as one painting across the
 # top, the mown field as one painting, and the airship. Everything else is still the board's own.
 #+ room screen_69a1 sets=tapper,tapperg,tappera
@@ -2542,6 +2556,8 @@ pic sprite-bonus_object-4e art/obj/counter-4e.png 32 32 0 0
 #+ when shown == 2 pic sprite-bonus_object-4e art/obj/counter-4e-punk.png 32 32 0 0
 # In the ballpark's round it is the plank bar's (scripts/bonus-scenes/sports-bonus.py).
 #+ when shown == 1 pic sprite-bonus_object-4e art/obj/counter-4e-sports.png 32 32 0 0
+# In the space port's round it is the metal bar's blue top (scripts/bonus-scenes/space-bonus.py).
+#+ when shown == 3 pic sprite-bonus_object-4e art/obj/counter-4e-space.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
