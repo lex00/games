@@ -14,12 +14,16 @@ OUT; left out are A's first sky and its airship (see the record sports-blimp), B
 the kit's picture of the original's screen and a room listing for a look only, C's and E's airship strip,
 art.txt and the prints. C's noise is a seeded draw, default_rng(3).
 
-The scale (added 2026-12-07): THEME_SCALE, 2 when it is not set, which gives the bytes above. Only clouds.png takes
-it. The sky strip is 1920 by 300 of sky16.png for 512 by 80 game pixels, 3.75 pixels a game pixel, so the clouds
-hold a scale of 4 and no more; over 2, B is run again at the scale (the strip and each cloud brought to K times
-their size at 2, at K times their place) and C's and E's cloud steps read that picture, with the rim a cloud is
-grown by K pixels wide. sky_plain.png is written at scale 2 at every scale: it is one colour a row. Over 2, turf.png
-and backdrop.png are made from turf-fine.png in place of turf16.png (see the section before E).
+The scale (added 2026-12-07): THEME_SCALE, 2 when it is not set, which gives the bytes above. clouds.png takes
+it whole, turf.png and backdrop.png up to 4, sky_plain.png not at all: it is one colour a row. The sky strip is
+1920 by 300 of sky16.png for 512 by 80 game pixels, 3.75 pixels a game pixel, in large dithered pixels. Over 2 the
+clouds are cut from sky-fine.png instead (the record sports-clouds-fine): the same strip with the same clouds at
+the same places, asked for again smoothly painted from runway/samples/sky-strip-ref.png, which is B's sky.png as
+a band of a wider sky (runway/sky_strip_ref.py). There the strip is rows 525 to 1125 of 3840 by 1648, 7.5 pixels a
+game pixel, so it gives a scale of 8. C's and E's cloud steps read that strip brought to the scale, its blue
+brought to sky_plain.png's row by row, with the rim a cloud is grown by K pixels wide. Over 2, turf.png and
+backdrop.png are made from turf-fine.png in place of turf16.png (see the section before E), at 4 when the scale
+is over 4: the fine turf holds 3.2 pixels a game pixel.
 """
 import os
 from collections import deque
@@ -34,7 +38,8 @@ t=Image.open(R+'turf16.png').convert('RGB'); t=t.crop((141,0,141+1638,1280)).res
 full=Image.new('RGB',(1024,960)); full.paste(t,(0,160)); full.paste(t.crop((0,0,1024,160)),(0,0)); full.save(P+'turf.png')
 
 # ---- B
-K=int(os.environ.get('THEME_SCALE','2'))//2     # the scale over 2: the clouds' only
+K=int(os.environ.get('THEME_SCALE','2'))//2     # the scale over 2: the clouds'
+KT=min(K,2)                                     # and the turf's and the backdrop's: 4 at most
 src=Image.open(R+'sky16.png').convert('RGB'); a=np.asarray(src).astype(int)
 def to(im,size):
     """A piece of the sample brought to a size: down as the session did, up (a little, at scale 4) smoothly."""
@@ -72,9 +77,20 @@ rng=np.random.default_rng(3); plain=np.clip(plain+rng.integers(-2,3,plain.shape)
 Image.fromarray(plain.astype(np.uint8),'RGB').save(P+'sky_plain.png')
 # the clouds alone, on clear: grown a pixel so each keeps its pale underside
 if K>1:
-    sky=np.asarray(sky_at(K)).astype(int)
-    r,g,b=sky[...,0],sky[...,1],sky[...,2]
+    # the strip of sky-fine.png at the scale. Its blue is lighter than sky_plain's, which would show as a pale rim
+    # round each cloud over the plain sky: each row is moved by the difference of the two rows' blues (the fine
+    # row's median where no cloud is, the plain row's median), in full where a pixel is as dark as the sky and
+    # less the lighter it is, so the clouds keep their white
+    fine=np.asarray(Image.open(R+'sky-fine.png').convert('RGB').crop((0,525,3840,1125)).resize((1024*K,160*K),Image.BICUBIC)).astype(float)
+    r,g,b=fine[...,0],fine[...,1],fine[...,2]
     cloud=(r>150)|((r>110)&(g>170))
+    rows=np.arange(160*K); at=(np.arange(160)+0.5)*K-0.5
+    want=np.stack([np.interp(rows,at,np.median(plain[...,c],axis=1)) for c in range(3)],axis=1)
+    have=np.array([np.median(fine[y][~cloud[y]],axis=0) if (~cloud[y]).any() else [np.nan]*3 for y in rows])
+    for c in range(3):
+        ok=~np.isnan(have[:,c]); have[:,c]=np.interp(rows,rows[ok],have[ok,c])
+    w=np.clip(1-(r-have[:,None,0])/(200-have[:,None,0]),0,1)
+    sky=np.clip(np.rint(fine+w[...,None]*(want-have)[:,None,:]),0,255).astype(int)
 m=cloud
 for _ in range(K):
     c=m; m=c.copy(); m[1:]|=c[:-1]; m[:-1]|=c[1:]; m[:,1:]|=c[:,:-1]; m[:,:-1]|=c[:,1:]
@@ -100,9 +116,9 @@ turf=Image.open(P+'turf.png').convert('RGB'); b=turf.copy(); b.paste(Image.open(
 # (the record sports-turf-fine, its second result): the same crop, brought to the scale. It is 1638 across for 512
 # game pixels, 3.2 a game pixel, so at 4 it is enlarged a quarter; the sky's rows are stretched to match.
 if K>1:
-    tf=Image.open(R+'turf-fine.png').convert('RGB').crop((141,0,141+1638,1280)).resize((1024*K,800*K),Image.BICUBIC)
-    full=Image.new('RGB',(1024*K,960*K)); full.paste(tf,(0,160*K)); full.paste(tf.crop((0,0,1024*K,160*K)),(0,0)); full.save(P+'turf.png')
-    b=full.copy(); b.paste(Image.open(P+'sky_plain.png').convert('RGB').resize((1024*K,160*K),Image.BICUBIC),(0,0)); b.save(P+'backdrop.png')
+    tf=Image.open(R+'turf-fine.png').convert('RGB').crop((141,0,141+1638,1280)).resize((1024*KT,800*KT),Image.BICUBIC)
+    full=Image.new('RGB',(1024*KT,960*KT)); full.paste(tf,(0,160*KT)); full.paste(tf.crop((0,0,1024*KT,160*KT)),(0,0)); full.save(P+'turf.png')
+    b=full.copy(); b.paste(Image.open(P+'sky_plain.png').convert('RGB').resize((1024*KT,160*KT),Image.BICUBIC),(0,0)); b.save(P+'backdrop.png')
 
 # ---- E
 for n in ('clouds',):

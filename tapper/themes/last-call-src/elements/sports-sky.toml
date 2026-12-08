@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-sky"
-note = "Replaces the adopted record sports-sky (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-sky.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the script takes the scale for clouds.png alone, and the record gives it 4 (2048 by 1920), which is what the sample's sky holds (3.75 pixels a game pixel). turf.png, sky_plain.png and backdrop.png are written at scale 2 whatever the scale: the turf's sample gives 3.2 pixels a game pixel and the plain sky is one colour a row."
+note = "Replaces the adopted record sports-sky (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-sky.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the script takes the scale and the record gives it 8. clouds.png is 4096 by 3840: over scale 2 the clouds are cut from samples/sky-fine.png (the record sports-clouds-fine, 11 credits on gpt_image_2 at 3840 by 1648, sent our own strip as the places to keep), whose strip holds 7.5 pixels a game pixel, smoothly painted; for a few hours that day they were at 4 from sky16.png, whose large dithered pixels showed under sprites at 8. turf.png and backdrop.png are 2048 by 1920 at any scale over 2, cut from samples/turf-fine.png, which holds 3.2 pixels a game pixel. sky_plain.png is written at scale 2 whatever the scale: it is one colour a row."
 class = "block"
 
 [source]
@@ -9,10 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/sports-sky.py"]
-script_sha256 = "937f5a18a0c63fb972d5adedcea2a833c594420f31ca170631b27b980d69d00a"
+script_sha256 = "f901af51f6e083ca7b37fbb47d73614276c66d840b123902b7eb9decfa08f61f"
 
 [step.env]
-THEME_SCALE = "4"
+THEME_SCALE = "8"
+
+[[step.inputs]]
+name = "sky-fine.png"
+from = "file:runway/samples/sky-fine.png"
+sha256 = "62e66d7fb751e1712b1ef1da32e02c0f2b8b8258759e35198b2ee32b25a68b5b"
 
 [[step.inputs]]
 name = "turf-fine.png"
@@ -55,8 +60,8 @@ feeds = ["stage_piece sky"]
 [[output]]
 file = "pieces/sports/clouds.png"
 from = "clouds"
-size = [2048, 1920]
-sha256 = "e609fbae7071d9258be53e36897622fea116b68367961c342a9798c952c162a9"
+size = [4096, 3840]
+sha256 = "350135277b2bc0a5a2d82466a305dd6fe1688f6f5d0694dc6e67805ac97a2433"
 feeds = ["stage_piece clouds"]
 
 [[output]]

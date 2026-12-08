@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "punk-posters"
-note = "Replaces the adopted record punk-posters, whose account was wrong: the shipped picture is not the banner of runway/posters.py (which gives 136x612) but a long broken window in an orange frame, put there nine minutes later by an inline command of session 76824d30 (2026-11-24T20:09:53Z) and made 648 high by another (21:56:34Z); games commit 2958633. The window is samples/window16.png, made on gpt_image_2 (1280:1920, medium, 5 credits, task aa9adddc in runway/spend.jsonl) from the words of runway/prompts/window16.txt and one reference, a cut of the board's own screen (refs/window-crop.png), which was never in a repo. scripts/adopted-items/punk-posters.py is the first command with its paths changed: the sample cut from its backdrop, brought to 128 by 572 and laid at 0,16. Run with no steel it gives every window pixel of the shipped file, 33409 of them, and differs only in the 546 pixels of steel.png the shipped file has beside the window, painted wherever the board's screens had a window pixel ours does not cover. Those screens are the original's and are not read. With STEEL=band, as here, steel goes on every pixel of the leaning band and the box the two commands tested, by their own numbers: all 546 are among them and 1484 more, each steel.png's own pixel at its place on a wall the room fills with steel.png. So the rebuild differs from the shipped file in 1484 of 88128 pixels and is meant to look the same in the room, which was not played. From the original: the window's box (0,32 to 64,318 in game pixels, as the session printed it) and, in the sample, its outline as the model repainted it. The output's hash was the shipped file's while the record was at scale 2. Since 2026-12-07 the step runs with THEME_SCALE 4 and the picture is 272 by 1296: the sample holds the window 426 by 1763, 6.2 to 6.7 pixels a game pixel, so 4 is the most it gives. The sizes and counts above are those of scale 2, which the script still gives with THEME_SCALE not set. steel.png is read at the size the theme has it."
+note = "Replaces the adopted record punk-posters, whose account was wrong: the shipped picture is not the banner of runway/posters.py (which gives 136x612) but a long broken window in an orange frame, put there nine minutes later by an inline command of session 76824d30 (2026-11-24T20:09:53Z) and made 648 high by another (21:56:34Z); games commit 2958633. The window is samples/window16.png, made on gpt_image_2 (1280:1920, medium, 5 credits, task aa9adddc in runway/spend.jsonl) from the words of runway/prompts/window16.txt and one reference, a cut of the board's own screen (refs/window-crop.png), which was never in a repo. scripts/adopted-items/punk-posters.py is the first command with its paths changed: the sample cut from its backdrop, brought to 128 by 572 and laid at 0,16. Run with no steel it gives every window pixel of the shipped file, 33409 of them, and differs only in the 546 pixels of steel.png the shipped file has beside the window, painted wherever the board's screens had a window pixel ours does not cover. Those screens are the original's and are not read. With STEEL=band, as here, steel goes on every pixel of the leaning band and the box the two commands tested, by their own numbers: all 546 are among them and 1484 more, each steel.png's own pixel at its place on a wall the room fills with steel.png. So the rebuild differs from the shipped file in 1484 of 88128 pixels and is meant to look the same in the room, which was not played. From the original: the window's box (0,32 to 64,318 in game pixels, as the session printed it) and, in the sample, its outline as the model repainted it. The output's hash was the shipped file's while the record was at scale 2. Since 2026-12-07 the step runs with THEME_SCALE 8 and the picture is 544 by 2592: over scale 2 the script cuts the window from samples/window-fine.png (the record punk-window-fine, 5 credits on gpt_image_2, sent window16.png as the shape to keep), which holds it 600 by 2484, about 8.7 pixels a game pixel, smoothly painted; for a few hours that day the step ran at 4 from window16.png, whose large pixels showed under sprites at 8. The sizes and counts above are those of scale 2, which the script still gives with THEME_SCALE not set. steel.png is read at the size the theme has it."
 class = "item"
 
 [source]
@@ -9,11 +9,16 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/adopted-items/punk-posters.py"]
-script_sha256 = "585dc8ecb6b7e91bd58ecd863e4356be754ca30af1863e54ab221bb312ad3194"
+script_sha256 = "901cf0226e90399beb23fbd96c4ee4e585490413a4718ef33dd0dc83e0a9a3f0"
 
 [step.env]
 STEEL = "band"
-THEME_SCALE = "4"
+THEME_SCALE = "8"
+
+[[step.inputs]]
+name = "window-fine.png"
+from = "file:runway/samples/window-fine.png"
+sha256 = "d96775766ea8aca29b0ad2e8ebca32bdd451782c800cd8d0245b52fd0d5a6b65"
 
 [[step.inputs]]
 name = "window16.png"
@@ -32,6 +37,6 @@ file = "posters.png"
 [[output]]
 file = "pieces/punk/posters.png"
 from = "posters"
-size = [272, 1296]
-sha256 = "6fd1f561075666fbbe587b4ab41912cf7ec0351846a95b8713fad912f2d6974f"
+size = [544, 2592]
+sha256 = "d04b86fbb6192b8c03853570dfa1c76bf84f9c59c32736aaeb1d236c694451a1"
 feeds = ["stage_piece pposters"]

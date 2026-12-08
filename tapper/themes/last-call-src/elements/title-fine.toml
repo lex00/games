@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "title-fine"
+note = "The Last Call title sign again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228). runway/samples/title.png was asked for as pixel art with large pixels and its panel is 1888 pixels wide for 416 game pixels, 4.5 a game pixel. This call sends that sample, a model's picture of ours, and asks for the same sign with the same letters, wider in the picture and smoothly painted. The result is kept as runway/samples/title-fine.png, which runway/title2.py reads over scale 2 (the record title-sign); it is not a picture of the theme by itself."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "3840:1648"
+quality = "medium"
+prompt = """
+Paint the sign in @sign again as smooth, detailed hand-painted cartoon art for a video game, at the picture's full resolution. It is exactly the same sign: the same two words LAST CALL in the same huge chunky western-style display letters with the same letter shapes, the same spacing and the same places on the panel, side by side on one line across the middle of the same wide dark red rectangular panel with its thin cream border and clipped corners. The panel is centred and nearly as wide as the picture, with a narrow margin of background left and right of it; around the panel the background is plain flat pure black. As in @sign, each letter is a tall glass of beer seen from the side: a cream outline with a thick dark brown drop shadow, filled to the top with glowing amber beer with tiny bubbles, and a fluffy white foam head on top that drips a little over the letter's top edge. Clean smooth outlines and curves, smooth shading, crisp edges, bright readable colours, light from the upper left. Sharp fine detail: no large square pixels, no pixel art, no stair-stepped edges, no blur, no photograph. No other text, no people, nothing else on the black."""
+call = "unknown"
+result = "unknown"
+
+[[source.reference]]
+tag = "sign"
+from = "file:runway/samples/title.png"
+sha256 = "78414365e93d53b5d2a94f6621642db739892e1e7066e0c6539bc8f49c4da0f4"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [3840, 1648]
+filter = "lanczos3"
+
+[[output]]
+file = "pieces/logo/title-fine-sample.png"
+from = "sized"
+size = [3840, 1648]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"

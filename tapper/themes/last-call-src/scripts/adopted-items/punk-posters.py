@@ -33,8 +33,9 @@ The first command's text is kept below as it was, with these changes and no othe
 The second command's change of size is the canvas's height here, 648.
 
 Added 2026-12-07, for the theme's scale: THEME_SCALE (2 when it is not set, which runs the numbers above as they
-were). Over 2 the window is brought down from the sample to that many times the size (the sample holds it 426
-by 1763, 6.2 to 6.7 pixels a game pixel, so 4 is the most it gives), the band is the same game pixels, and
+were). Over 2 the window is brought down to that many times the size from samples/window-fine.png (window16.png
+holds it 426 by 1763, 6.2 to 6.7 pixels a game pixel, in large pixels; window-fine.png is the same window asked
+for again the same day, smoothly painted and about 8.4 pixels a game pixel), the band is the same game pixels, and
 steel.png is taken at whatever size it is given: when it is not the full screen at this script's scale it is
 first brought to that size with Pillow's BILINEAR resize. Over 2 the thin rim of the backdrop's magenta round the
 window is made grey (unpink).
@@ -84,7 +85,10 @@ def band_mask():
 
 
 gx0, gx1, gy0, gy1 = 0.0, 64.0, 32.0, 318.0
-a=np.asarray(Image.open(os.path.join(IN, 'window16.png')).convert('RGB')).astype(int)
+# over scale 2 the window is cut from window-fine.png, the same window asked for again with fine detail (the record
+# punk-window-fine, its first result, which was sent window16.png as the shape to keep): it holds the window 2399
+# pixels tall for 286 game pixels, 8.4 a game pixel, so it gives a scale of 8
+a=np.asarray(Image.open(os.path.join(IN, 'window-fine.png' if K>1 else 'window16.png')).convert('RGB')).astype(int)
 bg=np.median(a[:30,:30].reshape(-1,3),axis=0); near=np.abs(a-bg).sum(axis=2)<110
 h,w=near.shape; rim=[(y,x) for y in range(h) for x in (0,w-1)]+[(y,x) for x in range(w) for y in (0,h-1)]
 solid=~flood(near,rim); ys,xs=np.nonzero(solid); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]; solid=solid[ys.min():ys.max()+1,xs.min():xs.max()+1]

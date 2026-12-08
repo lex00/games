@@ -1,0 +1,31 @@
+format = "gp-element 1"
+id = "sports-clouds-fine"
+note = "The ballpark's sky strip and its clouds again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228). runway/samples/sky16.png was asked for as 16-bit pixel art and its strip holds 3.75 pixels a game pixel. This call sends runway/samples/sky-strip-ref.png, which runway/sky_strip_ref.py makes from our own samples (the strip as the theme has it, with its clouds, as a band of a wider sky), and asks for the same sky with every cloud at its place, smoothly painted. In the result the strip is rows 525 to 1125, 3840 by 600 for 512 by 80 game pixels, 7.5 a game pixel. It is kept as runway/samples/sky-fine.png, which scripts/lost-code/sports-sky.py reads over scale 2 for clouds.png; it is not a picture of the theme by itself."
+class = "block"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "3840:1648"
+quality = "medium"
+prompt = """
+Paint the summer sky in @sky again as smooth, detailed hand-painted cartoon art for a video game, at the picture's full resolution. It is exactly the same picture: the same clear bright blue sky filling the whole picture edge to edge, and the same five puffy white cumulus clouds, each at exactly the same place, with the same size and the same outline as in @sky: one cut by the left edge, a large one left of the middle with a small one above its right end, a tiny one right of the middle, and a large one near the right edge. No other cloud anywhere, and none in the top third or the bottom third of the picture. Each cloud is a pile of round creamy white puffs with warm pale yellow light on its upper left, a soft pale blue-grey shadow on its flat underside, and a crisp clean edge against the blue: no haze, no glow, no wisps trailing away, no mist round it. The sky is one smooth even blue with no texture, no streaks, no bands and no grain, a little paler toward the bottom. Sharp fine detail in the clouds: no large square pixels, no pixel art, no dithering, no blur, no photograph. No ground, no horizon, no sun, no birds, no frame, no text."""
+call = "unknown"
+result = "unknown"
+
+[[source.reference]]
+tag = "sky"
+from = "file:runway/samples/sky-strip-ref.png"
+sha256 = "bec1d2b0c4d71fad7c367ff0890b0b8372dc02030317bd7d579b612374cd6b50"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [3840, 1648]
+filter = "lanczos3"
+
+[[output]]
+file = "pieces/sports/sky-fine-sample.png"
+from = "sized"
+size = [3840, 1648]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
