@@ -1,0 +1,116 @@
+cell = "DX01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his mohawk, sunglasses, face, skin, vest, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. His mouth is wide open in a shout, as in @orig. He is not smiling. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+His fist is closed and empty: no glass, no handle and no ring in it or beside it."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "c413d1486f29e2383a5ae5ee091220e0db5ae78598cd17cbe1814716bdc6ea52"
+approved = true
+approved_ms = 1796772212082
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his mohawk, sunglasses, face, skin, vest, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. His mouth is wide open in a shout, as in @orig. He is not smiling. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+His fist is closed and empty: no glass, no handle and no ring in it or beside it."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "c413d1486f29e2383a5ae5ee091220e0db5ae78598cd17cbe1814716bdc6ea52"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his mohawk, sunglasses, face, skin, vest, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. His mouth is wide open in a shout, as in @orig. He is not smiling. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+His fist is closed and empty: no glass, no handle and no ring in it or beside it."""
+call = "enhance:DX01@e6ee34a70f1a82c0"
+task = "06f06b1d-fac0-45fa-83af-71cbbbb0e861"
+gp = "0.1.0"
+made_ms = 1796771874510
+approved_ms = 1796772212082
+outline = 0.8710644677661169
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1440x720"
+
+[approved_recipe.paste]
+rect = [32, 190, 896, 448]
+fit_to = [32, 218, 448, 420]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "858733963aa8b52668568dace15f54b11129f2c8d9f1fa8ac086a8228467e57b"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "0ab17e96454a79e2609ef6edd9b9961a76d5d90e9e951569cedfd60c721c7c81"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "c5ebc62fad2ac46d617bf0e20974e9e9e27f737e83972a6745690d221a137657"
+from = "file"
+file = "hints/f1d9279b8db0-ff00ff.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:greenmohawk:look_features"
+sha256 = "3bacd28ff2a7dc8f7a338131dcd863a900979daf013dd9435ec0b53910aa4dab"
+
+[[approved_recipe.layers]]
+layer = "game_draws"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "greenmohawk"
+pose = "This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. His mouth is wide open in a shout, as in @orig. He is not smiling. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig."
+extra = "His fist is closed and empty: no glass, no handle and no ring in it or beside it."
+game_draws = "glass"
+
+[layers]
+scene = "room"
+character = "greenmohawk"
+pose = "This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. His mouth is wide open in a shout, as in @orig. He is not smiling. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig."
+extra = "His fist is closed and empty: no glass, no handle and no ring in it or beside it."
+game_draws = "glass"

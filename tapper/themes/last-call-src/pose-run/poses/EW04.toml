@@ -1,0 +1,102 @@
+cell = "EW04"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up. His arms are bare from shoulder to hand: no wristband, no armband, no bracelet and no glove.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "3afe071644155e47eaa9ed3b4d9e2be0f066f7782067b51cdf2ca63091a2d97d"
+approved = true
+approved_ms = 1796772238322
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up. His arms are bare from shoulder to hand: no wristband, no armband, no bracelet and no glove.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "3afe071644155e47eaa9ed3b4d9e2be0f066f7782067b51cdf2ca63091a2d97d"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up. His arms are bare from shoulder to hand: no wristband, no armband, no bracelet and no glove.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:EW04@c3a270f264da3ff6"
+task = "05bd0b6f-fe1b-4f3e-900a-4db875dd6b6a"
+gp = "0.1.0"
+made_ms = 1796771612233
+approved_ms = 1796772238322
+outline = 0.9188096987509184
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [30, 558, 384, 384]
+fit_to = [30, 558, 372, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "4824dfa99be23400a88a1dd495e41a5afac93383a8aa4dd2cb84ea4344f35854"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "18e0d1b99400359e600bc9c565baf7cdf2a96b7d6dd7c61da651a04a95ce5398"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "e70f05d83976451eeb29d66377342a38861a4639c678f97e47ac8c885dd0adb2"
+from = "file"
+file = "hints/0eb6d125c282-ff00ff.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:greenmohawk:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "greenmohawk"
+pose = "His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up. His arms are bare from shoulder to hand: no wristband, no armband, no bracelet and no glove."
+
+[layers]
+scene = "room"
+character = "greenmohawk"
+pose = "His mouth is open in an angry shout, corners turned down, dark inside, with one single white tooth showing from his upper gum and no other teeth, as in @orig. He is not smiling. One hand is raised at the left with a finger pointing up. His arms are bare from shoulder to hand: no wristband, no armband, no bracelet and no glove."
