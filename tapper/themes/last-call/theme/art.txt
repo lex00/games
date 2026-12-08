@@ -751,6 +751,7 @@ stage_piece pbartex pieces/punk/bar.png 4096 3840
 stage_piece steel pieces/punk/steel.png 4096 3840
 stage_piece blocks pieces/punk/blocks.png 4096 3840
 stage_piece pfloor pieces/punk/floor.png 4096 3840
+stage_piece bonus_punk pieces/punk/bonus_room.png 4096 3840
 stage_piece pw922400 pieces/punk/sw/pw922400.png 128 128
 stage_piece pw494949 pieces/punk/sw/pw494949.png 128 128
 stage_piece pwff0000 pieces/punk/sw/pwff0000.png 128 128
@@ -1424,6 +1425,10 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_at logo_top bside_r 336 272
 #+ room_at logo_top bside_r 336 288
 #+ room_at logo_top bside_r 336 304
+# After the punk bar (the bar shown is 2) the round is in the punk club: one picture of its walls, sign, floor and
+# red bar over the whole room (last-call-src/scripts/bonus-scenes/punk-bonus-room.py).
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_punk shown == 2
 # The ballpark bar (levels 3 to 5), built back to front. So far: the sky with its clouds as one painting across the
 # top, the mown field as one painting, and the airship. Everything else is still the board's own.
 #+ room screen_69a1 sets=tapper,tapperg,tappera
@@ -2521,6 +2526,8 @@ pic sprite-bar_end-4e art/sprite-bar_end-4e.png 32 32 0 0
 # lets the counter show through, so he comes up from behind the counter. Ours is the counter top itself
 # (runway/counter_mask.py, from pieces/saloon/btop2.png at x 10 of a cell, where every 4e lands).
 pic sprite-bonus_object-4e art/obj/counter-4e.png 32 32 0 0
+# In the punk club's round the counter top drawn over the rising bandit is the punk bar's (the same script).
+#+ when shown == 2 pic sprite-bonus_object-4e art/obj/counter-4e-punk.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 

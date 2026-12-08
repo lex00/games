@@ -96,6 +96,14 @@ That is 38 credits in four calls on gpt_image_2, each picture's first result. Th
 
 Still short of 8 and why: the ballpark's turf and concrete, the punk walls and floor, the far stars, the space strips. `pieces/sports/blimp_strip.png` is 5376 by 3840, over what some phones draw; a `scale` step on the airship and a `pad` to 2688 by 1920 in the record sports-blimp would halve it.
 
+## The bonus round by bar
+
+The bonus round's room is the saloon's, built from its pieces by the `#+ room screen_bonus` rules. Since 2026-12-07 the round after the punk club is in the club (the owner, of a trial that kept the saloon's counter: "the punk bar counter should look like the punk bar which is red, theres no wood in the punk bar"; of the next: "punk bar bonus looks better now"). One picture of the whole screen, `pieces/punk/bonus_room.png`, is laid over the saloon's room while the model's counter `shown` is 2 (`#+ room_react_when bonus_punk shown == 2`; `shown` is 0 after the saloon, 1 after the ballpark, 2 after the punk club, 3 after the space port), and the counter top the board draws over the rising bandit (picture 4e) is the punk bar's there (`#+ when shown == 2 pic sprite-bonus_object-4e art/obj/counter-4e-punk.png 32 32 0 0`, a line gameprinter reads since 37fdc351).
+
+The record is punk-bonus-room and its script `scripts/bonus-scenes/punk-bonus-room.py`, which draws both pictures from the club's pieces and `runway/samples/tag16.png` with no model call. The counter keeps the outline of the saloon's, as numbers in the script measured on the saloon's bonus room (`gp theme look coverage --rooms`); if that room changes its shape, measure again. The top repeats every 48 game pixels where the mask is drawn, since one picture has to match it at the six places the board draws 4e.
+
+The ballpark's and the space port's rounds still show the saloon's room.
+
 ## The glass check
 
 `python3 scripts/mug_check.py ../last-call` (or the page's copy, or several folders to read one against another; `--table FILE` writes the table) checks every guest pose that holds a glass, the catch and the drink, in every colour bank, by the rules as the page reads them: that an `also` rule lays the glass over the hand or the body, that the file is there and at the theme's scale, and for a drink that the six beer pictures are there facing each way. Run it after any rebuild and after a guest's approval.

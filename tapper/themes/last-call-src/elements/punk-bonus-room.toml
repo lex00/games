@@ -1,0 +1,75 @@
+format = "gp-element 1"
+id = "punk-bonus-room"
+note = "The bonus round's room after the punk club, one picture over the whole screen, and the counter top drawn over the bandit as he rises there. The owner on 2026-12-07, of a trial that kept the saloon's counter: 'the punk bar counter should look like the punk bar which is red, theres no wood in the punk bar', and of this one: 'punk bar bonus looks better now'. scripts/bonus-scenes/punk-bonus-room.py draws both by rule from the club's own pieces and the tag's sample, with no model call; its first lines say what is in the picture. art.txt lays the room over the saloon's bonus room while the model's counter shown is 2, so its counter keeps the saloon counter's outline: that outline is numbers in the script (TOP, BEHIND, LIP, FRONT, FLOOR, BAND_W, band_edge), measured on the saloon's bonus room as gp theme look coverage --rooms paints it. No picture of that room is an input, so nothing here says when it changes: if the saloon's bonus room changes its shape, measure again, change the numbers and build this record again. It must also be built again when a punk piece it reads changes (the check names that). The mask is drawn by the line '#+ when shown == 2 pic sprite-bonus_object-4e', which needs gameprinter 37fdc351 or later. Python 3.14, Pillow 12.1.0, numpy 2.4.4."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/bonus-scenes/punk-bonus-room.py"]
+script_sha256 = "d61decd6d149e35e2edb37ff21ff2501d521e58d161eead5501d72bdfa9d1c33"
+timeout_s = 600
+
+[[step.inputs]]
+name = "steel.png"
+from = "theme:pieces/punk/steel.png"
+sha256 = "832c5b3a89a785a09e8ea6b72b61558c610fed9bcdf351b395f625cedc0bba23"
+
+[[step.inputs]]
+name = "blocks.png"
+from = "theme:pieces/punk/blocks.png"
+sha256 = "a1073a3d58480872f887401bcf9d001de9aae006ecafe886573185a2159845a0"
+
+[[step.inputs]]
+name = "floor.png"
+from = "theme:pieces/punk/floor.png"
+sha256 = "f3857571a4e93a91a099525959a1ab8b9f8dd49869dafc7a645b512d89ec9494"
+
+[[step.inputs]]
+name = "lamp_mid.png"
+from = "theme:pieces/punk/lamp_mid.png"
+sha256 = "31fcb12f163c16e119fb9bd8788e4d963b44b937544ac99623ae452333b7e2b8"
+
+[[step.inputs]]
+name = "speaker0.png"
+from = "theme:pieces/punk/speaker0.png"
+sha256 = "975d2f705b9e1998c2dff42866324e401fee9c54578b2b6c50829093eb2f6a4d"
+
+[[step.inputs]]
+name = "speaker1.png"
+from = "theme:pieces/punk/speaker1.png"
+sha256 = "041faec60b3fab3a45529d8ccb76fc1716855fcbc7acda8673382bdc9f72c703"
+
+[[step.inputs]]
+name = "bar.png"
+from = "theme:pieces/punk/bar.png"
+sha256 = "2137242d27ad7f0a1b13fdc32b98e2654eb69fdc8e69e304b620c2a1dfe3e469"
+
+[[step.inputs]]
+name = "tag16.png"
+from = "file:runway/samples/tag16.png"
+sha256 = "a0b51c8ffb8a86937a9e2d25db7a54fe07a4759bf1ba5cd76cf54d938d74c6fa"
+
+[[step.outputs]]
+name = "room"
+file = "bonus_room.png"
+
+[[step.outputs]]
+name = "mask"
+file = "counter-4e-punk.png"
+
+[[output]]
+file = "pieces/punk/bonus_room.png"
+from = "room"
+size = [4096, 3840]
+sha256 = "080996fd5c80cca8523a41ec2fc103585717c78542ad96af2c53e528f72e0dd4"
+feeds = ["stage_piece bonus_punk"]
+
+[[output]]
+file = "art/obj/counter-4e-punk.png"
+from = "mask"
+size = [256, 256]
+sha256 = "33c8804475860c7acba4d4e0284e4b3475c313589af113a1d9d87b2bf226e563"
+feeds = ["#+ when shown == 2 pic sprite-bonus_object-4e"]
