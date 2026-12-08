@@ -911,6 +911,22 @@ stage_piece painting09 pieces/saloon/painting09.png 512 2252
 stage_piece painting10 pieces/saloon/painting10.png 512 2252
 stage_piece painting11 pieces/saloon/painting11.png 512 2252
 stage_piece painting12 pieces/saloon/painting12.png 512 2252
+stage_piece wallpic00 pieces/saloon/wallpic00.png 880 576
+stage_piece wallpic01 pieces/saloon/wallpic01.png 880 576
+stage_piece wallpic02 pieces/saloon/wallpic02.png 880 576
+stage_piece wallpic03 pieces/saloon/wallpic03.png 880 576
+stage_piece wallpic04 pieces/saloon/wallpic04.png 880 576
+stage_piece wallpic05 pieces/saloon/wallpic05.png 880 576
+stage_piece wallpic06 pieces/saloon/wallpic06.png 880 576
+stage_piece wallpic07 pieces/saloon/wallpic07.png 880 576
+stage_piece wallpic08 pieces/saloon/wallpic08.png 880 576
+stage_piece wallpic09 pieces/saloon/wallpic09.png 880 576
+stage_piece wallpic10 pieces/saloon/wallpic10.png 880 576
+stage_piece wallpic11 pieces/saloon/wallpic11.png 880 576
+stage_piece wallpic12 pieces/saloon/wallpic12.png 880 576
+stage_piece walllamp_l pieces/saloon/walllamp_l.png 96 304
+stage_piece walllamp_r pieces/saloon/walllamp_r.png 96 304
+stage_piece sign_wall pieces/saloon/sign_wall.png 464 1158
 stage_piece figure pieces/saloon/figure.png 512 640
 stage_piece buck_right_oh pieces/saloon/buck_right_oh.png 496 784
 stage_piece buck_right_hearts pieces/saloon/buck_right_hearts.png 496 808
@@ -1021,8 +1037,12 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_at door_top door -16 0
 #+ room_at cask_top cask -3 0
 # the sign's middle on the back wall's middle (its own cells stand left of it)
-#+ room_at sign_at sign 8 -16
-#+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
+# The bonus room's painting with a brass lamp each side, on the back wall's centre, and the sign on the left
+# wall where the wall painting hung (last-call-src/scripts/saloon-wall/saloon-wall.py).
+#+ room_at sign_at wallpic00|wallpic01|wallpic02|wallpic03|wallpic04|wallpic05|wallpic06|wallpic07|wallpic08|wallpic09|wallpic10|wallpic11|wallpic12 25 -12
+#+ room_at sign_at walllamp_l 10 6
+#+ room_at sign_at walllamp_r 138 6
+#+ room_at picture_top sign_wall -44 14
 # A mounted buck high on the right wall, drawn as it is seen from the room (its head out toward the left, its plaque
 # narrow against the wall), clear of the casks and the second score.
 # The trophy reacts to two things: a fright while a life is being lost, and heart eyes while the dancers are up.
@@ -1134,8 +1154,12 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_at door_top door -16 0
 #+ room_at cask_top cask -3 0
 # the sign's middle on the back wall's middle (its own cells stand left of it)
-#+ room_at sign_at sign 8 -16
-#+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
+# The bonus room's painting with a brass lamp each side, on the back wall's centre, and the sign on the left
+# wall where the wall painting hung (last-call-src/scripts/saloon-wall/saloon-wall.py).
+#+ room_at sign_at wallpic00|wallpic01|wallpic02|wallpic03|wallpic04|wallpic05|wallpic06|wallpic07|wallpic08|wallpic09|wallpic10|wallpic11|wallpic12 25 -12
+#+ room_at sign_at walllamp_l 10 6
+#+ room_at sign_at walllamp_r 138 6
+#+ room_at picture_top sign_wall -44 14
 # The moose of the second look, high on the right wall where that look hangs him, facing into the room: the
 # board has no figure here, so he hangs from the painting's anchor, his picture stored facing left.
 # The trophy reacts to two things: a fright while a life is being lost, and heart eyes while the dancers are up.
@@ -1251,8 +1275,12 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_at door_top door -16 0
 #+ room_at cask_top cask -3 0
 # the sign's middle on the back wall's middle (its own cells stand left of it)
-#+ room_at sign_at sign 24 -16
-#+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
+# The bonus room's painting with a brass lamp each side, on the back wall's centre, and the sign on the left
+# wall where the wall painting hung (last-call-src/scripts/saloon-wall/saloon-wall.py).
+#+ room_at sign_at wallpic00|wallpic01|wallpic02|wallpic03|wallpic04|wallpic05|wallpic06|wallpic07|wallpic08|wallpic09|wallpic10|wallpic11|wallpic12 41 -12
+#+ room_at sign_at walllamp_l 26 6
+#+ room_at sign_at walllamp_r 154 6
+#+ room_at picture_top sign_wall -44 14
 # The walls beside its doorways over the bodies (its doors alternate
 # sides: right, left, right, left).
 #+ room_front 25 4 31 9

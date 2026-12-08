@@ -108,6 +108,12 @@ The round after the space port is at one of its bars since 2026-12-08 (the owner
 
 All four rounds now have their bar's own scene.
 
+## The saloon's walls
+
+In the saloon's playing rooms (`screen_saloon`, `screen_a5a1`, `screen_9e21`) the back wall carries one of the bonus room's thirteen paintings with a brass lamp each side, and the LAST CALL sign hangs on the left wall where the wall painting was (the owner, 2026-12-08: "i want to try making the saloon back wall like the saloon bonus level with the painting and the lamps / and the last call sign on the left wall", and of the centred trial: "saloon approved"). The record is saloon-wall and its script `scripts/saloon-wall/saloon-wall.py`, which draws the sixteen pictures from the theme's own pieces with no model call: the paintings at 0.44 (110 by 72 game pixels), the lamps at 0.6 (12 by 38), and the sign's plank sheared to the left wall's lines (58 by 144.75).
+
+The painting and lamps sit on the back wall's centre, which is x 239.75 in `screen_saloon` and `screen_a5a1` (the wall runs from 128 to 351.5) and x 256.25 in `screen_9e21` (144.5 to 368): the lines at the `sign_at` cell differ by 16 between them. The painting is no higher than 72 because the guests' and the bartender's heads reach y 80 along the top bar; the dancers of the show stand in front of its lower half, as they stood in front of the sign. The attract mode's demo room keeps the wall painting on its left wall. The pieces `picture`, `painting01` to `painting12` and `sign` are still in the theme: the demo room draws the first thirteen, and the script reads `sign`.
+
 ## The glass check
 
 `python3 scripts/mug_check.py ../last-call` (or the page's copy, or several folders to read one against another; `--table FILE` writes the table) checks every guest pose that holds a glass, the catch and the drink, in every colour bank, by the rules as the page reads them: that an `also` rule lays the glass over the hand or the body, that the file is there and at the theme's scale, and for a drink that the six beer pictures are there facing each way. Run it after any rebuild and after a guest's approval.
