@@ -8,38 +8,38 @@ Pose and expression, as in @orig: content, her eyes half closed, a sly smile, he
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "05a80b2f3841f8134bacbb6d78fdf35f864f8f3e7b43580eff1d68690e884d7b"
+picked = "e35e3f67dddfa9ab38bf675a4e712e2e5f416e6b2fceca36368a6b409a703e05"
 approved = true
-approved_ms = 1796441305432
+approved_ms = 1796701761065
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a saloon girl in a big hat: a wide dark blue cowboy hat with a green band, long curly black hair, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a green dress.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: content, her eyes wide open in surprise, covering her mouth as she burps with both hands
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is startled: both eyes wide open and round with the eyelids fully raised and the black pupils looking up, her brows lifted high, her hair flying out in spikes to both sides. Both of her hands are raised and held over her mouth, side by side with the fingers pointing up, so her mouth is hidden behind her two hands, just like @orig. Her green dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "05a80b2f3841f8134bacbb6d78fdf35f864f8f3e7b43580eff1d68690e884d7b"
+candidate = "e35e3f67dddfa9ab38bf675a4e712e2e5f416e6b2fceca36368a6b409a703e05"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-She is a saloon girl in a big hat: a wide dark blue cowboy hat with a green band, long curly black hair, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a small round nose, rosy red rouge cheeks and red lips, a green dress.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: content, her eyes wide open in surprise, covering her mouth as she burps with both hands
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is startled: both eyes wide open and round with the eyelids fully raised and the black pupils looking up, her brows lifted high, her hair flying out in spikes to both sides. Both of her hands are raised and held over her mouth, side by side with the fingers pointing up, so her mouth is hidden behind her two hands, just like @orig. Her green dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:EO05@9489222474324cd7"
-task = "bd4db441-ba01-4e57-900b-45bc4074ffe2"
+call = "enhance:EO05@0f00455065dcd874"
+task = "c3bb34e0-27ae-48f8-91b6-5ee764051f59"
 gp = "0.1.0"
-made_ms = 1796441274825
-approved_ms = 1796441305432
-outline = 0.9423199490121096
+made_ms = 1796700249954
+approved_ms = 1796701761065
+outline = 0.890540968048086
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +58,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "733f76893424e0bc5154180d995384c64fdbca58620a21cfa9c66db8ae5530c0"
+sha256 = "095e43f8d77fbd867458c8477f58569161b4200a418fc72a102839ef0e0a5807"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "9ebbec324e33ec5db845d645e5c7c2728a623c96fd1d7633f1504430339f538e"
+from = "file"
+file = "hints/710cefad5a95-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:navyhat"
-sha256 = "87c5d3d935860e695f8ab56be7c96a6e9ac0591c2cbecd68555b6221e65179bf"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:navyhat:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "navyhat"
-pose = "Pose and expression, as in @orig: content, her eyes wide open in surprise, covering her mouth as she burps with both hands"
+pose = "She is startled: both eyes wide open and round with the eyelids fully raised and the black pupils looking up, her brows lifted high, her hair flying out in spikes to both sides. Both of her hands are raised and held over her mouth, side by side with the fingers pointing up, so her mouth is hidden behind her two hands, just like @orig. Her green dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck."
 
 [layers]
 scene = "room"
 character = "navyhat"
-pose = "Pose and expression, as in @orig: content, her eyes wide open in surprise, covering her mouth as she burps with both hands"
+pose = "She is startled: both eyes wide open and round with the eyelids fully raised and the black pupils looking up, her brows lifted high, her hair flying out in spikes to both sides. Both of her hands are raised and held over her mouth, side by side with the fingers pointing up, so her mouth is hidden behind her two hands, just like @orig. Her green dress covers her shoulders, her back and her chest up to the neck at the bottom of the picture, as in @orig: no bare skin shows below her neck."

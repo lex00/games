@@ -8,38 +8,44 @@ Pose and expression, as in @orig: pushed back, grinning, his right arm stretched
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "85cb8bcb833d666a58efa7c4bdfe084bbf5cc280bcfd88e507dbc80b7d1d5eff"
+picked = "0a8860dbca77b7b99821c3d064c87a0a34a71ec334e179e4bf45a082abeb48e6"
 approved = true
-approved_ms = 1796434199808
+approved_ms = 1796701782394
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is an old cowboy: a bright orange cowboy hat with a green band, black hair, dark brown skin, big eyes with heavy black outlines (white eyes with black pupils), a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a dark blue bandana, a grey shirt with a light blue collar.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+He is a cartoon cowboy with dark brown skin: a wide bright orange cowboy hat with a green band, black hair over his ear, big white eyes with black pupils, a long round nose, a rosy red cheek, a dark blue bandana tied at his neck and a grey shirt.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: pushed back, grinning, his right arm stretched straight out flat at shoulder height, the open hand with its thumb up.
-Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his eyes open, his mouth open in a smile, his arm held straight out to the right, lower than his chin, with the closed fist at the right edge, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "85cb8bcb833d666a58efa7c4bdfe084bbf5cc280bcfd88e507dbc80b7d1d5eff"
+candidate = "0a8860dbca77b7b99821c3d064c87a0a34a71ec334e179e4bf45a082abeb48e6"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is an old cowboy: a bright orange cowboy hat with a green band, black hair, dark brown skin, big eyes with heavy black outlines (white eyes with black pupils), a long round nose, rosy red rouge cheeks and a red tint on his lower lip in every pose (he drinks), a dark blue bandana, a grey shirt with a light blue collar.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+He is a cartoon cowboy with dark brown skin: a wide bright orange cowboy hat with a green band, black hair over his ear, big white eyes with black pupils, a long round nose, a rosy red cheek, a dark blue bandana tied at his neck and a grey shirt.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: pushed back, grinning, his right arm stretched straight out flat at shoulder height, the open hand with its thumb up.
-Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:DE03@e4b9ea0ceb3ad72e"
-task = "0b176917-163d-4817-8f2c-50a38d16edd9"
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his eyes open, his mouth open in a smile, his arm held straight out to the right, lower than his chin, with the closed fist at the right edge, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+call = "enhance:DE03@ff2ade9e78eb9835"
+task = "51d295e9-897d-46f1-b213-be435908137a"
 gp = "0.1.0"
-made_ms = 1796432388809
-approved_ms = 1796434199808
-outline = 0.9216441875401413
+made_ms = 1796701150494
+approved_ms = 1796701782394
+outline = 0.9195693476884104
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +64,38 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "a980d4565e3c4f1098ecf0c631f82226695cc3f2955870f6f496e5b8e603aa6f"
+sha256 = "cb72488d223cc7c4c9b64dc1eaa5aac97b957c47a8f04f6e1d6b8155ad9359ce"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "0559e3084deecfaddccd906555fbfc8eeb03da60902e6d17f4460a8c05debf6c"
+from = "file"
+file = "hints/7714e500ae77-ff00ff-colours.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:orangehat"
-sha256 = "d2f622b7661dc9d17dfc5d2234dce2e1bb4babb23d7197be85fd8084ab9002c3"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:orangehat:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "game_draws"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +104,19 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "orangehat"
-pose = "Pose and expression, as in @orig: pushed back, grinning, his right arm stretched straight out flat at shoulder height, the open hand with its thumb up."
+pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his eyes open, his mouth open in a smile, his arm held straight out to the right, lower than his chin, with the closed fist at the right edge, just like @orig."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
+
+[approved_recipe.own.replace]
+character = "He is a cartoon cowboy with dark brown skin: a wide bright orange cowboy hat with a green band, black hair over his ear, big white eyes with black pupils, a long round nose, a rosy red cheek, a dark blue bandana tied at his neck and a grey shirt."
 
 [layers]
 scene = "room"
 character = "orangehat"
-pose = "Pose and expression, as in @orig: pushed back, grinning, his right arm stretched straight out flat at shoulder height, the open hand with its thumb up."
+pose = "He is as small as in @orig, with plain background above his head. Pose and expression, as in @orig: his eyes open, his mouth open in a smile, his arm held straight out to the right, lower than his chin, with the closed fist at the right edge, just like @orig."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
+
+[layers.replace]
+character = "He is a cartoon cowboy with dark brown skin: a wide bright orange cowboy hat with a green band, black hair over his ear, big white eyes with black pupils, a long round nose, a rosy red cheek, a dark blue bandana tied at his neck and a grey shirt."
