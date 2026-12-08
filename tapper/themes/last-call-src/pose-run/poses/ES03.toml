@@ -8,38 +8,38 @@ Pose and expression, as in @orig: waiting for his drink, his brows drawn down in
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "ffe7ae725d3278baf3e4de083c53db9e1d9aa061412cd0f2c61259841b283913"
+picked = "ba97f96a5d49627842759c202ccf4ac241ed4a10c788fcea364f7a2b793802b6"
 approved = true
-approved_ms = 1796447970465
+approved_ms = 1796702063352
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a football player in a helmet: a dark blue football helmet with a light blue stripe down its middle and a round ear hole, no face guard, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a dark blue jersey with light blue trim at the collar and shoulders.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: waiting for his drink, his brows drawn down in a hard frown, his mouth open, his fist held up at his chest. His eyes are closed like @orig and the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth. His closed eyes show his eyelids which are the same color as his face.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: a hard frown, both eyes shut tight under lowered brows, the shut eyelids the same dark brown as his face, his mouth open with one single white tooth, the only tooth in his mouth, his closed fist with the thumb up held at his chest at the lower right, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "ffe7ae725d3278baf3e4de083c53db9e1d9aa061412cd0f2c61259841b283913"
+candidate = "ba97f96a5d49627842759c202ccf4ac241ed4a10c788fcea364f7a2b793802b6"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a football player in a helmet: a dark blue football helmet with a light blue stripe down its middle and a round ear hole, no face guard, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils), a long round nose, a broad round chin with a wide mouth and a small red tongue, a dark blue jersey with light blue trim at the collar and shoulders.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: waiting for his drink, his brows drawn down in a hard frown, his mouth open, his fist held up at his chest. His eyes are closed like @orig and the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth. His closed eyes show his eyelids which are the same color as his face.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: a hard frown, both eyes shut tight under lowered brows, the shut eyelids the same dark brown as his face, his mouth open with one single white tooth, the only tooth in his mouth, his closed fist with the thumb up held at his chest at the lower right, just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:ES03@fd0cbfa68a73a561"
-task = "cf3a5c92-c627-41d7-ad20-aea996a2eca4"
+call = "enhance:ES03@6a765845d1eb4fb8"
+task = "a976141d-9628-4b42-a576-644bdbde04c0"
 gp = "0.1.0"
-made_ms = 1796447960287
-approved_ms = 1796447970465
-outline = 0.9384670744872257
+made_ms = 1796696541831
+approved_ms = 1796702063352
+outline = 0.9190356243252968
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,24 +58,34 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "a30f53f7c9ae88d507f6695cf3c145ecf69e4697c18419df53037fbe4787b356"
+sha256 = "414087151b8507e39ec9d3d57191db640e52afee0877db6e68049e65ecfea7e7"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "4462c1caf9cf0145d40888fa08776e25155fa3bda50992e46f27736a1877cc68"
+from = "file"
+file = "hints/1f9e74cb5f28-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:cobalttackle"
-sha256 = "16f313fcbe5227c7df1165946d3e5595ec7d68ef8f00c7559b8481f03cbc5380"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:cobalttackle:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -84,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "cobalttackle"
-pose = "Pose and expression, as in @orig: waiting for his drink, his brows drawn down in a hard frown, his mouth open, his fist held up at his chest. His eyes are closed like @orig and the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth. His closed eyes show his eyelids which are the same color as his face."
+pose = "Pose and expression, as in @orig: a hard frown, both eyes shut tight under lowered brows, the shut eyelids the same dark brown as his face, his mouth open with one single white tooth, the only tooth in his mouth, his closed fist with the thumb up held at his chest at the lower right, just like @orig."
 
 [layers]
 scene = "room"
 character = "cobalttackle"
-pose = "Pose and expression, as in @orig: waiting for his drink, his brows drawn down in a hard frown, his mouth open, his fist held up at his chest. His eyes are closed like @orig and the white dot in the bottom of his mouth in @orig is a solitary tooth sticking out from his lower gums, it is the ONLY tooth visible in his mouth. His closed eyes show his eyelids which are the same color as his face."
+pose = "Pose and expression, as in @orig: a hard frown, both eyes shut tight under lowered brows, the shut eyelids the same dark brown as his face, his mouth open with one single white tooth, the only tooth in his mouth, his closed fist with the thumb up held at his chest at the lower right, just like @orig."
