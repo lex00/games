@@ -740,12 +740,6 @@ cell sheet-18 R12 sprite-player-18 sprite-bartender_part-19
 fit model sprite-bartender_part-19 sprite-player-18
 cell sheet-18 R11 sprite-player-33 sprite-bartender_part-3f
 fit model sprite-bartender_part-3f sprite-player-33
-cell sheet-41 AO01 sprite-dancer-4f
-fit model sprite-dancer-4f
-cell sheet-41 AO02 sprite-dancer-50
-fit model sprite-dancer-50
-cell sheet-41 AO03 sprite-dancer-51
-fit model sprite-dancer-51
 cell sheet-41 AO04 sprite-dancer-52
 fit model sprite-dancer-52
 cell sheet-41 AO05 sprite-dancer-53
@@ -772,3 +766,5 @@ placed sprite-bartender_part-24 with sprite-customer-1f@0 sprite-customer-1f@1 s
 placed sprite-scene_customer-24@1
 fit model sprite-customer-24@1 sprite-customer-3d@1 sprite-scene_customer-24@1
 placed sprite-customer-db@0 sprite-customer-db@1 sprite-customer-e5@0 sprite-customer-e5@1
+cell sheet-dancers GD07 sprite-dancer-4f sprite-dancer-50 sprite-dancer-51
+fit model sprite-dancer-4f sprite-dancer-50 sprite-dancer-51
