@@ -10,42 +10,42 @@ Only the figure in the picture: no counter, machine or furniture.
 His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "ae453c4bc14030099b17214552497bfc408d6c6edaccf47e6fa349944bba4a22"
+picked = "9f8016e888a3cddfec247a21d43efdc554b2756eefb295f043ba557c793fbbc3"
 approved = true
-approved_ms = 1796436572216
+approved_ms = 1796710700288
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back.
-Do not draw the mug: the game draws it itself, over the hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, face, moustache, build, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+This is the same man as in @look at the same size: the same big round head as wide as his hat's crown, the same full cheeks and wide brown moustache, the same thick neck and broad shoulders. Only the pose differs: his head is tipped back a little and his near arm is bent with the fist raised to his mouth, as in @orig. His head is as large in the picture as in @look. There is plain background above his head. His moustache is as big as in @look: a wide thick brown moustache that reaches past both cheeks, wider than his jaw. It is its own shape under his nose, and between it and the hair in front of his ear there is bare peach cheek skin. His jaw, cheeks and neck are as full as in @look. His brown hair ends at the bottom of his ear: he has no beard and no sideburn below the ear, and the moustache's near end is a free curled tip with bare peach skin all around it, on the cheek, the jaw and down to the neck.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
-His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
-approved_refs = ["orig", "outline"]
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "ae453c4bc14030099b17214552497bfc408d6c6edaccf47e6fa349944bba4a22"
+candidate = "9f8016e888a3cddfec247a21d43efdc554b2756eefb295f043ba557c793fbbc3"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a thin, scowling cowhand in a big hat: a wide purple cowboy hat with a dark blue band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick dark brown moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a purple bandana with a red knot, a grey shirt.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back.
-Do not draw the mug: the game draws it itself, over the hand. Where the mug is in @orig, leave the flat magenta background, with nothing in it.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, face, moustache, build, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+This is the same man as in @look at the same size: the same big round head as wide as his hat's crown, the same full cheeks and wide brown moustache, the same thick neck and broad shoulders. Only the pose differs: his head is tipped back a little and his near arm is bent with the fist raised to his mouth, as in @orig. His head is as large in the picture as in @look. There is plain background above his head. His moustache is as big as in @look: a wide thick brown moustache that reaches past both cheeks, wider than his jaw. It is its own shape under his nose, and between it and the hair in front of his ear there is bare peach cheek skin. His jaw, cheeks and neck are as full as in @look. His brown hair ends at the bottom of his ear: he has no beard and no sideburn below the ear, and the moustache's near end is a free curled tip with bare peach skin all around it, on the cheek, the jaw and down to the neck.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
-His fist is closed and empty: no mug, no handle and no ring in it or beside it."""
-call = "enhance:DI01@0aa9271f4c262faa"
-task = "b047321f-6b8f-45e3-bf73-3e6d52ca4e18"
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+call = "enhance:DI01@b5cbd827391c1474"
+task = "d947cc2f-9457-4f74-8b89-d5e12e4762bd"
 gp = "0.1.0"
-made_ms = 1796436441941
-approved_ms = 1796436572216
-outline = 0.9333333333333333
+made_ms = 1796708065843
+approved_ms = 1796710700288
+outline = 0.8633288227334236
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -64,28 +64,38 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "140b35aa792c89013180cbad46552afdbf61be7c61e96b8d9ccc718ecc192b82"
+sha256 = "0153caf905e9bdfbcf2709398ee460b38e0f95c6fa138e46aded05bda1fe9aa6"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "6556c945600880a17bc7f10ad9d16291ce32e99461b33aabdf696b89a945d1a0"
+from = "file"
+file = "hints/2c50d44d9da3-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:purplehat"
-sha256 = "de145897d47fb5798cbc6bd5a36dbdac2d3e7887a1c8fe8a36916c34f4980634"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
 [[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:purplehat:look_features"
+sha256 = "d3990439cd5bed392f6cc0e676da9c357c123c2dfc883559f414cbc6bbcb791b"
+
+[[approved_recipe.layers]]
 layer = "game_draws"
-sha256 = "126c010a79af2a5a9b65b24e80cd5e0e0ceca61ec2e4f7adc896e7d56ca56500"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -94,13 +104,13 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "purplehat"
-pose = "Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back."
-extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."
-game_draws = "mug"
+pose = "This is the same man as in @look at the same size: the same big round head as wide as his hat's crown, the same full cheeks and wide brown moustache, the same thick neck and broad shoulders. Only the pose differs: his head is tipped back a little and his near arm is bent with the fist raised to his mouth, as in @orig. His head is as large in the picture as in @look. There is plain background above his head. His moustache is as big as in @look: a wide thick brown moustache that reaches past both cheeks, wider than his jaw. It is its own shape under his nose, and between it and the hair in front of his ear there is bare peach cheek skin. His jaw, cheeks and neck are as full as in @look. His brown hair ends at the bottom of his ear: he has no beard and no sideburn below the ear, and the moustache's near end is a free curled tip with bare peach skin all around it, on the cheek, the jaw and down to the neck."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
 
 [layers]
 scene = "room"
 character = "purplehat"
-pose = "Pose and expression, as in @orig: drinking, his hand raised to his mouth, his head tipped back."
-extra = "His fist is closed and empty: no mug, no handle and no ring in it or beside it."
-game_draws = "mug"
+pose = "This is the same man as in @look at the same size: the same big round head as wide as his hat's crown, the same full cheeks and wide brown moustache, the same thick neck and broad shoulders. Only the pose differs: his head is tipped back a little and his near arm is bent with the fist raised to his mouth, as in @orig. His head is as large in the picture as in @look. There is plain background above his head. His moustache is as big as in @look: a wide thick brown moustache that reaches past both cheeks, wider than his jaw. It is its own shape under his nose, and between it and the hair in front of his ear there is bare peach cheek skin. His jaw, cheeks and neck are as full as in @look. His brown hair ends at the bottom of his ear: he has no beard and no sideburn below the ear, and the moustache's near end is a free curled tip with bare peach skin all around it, on the cheek, the jaw and down to the neck."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
