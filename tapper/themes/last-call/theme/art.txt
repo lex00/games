@@ -3,6 +3,9 @@ gp-art 1
 # Each picture the game's theme kit lists is below, marked TO DRAW. Draw it into art/,
 # then write its `pic` lines (`gp theme look check` names the game's pictures for each pose).
 scale 8
+# Drawn at 4 when no scale is picked; 8x is a pick on the settings screen's Scale line, for full
+# screen (the owner, 2026-12-07: '4x default and 8x available for full screen').
+#+ draw_scale 4
 # The idle panel's lines, centred in its frame; the bonus round's win
 # line in the theme's own words. Rows 4 and 7 are left where the game puts them: on the extra life screen those
 # rows are a number and two short texts side by side (20000 PTS), and centring each piece by itself laid one over
