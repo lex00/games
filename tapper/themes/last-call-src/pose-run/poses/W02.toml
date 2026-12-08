@@ -10,15 +10,15 @@ Pose and expression, as in @orig: his head turned to to the side and both eyes f
 His hair is very thin on top like his hair in @A05, his eyes are blue, and his moustache is wavy like @A0t5"""
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "8e412bf46835cc05b50d1b0d07fb04e25deb3d1be77fd89c7b9b721e516f8708"
+picked = "580597d5ff78df584092c17adc848ab00e2e321d3274af4ea03fe8c93551fa11"
 approved = true
-approved_ms = 1796682528197
+approved_ms = 1796763456887
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+@look is the lower half of this same drawing: the same man's chest and arm, which sit directly below this picture and touch its bottom edge. This picture is his head, very large, turned to the right, and at its bottom edge the top of his shoulders, which carry straight on into @look: at the lower left corner the round top of his white shirt sleeve begins, exactly above the white sleeve of @look and as wide as it, and beside it the blue vest's edge runs straight down to the bottom edge, exactly above the vest of @look, the same blue and the same dark outline, so the two pictures join into one figure with no step. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig. There is no bow tie and nothing red at the bottom of this picture: the red bow tie is whole in @look below and must not be drawn twice. Under his chin the bottom edge shows only his peach neck in the middle, as wide as the bow tie of @look, with the blue vest shoulder at each side of it and the white sleeve outside the vest at the left and at the right, each one ending exactly where @look's begins.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -27,21 +27,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "8e412bf46835cc05b50d1b0d07fb04e25deb3d1be77fd89c7b9b721e516f8708"
+candidate = "580597d5ff78df584092c17adc848ab00e2e321d3274af4ea03fe8c93551fa11"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+@look is the lower half of this same drawing: the same man's chest and arm, which sit directly below this picture and touch its bottom edge. This picture is his head, very large, turned to the right, and at its bottom edge the top of his shoulders, which carry straight on into @look: at the lower left corner the round top of his white shirt sleeve begins, exactly above the white sleeve of @look and as wide as it, and beside it the blue vest's edge runs straight down to the bottom edge, exactly above the vest of @look, the same blue and the same dark outline, so the two pictures join into one figure with no step. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig. There is no bow tie and nothing red at the bottom of this picture: the red bow tie is whole in @look below and must not be drawn twice. Under his chin the bottom edge shows only his peach neck in the middle, as wide as the bow tie of @look, with the blue vest shoulder at each side of it and the white sleeve outside the vest at the left and at the right, each one ending exactly where @look's begins.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
-call = "enhance:W02@45822f619549c52d"
-task = "b946a3dd-0374-48d6-ab54-1fdecffcfd82"
+call = "enhance:W02@64f7c4078588b081"
+task = "5ebcc30e-348a-492c-b6ea-32c5c38f28a0"
 gp = "0.1.0"
-made_ms = 1796682001354
-approved_ms = 1796682528197
-outline = 0.8673091178650852
+made_ms = 1796705966706
+approved_ms = 1796763456887
+outline = 0.8593109105824446
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -65,9 +65,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "6fc9b530b1eab6f736c1294b5b71dbbcf87f09e4126578701af87b467dabddc8"
+sha256 = "4c98c5687258940a81646789825c1b388d6f876e76feca78d4e5131150356290"
 from = "file"
-file = "hints/1f840a4a7ff9-ff00ff-head.png"
+file = "hints/c2c0dfa670d4-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -87,7 +87,7 @@ sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:bartender:look_features"
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+sha256 = "f57b386a2214a28a1cda9d61c561f95500d478a06761c249b5970c3b7fd2e455"
 
 [[approved_recipe.layers]]
 layer = "scene:close-up:only"
@@ -96,12 +96,12 @@ sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
 [approved_recipe.own]
 scene = "close-up"
 character = "bartender"
-pose = "Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig."
+pose = "@look is the lower half of this same drawing: the same man's chest and arm, which sit directly below this picture and touch its bottom edge. This picture is his head, very large, turned to the right, and at its bottom edge the top of his shoulders, which carry straight on into @look: at the lower left corner the round top of his white shirt sleeve begins, exactly above the white sleeve of @look and as wide as it, and beside it the blue vest's edge runs straight down to the bottom edge, exactly above the vest of @look, the same blue and the same dark outline, so the two pictures join into one figure with no step. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig. There is no bow tie and nothing red at the bottom of this picture: the red bow tie is whole in @look below and must not be drawn twice. Under his chin the bottom edge shows only his peach neck in the middle, as wide as the bow tie of @look, with the blue vest shoulder at each side of it and the white sleeve outside the vest at the left and at the right, each one ending exactly where @look's begins."
 
 [layers]
 scene = "close-up"
 character = "bartender"
-pose = "Only his head shows, very large, turned to the right, with a little of his shoulder at the bottom edge. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig."
+pose = "@look is the lower half of this same drawing: the same man's chest and arm, which sit directly below this picture and touch its bottom edge. This picture is his head, very large, turned to the right, and at its bottom edge the top of his shoulders, which carry straight on into @look: at the lower left corner the round top of his white shirt sleeve begins, exactly above the white sleeve of @look and as wide as it, and beside it the blue vest's edge runs straight down to the bottom edge, exactly above the vest of @look, the same blue and the same dark outline, so the two pictures join into one figure with no step. His eyes are big and white with the pupils at their right, looking right. His ear is at the left, his cheek is pink, and the thick black moustache curves under his big nose, just like @orig. There is no bow tie and nothing red at the bottom of this picture: the red bow tie is whole in @look below and must not be drawn twice. Under his chin the bottom edge shows only his peach neck in the middle, as wide as the bow tie of @look, with the blue vest shoulder at each side of it and the white sleeve outside the vest at the left and at the right, each one ending exactly where @look's begins."
 
 [kept]
 by = "owner"

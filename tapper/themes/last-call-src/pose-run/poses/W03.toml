@@ -9,15 +9,15 @@ Pose and expression, as in @orig: standing turned partly away, one arm at his si
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "c2c0dfa670d46531bfb43e14175ea230fe3a306491412d20842c1900c19ac2d9"
+picked = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
 approved = true
-approved_ms = 1796682533407
+approved_ms = 1796763477415
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
 Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig.
-This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
+@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -26,21 +26,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "c2c0dfa670d46531bfb43e14175ea230fe3a306491412d20842c1900c19ac2d9"
+candidate = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
 Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig.
-This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
+@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
-call = "enhance:W03@adbeaf747e6b6a71"
-task = "9152bd0d-4201-4b4f-b418-9ed5260e6e41"
+call = "enhance:W03@f893f6cc261da89d"
+task = "4f2956ab-92ec-4a06-bcd8-53fe98ef9222"
 gp = "0.1.0"
-made_ms = 1796682023113
-approved_ms = 1796682533407
-outline = 0.9725058915946583
+made_ms = 1796696053042
+approved_ms = 1796763477415
+outline = 0.9580152671755725
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -64,9 +64,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "9f34456ab9ed551ae901730b05dbe934b553078093b5ee0a3c3c87cd5655ddab"
+sha256 = "9a7a709dd873f668457269e8039ab5273f4f669b9ee6de0f5c78ea5c78b1c4ad"
 from = "file"
-file = "hints/1f840a4a7ff9-ff00ff.png"
+file = "hints/8e412bf46835-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -87,7 +87,7 @@ sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
 [approved_recipe.own]
 scene = "close-up"
 character = "bartender"
-pose = "This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
+pose = "@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
 
 [approved_recipe.own.replace]
 "ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
@@ -95,7 +95,7 @@ pose = "This picture is only his middle, from the chest to the waist, with no he
 [layers]
 scene = "close-up"
 character = "bartender"
-pose = "This picture is only his middle, from the chest to the waist, with no head: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with the red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
+pose = "@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
 
 [layers.replace]
 "ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
