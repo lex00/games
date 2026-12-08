@@ -8,15 +8,15 @@ Pose and expression, as in @orig: walking toward the bar, his bat over his shoul
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "65c0cf8844e8ffe7f84d83b453bdbeb4cbe7ea5a00ca4d587a519cf8dce69292"
+picked = "77b5319c6e2371190757a7aa089805e197f04428c1aa9525829197ef01926e6b"
 approved = true
-approved_ms = 1796447002216
+approved_ms = 1796691744927
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a ball player in a baseball cap: a grey baseball cap with a red badge on its front, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his cap's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a grey baseball uniform with red trim and red buttons, and an orange wooden bat where @orig shows it.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+He is a cartoon ball player with dark brown skin: a grey baseball cap with one red badge on its front, short black hair, big round white eyes with black pupils, a long round nose, a rosy red cheek, and a plain grey baseball uniform with one red band round his upper arm.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the bar, his bat over his shoulder, a wide open-mouthed grin.
+He is happy: both eyes wide open, and both black pupils sit at the lower right of the whites, just like @orig. His mouth is wide open in a grin with the dark inside of the mouth showing, his orange wooden bat rests over his shoulder at the left with his dark brown hand holding its handle at the lower right, just like @orig. His uniform is plain grey: its collar, neckline and the whole front of his chest are plain grey cloth. The only red on his uniform is one red band round his upper arm; the only other red is the badge on his cap.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "65c0cf8844e8ffe7f84d83b453bdbeb4cbe7ea5a00ca4d587a519cf8dce69292"
+candidate = "77b5319c6e2371190757a7aa089805e197f04428c1aa9525829197ef01926e6b"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a ball player in a baseball cap: a grey baseball cap with a red badge on its front, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his cap's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a grey baseball uniform with red trim and red buttons, and an orange wooden bat where @orig shows it.
-@outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
+He is a cartoon ball player with dark brown skin: a grey baseball cap with one red badge on its front, short black hair, big round white eyes with black pupils, a long round nose, a rosy red cheek, and a plain grey baseball uniform with one red band round his upper arm.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: walking toward the bar, his bat over his shoulder, a wide open-mouthed grin.
+He is happy: both eyes wide open, and both black pupils sit at the lower right of the whites, just like @orig. His mouth is wide open in a grin with the dark inside of the mouth showing, his orange wooden bat rests over his shoulder at the left with his dark brown hand holding its handle at the lower right, just like @orig. His uniform is plain grey: its collar, neckline and the whole front of his chest are plain grey cloth. The only red on his uniform is one red band round his upper arm; the only other red is the badge on his cap.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:EQ01@5b7ed9ddae4fc6bd"
-task = "0374e19c-efb7-41df-91dc-474a7a0082c4"
+call = "enhance:EQ01@4ca6645eead87037"
+task = "7995971b-7bbc-4d76-aac8-b780244a8a6c"
 gp = "0.1.0"
-made_ms = 1796445931780
-approved_ms = 1796447002216
-outline = 0.9547079856972587
+made_ms = 1796691283234
+approved_ms = 1796691744927
+outline = 0.9499205087440381
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -58,20 +58,16 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "c25f13cf87a4dab45bb053d6fd2df2c8b54530250f06700b3e693a2f31893fe1"
+sha256 = "599cd5b8d4b8b0417549b1608c0f6494ad6d63b7b497446af5f987ca095f98b6"
 from = "outline"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:ashslugger"
-sha256 = "b08594576242ef6df1fdded52cd11c6d96c392178792480255b837cf592b342f"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "fcd30051d9212e8e1ecab302c48ff33230ae77306ae796bb5c7485dc1bfe5148"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
@@ -84,9 +80,15 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "ashslugger"
-pose = "Pose and expression, as in @orig: walking toward the bar, his bat over his shoulder, a wide open-mouthed grin."
+pose = "He is happy: both eyes wide open, and both black pupils sit at the lower right of the whites, just like @orig. His mouth is wide open in a grin with the dark inside of the mouth showing, his orange wooden bat rests over his shoulder at the left with his dark brown hand holding its handle at the lower right, just like @orig. His uniform is plain grey: its collar, neckline and the whole front of his chest are plain grey cloth. The only red on his uniform is one red band round his upper arm; the only other red is the badge on his cap."
+
+[approved_recipe.own.replace]
+character = "He is a cartoon ball player with dark brown skin: a grey baseball cap with one red badge on its front, short black hair, big round white eyes with black pupils, a long round nose, a rosy red cheek, and a plain grey baseball uniform with one red band round his upper arm."
 
 [layers]
 scene = "room"
 character = "ashslugger"
-pose = "Pose and expression, as in @orig: walking toward the bar, his bat over his shoulder, a wide open-mouthed grin."
+pose = "He is happy: both eyes wide open, and both black pupils sit at the lower right of the whites, just like @orig. His mouth is wide open in a grin with the dark inside of the mouth showing, his orange wooden bat rests over his shoulder at the left with his dark brown hand holding its handle at the lower right, just like @orig. His uniform is plain grey: its collar, neckline and the whole front of his chest are plain grey cloth. The only red on his uniform is one red band round his upper arm; the only other red is the badge on his cap."
+
+[layers.replace]
+character = "He is a cartoon ball player with dark brown skin: a grey baseball cap with one red badge on its front, short black hair, big round white eyes with black pupils, a long round nose, a rosy red cheek, and a plain grey baseball uniform with one red band round his upper arm."
