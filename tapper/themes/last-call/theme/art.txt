@@ -2543,6 +2543,16 @@ pic sprite-bonus_object-64 art/obj/blank.png 32 32 0 0
 pic sprite-bonus_object-66 art/close/bartender-A07.png 64 64 0 -32
 pic sprite-bonus_object-65 art/obj/blank.png 32 32 0 0
 pic sprite-bonus_object-67 art/obj/blank.png 32 32 0 0
+# His first frame of the round, before he goes to a can (cells W02 over W03), one picture too (the record
+# close-up-first, from the one-piece picture the owner approved on 2026-12-07: 'he needs to be rendered as one piece
+# like the others are now'). The board draws his head (5a) and, at the same x and 32 lower, his middle (5b), neither
+# flipped and never one without the other (theme look where, clips tapper.bonus.001, .002 and tapper.poweron.001: 5a
+# then 5b, after the cans in the sprite list). Fitted as two pictures the halves did not meet at his shoulder. The whole
+# figure, 32 by 64 game pixels, hangs on his middle, 32 up, so its bottom row is the sprite's; the head draws nothing.
+# Nothing else is drawn in that box: the nearest can ends 16 game pixels to its left. art/sprite-bonus_object-5a.png
+# and -5b.png stay as the fits of W02 and W03, drawn by no line.
+pic sprite-bonus_object-5b art/close/bartender-first.png 32 64 0 -32
+pic sprite-bonus_object-5a art/obj/blank.png 32 32 0 0
 also sprite-scene_customer-1f@3 art/drink/glass-1f.png 48 32 0 0
 also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
 pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
@@ -4240,10 +4250,8 @@ pic sprite-bartender_part-a4 art/sprite-bartender_part-a4.png 32 32 0 0
 pic sprite-player-a3 art/sprite-player-a3.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bonus_object-5a art/sprite-bonus_object-5a.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bonus_object-5b art/sprite-bonus_object-5b.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-bartender_part-19 art/sprite-bartender_part-19.png 32 32 0 0

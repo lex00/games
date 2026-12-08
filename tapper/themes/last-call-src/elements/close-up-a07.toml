@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "close-up-a07"
-note = "The bonus round's close-up bartender of pose A07 as one 128 by 128 picture: runway/close_up.py, from the pose's approved picture (pose:A07@a04cd55f1aab, its picked candidate) and the pose's three fitted pieces sprite-bonus_object-65, -66 and -67. RECT and FIT_TO are the paste of pose-run/poses/A07/frame.json. When A07 is approved again its fitted pieces change, check names them changed, and this record is built again with the new pick's sha256 in the first input's from. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
+note = "The bonus round's close-up bartender of pose A07 as one 128 by 128 picture: runway/close_up.py, from the pose's approved picture (pose:A07@e433bef69dec, its picked candidate, the soaked bartender with water drops the owner approved on 2026-12-07) and the pose's three fitted pieces sprite-bonus_object-65, -66 and -67. RECT and FIT_TO are the paste of pose-run/poses/A07/frame.json. When A07 is approved again its fitted pieces change, check names them changed, and this record is built again with the new pick's sha256 in the first input's from. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
 class = "item"
 
 [source]
@@ -19,23 +19,23 @@ THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "picked.png"
-from = "pose:A07@4df9cdd801cfc0b198018b3cdd11477e7b19a9c37623558688396c723b886b92"
-sha256 = "4df9cdd801cfc0b198018b3cdd11477e7b19a9c37623558688396c723b886b92"
+from = "pose:A07@e433bef69deccb8e353338ab8207c0fa868cb668fb443bf702182d460c4a083a"
+sha256 = "e433bef69deccb8e353338ab8207c0fa868cb668fb443bf702182d460c4a083a"
 
 [[step.inputs]]
 name = "sprite-bonus_object-65.png"
 from = "theme:art/sprite-bonus_object-65.png"
-sha256 = "96fe396056d8d80684d6b7831c78555ff9d9e04a723140d2a67bb94a9b27f7cf"
+sha256 = "e762ee36a9ca963493668af7126d2c61c1b31664efca2559268ebdd6c0c4d5bf"
 
 [[step.inputs]]
 name = "sprite-bonus_object-66.png"
 from = "theme:art/sprite-bonus_object-66.png"
-sha256 = "fff29ba246a55a398c4f2dd357cc068cdc4556c114c6f4fdc2d9f258e8f20807"
+sha256 = "4bb054921d227747de403ca7a1dc61c6e7a6b821ca796c691876409dba3fcb73"
 
 [[step.inputs]]
 name = "sprite-bonus_object-67.png"
 from = "theme:art/sprite-bonus_object-67.png"
-sha256 = "eebe025addbfbf7a9a850503ae1a503b69ebcdc5f63167933b7a308dfaeb2833"
+sha256 = "5f0d27115e224c53897037bb4530b31f22ced38d13a3ec49837886e19d7cf695"
 
 [[step.outputs]]
 name = "close"
@@ -45,5 +45,5 @@ file = "theme/art/close/bartender-A07.png"
 file = "art/close/bartender-A07.png"
 from = "close"
 size = [512, 512]
-sha256 = "ff7d7fddf305d8968d5451e7d96a0321c4df775589b2f51917e9494777d18a63"
+sha256 = "8ad1aabe9b1cb79114f9b065a63b800a2ffc32c6636009a1f821ba009b23e0be"
 feeds = ["pic sprite-bonus_object-66"]

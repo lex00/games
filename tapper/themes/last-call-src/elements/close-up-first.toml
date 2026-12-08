@@ -1,0 +1,46 @@
+format = "gp-element 1"
+id = "close-up-first"
+note = "The bonus round's close-up bartender in his first frame of the round as one 32 by 64 picture (256 by 512 at scale 8), where the theme drew the fits of cells W02 (his head, sprite-bonus_object-5a) and W03 (his middle, -5b) as two pictures that did not meet at his shoulder. The owner, 2026-12-07: 'he needs to be rendered as one piece like the others are now', and the same day, of this picture beside the stacked sprite: 'bartender approved'. The input is the picture as it came back, 800 by 1424 on a magenta ground: gp theme generate --picture tender-first-2 on seedream5.5, 5 credits, ledger key free:tender-first-2@57a3feea1568ee68, sent the two sprites stacked, their outline and the bartender's look (R09's hint sheet); the run keeps it as free/tender-first-2.png and this folder as elements/kept by its sha256. The steps key the ground, crop the figure to its box (the picture's full width, from its row 102 down) and stretch that box to the stacked sprite's own: 32 game pixels wide and 59 high, from game row 5 to the bottom, so his head's top, shoulder line, bow tie and fist stand where the sprite has them. The stretch narrows him by about a tenth against his height, as the picture the owner saw was shown. art.txt hangs the picture on 5b, 32 up, and draws 5a as nothing; W02 and W03 stay approved cells, and their fits (art/sprite-bonus_object-5a.png and -5b.png) stay in the theme drawn by no line. No script and no paid call: gp theme element build makes it from the kept picture."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[source.input]]
+name = "whole"
+sha256 = "fac005a5e223c01d425aa14dd35566d4a9222e84f7f2a5261defef574e9503f1"
+from = "file:elements/kept/fac005a5e223c01d425aa14dd35566d4a9222e84f7f2a5261defef574e9503f1.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+
+[[step]]
+op = "cut"
+on = "keyed"
+as = "figure"
+objects = "all"
+
+[[step]]
+op = "fit_box"
+on = "figure"
+as = "fitted"
+size = [256, 472]
+by = "stretch"
+stand = "bottom"
+
+[[step]]
+op = "pad"
+on = "fitted"
+as = "placed"
+size = [256, 512]
+at = [0, 40]
+
+[[output]]
+file = "art/close/bartender-first.png"
+from = "placed"
+size = [256, 512]
+sha256 = "f0089d7fe1dafd1e3da2f5afe9e4441c8486034bb269511f955faf81cfe5a4e2"
+feeds = ["pic sprite-bonus_object-5b"]

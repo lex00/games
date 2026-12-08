@@ -28,7 +28,18 @@ POSES = {                      # top piece, lower left, lower right
     'A06': ('62', '63', '64'),
     'A07': ('65', '66', '67'),
 }
-SCALE = 2                      # canvas pixels to a game pixel (art.txt's scale)
+
+def theme_scale(path=os.path.join(THEME, 'art.txt')):
+    """Canvas pixels to a game pixel: art.txt's `scale` line."""
+    with open(path) as f:
+        return int(re.search(r'^scale (\d+)', f.read(), flags=re.M).group(1))
+
+
+THEME_SCALE = theme_scale()    # 8 since 2026-12-07; each picture a line draws is that many pixels a game pixel
+SCALE = 2                      # the canvas the measures below are taken on: 2 pixels a game pixel, whatever the
+                               # theme's scale. The seam's limits were set there, and row against row at 8 a
+                               # game pixel reads a bow tie's edge as a seam
+FIRST = ('5a', '5b')           # his first frame of the round: head, and the middle 32 under it (cells W02, W03)
 PAD = 64                       # game pixels round the figure a picture may reach into
 JOIN = 32                      # the game row the lower pieces start on
 
@@ -123,6 +134,37 @@ class BonusBartenderNeck(unittest.TestCase):
             both = (left[..., 3] > 0) & (right[..., 3] > 0)
             same = (np.abs(left[..., :3] - right[..., :3]).sum(-1) <= 6) & both
             self.assertLess(same.sum() / max(both.sum(), 1), 0.5, f'{pose}: the top right is the top left mirrored')
+
+    def test_his_first_frame_is_one_picture(self):
+        """The round's first frame (the owner, 2026-12-07: 'he needs to be rendered as one piece like the
+        others are now'): the board draws his head (5a) and his middle (5b) at one x, 32 apart, neither flipped
+        (theme look where, clip tapper.bonus.001), so one picture of 32 by 64 hangs on one and the other is blank."""
+        pics = rules()
+        head, middle = FIRST
+        for code in FIRST:
+            self.assertIn(code, pics, f'sprite-bonus_object-{code} has no pic line, so the board draws its own')
+        whole = [c for c in FIRST if not pics[c][0].endswith('blank.png')]
+        self.assertEqual(len(whole), 1, f'one of the two pieces carries the figure and the other is blank: {[pics[c] for c in FIRST]}')
+        art, w, h, dx, dy = pics[whole[0]]
+        self.assertEqual((w, h, dx), (32, 64, 0), f'the picture is the box of the two pieces, 32 by 64: {pics[whole[0]]}')
+        self.assertEqual(dy, 0 if whole[0] == head else -32, 'the picture starts on the top row of the head')
+        blank = np.asarray(Image.open(os.path.join(THEME, pics[[c for c in FIRST if c != whole[0]][0]][0])).convert('RGBA'))
+        self.assertEqual(int((blank[..., 3] > 0).sum()), 0, 'the other piece draws nothing')
+        img = Image.open(os.path.join(THEME, art)).convert('RGBA')
+        self.assertEqual(img.size, (32 * THEME_SCALE, 64 * THEME_SCALE), f'{art} is 32 by 64 game pixels at the scale of the theme')
+        full = np.asarray(img)[..., 3] > 0
+        # At the picture's own pixels: solid from side to side through the game row above the join and the one below.
+        for y in range((JOIN - 1) * THEME_SCALE, (JOIN + 1) * THEME_SCALE):
+            xs = np.nonzero(full[y])[0]
+            self.assertGreater(len(xs), 24 * THEME_SCALE, f'row {y}: his shoulders are {len(xs)} pixels wide')
+            self.assertEqual(len(xs), xs[-1] - xs[0] + 1, f'row {y}: a gap in him at the join')
+        fig = np.asarray(img.resize((32 * SCALE, 64 * SCALE), Image.NEAREST)).astype(int)
+        j = JOIN * SCALE
+        on = fig[..., 3] > 0
+        for side, a, b in (('left', np.nonzero(on[j - 1])[0][0], np.nonzero(on[j])[0][0]), ('right', np.nonzero(on[j - 1])[0][-1], np.nonzero(on[j])[0][-1])):
+            self.assertLessEqual(abs(int(a) - int(b)), SCALE, f'his {side} side steps {abs(int(a) - int(b))} pixels at the join')
+        # No measure of colour across the join here: the picture is one file, and the row where the sprites meet
+        # is where his chin ends over the bow tie, which reads as a change of colour in any drawing of him.
 
 
 if __name__ == '__main__':
