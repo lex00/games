@@ -8,15 +8,16 @@ kind = "prompt"
 model = "gpt_image_2"
 ratio = "3840:1648"
 quality = "medium"
-prompt = """
-@full is a hand-painted cartoon saloon sign that reads LAST CALL. Its letters are tall glass beer mugs full of amber beer, each with white foam on top that drips over the rim. Paint exactly the same sign again: the same size, the same place in the picture, the same letter shapes at the same places, the same cream outline round each letter, the same dark brown drop shadow, the same dark red panel with its cream border and clipped corners, the same plain flat pure black around the panel. Change one thing only: every letter is an empty clear glass. No beer in any letter, no foam, no drips, no residue; where the foam stood above a letter there is only the dark red panel, and each letter's top is the flat top edge of its glass. Through the glass of each letter the dark red panel shows, a little lighter than the panel around it, with a few crisp white glass highlights along the left edge of each stroke and a thin bright rim at the top of each letter. Smooth, detailed cartoon art at the picture's full resolution, clean smooth outlines, crisp edges: no large square pixels, no pixel art, no blur, no noise, no text other than LAST CALL."""
-call = "unknown"
-result = "unknown"
+prompt = "@full is a hand-painted cartoon saloon sign that reads LAST CALL. Its letters are tall glass beer mugs full of amber beer, each with white foam on top that drips over the rim. Paint exactly the same sign again: the same size, the same place in the picture, the same letter shapes at the same places, the same cream outline round each letter, the same dark brown drop shadow, the same dark red panel with its cream border and clipped corners, the same plain flat pure black around the panel. Change one thing only: every letter is an empty clear glass. No beer in any letter, no foam, no drips, no residue; where the foam stood above a letter there is only the dark red panel, and each letter's top is the flat top edge of its glass. Through the glass of each letter the dark red panel shows, a little lighter than the panel around it, with a few crisp white glass highlights along the left edge of each stroke and a thin bright rim at the top of each letter. Smooth, detailed cartoon art at the picture's full resolution, clean smooth outlines, crisp edges: no large square pixels, no pixel art, no blur, no noise, no text other than LAST CALL."
+call = "element:title-empty-fine#r1@43d0e73362658593"
+result = "3e07458194526bd4bd1e3d54edfef3d314f8efc529f5cd98816336aa49a1f3e6"
+
+[source.own]
 
 [[source.reference]]
 tag = "full"
-from = "file:runway/samples/title-fine-half.png"
 sha256 = "39c48fa85ac3f97d5af0dfb2204f6fb9f0c9d1862f91ecbe3f324db9d8461818"
+from = "file:runway/samples/title-fine-half.png"
 
 [[step]]
 op = "scale"
@@ -28,4 +29,12 @@ filter = "lanczos3"
 file = "pieces/logo/title-empty-fine-sample.png"
 from = "sized"
 size = [3840, 1648]
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+sha256 = "35e742745b84ac1d86a1a24d06659f897f80803b5fc13127a8f7f846b310fd52"
+feeds = []
+
+[approved]
+at_ms = 1796763606948
+
+[[approved.output]]
+file = "pieces/logo/title-empty-fine-sample.png"
+sha256 = "35e742745b84ac1d86a1a24d06659f897f80803b5fc13127a8f7f846b310fd52"

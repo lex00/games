@@ -8,10 +8,11 @@ kind = "prompt"
 model = "gpt_image_2"
 ratio = "1920:1280"
 quality = "medium"
-prompt = """
-A flat texture of poured concrete for a video game with smooth, detailed 64-bit cartoon art. It fills the whole picture edge to edge with one even surface seen straight on: no steps, no lines, no joints, no tiles, no objects, no shadows, no frame, no text. Pale warm grey concrete with fine sandy speckle, a few faint darker stains and a few thin hairline cracks, evenly lit from edge to edge. Sharp fine detail at the picture's full resolution: no large square pixels, no blur, no vignette, no gradient from one side to the other."""
-call = "unknown"
-result = "unknown"
+prompt = "A flat texture of poured concrete for a video game with smooth, detailed 64-bit cartoon art. It fills the whole picture edge to edge with one even surface seen straight on: no steps, no lines, no joints, no tiles, no objects, no shadows, no frame, no text. Pale warm grey concrete with fine sandy speckle, a few faint darker stains and a few thin hairline cracks, evenly lit from edge to edge. Sharp fine detail at the picture's full resolution: no large square pixels, no blur, no vignette, no gradient from one side to the other."
+call = "element:punk-concrete-fine#r1@7775319fd3a914b0"
+result = "eb99911eda3ac9d59583e7dd50d007e5049e24b9641d57395262e0ca3ab97143"
+
+[source.own]
 
 [[step]]
 op = "scale"
@@ -23,4 +24,12 @@ filter = "lanczos3"
 file = "pieces/punk/concrete-fine-sample.png"
 from = "sized"
 size = [1920, 1280]
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+sha256 = "51c9446488a2fbde869089245b948317e7d595f76fce538a8cc4d47751aae87d"
+feeds = []
+
+[approved]
+at_ms = 1796763519331
+
+[[approved.output]]
+file = "pieces/punk/concrete-fine-sample.png"
+sha256 = "51c9446488a2fbde869089245b948317e7d595f76fce538a8cc4d47751aae87d"

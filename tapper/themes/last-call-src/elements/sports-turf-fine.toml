@@ -8,10 +8,11 @@ kind = "prompt"
 model = "gpt_image_2"
 ratio = "1920:1280"
 quality = "medium"
-prompt = """
-A mown grass sports field for a video game with smooth, detailed hand-painted cartoon art, seen straight on from above. It fills the whole picture edge to edge: only grass, no lines, no markings, no people, no objects, no sky, no frame, no text. Rich green turf mown in fourteen horizontal stripes of nearly equal height that alternate between a lighter yellow-green and a darker green, each stripe running perfectly straight and level across the whole picture from the left edge to the right edge; the stripes near the top are only a little narrower than those at the bottom. Short grass painted as fine crisp tufts inside each stripe, with tiny flecks of lighter and darker green, in a clean cartoon style, not a photograph. Sharp fine detail at the picture's full resolution: no large square pixels, no blur, no vignette, even light across the whole picture."""
-call = "unknown"
-result = "unknown"
+prompt = "A mown grass sports field for a video game with smooth, detailed hand-painted cartoon art, seen straight on from above. It fills the whole picture edge to edge: only grass, no lines, no markings, no people, no objects, no sky, no frame, no text. Rich green turf mown in fourteen horizontal stripes of nearly equal height that alternate between a lighter yellow-green and a darker green, each stripe running perfectly straight and level across the whole picture from the left edge to the right edge; the stripes near the top are only a little narrower than those at the bottom. Short grass painted as fine crisp tufts inside each stripe, with tiny flecks of lighter and darker green, in a clean cartoon style, not a photograph. Sharp fine detail at the picture's full resolution: no large square pixels, no blur, no vignette, even light across the whole picture."
+call = "element:sports-turf-fine#r2@8a7f33517967d6aa"
+result = "5a1e11f1855062d30f4562180ba880dacd564eb3272cc139ee83b513a4905f41"
+
+[source.own]
 
 [[step]]
 op = "scale"
@@ -23,4 +24,12 @@ filter = "lanczos3"
 file = "pieces/sports/turf-fine-sample.png"
 from = "sized"
 size = [1920, 1280]
-sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+sha256 = "d7c4f64d41d4b35405d85fbaf038ad68c444ff7ecd584664839778b30d706303"
+feeds = []
+
+[approved]
+at_ms = 1796763633251
+
+[[approved.output]]
+file = "pieces/sports/turf-fine-sample.png"
+sha256 = "d7c4f64d41d4b35405d85fbaf038ad68c444ff7ecd584664839778b30d706303"
