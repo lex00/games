@@ -1,0 +1,102 @@
+cell = "GR10"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us: two antennae standing up from its head, the left one straight and the right one bent over at its tip; both eyes large and open, a red mark on each cheek, a small red smiling mouth. Below the head a thin neck and its narrow body with a dark blue strap down each side, one thin arm bent out to the left with its hand hanging low at the left, the other thin arm hanging straight down along its right side past the skirt; at its waist a orange belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick green tail that goes down, sweeps round to the right and curls back up in a closed loop, its thin end at the right with an orange tip, just like @orig. The body, belt, skirt and tail are one continuous figure. It has no legs and no feet.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "1750786b0d89788f7d60916e0f2b6972d141d9962abe101f1374c06c4b208cbd"
+approved = true
+approved_ms = 1796751907148
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us: two antennae standing up from its head, the left one straight and the right one bent over at its tip; both eyes large and open, a red mark on each cheek, a small red smiling mouth. Below the head a thin neck and its narrow body with a dark blue strap down each side, one thin arm bent out to the left with its hand hanging low at the left, the other thin arm hanging straight down along its right side past the skirt; at its waist a orange belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick green tail that goes down, sweeps round to the right and curls back up in a closed loop, its thin end at the right with an orange tip, just like @orig. The body, belt, skirt and tail are one continuous figure. It has no legs and no feet.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "1750786b0d89788f7d60916e0f2b6972d141d9962abe101f1374c06c4b208cbd"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us: two antennae standing up from its head, the left one straight and the right one bent over at its tip; both eyes large and open, a red mark on each cheek, a small red smiling mouth. Below the head a thin neck and its narrow body with a dark blue strap down each side, one thin arm bent out to the left with its hand hanging low at the left, the other thin arm hanging straight down along its right side past the skirt; at its waist a orange belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick green tail that goes down, sweeps round to the right and curls back up in a closed loop, its thin end at the right with an orange tip, just like @orig. The body, belt, skirt and tail are one continuous figure. It has no legs and no feet.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:GR10@a59e0ac1fbdc1df2"
+task = "59be82e1-5f64-43ad-9617-4f0f5e61560c"
+gp = "0.1.0"
+made_ms = 1796749154060
+approved_ms = 1796751907148
+outline = 0.848851269649335
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "720x1440"
+
+[approved_recipe.paste]
+rect = [370, 706, 128, 256]
+fit_to = [370, 706, 128, 256]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "16dd1174c3d9ac7b5f0a93122a4c4112ef70619428c682f2e5dee188af2940db"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "41dc991c45c2162b0011f4a5d2fdf7c8532ea6b64fe61f66f41c220e2060c598"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "a39e8a291d732d13fe37568418e59bea568f62c08aa796d465be5983332d4930"
+from = "file"
+file = "hints/c20b893f10b8-ff00ff.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:greendancer:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "greendancer"
+pose = "Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us: two antennae standing up from its head, the left one straight and the right one bent over at its tip; both eyes large and open, a red mark on each cheek, a small red smiling mouth. Below the head a thin neck and its narrow body with a dark blue strap down each side, one thin arm bent out to the left with its hand hanging low at the left, the other thin arm hanging straight down along its right side past the skirt; at its waist a orange belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick green tail that goes down, sweeps round to the right and curls back up in a closed loop, its thin end at the right with an orange tip, just like @orig. The body, belt, skirt and tail are one continuous figure. It has no legs and no feet."
+
+[layers]
+scene = "room"
+character = "greendancer"
+pose = "Pose and expression, as in @orig: the whole figure from its antennae to the end of its tail in one picture, facing us: two antennae standing up from its head, the left one straight and the right one bent over at its tip; both eyes large and open, a red mark on each cheek, a small red smiling mouth. Below the head a thin neck and its narrow body with a dark blue strap down each side, one thin arm bent out to the left with its hand hanging low at the left, the other thin arm hanging straight down along its right side past the skirt; at its waist a orange belt and a short dark blue skirt that flares out to both sides, with a light blue stripe down its middle; below the skirt, in place of legs, one long thick green tail that goes down, sweeps round to the right and curls back up in a closed loop, its thin end at the right with an orange tip, just like @orig. The body, belt, skirt and tail are one continuous figure. It has no legs and no feet."

@@ -10,7 +10,7 @@ model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "4a63b5d4aea27654a88c480c5dbe0127235aafc708c390df06ea77ecb64df2fd"
 approved = true
-approved_ms = 1796670036538
+approved_ms = 1796751918542
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
@@ -38,7 +38,7 @@ call = "enhance:HH10@11c95bb7a2a8a748"
 task = "8750feec-4dd3-42f6-bac3-fde50ce985c1"
 gp = "0.1.0"
 made_ms = 1796667122450
-approved_ms = 1796670036538
+approved_ms = 1796751918542
 outline = 0.41455078125
 figure_box = "none"
 
@@ -99,4 +99,4 @@ pose = "It is seen from behind: its round body, long neck and the back of its tw
 [layers]
 scene = "room"
 character = "stalkeye"
-pose = "It is seen from behind: its round body, long neck and the back of its two eyes, with no whites, no pupils and no mouth showing, one arm raised at the right, as in @orig."
+pose = "It is seen from behind: its round body, long neck and the back of its two eyes, with no whites, no pupils and no mouth showing, as in @orig. At the right its arm is raised and ends in a round closed fist, a smooth ball with no finger and no thumb sticking out of it: the narrow tip of @outline there is the top of the fist."
