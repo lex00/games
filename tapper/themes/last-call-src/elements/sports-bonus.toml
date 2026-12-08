@@ -1,0 +1,66 @@
+format = "gp-element 1"
+id = "sports-bonus"
+note = "The bonus round's scene after the ballpark: the sky with its clouds, and over it the outfield fence, the grass and the ballpark's bar as the round's counter, with the counter top drawn over the bandit as he rises there. The owner on 2026-12-07: 'for the sports bar it is outside, we would be in front of one of the bars, maybe it doesnt even need the stairs or the keg on the left. just the bar close up and grass, not sure about the blue sky and blimp in back, maybe'; they then chose the blue sky with the blimp high up and a low dark outfield fence behind the bar, and said of the trial: 'sports bonus bar approved'. scripts/bonus-scenes/sports-bonus.py draws the three pictures by rule from the ballpark's own pieces, with no model call; its first lines say what is in them. art.txt lays the sky, the ballpark's airship (pieces/sports/blimp.png, the record sports-blimp's, drifting left) and the front over the saloon's bonus room while the model's counter shown is 1, so the counter keeps the saloon counter's outline: that outline is numbers in the script (TOP, BEHIND, LIP, FRONT, FLOOR), measured on the saloon's bonus room as gp theme look coverage --rooms paints it. No picture of that room is an input, so nothing here says when it changes: if the saloon's bonus room changes its shape, measure again, change the numbers and build this record again. It must also be built again when a ballpark piece it reads changes (the check names that). The mask is drawn by the line '#+ when shown == 1 pic sprite-bonus_object-4e', which needs gameprinter 37fdc351 or later. Python 3.14, Pillow 12.1.0, numpy 2.4.4."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/bonus-scenes/sports-bonus.py"]
+script_sha256 = "33fce7991bf4c23ccc57d3109af0a0da82491620c331242d948d70fb4c9c7a95"
+timeout_s = 600
+
+[[step.inputs]]
+name = "sky_plain.png"
+from = "theme:pieces/sports/sky_plain.png"
+sha256 = "19e1c1e53b8706aafb63b2701392cd1305c6c298a5205d202ea5eea636b6ec1a"
+
+[[step.inputs]]
+name = "clouds.png"
+from = "theme:pieces/sports/clouds.png"
+sha256 = "350135277b2bc0a5a2d82466a305dd6fe1688f6f5d0694dc6e67805ac97a2433"
+
+[[step.inputs]]
+name = "turf.png"
+from = "theme:pieces/sports/turf.png"
+sha256 = "39477115c5129cf5f78faa0fa16d8fcbae5bb571048c166549a7135f09236ed0"
+
+[[step.inputs]]
+name = "bar_all.png"
+from = "theme:pieces/sports/bar_all.png"
+sha256 = "c1bb868cecc8d8ba299bf10f19683078f58d4446297d667f340b3a738ae971d2"
+
+[[step.outputs]]
+name = "sky"
+file = "bonus_sky.png"
+
+[[step.outputs]]
+name = "front"
+file = "bonus_front.png"
+
+[[step.outputs]]
+name = "mask"
+file = "counter-4e-sports.png"
+
+[[output]]
+file = "pieces/sports/bonus_sky.png"
+from = "sky"
+size = [4096, 1536]
+sha256 = "051794328b4df472aa4ba9dd2d37eeaad9707e89dc55df580f1eea10739e531c"
+feeds = ["stage_piece bonus_sports_sky"]
+
+[[output]]
+file = "pieces/sports/bonus_front.png"
+from = "front"
+size = [4096, 3840]
+sha256 = "dd98d3a11eb396c0dee3a78a77a64df64abf47b2f9b101f449b29b359fb80edb"
+feeds = ["stage_piece bonus_sports_front"]
+
+[[output]]
+file = "art/obj/counter-4e-sports.png"
+from = "mask"
+size = [256, 256]
+sha256 = "314ac8bf2a97456c20c10a8984c883bef5e581b5272847412141ab39b456c82d"
+feeds = ["#+ when shown == 1 pic sprite-bonus_object-4e"]

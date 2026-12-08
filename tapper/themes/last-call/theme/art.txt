@@ -752,6 +752,8 @@ stage_piece steel pieces/punk/steel.png 4096 3840
 stage_piece blocks pieces/punk/blocks.png 4096 3840
 stage_piece pfloor pieces/punk/floor.png 4096 3840
 stage_piece bonus_punk pieces/punk/bonus_room.png 4096 3840
+stage_piece bonus_sports_sky pieces/sports/bonus_sky.png 4096 1536
+stage_piece bonus_sports_front pieces/sports/bonus_front.png 4096 3840
 stage_piece pw922400 pieces/punk/sw/pw922400.png 128 128
 stage_piece pw494949 pieces/punk/sw/pw494949.png 128 128
 stage_piece pwff0000 pieces/punk/sw/pwff0000.png 128 128
@@ -1429,6 +1431,16 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 # red bar over the whole room (last-call-src/scripts/bonus-scenes/punk-bonus-room.py).
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_punk shown == 2
+# After the ballpark (the bar shown is 1) the round is outside at one of its bars, in three layers over the whole
+# room: the sky, the airship drifting left high up (a game pixel every 6 frames, round again once it has left),
+# then the outfield fence, the grass and the red plank bar (last-call-src/scripts/bonus-scenes/sports-bonus.py).
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_sky shown == 1
+#+ room_react logo_top 72 -16 snone:1
+#+ room_react_when blimp shown == 1
+#+ room_react_drift -1 0 6
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_front shown == 1
 # The ballpark bar (levels 3 to 5), built back to front. So far: the sky with its clouds as one painting across the
 # top, the mown field as one painting, and the airship. Everything else is still the board's own.
 #+ room screen_69a1 sets=tapper,tapperg,tappera
@@ -2528,6 +2540,8 @@ pic sprite-bar_end-4e art/sprite-bar_end-4e.png 32 32 0 0
 pic sprite-bonus_object-4e art/obj/counter-4e.png 32 32 0 0
 # In the punk club's round the counter top drawn over the rising bandit is the punk bar's (the same script).
 #+ when shown == 2 pic sprite-bonus_object-4e art/obj/counter-4e-punk.png 32 32 0 0
+# In the ballpark's round it is the plank bar's (scripts/bonus-scenes/sports-bonus.py).
+#+ when shown == 1 pic sprite-bonus_object-4e art/obj/counter-4e-sports.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 

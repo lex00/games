@@ -102,7 +102,9 @@ The bonus round's room is the saloon's, built from its pieces by the `#+ room sc
 
 The record is punk-bonus-room and its script `scripts/bonus-scenes/punk-bonus-room.py`, which draws both pictures from the club's pieces and `runway/samples/tag16.png` with no model call. The counter keeps the outline of the saloon's, as numbers in the script measured on the saloon's bonus room (`gp theme look coverage --rooms`); if that room changes its shape, measure again. The top repeats every 48 game pixels where the mask is drawn, since one picture has to match it at the six places the board draws 4e.
 
-The ballpark's and the space port's rounds still show the saloon's room.
+The round after the ballpark is outside at one of its bars since the same day (the owner: "for the sports bar it is outside, we would be in front of one of the bars, maybe it doesnt even need the stairs or the keg on the left. just the bar close up and grass", then the blue sky with the blimp high up and a low dark outfield fence chosen, and of the trial: "sports bonus bar approved"). Three layers are laid while `shown` is 1: `pieces/sports/bonus_sky.png`, the ballpark's airship `pieces/sports/blimp.png` drifting left (`#+ room_react_drift -1 0 6`; where it is when the round starts depends on the game's frame count), and `pieces/sports/bonus_front.png`, the fence, the grass and the plank bar, clear above the fence. Its mask is `art/obj/counter-4e-sports.png`. The record is sports-bonus and its script `scripts/bonus-scenes/sports-bonus.py`, made the same way as the punk room's. Known of it: the spray's top crosses a cloud or the airship when one is over the bartender, cream on white.
+
+The space port's round still shows the saloon's room.
 
 ## The glass check
 
