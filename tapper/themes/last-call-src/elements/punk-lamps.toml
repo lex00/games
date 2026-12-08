@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/punk-lamps.py"]
 script_sha256 = "4bf07d3b1428b2c7c04294137dc378212f98abb76a73293864b2dd5a2e69a980"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.outputs]]
 name = "bright"
 file = "theme/pieces/punk/lamp_bright.png"
@@ -26,20 +29,20 @@ file = "theme/pieces/punk/lamp_mid.png"
 [[output]]
 file = "pieces/punk/lamp_bright.png"
 from = "bright"
-size = [64, 62]
-sha256 = "ead5cb21db03347224671524959a4d3b2e40f48fb2f55ec85311406dc1521e92"
+size = [256, 248]
+sha256 = "702405204ba014aae33257fb2ad42d40ebc733edc2189a44661191b34872dce4"
 feeds = ["stage_piece lamp_bright"]
 
 [[output]]
 file = "pieces/punk/lamp_dim.png"
 from = "dim"
-size = [64, 62]
-sha256 = "a3bd4e4052766976aaca8e11e37baa44b36abd78ec9eb41a0fd898a4819a5bc5"
+size = [256, 248]
+sha256 = "78bf296410478eb9f2a469ba9399ee28140241ec253ea7cdb08e7271e3c38fee"
 feeds = ["stage_piece lamp_dim"]
 
 [[output]]
 file = "pieces/punk/lamp_mid.png"
 from = "mid"
-size = [64, 62]
-sha256 = "549ece54fc3d6f18fafec9f2a258c324ef0d17830660ae32a50a64fc97e84473"
+size = [256, 248]
+sha256 = "31fcb12f163c16e119fb9bd8788e4d963b44b937544ac99623ae452333b7e2b8"
 feeds = ["stage_piece lamp_mid"]

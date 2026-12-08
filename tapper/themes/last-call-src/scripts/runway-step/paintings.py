@@ -1,6 +1,7 @@
 """paintings: runway/paintings16.py OUT_DIR --leant DIR NAME:LEANT=PICTURE ..., as kept and as it was run.
 
-Outputs front/wide00..12.png (500 by 327) and leant/picture.png, leant/painting01..12.png (128 by 563).
+Outputs front/wide00..12.png (500 by 327) and leant/picture.png, leant/painting01..12.png (128 by 563) at scale 2.
+The kept script reads THEME_SCALE itself (the step's env passes through) and writes them K times as large.
 """
 import os
 

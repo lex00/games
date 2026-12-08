@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "saloon-bar-tiles"
-note = "Replaces the adopted record saloon-bar-tiles (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-bar-tiles.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record saloon-bar-tiles (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-bar-tiles.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step passes THEME_SCALE 8 and the tiles are 128 by 128. Over scale 2 the script cuts the top and the front again from samples/materials.png with the kept build.py (scripts/lost-code/kept, run with --tiles) and stretches from those, which is why materials.png is an input; at scale 2 it reads the two kept pictures as before. Its last step turns the front (t01b, t018) to mahogany by the rule of kept/mahogany.py, which runway/saloon_bar_mahogany.py had done to the finished pictures on 2026-12-05, so with no THEME_SCALE this record now gives the theme's five pictures of scale 2 byte for byte (the sentence above was true of the dark front). Build it after saloon-tiles: t019 is the theme's t01a."
 class = "block"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/saloon-bar-tiles.py"]
-script_sha256 = "ab54d7f68cc2a1d96490818054b8bc195738e2561fdfb613bd35fb51c574d28c"
+script_sha256 = "02afb81d75457220e41c3d7ca47a2eca38f14b114ecf1b8c15e9f2a1a9ad1b93"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "t001-before.png"
@@ -24,7 +27,12 @@ sha256 = "3c41e2220d2f63ed031aba3d13f163185492466b5971613099f94193a7695796"
 [[step.inputs]]
 name = "t01a.png"
 from = "theme:pieces/saloon/t01a.png"
-sha256 = "5c0274cd299f63acb1916240f413d9dc89b19ec544d8dbe72ed363e9250c71c1"
+sha256 = "889d540c4758c58ca3ab42f547828f4459f97779993c75c0885dfe60681ed058"
+
+[[step.inputs]]
+name = "materials.png"
+from = "file:runway/samples/materials.png"
+sha256 = "a26176cffdf753aac9614abaa3356bd090af9b76209904bd810d848a30e9999d"
 
 [[step.outputs]]
 name = "t001"
@@ -49,34 +57,34 @@ file = "t019.png"
 [[output]]
 file = "pieces/saloon/t001.png"
 from = "t001"
-size = [32, 32]
-sha256 = "4c865e53bc1c7e0d3ed96fe8b597cb0985c5c67dce2cb0a2f423deaa93af4aa4"
+size = [128, 128]
+sha256 = "db170bcded4c87ece91c1cf0fb805682f8d0346b671e66fa89d0b6dea4d23a5f"
 feeds = ["stage_piece t001"]
 
 [[output]]
 file = "pieces/saloon/t01b.png"
 from = "t01b"
-size = [32, 32]
-sha256 = "3d0defed92b545f5566ca3e4257abb9529633deb5a26405b629adfd87cc36604"
+size = [128, 128]
+sha256 = "a729ca71aa1164d6381167000e19ae084c875eee89b8aef8260546afa8c29f18"
 feeds = ["stage_piece t01b"]
 
 [[output]]
 file = "pieces/saloon/t017.png"
 from = "t017"
-size = [32, 32]
-sha256 = "4c865e53bc1c7e0d3ed96fe8b597cb0985c5c67dce2cb0a2f423deaa93af4aa4"
+size = [128, 128]
+sha256 = "db170bcded4c87ece91c1cf0fb805682f8d0346b671e66fa89d0b6dea4d23a5f"
 feeds = ["stage_piece t017"]
 
 [[output]]
 file = "pieces/saloon/t018.png"
 from = "t018"
-size = [32, 32]
-sha256 = "3d0defed92b545f5566ca3e4257abb9529633deb5a26405b629adfd87cc36604"
+size = [128, 128]
+sha256 = "a729ca71aa1164d6381167000e19ae084c875eee89b8aef8260546afa8c29f18"
 feeds = ["stage_piece t018"]
 
 [[output]]
 file = "pieces/saloon/t019.png"
 from = "t019"
-size = [32, 32]
-sha256 = "5c0274cd299f63acb1916240f413d9dc89b19ec544d8dbe72ed363e9250c71c1"
+size = [128, 128]
+sha256 = "889d540c4758c58ca3ab42f547828f4459f97779993c75c0885dfe60681ed058"
 feeds = ["stage_piece t019"]

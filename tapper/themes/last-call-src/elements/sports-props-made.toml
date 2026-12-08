@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-props-made"
-note = "Replaces the adopted record sports-props-made (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-props-made.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record sports-props-made (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-props-made.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the script takes the scale, 2 when none is given, and the record gives it 8. The two mugs are read from the theme (art/obj/mug-0e.png and mug-17.png, the records mug-full and mug-clear) at whatever scale the theme has them; with the theme's mugs as they were at 2 (the same bytes as lost-inputs/scale2/) and no scale given, the script gives the bytes of 2026-12-02."
 class = "item"
 
 [source]
@@ -9,17 +9,20 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/sports-props-made.py"]
-script_sha256 = "f6dc7cf88694991acc4f5a838fef9682daf38ab49f3571b8c859373a3cdc4e44"
+script_sha256 = "2a81fb3625a69081dbe2688240cc5a3bacfc4698ed5fba0d558be487fbbe373a"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "mug-0e.png"
-from = "file:lost-inputs/scale2/mug-0e.png"
-sha256 = "c3f560e38ff6b7620f91291556d943b9a41014f9260bd4e13addac1c9170776a"
+from = "theme:art/obj/mug-0e.png"
+sha256 = "303f2d9cd7eb8c3bc8e760ed13f8c6645924855e9f3d19c912076ec2c1018cd3"
 
 [[step.inputs]]
 name = "mug-17.png"
-from = "file:lost-inputs/scale2/mug-17.png"
-sha256 = "a2dd88d7dd1bf805d416e7b8ee68297d5690c50889ab568ce87fa6398dda444d"
+from = "theme:art/obj/mug-17.png"
+sha256 = "a80faf87165aefcb6c6c9fd0abdc2a03ccc7d76d9c341d6b92d90fb80cc70061"
 
 [[step.outputs]]
 name = "prop_keys"
@@ -36,20 +39,20 @@ file = "prop_mugtrio.png"
 [[output]]
 file = "pieces/sports/prop_keys.png"
 from = "prop_keys"
-size = [36, 26]
-sha256 = "de472518ac9902bed52e292ff2264c2046f31ef65f6f9fd83f0ca4b4356246c2"
+size = [144, 104]
+sha256 = "4b91aaff3a483c70eefa49b59ca25e8e3322df611d9c72cc1238ef0b2be792c1"
 feeds = ["stage_piece prop_keys"]
 
 [[output]]
 file = "pieces/sports/prop_mugs.png"
 from = "prop_mugs"
-size = [34, 51]
-sha256 = "cab304f24484aa661114df42583456c3b65c7b530d0c4be14bb3a0246031525d"
+size = [136, 204]
+sha256 = "cc7b0b2eaa447e8d4af8489d79cbb0521cd371f7b31a615440ae2e4968a99a7d"
 feeds = ["stage_piece prop_mugs"]
 
 [[output]]
 file = "pieces/sports/prop_mugtrio.png"
 from = "prop_mugtrio"
-size = [36, 68]
-sha256 = "7dee0146aba26d37b1b8da0b3a1d1f970c8bb69fbaa352e86542f21c02b27ea6"
+size = [144, 272]
+sha256 = "28410ce5f22ae60e4ec5e6a5b304e77b711143f69440b430de6eeaa8016eddf1"
 feeds = ["stage_piece prop_mugtrio"]

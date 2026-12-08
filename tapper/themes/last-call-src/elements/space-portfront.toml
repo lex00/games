@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/space-portfront.py"]
 script_sha256 = "587485be562d11e98f8336c3718b4c3d6e734df62b44b53f105a1d8032f5d95e"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "collar16.png"
 from = "file:runway/samples/collar16.png"
@@ -19,12 +22,12 @@ sha256 = "25be813716711b19a08c2cad65fd19951a21295a0a71cce9636239a2071e398b"
 [[step.inputs]]
 name = "bay.png"
 from = "element:space-tunnel#pieces/space/bay.png"
-sha256 = "810e67c68e48a82fbc6536eb13fdfbd3a04a223eb5cfb1e1171a391e39ad9b01"
+sha256 = "06fe42b8b62251a404bd85cb4bda71a2ec4a58cc0e7f9d8df2ca568f6efc84d5"
 
 [[step.inputs]]
 name = "bar.png"
 from = "element:space-bar#pieces/space/bar.png"
-sha256 = "3024350ce22fd4f2d4ae735497537d67e1e414377c204865c8b2fd475a239f7d"
+sha256 = "6dc119c8fab21bb105bedebc5108ae6a2ca80a135709dbe232cd39f17ea1d586"
 
 [[step.outputs]]
 name = "portfront"
@@ -33,6 +36,6 @@ file = "theme/pieces/space/portfront.png"
 [[output]]
 file = "pieces/space/portfront.png"
 from = "portfront"
-size = [540, 264]
-sha256 = "c09bedefaf3e524fc6d7acc173d8f518858926a701cab0551661edc80afaec08"
+size = [2160, 1056]
+sha256 = "7858df371dcb941130717d022fb9205c5bb099d806947682e14a682d8301b569"
 feeds = ["stage_piece sportfront"]

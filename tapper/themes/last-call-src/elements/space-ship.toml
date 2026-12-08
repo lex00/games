@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "space-ship"
-note = "Replaces the adopted record space-ship (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-ship.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record space-ship (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-ship.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the record asks for scale 8 (THEME_SCALE): ship.png is at 8, and ship_strip.png at 4, the largest that keeps the strip at or under 4096 wide."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/space-ship.py"]
-script_sha256 = "ca5a3431452f2797727f3a55dfd7f03b3c5c8222f3196565675dce4fd8a971e0"
+script_sha256 = "140f66cee7a8f6590115168207446a31d9f2eff723141dec05152f24ebdbe2d9"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "ship16.png"
@@ -27,13 +30,13 @@ file = "ship_strip.png"
 [[output]]
 file = "pieces/space/ship.png"
 from = "ship"
-size = [192, 85]
-sha256 = "85918a428dafd8a436c52579eb432c870e4e75013b05d5876bf62a5313adedb4"
+size = [768, 340]
+sha256 = "ad920b37c8a21a9eb1470ace966ba3e8f5fb0a6073cbee7a33b2c0f6f349d73c"
 feeds = ["stage_piece sshippic"]
 
 [[output]]
 file = "pieces/space/ship_strip.png"
 from = "ship_strip"
-size = [1344, 85]
-sha256 = "439199fec3c355038502b783cab94002a06b9909c6ded0f400b53d103f5dfbad"
+size = [2688, 170]
+sha256 = "39757f673e30b7ed0be45acf141645668a0c82ed0760e7615295c6df6ddd79ad"
 feeds = ["stage_piece ship_strip"]

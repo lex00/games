@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "space-glow"
-note = "Replaces the adopted record space-glow (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-glow.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record space-glow (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-glow.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the record asks for scale 8 (THEME_SCALE), the scale of the bar painting it reads."
 class = "block"
 
 [source]
@@ -9,12 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/space-glow.py"]
-script_sha256 = "e7f6f9a677e3c3d5acb2069c7158b6ea27530a8161913eb3fabc0e1bd19ea8f8"
+script_sha256 = "79d91b128f5577c52d40d48cca6fa259d22da34ec956fb8f2cbe3c065d1d05da"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "bar.png"
 from = "theme:pieces/space/bar.png"
-sha256 = "3024350ce22fd4f2d4ae735497537d67e1e414377c204865c8b2fd475a239f7d"
+sha256 = "6dc119c8fab21bb105bedebc5108ae6a2ca80a135709dbe232cd39f17ea1d586"
 
 [[step.outputs]]
 name = "glow_blue0"
@@ -59,69 +62,69 @@ file = "glow_white4.png"
 [[output]]
 file = "pieces/space/glow_blue0.png"
 from = "glow_blue0"
-size = [32, 32]
-sha256 = "c566f65da23d1bf13624fd3cc94c00a3f3df213f2b0c3de1d6cc4d4b1a573015"
+size = [128, 128]
+sha256 = "ab4830d3d7d4c3eb97ec2e76403ceb20f8586161a87042dc95cdd0564e3f8a99"
 feeds = ["stage_piece glow_blue0"]
 
 [[output]]
 file = "pieces/space/glow_blue1.png"
 from = "glow_blue1"
-size = [32, 32]
-sha256 = "cd12e895043743cab7ce61300d21770cfd6509c165183a48005665c7f478a831"
+size = [128, 128]
+sha256 = "7db71352fb756803a18b783b0a9387612780dfb6c079f2f541664533230abaf8"
 feeds = ["stage_piece glow_blue1"]
 
 [[output]]
 file = "pieces/space/glow_blue2.png"
 from = "glow_blue2"
-size = [32, 32]
-sha256 = "0a8b501a2548a44700e40cc830941ed2fa52e1977e26e30d2badef59dccd4253"
+size = [128, 128]
+sha256 = "a068a5d4550ababb17639fe1e8c85df918c0ccdabacf2f2eabee3c3bea738242"
 feeds = ["stage_piece glow_blue2"]
 
 [[output]]
 file = "pieces/space/glow_blue3.png"
 from = "glow_blue3"
-size = [32, 32]
-sha256 = "c8d4443ee18da82ec6c19ff7d9ba0102929dd4b188753e895c841a30ed39c9d8"
+size = [128, 128]
+sha256 = "35df6275d3ecbc20b9f930e151da1fc8b01743577bb265af896eac25700e0a1b"
 feeds = ["stage_piece glow_blue3"]
 
 [[output]]
 file = "pieces/space/glow_blue4.png"
 from = "glow_blue4"
-size = [32, 32]
-sha256 = "ac7c7068e36297adc86e0c321be397f8a4050300526a58349829a19d9c5e0cb4"
+size = [128, 128]
+sha256 = "2d2d065339017b0475829b477c753b220df9a7f0b31438413971f964013febd6"
 feeds = ["stage_piece glow_blue4"]
 
 [[output]]
 file = "pieces/space/glow_white0.png"
 from = "glow_white0"
-size = [32, 32]
-sha256 = "34b83a6d4aa15f675c12d2b2343eadc0259d8bdb1c930807bb61a83df5fbfb84"
+size = [128, 128]
+sha256 = "4df79658671ccc4b7bf236d1193a2ddedfbe9840edf02e2f59aee455f9f9b13a"
 feeds = ["stage_piece glow_white0"]
 
 [[output]]
 file = "pieces/space/glow_white1.png"
 from = "glow_white1"
-size = [32, 32]
-sha256 = "0e01114c29591685ba990883588f034158ec60723e7de564cd1ccada801dc776"
+size = [128, 128]
+sha256 = "986ca8932f5409e8be8aa3df09230588975d28698a923a75561988640cb048a8"
 feeds = ["stage_piece glow_white1"]
 
 [[output]]
 file = "pieces/space/glow_white2.png"
 from = "glow_white2"
-size = [32, 32]
-sha256 = "015804a56c3121b01a20685b49b0c5e6963d4d68c67b301b12585af09912ffca"
+size = [128, 128]
+sha256 = "cb9bbe5f816c582c37b608a72acd31d631766ee2a4677dd602665a8a47a888da"
 feeds = ["stage_piece glow_white2"]
 
 [[output]]
 file = "pieces/space/glow_white3.png"
 from = "glow_white3"
-size = [32, 32]
-sha256 = "d1f76386c87f1990118f23433dfc2d2c355cc5efd550f67b78ca50a762ae7706"
+size = [128, 128]
+sha256 = "5c7dda0319947bd821d3c0e3403febce505bc8d607d30d9922301f44c80606d8"
 feeds = ["stage_piece glow_white3"]
 
 [[output]]
 file = "pieces/space/glow_white4.png"
 from = "glow_white4"
-size = [32, 32]
-sha256 = "73be850c8a7e61d9b21f125635ef53ae8b1b7347ea4fb81ddf9e6e284483a0a3"
+size = [128, 128]
+sha256 = "5ba0e7198f9b3cdabd5baad7cd014d3fe0669d1208fd8c37734f2243689e103b"
 feeds = ["stage_piece glow_white4"]

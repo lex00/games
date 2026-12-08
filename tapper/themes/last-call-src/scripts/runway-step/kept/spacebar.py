@@ -7,6 +7,10 @@ game pixel from row 370 of the picture; the counter came back on rows 395 to 890
 rows are the bar's own two cells (game rows 112 to 144, then every 96 down), so they are
 brought to 64 stage pixels and laid at each bar's height, the picture's width repeated
 across the screen with every other copy turned round so the joins meet.
+
+Takes the theme's scale (THEME_SCALE, 2 when it is not set): the numbers below are in the pixels of scale 2 and
+every one is multiplied by the scale over 2, so a larger picture keeps more of the sample (which gives about 15
+pixels a game pixel) with each row and each copy of the band at the same place on screen.
 """
 import sys
 
@@ -14,6 +18,9 @@ import numpy as np
 from PIL import Image
 
 import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sdraw import K, S  # noqa: E402
 
 W, H = 1024, 960
 TOP = 40
@@ -32,25 +39,25 @@ def main():
     # shadow line) and its lower part (the shadow and the front) are brought to size apart.
     k = 64.0 / band.height
     cut = round(band.height * 0.40)
-    wide = round(band.width * k)
-    upper = band.crop((0, 0, band.width, cut)).resize((wide, TOP), Image.BOX)
-    lower = band.crop((0, cut, band.width, band.height)).resize((wide, 64 - TOP), Image.BOX)
-    band = Image.new('RGB', (wide, 64))
+    wide = round(band.width * k)                  # the copy's width at scale 2; S() of it at another scale
+    upper = band.crop((0, 0, band.width, cut)).resize((S(wide), S(TOP)), Image.BOX)
+    lower = band.crop((0, cut, band.width, band.height)).resize((S(wide), S(64 - TOP)), Image.BOX)
+    band = Image.new('RGB', (S(wide), S(64)))
     band.paste(upper, (0, 0))
-    band.paste(lower, (0, TOP))
-    out = Image.new('RGB', (W, H), (10, 10, 16))
+    band.paste(lower, (0, S(TOP)))
+    out = Image.new('RGB', (S(W), S(H)), (10, 10, 16))
     x, i = 0, 0
-    row = Image.new('RGB', (W, 64))
-    while x < W:
+    row = Image.new('RGB', (S(W), S(64)))
+    while x < S(W):
         row.paste(band if i % 2 == 0 else band.transpose(Image.FLIP_LEFT_RIGHT), (x, 0))
         x += band.width
         i += 1
     for kbar in range(-1, 5):
         y = 224 + 192 * kbar
         if -64 < y < H:
-            out.paste(row, (0, y))
+            out.paste(row, (0, S(y)))
     out.save(f'{theme}/pieces/space/bar.png')
-    print('bar rows', y0, y1, 'copy width', band.width)
+    print('bar rows', y0, y1, 'copy width', band.width, 'scale', 2 * K)
 
 
 if __name__ == '__main__':

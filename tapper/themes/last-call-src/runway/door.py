@@ -16,10 +16,17 @@ rules mirror a piece with its cell.
 
   pieces/punk/door_main.png   the doorway, its frame and post, and the lower leaf: box x 378..432, y 156..260
   pieces/punk/door_upper.png  the upper leaf, cut at the bar's top:                 box x 364..404, y 172..208
+
+The numbers below are pixels at scale 2. THEME_SCALE (2 when it is not set) draws the same pieces larger: the
+flat leaf and the doorway's frame through sdraw.py, so every shape is at the picture's own pixels, and the leaf
+laid into its corners pixel by pixel of the larger picture, so its leaning edges step by one of those and the
+dark line round it is as thick on screen as at scale 2.
 """
 import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image
+
+from sdraw import K, SDraw
 
 S = 2
 O = (38, 24, 18, 255)
@@ -32,8 +39,8 @@ RED, RED_HI, RED_LO = (206, 44, 36, 255), (244, 104, 76, 255), (124, 20, 20, 255
 def leaf(knob):
     """One door leaf, flat: orange enamelled steel, a riveted navy border, two emblem plates."""
     w, h = 24 * S * 2, 48 * S * 2                      # drawn at twice the stage's pixels, then laid into its place
-    im = Image.new('RGBA', (w, h), NV)
-    d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', (w * K, h * K), NV)
+    d = SDraw(im)
     d.rectangle((3, 3, w - 4, h - 4), fill=NV)
     d.rectangle((3, 3, w - 4, 5), fill=NV_HI)
     for i in range(8, h - 8, 14):
@@ -77,7 +84,7 @@ def lay(canvas, box, corners, src):
     x0, y0 = box[0], box[1]
     W, H = canvas.size
     w, h = src.size
-    (ax, ay), (bx, by), (cx, cy), (dx, dy) = [((x - x0) * S, (y - y0) * S) for x, y in corners]
+    (ax, ay), (bx, by), (cx, cy), (dx, dy) = [((x - x0) * S * K, (y - y0) * S * K) for x, y in corners]
     sp = src.load()
     # a leaf is a parallelogram: u along its top edge, v along its long edge. Each stage pixel is the mean of nine
     # points inside it and is solid when half of them fall on the leaf, so its leaning edges step evenly; then one
@@ -99,8 +106,11 @@ def lay(canvas, box, corners, src):
             if n >= 5:
                 solid[(X, Y)] = (acc[0] // n, acc[1] // n, acc[2] // n, 255)
     out = canvas.load()
-    for (X, Y) in solid:
-        for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+    # the dark line: at scale 2 the four pixels beside a solid one; over it, every pixel within K of the leaf's edge
+    ring = ((1, 0), (-1, 0), (0, 1), (0, -1)) if K == 1 else [(ex, ey) for ey in range(-K, K + 1) for ex in range(-K, K + 1) if 0 < ex * ex + ey * ey <= K * K]
+    edge = solid if K == 1 else [q for q in solid if any((q[0] + ex, q[1] + ey) not in solid for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    for (X, Y) in edge:
+        for ex, ey in ring:
             q = (X + ex, Y + ey)
             if q not in solid and 0 <= q[0] < W and 0 <= q[1] < H:
                 out[q] = O
@@ -113,8 +123,8 @@ def main():
     lf = leaf(True)
     # the doorway, its frame and post, and the lower leaf
     box = (378, 156, 432, 260)
-    im = Image.new('RGBA', ((box[2] - box[0]) * S, (box[3] - box[1]) * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', ((box[2] - box[0]) * S * K, (box[3] - box[1]) * S * K), (0, 0, 0, 0))
+    d = SDraw(im)
     P = lambda x, y: ((x - box[0]) * S, (y - box[1]) * S)
     # its top is flat and 4 wide at y 160, as the board's frame is, with nothing above it; the dark starts at y 171
     fl, fr = P(398, 208), P(418, 208)
@@ -142,13 +152,13 @@ def main():
     im.transpose(Image.FLIP_LEFT_RIGHT).save(f'{t}/pieces/punk/door_main.png')
     # the upper leaf, behind the bar: cut at the bar's top
     ub = (364, 172, 404, 208)
-    up = Image.new('RGBA', ((ub[2] - ub[0]) * S, (ub[3] - ub[1]) * S), (0, 0, 0, 0))
+    up = Image.new('RGBA', ((ub[2] - ub[0]) * S * K, (ub[3] - ub[1]) * S * K), (0, 0, 0, 0))
     lay(up, ub, [(368.5, 185.5), (387.5, 176), (387.5 + 24, 176 + 48), (368.5 + 24, 185.5 + 48)], leaf(False))
     up.transpose(Image.FLIP_LEFT_RIGHT).save(f'{t}/pieces/punk/door_upper.png')
     if len(sys.argv) > 2:
         sheet = Image.new('RGBA', (160 * 3, 208 * 3), (110, 116, 124, 255))
-        sheet.alpha_composite(up.resize((up.width * 3, up.height * 3), Image.NEAREST), ((ub[0] - 364) * S * 3, (ub[1] - 156) * S * 3))
-        sheet.alpha_composite(im.resize((im.width * 3, im.height * 3), Image.NEAREST), ((box[0] - 364) * S * 3, 0))
+        sheet.alpha_composite(up.resize((up.width * 3 // K, up.height * 3 // K), Image.NEAREST), ((ub[0] - 364) * S * 3, (ub[1] - 156) * S * 3))
+        sheet.alpha_composite(im.resize((im.width * 3 // K, im.height * 3 // K), Image.NEAREST), ((box[0] - 364) * S * 3, 0))
         sheet.convert('RGB').save(sys.argv[2])
     print('door pieces', im.size, up.size)
 

@@ -3,6 +3,9 @@
 Two model pictures go in: the full sign (runway/samples/title.png) and the same sign with empty glass letters
 (runway/samples/title-empty.png, the record title-empty's call r1). runway/title2.py (the byte copy kept/title2.py)
 fills each letter from the empty picture to the full one. The black piece is 32 by 32 opaque black.
+
+title2.py takes the theme's scale itself (THEME_SCALE, 2 when it is not set): the 14 pieces are 832 by 320 times
+the scale over 2. The black piece is flat and stays 32 by 32 at every scale.
 """
 import os
 import runpy

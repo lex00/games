@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "saloon-floor-edges"
-note = "Replaces the adopted record saloon-floor-edges (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-floor-edges.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record saloon-floor-edges (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-floor-edges.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step passes THEME_SCALE 8 and the pictures are 128 by 128: the rules are asked of each pixel of the larger picture, so the slants step by one of its pixels, and the floor and wall come from the theme's t004 and t007 at their own size. With no THEME_SCALE the twelve pictures of scale 2 come out byte for byte. Build it after saloon-tiles."
 class = "block"
 
 [source]
@@ -9,17 +9,20 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/saloon-floor-edges.py"]
-script_sha256 = "8dadd93c5f1119b2adcfa1c4d785d7519f75464f9c7527428d50d64b2cb3a14c"
+script_sha256 = "f0cf7cb227629ecf40568162d98c2a4810ca3ad1d7ef6157a92a7973d3ecd828"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "t004.png"
 from = "theme:pieces/saloon/t004.png"
-sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+sha256 = "6370cc69a3aa97153101caa7fc057ab0761227d47b18c8288cd6dc117f49e370"
 
 [[step.inputs]]
 name = "t007.png"
 from = "theme:pieces/saloon/t007.png"
-sha256 = "4e2bcd8fb0dd34b01994a7edf64c0849d9a486c0827fdbf810bce89818ea7b98"
+sha256 = "4aca2bd804da9d624c70e0112fa0e4d3a3c6cde56384fe7965fb98c1eea027f0"
 
 [[step.outputs]]
 name = "e011"
@@ -72,83 +75,83 @@ file = "ft02d.png"
 [[output]]
 file = "pieces/saloon/e011.png"
 from = "e011"
-size = [32, 32]
-sha256 = "e3b08b19c42549fa5f30771e9e3ee7b6fcecc54fdab138da6b621f0bb8852533"
+size = [128, 128]
+sha256 = "9e313b857f8252ba8ea1b40d7a46e702015ca33793c0cd029b0e1f6ed52be476"
 feeds = ["stage_piece e011"]
 
 [[output]]
 file = "pieces/saloon/e012.png"
 from = "e012"
-size = [32, 32]
-sha256 = "132212ddc2c197c2ee741d0b7d06c20906ffe3acf27365bc267c5a9741529bc2"
+size = [128, 128]
+sha256 = "33d354dd157d864fe078b73edbbdfa5789805a60fe983cacdb8eb02886fae00c"
 feeds = ["stage_piece e012"]
 
 [[output]]
 file = "pieces/saloon/e013.png"
 from = "e013"
-size = [32, 32]
-sha256 = "c15204c0f626012b9d19bfacd10f305848504e6b5c8aa83f460358b3d8e66723"
+size = [128, 128]
+sha256 = "a80984f4273e9866208a3a2bc3ea50b5356796560632990a5b17e72b429fd886"
 feeds = ["stage_piece e013"]
 
 [[output]]
 file = "pieces/saloon/e014.png"
 from = "e014"
-size = [32, 32]
-sha256 = "6fdce34b4b473cce5a260f4fbdb82ee37e4c21b5d690a89a77e17d2a0ebd7c99"
+size = [128, 128]
+sha256 = "982315c8e0e6f484a9b18fe9af7da6f989452fd5f9bde76c03781d627cd19b14"
 feeds = ["stage_piece e014"]
 
 [[output]]
 file = "pieces/saloon/e024.png"
 from = "e024"
-size = [32, 32]
-sha256 = "c15204c0f626012b9d19bfacd10f305848504e6b5c8aa83f460358b3d8e66723"
+size = [128, 128]
+sha256 = "a80984f4273e9866208a3a2bc3ea50b5356796560632990a5b17e72b429fd886"
 feeds = ["stage_piece e024"]
 
 [[output]]
 file = "pieces/saloon/fl027.png"
 from = "fl027"
-size = [32, 32]
-sha256 = "012452b6110b0d88622bea7352f08bc178030dce5668ca07057d14844ad1badc"
+size = [128, 128]
+sha256 = "b31873d9579030f4c0752b27e42254c405e7f1bc9b02bb23ad2c1b9aec2b1dc2"
 feeds = ["stage_piece fl027"]
 
 [[output]]
 file = "pieces/saloon/fl02e.png"
 from = "fl02e"
-size = [32, 32]
-sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+size = [128, 128]
+sha256 = "6370cc69a3aa97153101caa7fc057ab0761227d47b18c8288cd6dc117f49e370"
 feeds = ["stage_piece fl02e"]
 
 [[output]]
 file = "pieces/saloon/fl05c.png"
 from = "fl05c"
-size = [32, 32]
-sha256 = "8732fb127b43506ab06e2e5ca630bfec87ff3043511baaebdbe0383cf4662633"
+size = [128, 128]
+sha256 = "491c2b9897b62285b361ece1fdaf64d29584491cda6c18a8ae32e70b2615ac70"
 feeds = ["stage_piece fl05c"]
 
 [[output]]
 file = "pieces/saloon/fl05d.png"
 from = "fl05d"
-size = [32, 32]
-sha256 = "40f35d32e817e26bcb528dd02b305ec7a78378da1593ee58f6e4e6a5abed5dff"
+size = [128, 128]
+sha256 = "b26ff78c630f02c373a266d4071cc962374e669619821bfb6cf7c5ba06c468b3"
 feeds = ["stage_piece fl05d"]
 
 [[output]]
 file = "pieces/saloon/fl062.png"
 from = "fl062"
-size = [32, 32]
-sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+size = [128, 128]
+sha256 = "6370cc69a3aa97153101caa7fc057ab0761227d47b18c8288cd6dc117f49e370"
 feeds = ["stage_piece fl062"]
 
 [[output]]
 file = "pieces/saloon/fl063.png"
 from = "fl063"
-size = [32, 32]
-sha256 = "fcec38188cd3e8a43b3b314461e110ee1e0ebcfde18f4282bb1db686eee4dde0"
+size = [128, 128]
+sha256 = "6370cc69a3aa97153101caa7fc057ab0761227d47b18c8288cd6dc117f49e370"
 feeds = ["stage_piece fl063"]
 
 [[output]]
 file = "pieces/saloon/ft02d.png"
 from = "ft02d"
-size = [32, 32]
-sha256 = "f52cc09fc467e92b0932c0fee0d47f5f17ecd694741941487d81d311c3a36498"
+size = [128, 128]
+sha256 = "34d4315aa65f0081a961ff1b69c3fc7c9fe23077df0870114e7484517aa52c65"
 feeds = ["stage_piece ft02d"]

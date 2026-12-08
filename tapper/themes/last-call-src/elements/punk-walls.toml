@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "punk-walls"
-note = "Replaces the adopted record punk-walls (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-walls.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record punk-walls (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-walls.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step runs with THEME_SCALE 4: the steel, the blocks and their shades, drawn by rule, are 2048 by 1920; the floor, a sample brought down, stays 1024 by 960 because the sample holds no more (2.7 pixels a game pixel). With THEME_SCALE not set the script gives the five files of scale 2 byte for byte."
 class = "block"
 
 [source]
@@ -9,7 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/punk-walls.py"]
-script_sha256 = "05c44ce0ddb555f2b345fba7030dbc15d5e3cb1db1b86ee0d2e2712d477a719c"
+script_sha256 = "f43148f556398ee6b9f499f11edc94f2fb80e29ab3152471a381dfb825136fa5"
+
+[step.env]
+THEME_SCALE = "4"
+
+[[step.inputs]]
+name = "concrete-fine.png"
+from = "file:runway/samples/concrete-fine.png"
+sha256 = "eb99911eda3ac9d59583e7dd50d007e5049e24b9641d57395262e0ca3ab97143"
 
 [[step.inputs]]
 name = "concrete16.png"
@@ -39,34 +47,34 @@ file = "floor.png"
 [[output]]
 file = "pieces/punk/steel.png"
 from = "steel"
-size = [1024, 960]
-sha256 = "21a36097c895aa6eedcc9bc8562e5a71f88e6c0d602bb89d4bfaa48480f132f8"
+size = [2048, 1920]
+sha256 = "832c5b3a89a785a09e8ea6b72b61558c610fed9bcdf351b395f625cedc0bba23"
 feeds = ["stage_piece steel"]
 
 [[output]]
 file = "pieces/punk/steel_shade.png"
 from = "steel_shade"
-size = [1024, 960]
-sha256 = "52c60f57017a3049cf26f277159589360c3a40bc5af985c5dd968d0e74ab8bad"
+size = [2048, 1920]
+sha256 = "90064580a9712b3b5a35e75b89b691cbc9b811f91dd51e307b3b5a83e6a25acb"
 feeds = ["stage_piece steel_shade"]
 
 [[output]]
 file = "pieces/punk/blocks.png"
 from = "blocks"
-size = [1024, 960]
-sha256 = "ace3e8a693aa1cf7ad1c05fffd93951f4341fb6176051a0eb2ba6b87e486708b"
+size = [2048, 1920]
+sha256 = "a1073a3d58480872f887401bcf9d001de9aae006ecafe886573185a2159845a0"
 feeds = ["stage_piece blocks"]
 
 [[output]]
 file = "pieces/punk/blocks_shade.png"
 from = "blocks_shade"
-size = [1024, 960]
-sha256 = "a789067641b149e40f9472d2dda9aa059608048fce6879e514f54f5089e60622"
+size = [2048, 1920]
+sha256 = "4f37c09b1a69b76d3c41d641c42daab9bc6c57c4981433ce5a3c2c989a93dca0"
 feeds = ["stage_piece blocks_shade"]
 
 [[output]]
 file = "pieces/punk/floor.png"
 from = "floor"
-size = [1024, 960]
-sha256 = "cc992650d699f5d15cf0ea5c73c4217c9d09d43a542c0d9e70999fe98915e21e"
+size = [2048, 1920]
+sha256 = "f3857571a4e93a91a099525959a1ab8b9f8dd49869dafc7a645b512d89ec9494"
 feeds = ["stage_piece pfloor"]

@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/leftovers/punk-leak.py"]
 script_sha256 = "0fd1dfd4c6f98f4bdfc38d66bc9cd54e2d5185a6a218f061ccc55813adfd0b08"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.outputs]]
 name = "leak0"
 file = "theme/pieces/punk/leak0.png"
@@ -30,27 +33,27 @@ file = "theme/pieces/punk/leak3.png"
 [[output]]
 file = "pieces/punk/leak0.png"
 from = "leak0"
-size = [104, 204]
-sha256 = "c716a275f734081176b3408b0bb4be742ec816c5c62ee2808d49509f2a58e172"
+size = [416, 816]
+sha256 = "61f9b9058c063bf969953709892c0277539798548146e58d6a7ed2821d85dda2"
 feeds = ["stage_piece leak0"]
 
 [[output]]
 file = "pieces/punk/leak1.png"
 from = "leak1"
-size = [104, 204]
-sha256 = "c28108817b947b9df9f553bcf1a4f3307790767c299e36ff5da4cf5d398f68e0"
+size = [416, 816]
+sha256 = "95faab4915cc0bd596bf0056e898edff8b6f35fce0728a09ac737373dea950a3"
 feeds = ["stage_piece leak1"]
 
 [[output]]
 file = "pieces/punk/leak2.png"
 from = "leak2"
-size = [104, 204]
-sha256 = "8a81e9f1105f56f196e7be092560ba5425a779eef9feb069bbd7017e0d991ea2"
+size = [416, 816]
+sha256 = "c68954a1559c836759cc061a22e502d93eca32f39be5d1e40a9445faa4ff8583"
 feeds = ["stage_piece leak2"]
 
 [[output]]
 file = "pieces/punk/leak3.png"
 from = "leak3"
-size = [104, 204]
-sha256 = "8cc87a64448888d9210683dcc5dacf98c5f35bbaec8d2bbb9e6e024322bc65fc"
+size = [416, 816]
+sha256 = "94f9231b75e9b5b662855344d07d984f1b59c5a8fe1e8745a566eafb8ed5308d"
 feeds = ["stage_piece leak3"]

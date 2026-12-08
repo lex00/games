@@ -17,10 +17,19 @@ Changed from the session's text, and nothing else:
     place the four shipped pictures have a star at, so it holds what the listings decided and nothing more. The
     test of the lanes is B's own and is kept;
   - the swatches and rules A and B made from the original's screens, art.txt, the looks and the prints are left out.
+
+Also changed, 2026-12-07: it takes the theme's scale (THEME_SCALE, 2 when it is not set), for stars_far alone.
+Over scale 2 the galaxy's light is worked out again at the picture's own pixels from the same seeded clouds, and
+where scale 2 steps between two colours in a checker it runs smoothly from one to the other (the checker's own
+average at each level of light); the arms' tint is half as strong all over where scale 2 has it on every other
+pixel. Every star is drawn from the same seeded draws as at scale 2, at the same place, a square as large on
+screen. stars_near and the four twinkle pictures hold only such squares on clear, so a larger file would hold
+nothing more: they are written at scale 2 whatever the scale.
 """
 import os
 import numpy as np
 from PIL import Image
+from sdraw import K
 OUT = (os.environ.get('GP_ELEMENT_OUT') or os.environ['LOST_OUT']) + '/'
 P=OUT
 
@@ -98,7 +107,30 @@ arm=np.exp(-((t+170)/60.0)**2)*n; far+=np.where((arm>0.42)&((xx+yy)%2==0),1,0)[.
 arm=np.exp(-((t-190)/70.0)**2)*noise(40,5); far+=np.where((arm>0.45)&((xx+yy)%2==1),1,0)[...,None]*np.array([34,6,20.])
 far=np.clip(far,0,255).astype(np.uint8)
 m=rng.random((H,Wd))<(0.0012+0.006*np.clip(band,0,1)); ys,xs=np.nonzero(m)
+stars=[]
 for y,x in zip(ys,xs):
     b=int(rng.choice([80,110,150,200,240],p=[0.35,0.3,0.2,0.1,0.05])); c=rng.integers(0,3); col=[b,b,b]; col[c]=min(255,b+35); far[y,x]=col
-    if b>=200 and y+1<H and x+1<Wd: far[y:y+2,x:x+2]=col
+    big=b>=200 and y+1<H and x+1<Wd
+    if big: far[y:y+2,x:x+2]=col
+    stars.append((y,x,col,2 if big else 1))
+if K>1:
+    # the same light at the picture's own pixels: xx and yy in the pixels of scale 2, at each pixel's middle
+    Hf,Wf=H*K,Wd*K; yy,xx=np.mgrid[0:Hf,0:Wf]; xx=(xx+0.5)/K-0.5; yy=(yy+0.5)/K-0.5
+    t=(xx*0.55+yy*0.83-560); along=(xx*0.83-yy*0.55)
+    def noise(scale,seed):
+        r=np.random.default_rng(seed); g=r.random((H//scale+2,Wd//scale+2))
+        return np.asarray(Image.fromarray((g*255).astype(np.uint8)).resize((Wf,Hf),Image.BICUBIC)).astype(float)/255
+    n=noise(64,1)*0.6+noise(24,2)*0.3+noise(8,3)*0.1
+    band=np.exp(-(t/150.0)**2)*(0.45+0.9*n); core=np.exp(-(t/50.0)**2)*np.exp(-((along-150)/260.0)**2)
+    streak=noise(6,7)*0.5+np.asarray(Image.fromarray((np.random.default_rng(8).random((H//6+2,Wd//90+2))*255).astype(np.uint8)).resize((Wf,Hf),Image.BICUBIC)).astype(float)/255*0.5
+    lane=np.exp(-((t-18)/14.0)**2)*0.55+np.exp(-((t+46)/10.0)**2)*0.35
+    lvl=np.clip(band*0.9+core*0.9-lane*(0.5+streak),0,1.6)
+    # scale 2 adds -0.4, -0.1, 0.1 or 0.4 to q by the pixel's place and takes the whole step: on average the colour
+    # of step n from n + 0.4 to n + 0.6, running to the next step's over the 0.8 that follows
+    q=lvl*3.4; lo=np.floor(q-0.6); w=np.clip((q-0.6-lo)/0.8,0,1)[...,None]
+    far=steps[np.clip(lo.astype(int),0,5)]*(1-w)+steps[np.clip(lo.astype(int)+1,0,5)]*w
+    arm=np.exp(-((t+170)/60.0)**2)*n; far+=np.where(arm>0.42,0.5,0)[...,None]*np.array([0,26,34.])
+    arm=np.exp(-((t-190)/70.0)**2)*noise(40,5); far+=np.where(arm>0.45,0.5,0)[...,None]*np.array([34,6,20.])
+    far=np.clip(np.rint(far),0,255).astype(np.uint8)
+    for y,x,col,sz in stars: far[y*K:(y+sz)*K,x*K:(x+sz)*K]=col
 Image.fromarray(far,'RGB').save(P+'stars_far.png')

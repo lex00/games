@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-tunnel"
-note = "Replaces the adopted record sports-tunnel (why script, runway/hood.py), which only pinned hashes. runway/hood.py draws the hood over two rows of the bars' painting; the shipped piece is its picture mirrored left to right, which is gp's own flip here (the mirroring was an inline line, not in the script). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record sports-tunnel (why script, runway/hood.py), which only pinned hashes. runway/hood.py draws the hood over two rows of the bars' painting; the shipped piece is its picture mirrored left to right, which is gp's own flip here (the mirroring was an inline line, not in the script). Since 2026-12-07 the script takes the scale and the record gives it 8 (688 by 784); it reads the bars' painting at the scale that has, so sports-bar is built first. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
@@ -9,12 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/sports-tunnel.py"]
-script_sha256 = "5e78c6f6ec56c2a2dc2cda468325bc85cc43b1f48cf38b21ecbb934d109169c5"
+script_sha256 = "05fc654c4721cab1ee2d25448165f2a42296a64f4a714ffece553a824d0df097"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "bar_all.png"
 from = "element:sports-bar#pieces/sports/bar_all.png"
-sha256 = "1707b075e062eaca66d9b5369d170a3eac171807b286f2f64309657160bb4f98"
+sha256 = "c1bb868cecc8d8ba299bf10f19683078f58d4446297d667f340b3a738ae971d2"
 
 [[step.outputs]]
 name = "hood"
@@ -29,6 +32,6 @@ across = "x"
 [[output]]
 file = "pieces/sports/tunnel.png"
 from = "tunnel"
-size = [172, 196]
-sha256 = "fd6413d1f642895acaa8257bad6d3cea7886a42d04944645017934aa07c9c59f"
+size = [688, 784]
+sha256 = "a876619e5b89ae31d2805c2ea62da89a7fd4f02b779d0f20c896e3552f65465c"
 feeds = ["stage_piece tunnel"]

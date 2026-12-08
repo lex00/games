@@ -1,0 +1,26 @@
+format = "gp-element 1"
+id = "sports-turf-fine"
+note = "The ballpark's mown grass again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228). runway/samples/turf16.png was asked for with large pixels and holds about one and a half of its own pixels a game pixel. The result is kept as runway/samples/turf-fine.png, which scripts/lost-code/sports-sky.py reads over scale 2; it is not a picture of the theme by itself."
+class = "block"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1920:1280"
+quality = "medium"
+prompt = """
+A mown grass sports field for a video game with smooth, detailed hand-painted cartoon art, seen straight on from above. It fills the whole picture edge to edge: only grass, no lines, no markings, no people, no objects, no sky, no frame, no text. Rich green turf mown in fourteen horizontal stripes of nearly equal height that alternate between a lighter yellow-green and a darker green, each stripe running perfectly straight and level across the whole picture from the left edge to the right edge; the stripes near the top are only a little narrower than those at the bottom. Short grass painted as fine crisp tufts inside each stripe, with tiny flecks of lighter and darker green, in a clean cartoon style, not a photograph. Sharp fine detail at the picture's full resolution: no large square pixels, no blur, no vignette, even light across the whole picture."""
+call = "unknown"
+result = "unknown"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [1920, 1280]
+filter = "lanczos3"
+
+[[output]]
+file = "pieces/sports/turf-fine-sample.png"
+from = "sized"
+size = [1920, 1280]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"

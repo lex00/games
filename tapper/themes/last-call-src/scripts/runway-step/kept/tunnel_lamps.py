@@ -10,12 +10,20 @@ cycle of its own, lengths that share no factor, so across the tunnel the lamps c
 in no pattern the eye can follow, and the same every time a clip is replayed.
 Also writes pieces/space/none.png, one clear pixel, for the frames a group is dark.
 Prints the rules.
+
+Takes the theme's scale (THEME_SCALE, 2 when it is not set): the lamps are found on the piece's own pixels, and
+the sizes below (the least size of a lamp, the glow's reach, the heart) are those of scale 2 times the scale
+over 2. Over scale 2 the glow is the same light with no dots: its colour at the share of the steel the dots
+covered, half near the lamp and a quarter further out, falling off to the round's edge.
 """
 import os
 import sys
 from collections import deque
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sdraw import K, S  # noqa: E402
 
 GROUPS = 5
 CYCLES = [
@@ -53,7 +61,7 @@ def main():
                             seen.add(n)
                             q.append(n)
                             comp.append(n)
-                if len(comp) >= 12:
+                if len(comp) >= 12 * K * K:
                     lamps.append(comp)
     lamps.sort(key=lambda c: min(p[0] for p in c))
     groups = [Image.new('RGBA', (w, h), (0, 0, 0, 0)) for _ in range(GROUPS)]
@@ -64,15 +72,20 @@ def main():
         cx = sum(p[0] for p in comp) / len(comp)
         cy = sum(p[1] for p in comp) / len(comp)
         # the glow on the steel round the lamp, dithered, before the lamp itself
-        for yy in range(int(cy) - 11, int(cy) + 12):
-            for xx in range(int(cx) - 11, int(cx) + 12):
-                d2 = (xx - cx) ** 2 + (yy - cy) ** 2
+        for yy in range(int(cy) - S(11), int(cy) + S(11) + 1):
+            for xx in range(int(cx) - S(11), int(cx) + S(11) + 1):
+                d2 = ((xx - cx) ** 2 + (yy - cy) ** 2) / (K * K)
                 if 0 <= xx < w and 0 <= yy < h and d2 <= 121 and px[xx, yy][3]:
-                    if (d2 <= 49 and (xx + yy) % 2 == 0) or (d2 > 49 and xx % 2 == 0 and yy % 2 == 0):
+                    if K > 1:
+                        r = d2 ** 0.5 / 11
+                        al = 0.5 if r <= 0.55 else 0.5 - 0.25 * (r - 0.55) / 0.17 if r <= 0.72 else 0.25 * (1 - (r - 0.72) / 0.28) ** 0.5
+                        if int(round(255 * al)) > gp[xx, yy][3]:
+                            gp[xx, yy] = (255, 70, 40, int(round(255 * al)))
+                    elif (d2 <= 49 and (xx + yy) % 2 == 0) or (d2 > 49 and xx % 2 == 0 and yy % 2 == 0):
                         gp[xx, yy] = (255, 70, 40, 255)
         for (x, y) in comp:
             r, g_, b, a = px[x, y]
-            d2 = (x - cx) ** 2 + (y - cy) ** 2
+            d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (K * K)
             gp[x, y] = (255, 250, 230, 255) if d2 <= 3 else (255, 150, 110, 255) if d2 <= 9 else (255, 50, 36, 255)
             px[x, y] = (int(r * 0.42), int(g_ * 0.5), int(b * 0.5), 255)      # dark on the tunnel itself
     bay.save(f'{theme}/pieces/space/bay.png')

@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-bleachers"
-note = "Replaces the adopted record sports-bleachers (why script, runway/bleachers.py), which only pinned hashes. runway/bleachers.py draws the stand's tiers over samples/concrete16.png, with the tier width the script has when none is given (48). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record sports-bleachers (why script, runway/bleachers.py), which only pinned hashes. runway/bleachers.py draws the stand's tiers over samples/concrete16.png, with the tier width the script has when none is given (48). Since 2026-12-07 the script takes the scale and the record gives it 4 (2048 by 1920): the tiers' lines and the stand's edge are drawn at the picture's pixels; the concrete is 1365 of the sample across the screen, 2.7 pixels a game pixel, and is enlarged, so a scale of 8 would add nothing. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
@@ -9,7 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/sports-bleachers.py"]
-script_sha256 = "e9e3c94d7f485b83d8b0592d3fd5565798ee230b03f6723b98450b64dc7f51a9"
+script_sha256 = "bd5c1a7708a5da1f5f305d19e9ffc847558a61d6e887e8b9a18f8b17b1559985"
+
+[step.env]
+THEME_SCALE = "4"
+
+[[step.inputs]]
+name = "concrete-fine.png"
+from = "file:runway/samples/concrete-fine.png"
+sha256 = "eb99911eda3ac9d59583e7dd50d007e5049e24b9641d57395262e0ca3ab97143"
 
 [[step.inputs]]
 name = "concrete16.png"
@@ -23,6 +31,6 @@ file = "bleachers.png"
 [[output]]
 file = "pieces/sports/bleachers.png"
 from = "bleachers"
-size = [1024, 960]
-sha256 = "21f076578cd437be63c73b3cbb11f94911e1cead41a3cf63481e00334843b13a"
+size = [2048, 1920]
+sha256 = "4782919a9acaea9754095415ee138641a38d4e7d181c00548cfbbe0a6d52ee93"
 feeds = ["stage_piece bleachers"]

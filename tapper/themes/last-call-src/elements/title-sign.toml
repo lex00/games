@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "title-sign"
-note = "The Last Call sign at its 14 fill stages and the black piece behind it. Since 2026-12-03 the stages are made from two model pictures, the full sign and the same sign with empty glass letters (the record title-empty), by runway/title2.py: each letter fills from the empty picture to the full one, letter after letter. Before that the empty letters were the full ones painted dark (scripts/lost-code/title-sign.py, kept)."
+note = "The Last Call sign at its 14 fill stages and the black piece behind it. Since 2026-12-03 the stages are made from two model pictures, the full sign and the same sign with empty glass letters (the record title-empty), by runway/title2.py: each letter fills from the empty picture to the full one, letter after letter. Before that the empty letters were the full ones painted dark (scripts/lost-code/title-sign.py, kept). Since 2026-12-07 title2.py takes the scale and the record gives it 4: the 14 stages are 1664 by 640. The full sign's panel is 1888 pixels wide for 416 game pixels, so it holds 4; the empty sign's sample is 1228 wide and is enlarged, as it was at 2. The black piece is flat and stays 32 by 32."
 class = "item"
 
 [source]
@@ -9,8 +9,11 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/leftovers/title-sign.py"]
-script_sha256 = "1f44cb9231eac285d9abea486bff72fce2f9f915f551aead659c6f31ab350edc"
+script_sha256 = "f4ae3a61544a06c7ba1311e75a4186b4ad7ed7e36a710680c68175ec58ddbe12"
 timeout_s = 300
+
+[step.env]
+THEME_SCALE = "4"
 
 [[step.inputs]]
 name = "title.png"
@@ -85,99 +88,99 @@ file = "black.png"
 [[output]]
 file = "pieces/logo/fill-01.png"
 from = "fill-01"
-size = [832, 320]
-sha256 = "c746aa61fbf66fdb9c5068c9a235eb859dd7be6a01b6119a035f95cbc4bf44b3"
+size = [1664, 640]
+sha256 = "aad9eaf0a2c4adab644cf406af238f8d980a292c92ab848ef456b5975fa401ac"
 feeds = ["stage_piece logo01"]
 
 [[output]]
 file = "pieces/logo/fill-02.png"
 from = "fill-02"
-size = [832, 320]
-sha256 = "9a58e57a5e7f463aaf7cc75fce3b6232078bb3d26281e018b310bc9b7688be5d"
+size = [1664, 640]
+sha256 = "6a0d4680a7368aa92fb7c287060bff440795bb6fd13d676dcd39d365e046940a"
 feeds = ["stage_piece logo02"]
 
 [[output]]
 file = "pieces/logo/fill-03.png"
 from = "fill-03"
-size = [832, 320]
-sha256 = "957468579b7ff2d2cfb49de16c8ed6ddf628e977fc882a24a6877eacd6b9af42"
+size = [1664, 640]
+sha256 = "bb324f930a7c3330ab3a64b9fa254f34511de361e9f04dc237554f1865cb3ad9"
 feeds = ["stage_piece logo03"]
 
 [[output]]
 file = "pieces/logo/fill-04.png"
 from = "fill-04"
-size = [832, 320]
-sha256 = "741efb83e0dab21041c909bc800321951784de8f45433b212d8f5b200902fbdf"
+size = [1664, 640]
+sha256 = "ba569e3bba39e98c3d463a42936bc9b8fe6e8146383f37ad96607122206b4fc1"
 feeds = ["stage_piece logo04"]
 
 [[output]]
 file = "pieces/logo/fill-05.png"
 from = "fill-05"
-size = [832, 320]
-sha256 = "e9e944b26e959deae72ee2986f9e44b647b06413cd168d24e3c756f37ce09a72"
+size = [1664, 640]
+sha256 = "9cc8d1dd6cbcd8e0b5780051f4f15013c6a6e2f378f0c18e14e6210bc92471e2"
 feeds = ["stage_piece logo05"]
 
 [[output]]
 file = "pieces/logo/fill-06.png"
 from = "fill-06"
-size = [832, 320]
-sha256 = "2cd45be3520810b096209bee0e6d1482cf39484d45abb4ed73c06cb8c8d6749d"
+size = [1664, 640]
+sha256 = "a99fd911cca2f34a61b71d694ec9d576a31d06c15a65a301fefef5bc44d8a896"
 feeds = ["stage_piece logo06"]
 
 [[output]]
 file = "pieces/logo/fill-07.png"
 from = "fill-07"
-size = [832, 320]
-sha256 = "46e6e17bdb8d480928ca1ccdb2a3e0d650ac71e2a6f450dc8825ee2df41a3075"
+size = [1664, 640]
+sha256 = "df3448ab7b2208eb5ff63fa8e2e06d04a8d80716759e2d9b67649c04839ef60b"
 feeds = ["stage_piece logo07"]
 
 [[output]]
 file = "pieces/logo/fill-08.png"
 from = "fill-08"
-size = [832, 320]
-sha256 = "9d17d5f52799c6e23d29ec81d300a1aa63b4dcb21bcc36161a31836105fcde79"
+size = [1664, 640]
+sha256 = "1054d338723d72cbb14a5edf5a1c9621882590cf1ce355d976223a803e93c1e1"
 feeds = ["stage_piece logo08"]
 
 [[output]]
 file = "pieces/logo/fill-09.png"
 from = "fill-09"
-size = [832, 320]
-sha256 = "165cd6bb673bf52bb8acce42d80fbbb298fbad9be1694ee5ae8889b321f60db2"
+size = [1664, 640]
+sha256 = "63ac19a2a1cdd53d18bac1c7d3fd35016c1178a69cb078df9e5b50c6b304d96a"
 feeds = ["stage_piece logo09"]
 
 [[output]]
 file = "pieces/logo/fill-10.png"
 from = "fill-10"
-size = [832, 320]
-sha256 = "f9ec522b831aab4f9e7ff73ed282d8be83cc2213ceb29be0f04bc5ad02659b1d"
+size = [1664, 640]
+sha256 = "96f96fbdb54bd53f397c4ba5eafbcda6651c3d192936ff53dd2a18a5f237274c"
 feeds = ["stage_piece logo10"]
 
 [[output]]
 file = "pieces/logo/fill-11.png"
 from = "fill-11"
-size = [832, 320]
-sha256 = "747a1275ab38d7c0a8b43d2462f309e41c077b237dae76c712407da3985ec664"
+size = [1664, 640]
+sha256 = "58dabcb9ccb32d7afc525f04d178ee404487709c569fa8e042d0fb0a0c1f93c8"
 feeds = ["stage_piece logo11"]
 
 [[output]]
 file = "pieces/logo/fill-12.png"
 from = "fill-12"
-size = [832, 320]
-sha256 = "254d0d8b7bd827c6d098bebc312cb2f728e1c7c6d0027befafd99995920bfbcf"
+size = [1664, 640]
+sha256 = "b7b3c6ff954e490387ca66da836b82d7a2424b445e3ce22e9ace8f208afbca63"
 feeds = ["stage_piece logo12"]
 
 [[output]]
 file = "pieces/logo/fill-13.png"
 from = "fill-13"
-size = [832, 320]
-sha256 = "fb4fda054fa0e82a8ae496e55f95a8e6806962bae164ee6ba3a0c075ce73d880"
+size = [1664, 640]
+sha256 = "7e2699fb21237497ea4ee270f639056825d5fb1aa81b45c643e54b4f404e802f"
 feeds = ["stage_piece logo13"]
 
 [[output]]
 file = "pieces/logo/fill-14.png"
 from = "fill-14"
-size = [832, 320]
-sha256 = "efcad9525e803b5449e852e21e86600a7b6d4f3e94a3d66e00e97aaee830260b"
+size = [1664, 640]
+sha256 = "2062315b29b9f84ce57bcb7d621386c242e1275b06e8831e3150c6e380bc2ec6"
 feeds = ["stage_piece logo14"]
 
 [[output]]

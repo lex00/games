@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/space-craft.py"]
 script_sha256 = "e9f76b437e9e983402ca3022edeb2f8136e1625d589c9a86da408e58c045a2e2"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "hovercraft16.png"
 from = "file:runway/samples/hovercraft16.png"
@@ -31,20 +34,20 @@ file = "theme/pieces/space/craft2.png"
 [[output]]
 file = "pieces/space/craft0.png"
 from = "craft0"
-size = [88, 76]
-sha256 = "3c3bb14603e6960cd84e18489c57e502d14c1ba70dc019cba5fe99912a4df5e6"
+size = [352, 304]
+sha256 = "6eb399991f96305d562bbfc49c46dc1514d32438ba45739e2d0dc9e081dd7fba"
 feeds = ["stage_piece craft0"]
 
 [[output]]
 file = "pieces/space/craft1.png"
 from = "craft1"
-size = [88, 76]
-sha256 = "0cca5f4d14f90b8a36aa0190f5a9b787a3949bb57b417e5812ed0743e5b3a99c"
+size = [352, 304]
+sha256 = "840a4a207e3b60d54fd1b0015e1ef8435420b9f1e5ec703bf4df474572807ac4"
 feeds = ["stage_piece craft1"]
 
 [[output]]
 file = "pieces/space/craft2.png"
 from = "craft2"
-size = [88, 76]
-sha256 = "8343087570d76084590ea47cb04d460c32ca95900b4ebcdf664baaef29ef5062"
+size = [352, 304]
+sha256 = "5d0aa96846da6328c504631b98a7ddefcac16885a5be5882b247d325f6f269d5"
 feeds = ["stage_piece craft2"]

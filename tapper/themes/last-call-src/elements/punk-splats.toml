@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "punk-splats"
-note = "Replaces the adopted record punk-splats (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-splats.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record punk-splats (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-splats.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step runs with THEME_SCALE 8: each splat is 208 by 304, the same shapes drawn at the picture's own pixels. With THEME_SCALE not set the script gives the files of scale 2 byte for byte."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/punk-splats.py"]
-script_sha256 = "4c9419e34aadb304a60f98bc593175272c3ad364aee62da6f9a5329d4c429330"
+script_sha256 = "f334eabbc6388e07e4feda8b5e89ccf114338c0ea073309e6637957e45ba5f0d"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.outputs]]
 name = "puke0"
@@ -22,13 +25,13 @@ file = "puke1.png"
 [[output]]
 file = "pieces/punk/puke0.png"
 from = "puke0"
-size = [52, 76]
-sha256 = "294ac506a323820aaa2a93a8149b068e8979324ba7486a7d63abc2e082ffa22a"
+size = [208, 304]
+sha256 = "fdd9691b0399a0e77306b57afe0dad4841b97581e9843c116af91470d9ffe095"
 feeds = ["stage_piece puke0"]
 
 [[output]]
 file = "pieces/punk/puke1.png"
 from = "puke1"
-size = [52, 76]
-sha256 = "a65ce7d0b1c515859dbd151e5a532147bc8a4fb15fa7fa9fb3b81c29ac74eb7f"
+size = [208, 304]
+sha256 = "719d2896d237843f6d01528ffee207b54ae26fc1887e116bd96095ad6a009f6f"
 feeds = ["stage_piece puke1"]

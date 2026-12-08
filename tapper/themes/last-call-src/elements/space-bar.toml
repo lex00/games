@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "space-bar"
-note = "Replaces the adopted record space-bar (why script, runway/spacebar.py), which only pinned hashes. runway/spacebar.py lays samples/spacebar16.png in rows, 1024 by 960. The README says the call that made the sample sent a crop of the original bar as a reference. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record space-bar (why script, runway/spacebar.py), which only pinned hashes. runway/spacebar.py lays samples/spacebar16.png in rows, 1024 by 960 at scale 2 and four times that at the scale 8 this record asks for (THEME_SCALE). The README says the call that made the sample sent a crop of the original bar as a reference. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"
 
 [source]
@@ -10,6 +10,9 @@ kind = "derived"
 op = "script"
 run = ["python3", "scripts/runway-step/space-bar.py"]
 script_sha256 = "02378fb4397517cf1f40599a11c030254ddb40aecd91115171c34b849cfb8af1"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "spacebar16.png"
@@ -23,6 +26,6 @@ file = "theme/pieces/space/bar.png"
 [[output]]
 file = "pieces/space/bar.png"
 from = "bar"
-size = [1024, 960]
-sha256 = "3024350ce22fd4f2d4ae735497537d67e1e414377c204865c8b2fd475a239f7d"
+size = [4096, 3840]
+sha256 = "6dc119c8fab21bb105bedebc5108ae6a2ca80a135709dbe232cd39f17ea1d586"
 feeds = ["stage_piece sbarpaint"]

@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-props"
-note = "Replaces the adopted record sports-props (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-props.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record sports-props (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-props.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the script takes the scale, 2 when none is given (the bytes of that day), and the record gives it 8: the towel is drawn at the picture's pixels and the cooler, the hand and the dog are brought down from their samples to four times their size at 2."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/sports-props.py"]
-script_sha256 = "80e44648ae713df870ed4c1ab4ddd6dcfa697e7c7298e3f293529d63d1b17cfe"
+script_sha256 = "a32ad56fb98d217058f8b26f9f1528bb2414d277fe5ca835f979bacf2de75893"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "stand-props16.png"
@@ -45,27 +48,27 @@ file = "prop_hand.png"
 [[output]]
 file = "pieces/sports/prop_cooler.png"
 from = "prop_cooler"
-size = [67, 50]
-sha256 = "70c5676ec39235bd207e8f0b1e33759dae3e806ad5485cd00b1b7c3754bff042"
+size = [268, 200]
+sha256 = "3206229b75c576b082983e5cdda689577e62e5ab2a3abdf8f81aa0a546b48536"
 feeds = ["stage_piece prop_cooler"]
 
 [[output]]
 file = "pieces/sports/prop_towel.png"
 from = "prop_towel"
-size = [84, 44]
-sha256 = "74795ddc1fee3813c883e0f12022f079c4feac1bff9ae6e4ae7430d96cf8db1a"
+size = [336, 176]
+sha256 = "c1c046360a58dbc83ee00c673f8f641094d663c2e4fb1287e6def316430d3830"
 feeds = ["stage_piece prop_towel"]
 
 [[output]]
 file = "pieces/sports/prop_dog.png"
 from = "prop_dog"
-size = [40, 28]
-sha256 = "6aca99c22c52d4ef951329a4bbe3f145c49d39b4302e04f00a816391ca454cca"
+size = [160, 112]
+sha256 = "b07de949857c1d80d70408e5e049f8f33e746fe35a191da66112bd350f6c74d3"
 feeds = ["stage_piece prop_dog"]
 
 [[output]]
 file = "pieces/sports/prop_hand.png"
 from = "prop_hand"
-size = [34, 57]
-sha256 = "cd2d025961b9c76160262da667df10f015b358fdeaf0eeb7c98ba2d03bc80f81"
+size = [136, 228]
+sha256 = "275c152ced46cf6f144ced2f499bbf73e8e5747fadd0b8dbab919b4cfd0c301f"
 feeds = ["stage_piece prop_hand"]

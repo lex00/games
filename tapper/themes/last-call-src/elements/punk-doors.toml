@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/punk-doors.py"]
 script_sha256 = "f3f2182ad588ca7cbc10cccf50f6882f2d5b5fd0d88314b7b6d72de1fa6259c3"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.outputs]]
 name = "main"
 file = "theme/pieces/punk/door_main.png"
@@ -22,13 +25,13 @@ file = "theme/pieces/punk/door_upper.png"
 [[output]]
 file = "pieces/punk/door_main.png"
 from = "main"
-size = [108, 208]
-sha256 = "a1f35c82d6dc50dca789d6d41fa181e9b371cf6c59f70cd26c06d69463389b77"
+size = [432, 832]
+sha256 = "96cb3e655e78af54de21ac4bd7c4df8e96396b6e65fe5389b14cf49ad3cdc9da"
 feeds = ["stage_piece pdoormain"]
 
 [[output]]
 file = "pieces/punk/door_upper.png"
 from = "upper"
-size = [80, 72]
-sha256 = "620eadd3b07566ae76312a462bb75ea5781f2d761bf327e38632169046347170"
+size = [320, 288]
+sha256 = "d74ff0aea4a1bd2d71b11fdf9378d65074b765f8670d37c23f41c73d0047f26f"
 feeds = ["stage_piece pdoorupper"]

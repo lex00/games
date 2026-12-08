@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "saloon-pieces"
-note = "Replaces the adopted record saloon-pieces (why script, runway/build.py), which only pinned hashes. runway/build.py cuts door and figure from samples/pieces.png (hole is mostly drawn) and sign from samples/sign.png. The script reads its other sheets too (materials, cask2, paintings) and writes more pictures, which are not this record's. saloon-tiles runs the same wrapper. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record saloon-pieces (why script, runway/build.py), which only pinned hashes. runway/build.py cuts door and figure from samples/pieces.png (hole is mostly drawn) and sign from samples/sign.png. The script reads its other sheets too (materials, cask2, paintings) and writes more pictures, which are not this record's. saloon-tiles runs the same wrapper. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept). Since 2026-12-07 the step passes THEME_SCALE 8: door and hole are 384 by 1152, figure 512 by 640, sign 1152 by 896. The sheets hold 7 to 12 of their pixels to a game pixel for these, but for the near door leaf across, 6.8, which is drawn 1.17 times what the sheet holds. With no THEME_SCALE the four pictures of scale 2 come out byte for byte."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/saloon-build.py"]
-script_sha256 = "a2875e4723ed385cf98d1c4ca38cc7831fbe6ab0d85b720edf495b54ab9feee1"
+script_sha256 = "6ba127362367b784a852601e7e47998702090393cdf103c50df1762d5d488da7"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "materials.png"
@@ -55,27 +58,27 @@ file = "theme/pieces/saloon/sign.png"
 [[output]]
 file = "pieces/saloon/door.png"
 from = "door"
-size = [96, 288]
-sha256 = "45b044dfadfef0f484701dcdee3677fea0b41cee97f032df394c6a11f0d050d8"
+size = [384, 1152]
+sha256 = "d67a4089a4dfb80ce664002c647a148b64432f4088ea2405c4ae428290a25196"
 feeds = ["stage_piece door"]
 
 [[output]]
 file = "pieces/saloon/hole.png"
 from = "hole"
-size = [96, 288]
-sha256 = "6365c4a81b88fddb02abb350e23d1d4a7a79a16ea61c6aae63b4c20b3bb9b8b6"
+size = [384, 1152]
+sha256 = "e7a495ee38185d9743b5856acb65b158540f915dc306f50ff2f7c3f5e7f02cf9"
 feeds = ["stage_piece hole"]
 
 [[output]]
 file = "pieces/saloon/figure.png"
 from = "figure"
-size = [128, 160]
-sha256 = "fdc7fa3d3ded3f5085082713a5282bc14bec0e691efffd7b28be5a3dc03d3316"
+size = [512, 640]
+sha256 = "2552db9d941a88d605fb72dd18b4de27c43b116cb2846509e0ab6598b8900a41"
 feeds = ["stage_piece figure"]
 
 [[output]]
 file = "pieces/saloon/sign.png"
 from = "sign"
-size = [288, 224]
-sha256 = "2d8113ac6fbba245e6a9f046e30b386880fc48b9a13b20157a03e8b5e05648ae"
+size = [1152, 896]
+sha256 = "ae7e8f9154f2cd4d2d18db1924dc7b2d527d756a39dc490289dd0e894c714111"
 feeds = ["stage_piece sign"]

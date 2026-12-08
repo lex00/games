@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "space-traffic"
-note = "Replaces the adopted record space-traffic (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-traffic.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record space-traffic (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-traffic.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the record asks for scale 4 (THEME_SCALE), the largest that keeps the comet's strip at 4096 wide."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/space-traffic.py"]
-script_sha256 = "32a7724659297089527e92b936d622a8c5c52b785f967cbd24abf7d47977f2eb"
+script_sha256 = "7d61537a2047f1dfb349bc4f18a0eb221c349b715148eaeee060ad1a6d62d708"
+
+[step.env]
+THEME_SCALE = "4"
 
 [[step.outputs]]
 name = "planets"
@@ -26,20 +29,20 @@ file = "convoy.png"
 [[output]]
 file = "pieces/space/planets.png"
 from = "planets"
-size = [1344, 80]
-sha256 = "5bb2e732e26d22e19b992c89e094097af2fde1abe3ec8144c8b31917317e42e5"
+size = [2688, 160]
+sha256 = "2fa79c2d6f96d2514fc43ef2ee59facf9c33551644f3c4509f0590b4f6d4bb04"
 feeds = ["stage_piece planets"]
 
 [[output]]
 file = "pieces/space/comet.png"
 from = "comet"
-size = [2048, 40]
-sha256 = "d7c2aaeff4bb70051779b5f4e5e3660202dc6ae1a1fb6ea3ed22cd680d2b263f"
+size = [4096, 80]
+sha256 = "891b5643aed49226380ba81ac8bf8e1b6dba4811767a91db5ddcab7d1ff761e0"
 feeds = ["stage_piece comet"]
 
 [[output]]
 file = "pieces/space/convoy.png"
 from = "convoy"
-size = [1600, 36]
-sha256 = "f990d85dba65d53ca00b96d8f38bb5f8d50fce9bceaf49d25a3e91dbe2e86d46"
+size = [3200, 72]
+sha256 = "aadb8abd4e6c35f11257b7e43d4211c88b4cfbd97351519e1c2bba293d273333"
 feeds = ["stage_piece convoy"]

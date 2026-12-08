@@ -12,15 +12,20 @@ for the left wall, and the room rules mirror a piece with its cell.
   pieces/punk/keg.png        the pipe, its brackets and the keg (from samples/steelkeg16.png)
   pieces/punk/leak0..3.png   the beer: a trickle down the keg's side and the pool at its
                              foot, four pictures of the same loop
+
+The numbers below are pixels at scale 2. THEME_SCALE (2 when it is not set) draws the pipe and the leak larger
+through sdraw.py, each shape at the picture's own pixels and at the same place in the box, and brings the keg
+down from its sample to the larger size.
 """
 import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 from paintings16 import flood  # noqa: E402
+from sdraw import K, SDraw  # noqa: E402
 
 X0, Y0, X1, Y1 = 92, 90, 144, 192
 S = 2
@@ -54,8 +59,8 @@ def keg_art(w, h):
 
 
 def static():
-    im = Image.new('RGBA', ((X1 - X0) * S, (Y1 - Y0) * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', ((X1 - X0) * S * K, (Y1 - Y0) * S * K), (0, 0, 0, 0))
+    d = SDraw(im)
     # the copper pipe: up from the keg's top, an elbow, and a short run to the tap's fitting
     px0, px1 = at(112, 0)[0], at(116, 0)[0]
     top, foot = at(0, 97)[1], at(0, 140)[1]
@@ -80,15 +85,15 @@ def static():
         for bx in (px0 - 4, px1 + 3):
             d.rectangle((bx, y + 1, bx + 1, y + 2), fill=(70, 74, 84, 255))
     # the keg, a touch larger than the board's
-    k = keg_art(31 * S, 51 * S)
-    im.alpha_composite(k, at(98.5, 136))
+    k = keg_art(31 * S * K, 51 * S * K)
+    im.alpha_composite(k, tuple(v * K for v in at(98.5, 136)))
     return im
 
 
 def leak(n):
     """Picture n of 4: the trickle's drops a quarter further down, the pool's ring a quarter wider."""
-    im = Image.new('RGBA', ((X1 - X0) * S, (Y1 - Y0) * S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', ((X1 - X0) * S * K, (Y1 - Y0) * S * K), (0, 0, 0, 0))
+    d = SDraw(im)
     # the pool at the keg's foot, out toward the bartender
     cx, cy = at(123, 184)
     for grow, col in ((2, O), (0, B_MID)):

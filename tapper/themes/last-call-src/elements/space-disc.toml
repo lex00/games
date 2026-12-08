@@ -11,6 +11,9 @@ op = "script"
 run = ["python3", "scripts/runway-step/space-disc.py"]
 script_sha256 = "4e6067924bc8d014b33c6b8f74f3ec104b90803872d28969a6040b4346c79f70"
 
+[step.env]
+THEME_SCALE = "8"
+
 [[step.inputs]]
 name = "disc16.png"
 from = "file:runway/samples/disc16.png"
@@ -23,6 +26,6 @@ file = "theme/pieces/space/disc.png"
 [[output]]
 file = "pieces/space/disc.png"
 from = "disc"
-size = [104, 72]
-sha256 = "e91dca88dc9fbf42da9672ee5409ab16fe5d62ebe97431b10cba8fff217b2fe3"
+size = [416, 288]
+sha256 = "1749485f1bd9d9a872f437693b8b505770c431c0e1f8833665e7ad7037d02be0"
 feeds = ["stage_piece sdisc"]

@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "punk-speakers"
-note = "Replaces the adopted record punk-speakers (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-speakers.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record punk-speakers (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/punk-speakers.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step runs with THEME_SCALE 8: each speaker is 272 by 624, brought down from the sample, which holds it 1798 high, over the wall's steel taken at the size the theme has it. With THEME_SCALE not set the script gives the files of scale 2 byte for byte."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/punk-speakers.py"]
-script_sha256 = "9b477bb878d45717ac0f7157572ac84b4079bfd5bd27fc73f9f86dff79afad81"
+script_sha256 = "ae91e1f8367903ad4189ea392f3cc1da0acd09b3be08cea337249ead83b93d71"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "speaker16.png"
@@ -19,7 +22,7 @@ sha256 = "6386e8c512e38c70a72fcdff08a3121c358ece615760577f8418c3ff2cc5c5e3"
 [[step.inputs]]
 name = "steel.png"
 from = "element:punk-walls#pieces/punk/steel.png"
-sha256 = "21a36097c895aa6eedcc9bc8562e5a71f88e6c0d602bb89d4bfaa48480f132f8"
+sha256 = "832c5b3a89a785a09e8ea6b72b61558c610fed9bcdf351b395f625cedc0bba23"
 
 [[step.outputs]]
 name = "speaker0"
@@ -32,13 +35,13 @@ file = "speaker1.png"
 [[output]]
 file = "pieces/punk/speaker0.png"
 from = "speaker0"
-size = [68, 156]
-sha256 = "df5f7840f751621e680429c040165bb19bd393ddfd5e775f2860e56cc936a8db"
+size = [272, 624]
+sha256 = "975d2f705b9e1998c2dff42866324e401fee9c54578b2b6c50829093eb2f6a4d"
 feeds = ["stage_piece pspeaker0"]
 
 [[output]]
 file = "pieces/punk/speaker1.png"
 from = "speaker1"
-size = [68, 156]
-sha256 = "1dad9ca698e1155dde5f7eb6dd57a07f3937fa8e0f0f7182884a6b2c55507272"
+size = [272, 624]
+sha256 = "041faec60b3fab3a45529d8ccb76fc1716855fcbc7acda8673382bdc9f72c703"
 feeds = ["stage_piece pspeaker1"]

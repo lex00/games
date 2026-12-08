@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "saloon-sign-left"
-note = "Replaces the adopted record saloon-sign-left (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-sign-left.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record saloon-sign-left (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-sign-left.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step passes THEME_SCALE 8 and the picture is 640 by 688, made from the theme's sign.png at the size the theme holds it (1152 by 896 once saloon-pieces is built at 8). With no THEME_SCALE the picture of scale 2 comes out byte for byte. Build it after saloon-pieces."
 class = "item"
 
 [source]
@@ -9,12 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/saloon-sign-left.py"]
-script_sha256 = "1426d9b0da6870b6eb2c454e9accc51cce4497f68efacfd7a5817327ed79e4d8"
+script_sha256 = "324a60dbb09ab9cd99c60d84d898585e1bc3ecee483846bd34b1c0ce6cf22662"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "sign.png"
 from = "theme:pieces/saloon/sign.png"
-sha256 = "2d8113ac6fbba245e6a9f046e30b386880fc48b9a13b20157a03e8b5e05648ae"
+sha256 = "ae7e8f9154f2cd4d2d18db1924dc7b2d527d756a39dc490289dd0e894c714111"
 
 [[step.outputs]]
 name = "sign_left"
@@ -23,6 +26,6 @@ file = "sign_left.png"
 [[output]]
 file = "pieces/saloon/sign_left.png"
 from = "sign_left"
-size = [160, 172]
-sha256 = "727bc996d8c28a23672f2407ffa4c19295fa946e0d556b25fed4d1df970ff916"
+size = [640, 688]
+sha256 = "00e3649a1a60cd25acc807c52f0e79af4945ed6e88c8d722051842086d58a74e"
 feeds = ["stage_piece sign_left"]

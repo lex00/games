@@ -32,12 +32,12 @@ They fall into four kinds:
 
 ## The scale
 
-Last Call is drawn at 8 pixels a game pixel since 2026-12-07 (the owner, after playing a copy at 8: "i approve 8x!"; gameprinter issue 228). The rooms keep their own scale, `stage 2`. The scale is said in these places and nowhere else:
+Last Call is drawn at 8 pixels a game pixel since 2026-12-07 (the owner, after playing a copy at 8: "i approve 8x!"; gameprinter issue 228). The rooms were at `stage 2` for a few hours more and are at `stage 8` since the same day (The rooms at 8, below). The scale is said in these places and nowhere else:
 
 - `../last-call/theme/art.txt`, the line `scale 8`. The page draws by it, and `gp theme fit`, the pose editor's APPROVE and `gp theme pose approve` fit a pose at it. No file of this folder is an art list: art.txt is kept by gp's commands and by hand.
 - The 68 element records named in `scripts/scale/records-at-scale.txt`, which make the pictures of the sprite layer that are not poses (mugs, taps, the pour, the tip, letters, glass and beer overlays, the close-ups, the breaking glass) and the room items a script draws from the same samples. The record format (gp-element 1) has no scale of its own, so a record with a script step passes it to the script (`[step.env] THEME_SCALE = "8"`), and every size, place and box in these records is in the picture's pixels at 8.
 - The scripts read `THEME_SCALE` from the environment and take 2 when it is not set, which gives the pictures the theme had at 2 byte for byte. Run by hand, a script needs `THEME_SCALE=8`. `runway/new_guest_beer.py` reads the scale from COPY's art.txt and writes it into the record it makes.
-- Every other record (the rooms' walls, floors, tiles and painted pieces) is as it was, at the stage's scale. `sports-props-made` reads the two mugs it draws on the scoreboard from `lost-inputs/scale2/`, the theme's own mug pictures as they were at 2, since the theme's are now at 8.
+- The room records take the scale the same way since the rooms went to 8, each at the scale its source holds (The rooms at 8, below).
 
 To make the script-made pictures again in the theme, from this folder's records:
 
@@ -45,7 +45,7 @@ To make the script-made pictures again in the theme, from this folder's records:
 gp theme element build tapper last-call --run-scripts --write $(cat scripts/scale/records-at-scale.txt)
 ```
 
-Without `--write` it lists what differs and writes nothing. With every record (no ids) it read 463 outputs equal on 2026-12-07 and 10 different, all of bonus-counter, saloon-bar-tiles and saloon-tiles, which differed the same way before the change of scale; do not give `--write` with no ids, or those ten are written too.
+Without `--write` it lists what differs and writes nothing. With every record (no ids) it read 527 outputs equal and none different on 2026-12-07, after the rooms went to 8; three prompt records with no approved candidate (title-empty, sports-turf-fine, punk-concrete-fine) are named as not built, and their results are kept as samples. The ten outputs of bonus-counter, saloon-bar-tiles and saloon-tiles that differed until then were the saloon bar's red recolour (`runway/saloon_bar_mahogany.py`, 2026-12-05), which no record held; it is now `runway/mahogany.py`, the last step of those three scripts.
 
 To make the whole theme again from the run into another folder (after the scale changes again, or to prove this one):
 
@@ -64,6 +64,27 @@ What the sprite layer still draws at 2, 17 pictures, each drawn smoothed up by t
 - `art/obj/counter-4e.png`, the counter top over the rising trickster: it is cut from a room piece and matches the counter at the stage's scale.
 
 A pose approved from now on is fitted at 8. One opened again and not yet approved keeps its last picture.
+
+## The rooms at 8
+
+The rooms are at `stage 8` since 2026-12-07 (gameprinter issue 228, step 5): `../last-call/theme/art.txt` says `stage 8`, every `stage_piece` size is 4 times what it was and each `#+ room_scroll` keeps its speed, so every piece has the place and the box it had. `python3 scripts/scale/stage_scale.py THEME/art.txt N` makes that change and nothing else. The page draws a piece's picture into its box whatever the picture's own size, so a picture need not be as large as its box, and each is as large as its source honestly holds:
+
+- At 8 (`THEME_SCALE = "8"` in the record's script step): bonus-counter, paintings, punk-bar, punk-doors, punk-lamps, punk-leak, punk-sign, punk-speakers, punk-splats, saloon-bar-tiles, saloon-floor-edges, saloon-lamps, saloon-pieces, saloon-sign-left, saloon-tiles, space-bar, space-craft, space-disc, space-glow, space-portfront, space-ship, space-tunnel, sports-bar, sports-blimp, sports-props, sports-props-made, sports-tunnel, sports-umbrella, tap, trophies, trophies-fright, trophies-hearts.
+- At 4, drawn into a box twice their size: punk-posters, punk-walls, space-sky, space-traffic, sports-bleachers, sports-sky, title-sign. In sports-sky only the clouds, the turf and the backdrop are at 4 and the plain sky stays at 2 (one colour a row); in punk-walls every picture is at 4; in space-sky only `stars_far.png` is at 4 and the square stars stay at 2; the long strips of space-traffic and `ship_strip.png` of space-ship are at 4 because some phones draw no picture over 4096 pixels on a side; the logo's sample holds 4.5 pixels a game pixel, the punk window's 6.5.
+- At 2, as they were: card, cart, cask, hover-keg-long, punk-concrete-fine, punk-keg, punk-swatches, saloon-dk, saloon-fills, space-bar-ends, space-bay-tiles, space-clear-tiles, space-rail, space-swatches, sports-swatches, sports-turf-fine, title-empty. These are flat colours, clear pictures, or tiles no room rule lays.
+
+The scripts read `THEME_SCALE` as the sprite layer's scripts do, and with it not set each gives the picture the theme had at 2 byte for byte (proved on 2026-12-07 for every output of every room record against the theme kept at 2). `runway/sdraw.py` is what a script that draws by rule uses: an ImageDraw that takes the numbers of scale 2 and draws at the picture's own pixels; `runway/rim.py` takes the backdrop's violet rim off a cut at a scale over 2; `runway/mahogany.py` is the saloon bar's red. Byte copies of the three are beside the scripts that use them.
+
+`scripts/scale/room-records-at-scale.txt` names the 32 room records that carry a scale and are not in `records-at-scale.txt`; `gp theme element build tapper last-call --run-scripts --write $(cat scripts/scale/room-records-at-scale.txt)` builds them.
+
+Made outside the records, after them:
+
+1. `python3 scripts/saloon-moose-right.py THEME` mirrors the three moose pictures for the right wall.
+2. `gp theme look coverage THEME --game tapper --rooms -o DIR` (DIR outside every repo: the pictures show the ROM's screens), then `python3 scripts/scale/bar_caps_at_scale.py THEME_AT_2 THEME 8 DIR` draws the saloon bars' round caps again (`pieces/saloon/bar_ends_*.png`) by `runway/bar_caps.py`'s rule with every length 4 times as long, and `python3 scripts/scale/bar_ends_at_scale.py THEME_AT_2 THEME 8` fills the punk club's and the ballpark's smoothed bar ends from the larger paintings. THEME_AT_2 is the theme as it was at scale 2 (games commit 8c6c737c has the pieces at 2): both scripts read where the overlays at 2 have pixels.
+
+Two samples were asked for again on 2026-12-07 with fine detail, since `turf16.png` and `concrete16.png` were asked for with large pixels and hold about one and a half of their own pixels a game pixel: `runway/samples/turf-fine.png` (the record sports-turf-fine, its second result; the first had six broad stripes) and `runway/samples/concrete-fine.png` (punk-concrete-fine). Each was made with `gp theme element generate`, 5 credits a call on gpt_image_2, 15 in all; their candidates are in `elements/*.candidates.jsonl` and `elements/kept/`. Over scale 2, `scripts/lost-code/sports-sky.py` cuts the turf and the backdrop from the first, and `scripts/lost-code/punk-walls.py` (the floor) and `runway/bleachers.py` (the stand's concrete) from the second, its colour brought to the old sample's. The owner has not judged them yet; to go back, build those three records with the two lines that read the fine samples taken out.
+
+Still short of 8 and why: the punk window (`posters.png`), the logo, the ballpark's clouds, turf and concrete, the punk walls and floor, the far stars, the space strips. `pieces/sports/blimp_strip.png` is 5376 by 3840, over what some phones draw; a `scale` step on the airship and a `pad` to 2688 by 1920 in the record sports-blimp would halve it.
 
 ## The glass check
 

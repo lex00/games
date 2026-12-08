@@ -12,10 +12,17 @@ took them out with this change). The kept script runway/neon.py made them from p
 below is that script's loop for those two colours, copied from it (its main(), the lines from `bar =` to
 `out.save`), reading bar.png from IN and writing the two neon pictures to OUT, where main() then reads them.
 Checked: neon() on today's bar.png gives the two pictures of the commit before 6403692, byte for byte decoded.
+
+Takes the theme's scale (THEME_SCALE, 2 when it is not set): the cell and its rows are those of scale 2 times
+the scale over 2, the light's strength is counted at each row's own height, and the dashed white line is as
+thick and its dashes as long on screen. bar.png may be at another scale than the one asked for (the theme's
+own): it is measured by its width (1024 at scale 2) and the cell cut from it is brought to the scale asked
+for, with no smoothing when it is made larger.
 """
 import os
 
 from PIL import Image
+from sdraw import K, S
 IN = (os.environ.get('GP_ELEMENT_IN') or os.environ['LOST_IN']) + '/'
 OUT = (os.environ.get('GP_ELEMENT_OUT') or os.environ['LOST_OUT']) + '/'
 
@@ -42,19 +49,23 @@ COLOURS = {'blue': (70, 130, 255), 'ice': (210, 240, 255)}
 
 def neon():
     bar = Image.open(f'{IN}bar.png').convert('RGB')
-    cell = bar.crop((64, 224, 96, 256))
+    kb = bar.width // 1024
+    cell = bar.crop((64 * kb, 224 * kb, 96 * kb, 256 * kb))
+    if kb != K:
+        cell = cell.resize((S(32), S(32)), Image.NEAREST if K > kb else Image.BOX)
     for name, (R, G, B) in COLOURS.items():
-        out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        out = Image.new('RGBA', (S(32), S(32)), (0, 0, 0, 0))
         o = out.load()
-        for y in range(32):
-            t = 1.0 - abs(y - 15) / 22.0                 # strongest across the slab's middle
-            for x in range(32):
+        for y in range(S(32)):
+            t = 1.0 - abs(y - 15) / 22.0 if K == 1 else 1.0 - abs((y + 0.5) / K - 0.5 - 15) / 22.0   # strongest across the slab's middle
+            for x in range(S(32)):
                 r, g, b = cell.getpixel((x, y))
                 lum = (r + g + b) / 3 / 255.0
                 k = 0.55 + 0.45 * t
                 o[x, y] = (int(r * (1 - k) + R * k * (0.6 + 0.4 * lum)), int(g * (1 - k) + G * k * (0.6 + 0.4 * lum)), int(b * (1 - k) + B * k * (0.6 + 0.4 * lum)), 255)
-        for x in range(32):
-            o[x, 15] = (255, 255, 255, 255) if x % 8 < 5 else o[x, 15]
+        for x in range(S(32)):
+            for y in range(S(15), S(16)):
+                o[x, y] = (255, 255, 255, 255) if x // K % 8 < 5 else o[x, y]
         out.save(f'{OUT}neon_{name}.png')
 
 

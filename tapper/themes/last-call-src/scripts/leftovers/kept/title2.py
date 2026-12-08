@@ -1,7 +1,12 @@
 """The Last Call sign at its 14 fill stages, from two model pictures: the full sign and the same sign with empty letters.
     python3 title2.py FULL.png EMPTY.png OUT_DIR
 Each letter fills from its bottom, letter after letter from the left: below the drink's level the pixels are the
-full sign's, above it the empty sign's, with a line of foam on the drink while it rises."""
+full sign's, above it the empty sign's, with a line of foam on the drink while it rises.
+It takes the theme's scale (THEME_SCALE, 2 when it is not set, which gives the bytes it always gave): the piece is
+832 by 320 at scale 2 and K times that over 2, the sign at K times its size and place at 2. The full sign's panel
+is 1888 pixels wide for 416 game pixels, 4.5 a game pixel, so it holds a scale of 4; the empty sign's is 1228
+wide, under 3 a game pixel, and is enlarged to the full one's size before the letters are mixed, as at 2."""
+import os
 import sys
 import numpy as np
 from PIL import Image
@@ -41,6 +46,8 @@ ry = np.nonzero(fill.any(axis=1))[0]; top, bot = ry.min(), ry.max()
 HEAD = np.array([255, 244, 214]); HEAD_H = max(4, ph // 60)
 bw, bh = 832, 320
 k = min(bw / pw, bh / ph); nw, nh = round(pw * k), round(ph * k)
+K = int(os.environ.get('THEME_SCALE', '2')) // 2
+bw, bh, nw, nh = bw * K, bh * K, nw * K, nh * K
 yy = np.arange(ph)[:, None]
 for stage in range(1, 15):
     f = (stage - 1) / 13 * len(runs)

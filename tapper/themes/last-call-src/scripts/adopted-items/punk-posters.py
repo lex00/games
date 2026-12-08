@@ -1,4 +1,4 @@
-"""punk-posters: the punk room's long window on the left wall (pieces/punk/posters.png, 136 by 648). Output
+"""punk-posters: the punk room's long window on the left wall (pieces/punk/posters.png, 136 by 648 at scale 2). Output
 posters.png.
 
 The file's name is from its first hour. runway/posters.py laid two gig posters and then one tall banner
@@ -31,6 +31,13 @@ The first command's text is kept below as it was, with these changes and no othe
   Neither gives the shipped file. The record's note has the counts.
 
 The second command's change of size is the canvas's height here, 648.
+
+Added 2026-12-07, for the theme's scale: THEME_SCALE (2 when it is not set, which runs the numbers above as they
+were). Over 2 the window is brought down from the sample to that many times the size (the sample holds it 426
+by 1763, 6.2 to 6.7 pixels a game pixel, so 4 is the most it gives), the band is the same game pixels, and
+steel.png is taken at whatever size it is given: when it is not the full screen at this script's scale it is
+first brought to that size with Pillow's BILINEAR resize. Over 2 the thin rim of the backdrop's magenta round the
+window is made grey (unpink).
 """
 import os
 
@@ -40,6 +47,22 @@ from PIL import Image
 from _adopted import IN, OUT
 
 from paintings16 import flood  # noqa: E402
+from sdraw import K  # noqa: E402
+
+M = 2 * K                                   # pixels a game pixel
+
+
+def unpink(o, hole=None):
+    """Over scale 2 only: the backdrop's magenta left in the object's own edge pixels (a thin dark purple rim that
+    scale 2 is too coarse to show as one) is taken out, each such pixel within K - 1 of the edge made grey at its
+    green value, which is the dark of the outline it is part of. hole: pixels that count as outside too."""
+    al=o[...,3]>0; out=~al if hole is None else ~al|hole; near=out.copy()
+    for _ in range(K-1):
+        n=near.copy(); n[1:]|=near[:-1]; n[:-1]|=near[1:]; n[:,1:]|=near[:,:-1]; n[:,:-1]|=near[:,1:]; near=n
+    r,g,b=(o[...,c].astype(int) for c in range(3))
+    m=al&~out&near&(r-g>30)&(b-g>25)
+    o[...,0][m]=o[...,1][m]; o[...,2][m]=o[...,1][m]
+
 
 X0, Y0, X1, Y1 = 0, 24, 68, 348            # the piece's box, game pixels (posters.py's, with the second command's 348)
 HIGH = 124                                  # the band's height at any column (posters.py)
@@ -65,14 +88,17 @@ a=np.asarray(Image.open(os.path.join(IN, 'window16.png')).convert('RGB')).astype
 bg=np.median(a[:30,:30].reshape(-1,3),axis=0); near=np.abs(a-bg).sum(axis=2)<110
 h,w=near.shape; rim=[(y,x) for y in range(h) for x in (0,w-1)]+[(y,x) for x in range(w) for y in (0,h-1)]
 solid=~flood(near,rim); ys,xs=np.nonzero(solid); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]; solid=solid[ys.min():ys.max()+1,xs.min():xs.max()+1]
-ow,oh=round((gx1-gx0)*2),round((gy1-gy0)*2)
+ow,oh=round((gx1-gx0)*M),round((gy1-gy0)*M)
 pre=np.dstack([a*solid[...,None],solid*255.0]); f=lambda ch: np.asarray(Image.fromarray(ch.astype(np.float32),'F').resize((ow,oh),Image.BOX))
 al=f(pre[...,3])/255; o=np.zeros((oh,ow,4),np.uint8)
 for c in range(3): o[...,c]=np.clip(np.where(al>0,f(pre[...,c])/np.maximum(al,1e-6),0),0,255)
 o[...,3]=np.where(al>=0.5,255,0)
-W_,H_=(X1-X0)*2,(Y1-Y0)*2
+if K>1: unpink(o)
+W_,H_=(X1-X0)*M,(Y1-Y0)*M
 piece=np.zeros((H_,W_,4),np.uint8)
 if os.environ.get('STEEL', 'band') == 'band':
-    steel=np.asarray(Image.open(os.path.join(IN, 'steel.png')).convert('RGB'))
-    m=np.repeat(np.repeat(band_mask(),2,axis=0),2,axis=1); piece[...,:3][m]=steel[Y0*2:Y1*2,X0*2:X1*2][m]; piece[...,3][m]=255
-im=Image.fromarray(piece,'RGBA'); im.alpha_composite(Image.fromarray(o,'RGBA'),(round((gx0-X0)*2),round((gy0-Y0)*2))); im.save(os.path.join(OUT, 'posters.png'))
+    steel=Image.open(os.path.join(IN, 'steel.png')).convert('RGB')
+    if steel.size!=(1024*K,960*K): steel=steel.resize((1024*K,960*K),Image.BILINEAR)
+    steel=np.asarray(steel)
+    m=np.repeat(np.repeat(band_mask(),M,axis=0),M,axis=1); piece[...,:3][m]=steel[Y0*M:Y1*M,X0*M:X1*M][m]; piece[...,3][m]=255
+im=Image.fromarray(piece,'RGBA'); im.alpha_composite(Image.fromarray(o,'RGBA'),(round((gx0-X0)*M),round((gy0-Y0)*M))); im.save(os.path.join(OUT, 'posters.png'))

@@ -12,6 +12,11 @@ Changed from the session's text, and nothing else:
     sign on the back wall from the room listing (cells-screen_7121.txt, which is gone). The theme's art.txt has
     the same rule today. Here gx and gy are those two numbers and art.txt is not read;
   - the lines that edited art.txt, printed, or drew a look are left out.
+
+Added 2026-12-07, for the theme's scale: THEME_SCALE (2 when it is not set, which runs the session's numbers as
+they were). Over 2 the tag is brought down from the sample to that many times the size (the sample holds it
+1855 wide, 13.8 pixels a game pixel), and the wall's joints are laid through it at the same places, their
+edges on the larger picture's pixels.
 """
 import numpy as np
 from PIL import Image
@@ -19,6 +24,7 @@ from _lost import IN, OUT, runway
 runway('tag16.png')
 from paintings16 import flood
 from object16 import down
+from sdraw import K
 # ---- A
 a=np.asarray(Image.open(IN+'tag16.png').convert('RGB')).astype(int)
 bg=np.median(a[:40,:40].reshape(-1,3),axis=0); d=np.abs(a-bg).sum(axis=2)
@@ -29,6 +35,7 @@ solid=~out&~(d<26)           # the backdrop reached from the rim, and exact back
 ys,xs=np.nonzero(solid); x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
 arr=np.dstack([a[y0:y1,x0:x1].astype(np.uint8),(solid[y0:y1,x0:x1]*255).astype(np.uint8)])
 ow=268; oh=round(arr.shape[0]*ow/arr.shape[1])
+ow,oh=ow*K,oh*K
 o=down(arr,ow,oh)
 # object16's pink clean-up would eat these letters, so this is its averaging without that step
 pre=arr.astype(float); pre[...,:3]*=pre[...,3:4]/255
@@ -40,7 +47,7 @@ Image.fromarray(o,'RGBA').save(OUT+'sign.png')
 # ---- B
 gx,gy=181,16
 a=np.asarray(Image.open(OUT+'sign.png').convert('RGBA')).astype(float); h,w=a.shape[:2]
-Y,X=np.mgrid[0:h,0:w]; Y=Y+gy*2; X=X+gx*2
+Y,X=np.mgrid[0:h,0:w]; Y=Y//K+gy*2; X=X//K+gx*2      # the pixel of scale 2 each pixel is in
 row=Y//32; xo=X+(row%2)*32
 mortar=(np.mod(Y,32)<2)|(np.mod(xo,64)<2); lit=(np.mod(Y,32)==2)
 a[...,:3][mortar]*=0.80                      # the joints show through the paint, as on a sprayed wall

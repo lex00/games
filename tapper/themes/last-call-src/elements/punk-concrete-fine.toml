@@ -1,0 +1,26 @@
+format = "gp-element 1"
+id = "punk-concrete-fine"
+note = "Poured concrete again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228): the punk club's floor and the ballpark stand's steps. runway/samples/concrete16.png was asked for with large pixels and holds about one and a half of its own pixels a game pixel. The result is kept as runway/samples/concrete-fine.png, which scripts/lost-code/punk-walls.py and runway/bleachers.py read over scale 2; it is not a picture of the theme by itself."
+class = "block"
+
+[source]
+kind = "prompt"
+model = "gpt_image_2"
+ratio = "1920:1280"
+quality = "medium"
+prompt = """
+A flat texture of poured concrete for a video game with smooth, detailed 64-bit cartoon art. It fills the whole picture edge to edge with one even surface seen straight on: no steps, no lines, no joints, no tiles, no objects, no shadows, no frame, no text. Pale warm grey concrete with fine sandy speckle, a few faint darker stains and a few thin hairline cracks, evenly lit from edge to edge. Sharp fine detail at the picture's full resolution: no large square pixels, no blur, no vignette, no gradient from one side to the other."""
+call = "unknown"
+result = "unknown"
+
+[[step]]
+op = "scale"
+as = "sized"
+size = [1920, 1280]
+filter = "lanczos3"
+
+[[output]]
+file = "pieces/punk/concrete-fine-sample.png"
+from = "sized"
+size = [1920, 1280]
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"

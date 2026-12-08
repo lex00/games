@@ -4,6 +4,12 @@
 
 Tiers run down the screen leaning right, 1 pixel across for 3 down, as the stand's edge does. TIER is one tier's
 width in stage pixels (58 by default): solid concrete steps: a riser in hard shadow and a lit tread. The concrete is samples/concrete16.png.
+
+It takes the theme's scale (THEME_SCALE, 2 when it is not set, which gives the bytes it always gave). Every measure
+here is in the pixels of scale 2; over 2 each pixel of the picture is asked where it lies in those, so the tiers'
+leaning lines and the stand's edge step by one pixel of the picture. The concrete is 1365 by 1280 of the sample
+for the whole screen, 2.7 pixels a game pixel: at scale 2 it is brought down as before, over that it is enlarged
+smoothly, so only the drawn lines gain.
 """
 import os
 import sys
@@ -14,8 +20,16 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 out_path = sys.argv[1]
 T = float(sys.argv[2]) if len(sys.argv) > 2 else 48.0
+K = int(os.environ.get('THEME_SCALE', '2')) // 2
 con = np.asarray(Image.open(f'{HERE}/samples/concrete16.png').convert('RGB').crop((0, 0, 1365, 1280)).resize((1024, 960), Image.BOX)).astype(float)
-Y, X = np.mgrid[0:960, 0:1024]
+if K > 1:
+    # over scale 2: concrete-fine.png, the same concrete asked for again with fine detail (the record
+    # punk-concrete-fine), the same crop brought to the scale, its colour brought to the old sample's
+    fine = np.asarray(Image.open(f'{HERE}/samples/concrete-fine.png').convert('RGB').crop((0, 0, 1365, 1280)).resize((1024 * K, 960 * K), Image.BICUBIC)).astype(float)
+    con = fine + con.mean((0, 1)) - fine.mean((0, 1))
+Y, X = np.mgrid[0:960 * K, 0:1024 * K]
+if K > 1:
+    Y, X = Y / K, X / K                  # each pixel's place in the pixels of scale 2
 u = X - Y / 3.0
 # The original's rows stand 24 game pixels apart, a dark line 4 wide at the start of each, the first on the stand's
 # edge (u = 632 in stage pixels): the hoods' stepped feet stand on those lines.

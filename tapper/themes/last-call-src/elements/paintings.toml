@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "paintings"
-note = "Replaces the two adopted records paintings-front and paintings-leant (why script, runway/paintings16.py), which only pinned hashes. One run of runway/paintings16.py writes both groups: samples/frame16.png with one painting each (wide00 the desert, wide01 the canyon, wide02 to wide12 paint16-02 to paint16-12), front on at 500 by 327 and leant for the left wall at 128 by 563 (picture is wide00 leant, paintingNN is wideNN leant). The two records are merged here because the format allows several outputs and the leant ones are made from the front ones in the same run. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the two adopted records paintings-front and paintings-leant (why script, runway/paintings16.py), which only pinned hashes. One run of runway/paintings16.py writes both groups: samples/frame16.png with one painting each (wide00 the desert, wide01 the canyon, wide02 to wide12 paint16-02 to paint16-12), front on at 500 by 327 and leant for the left wall at 128 by 563 (picture is wide00 leant, paintingNN is wideNN leant). The two records are merged here because the format allows several outputs and the leant ones are made from the front ones in the same run. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept). Since 2026-12-07 the step passes THEME_SCALE 8: the front views are 2000 by 1308 and the leant ones 512 by 2252. The frame is 1802 wide on its sheet, 7.2 of its pixels to a game pixel, so at 8 it is drawn 1.11 times what the sheet holds (the owner takes that as 8); each painting is brought straight from its own 1920 wide sheet and is not enlarged. With no THEME_SCALE the 26 pictures of scale 2 come out byte for byte."
 class = "item"
 
 [source]
@@ -9,7 +9,10 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/paintings.py"]
-script_sha256 = "cafd80343b33ea2ff82b26980762578d3a9aadfcd8b0a43ec1b9d88cd90637b4"
+script_sha256 = "04935006793e619da14bca151cc5637b1c28bfc3ed8dd5939fe94cf4f6a045ee"
+
+[step.env]
+THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "frame16.png"
@@ -188,181 +191,181 @@ file = "leant/painting12.png"
 [[output]]
 file = "pieces/front/wide00.png"
 from = "wide00"
-size = [500, 327]
-sha256 = "98df65788c97f7d3a4be2bc07a199fca75aed3e16e5508627762569e40695e70"
+size = [2000, 1308]
+sha256 = "8525916ff8d33cc342e184fcc7376c5ded077e6d60d5845431dc47b0b4846f68"
 feeds = ["stage_piece wide00"]
 
 [[output]]
 file = "pieces/front/wide01.png"
 from = "wide01"
-size = [500, 327]
-sha256 = "933c8a1b5660779d4bd0c959ffaa60f0af9ec3a165e9e396f0abaabe2a364996"
+size = [2000, 1308]
+sha256 = "e571be111d37339cbf55ef92cd552d7fb48e6fd3a64cf106ec7600ba3ea20727"
 feeds = ["stage_piece wide01"]
 
 [[output]]
 file = "pieces/front/wide02.png"
 from = "wide02"
-size = [500, 327]
-sha256 = "f2ff84c2aeecbef9e32fb0b66462cda5ce695780463d6a0fd868aa5af4e94e6e"
+size = [2000, 1308]
+sha256 = "ec3aed7bf848ae36b0c7e1df9f2805e98b4cba02bec7d02eaa05ccbba4595922"
 feeds = ["stage_piece wide02"]
 
 [[output]]
 file = "pieces/front/wide03.png"
 from = "wide03"
-size = [500, 327]
-sha256 = "ee203620d4186e558837fc66f97cc55c0646cc54783a55f852aefab859c18133"
+size = [2000, 1308]
+sha256 = "85dab36f94a50e2e8c408479941c104aa725403c89ef395a918cd31771ec4e8e"
 feeds = ["stage_piece wide03"]
 
 [[output]]
 file = "pieces/front/wide04.png"
 from = "wide04"
-size = [500, 327]
-sha256 = "12a2eabb3f4ee94e3fad351feb3439ca1193a8d3accc21f08b6bd4ccb32d3ff8"
+size = [2000, 1308]
+sha256 = "085e3a565def96bc66e99c44dede396d4b008f3e03ef37ebcf627b465d11453a"
 feeds = ["stage_piece wide04"]
 
 [[output]]
 file = "pieces/front/wide05.png"
 from = "wide05"
-size = [500, 327]
-sha256 = "1f388ff9a77e47b4f0a0029f02bb31c9ffc1c75fbbdc6f70566ac3c29445bc46"
+size = [2000, 1308]
+sha256 = "09684fdc304f50d24196d1d824c1b337a1bd4c17dabdff18d21409bbb51e38e6"
 feeds = ["stage_piece wide05"]
 
 [[output]]
 file = "pieces/front/wide06.png"
 from = "wide06"
-size = [500, 327]
-sha256 = "99487f45ef4750dce22188c8ea0bdc7e691a825aebdc9c6310558de51f4baf17"
+size = [2000, 1308]
+sha256 = "69dad1d9b29d16c72692bc919ea2ba15c18b8bd8e445a34fc68a24f1029c2761"
 feeds = ["stage_piece wide06"]
 
 [[output]]
 file = "pieces/front/wide07.png"
 from = "wide07"
-size = [500, 327]
-sha256 = "98095d379f5ace6d50b23b37ca1efc345656b9bbb21305a6f2c28e2384366b15"
+size = [2000, 1308]
+sha256 = "d9745be934e7015a6c2e1718838c83916c6503310aa14f6544c7090fa81aaf7c"
 feeds = ["stage_piece wide07"]
 
 [[output]]
 file = "pieces/front/wide08.png"
 from = "wide08"
-size = [500, 327]
-sha256 = "8ab63ebee30db6c422417bcf0b2facdc06670e84cefd70a99262875da35be8b2"
+size = [2000, 1308]
+sha256 = "89ff59e009e53643ddc851762b80dd1f2e692cb3d6bf79cc6c4b9b6f1066e6d5"
 feeds = ["stage_piece wide08"]
 
 [[output]]
 file = "pieces/front/wide09.png"
 from = "wide09"
-size = [500, 327]
-sha256 = "d776b49434b3b2d24ee676d0ba1a5b40f93377400a2ed01cf3953896848771e7"
+size = [2000, 1308]
+sha256 = "4d4d900ff64b3dc46308d8d2beed732fde71553aa48a313a4d71e683fb098d54"
 feeds = ["stage_piece wide09"]
 
 [[output]]
 file = "pieces/front/wide10.png"
 from = "wide10"
-size = [500, 327]
-sha256 = "5120e7ff74b0b5a102dccf74fbf670afe3fc9882e5e5d6ad4a7af67519a31ab9"
+size = [2000, 1308]
+sha256 = "968f83a368780629313e9e3662d9cc106452ac2c11a58ecfae6e00d3b46d9e83"
 feeds = ["stage_piece wide10"]
 
 [[output]]
 file = "pieces/front/wide11.png"
 from = "wide11"
-size = [500, 327]
-sha256 = "b15f90dd59a64cccac240bb6bc3f8a08aa1d298719a2ad5c7d95a158dbeaba42"
+size = [2000, 1308]
+sha256 = "2e8e2ad05f0206991f19c832e3ff6f5098c9d15e86fe4676498e32a0caeb23d8"
 feeds = ["stage_piece wide11"]
 
 [[output]]
 file = "pieces/front/wide12.png"
 from = "wide12"
-size = [500, 327]
-sha256 = "9f7cde89e74e6c539060372682bbf851bb1827987747829830c203c516a201b6"
+size = [2000, 1308]
+sha256 = "b26646b7c6b296446ff8b6662262c41d1763fb15e28d718e5eb09bf3afe1f9ed"
 feeds = ["stage_piece wide12"]
 
 [[output]]
 file = "pieces/saloon/picture.png"
 from = "picture"
-size = [128, 563]
-sha256 = "826f62f59cd2c4ebd41e6414bd0bd46509fe08f11059f35bac3cd16025b564a0"
+size = [512, 2252]
+sha256 = "c23722517212b2fafac800449eced42f80611d53b47251270c6c2adcbefa2b32"
 feeds = ["stage_piece picture"]
 
 [[output]]
 file = "pieces/saloon/painting01.png"
 from = "painting01"
-size = [128, 563]
-sha256 = "3e6367bd604cd0ef04d3d0e9db345dfc2c0851c6f51fe166c16ef6825556fe67"
+size = [512, 2252]
+sha256 = "aefde0024da586e5b4f291c06d9241620fed6466e88659645b8db3c75bfc525e"
 feeds = ["stage_piece painting01"]
 
 [[output]]
 file = "pieces/saloon/painting02.png"
 from = "painting02"
-size = [128, 563]
-sha256 = "7b1c2c02b00fba659007e4f10261f4a9a2ddebf88feeaddc49df23481097f9d4"
+size = [512, 2252]
+sha256 = "9db28e6649f0b3176bcc4c187c22d94d81b8f671d8b19aa4b496e5c4005bcd63"
 feeds = ["stage_piece painting02"]
 
 [[output]]
 file = "pieces/saloon/painting03.png"
 from = "painting03"
-size = [128, 563]
-sha256 = "adec9dc9f49d599743ceedd1a45fbf3b4bbd3ac068a7fb04be7bb8c95340bbfc"
+size = [512, 2252]
+sha256 = "2f14fe30fd72f13262046f8c950a9021dd4a34473ec516b8978369e916fa7eb9"
 feeds = ["stage_piece painting03"]
 
 [[output]]
 file = "pieces/saloon/painting04.png"
 from = "painting04"
-size = [128, 563]
-sha256 = "eeb22046152e128b1790e06364136cf9f79d737c3b4d0289188e91a41daab88b"
+size = [512, 2252]
+sha256 = "2bd5d129e371d50035d79f53fdbdf39f9c61aaf4c0a8a0ec10a0d68aed1ff22f"
 feeds = ["stage_piece painting04"]
 
 [[output]]
 file = "pieces/saloon/painting05.png"
 from = "painting05"
-size = [128, 563]
-sha256 = "0bb34226e93bb2ffaac4b389017ded5e4e6a27a2f6bb355b934c523875f56b5a"
+size = [512, 2252]
+sha256 = "e16959410f8b5914a9143ab5cd8ab47a6551997ceaac4d250474e2d783d1a756"
 feeds = ["stage_piece painting05"]
 
 [[output]]
 file = "pieces/saloon/painting06.png"
 from = "painting06"
-size = [128, 563]
-sha256 = "a3f0fef3690f5e20d207a5f406d603f20c0005dd114d282f13fd0d82461515a1"
+size = [512, 2252]
+sha256 = "ba0c755852e1f76c11f0c06739ceb9e40b32f0ac12b0c880159682eda862e912"
 feeds = ["stage_piece painting06"]
 
 [[output]]
 file = "pieces/saloon/painting07.png"
 from = "painting07"
-size = [128, 563]
-sha256 = "7103a9de96efb90d4ac7b01441ea744f71e810089614818361419740a7691937"
+size = [512, 2252]
+sha256 = "f0a1b33a86e19d389030a0f28d82e8a7257a7d74cf3266876f0045bcb9fcf650"
 feeds = ["stage_piece painting07"]
 
 [[output]]
 file = "pieces/saloon/painting08.png"
 from = "painting08"
-size = [128, 563]
-sha256 = "1a9b5a4ffbb3c2e2588df1a72775a31d2cd50e621dd725ac287f5de11694d41d"
+size = [512, 2252]
+sha256 = "319ff0f48fd757643650b876bd3b66142dd8af0b33107aa46f1b9a1f56240174"
 feeds = ["stage_piece painting08"]
 
 [[output]]
 file = "pieces/saloon/painting09.png"
 from = "painting09"
-size = [128, 563]
-sha256 = "ad3e16810164350f15c75173169fba789b6dee4469fdbb9d84e545c54287acdd"
+size = [512, 2252]
+sha256 = "0566bd984a192ecb974d299053d28175d03c536a1dd2a5e065daca135866d93f"
 feeds = ["stage_piece painting09"]
 
 [[output]]
 file = "pieces/saloon/painting10.png"
 from = "painting10"
-size = [128, 563]
-sha256 = "1cc2a1699905f69a625db3b756620a61c7a3f053ad035ec28d0cc9b0e78c03de"
+size = [512, 2252]
+sha256 = "a139174fa45b0d26a105910cd610725d6803bf483c2756e69892c384c01df458"
 feeds = ["stage_piece painting10"]
 
 [[output]]
 file = "pieces/saloon/painting11.png"
 from = "painting11"
-size = [128, 563]
-sha256 = "128bb7ff97186fd0e254db4cc47a77e2fc7166c95dd0d7f37e861c549254964d"
+size = [512, 2252]
+sha256 = "b49a7fa2fdacaa1a0002d4c28cdfec0bdfc4dff2eac73b832b75111c7252b1c7"
 feeds = ["stage_piece painting11"]
 
 [[output]]
 file = "pieces/saloon/painting12.png"
 from = "painting12"
-size = [128, 563]
-sha256 = "0bb91eef009e966107cccd422cd3b23b5afcdc7e8f09b44f8791967d19152396"
+size = [512, 2252]
+sha256 = "7de33616bc6e48eb6fc6f10268dc952bbdf7212fcb0d618f13a26e339a6ef030"
 feeds = ["stage_piece painting12"]

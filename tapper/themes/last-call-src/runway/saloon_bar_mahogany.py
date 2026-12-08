@@ -12,12 +12,18 @@ A pixel is the dark wood when it is darker than 0.32, its red is under 140 and i
 it has hardly any colour (the grooves); the top's orange lip and the brass rail are neither, and stay. The
 dark pieces as they were are kept in runway/samples/saloon-bar-dark and read from there, so a second run
 writes the same pictures. No call is made.
+
+The rule itself is mahogany() of runway/mahogany.py. Since the rooms went to 8 pixels a game pixel the records
+that make these pieces (saloon-tiles, saloon-bar-tiles, bonus-counter) run that rule as their own last step,
+at whatever scale they build at, so this script is only needed to put the pieces of scale 2 back: the dark
+pieces it reads are 32 pixels a cell, and it writes them at that size whatever the theme's scale.
 """
-import colorsys
 import os
 import sys
 
 from PIL import Image
+
+from mahogany import mahogany
 
 # The front panel and the foot (t01b, t01a), the same two at a bar's last cell (t018, t019), and the bonus
 # round's counter: its tall front and the slanted sides' wood.
@@ -29,17 +35,7 @@ def main():
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'samples', 'saloon-bar-dark')
     d = os.path.join(sys.argv[1], 'pieces', 'saloon')
     for name in PIECES:
-        im = Image.open(os.path.join(src, name)).convert('RGBA')
-        px = im.load()
-        n = 0
-        for y in range(im.height):
-            for x in range(im.width):
-                r, g, b, a = px[x, y]
-                h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
-                if a and (h < 0.09 or s < 0.25) and l < 0.32 and r < 140:
-                    r2, g2, b2 = colorsys.hls_to_rgb(0.99, l * 1.15, min(0.55, max(s, 0.4)))
-                    px[x, y] = (round(r2 * 255), round(g2 * 255), round(b2 * 255), a)
-                    n += 1
+        im, n = mahogany(Image.open(os.path.join(src, name)))
         im.save(os.path.join(d, name))
         print(f'{name}: {n} pixels to mahogany')
 

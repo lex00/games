@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-sky"
-note = "Replaces the adopted record sports-sky (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-sky.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4)."
+note = "Replaces the adopted record sports-sky (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/sports-sky.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the script takes the scale for clouds.png alone, and the record gives it 4 (2048 by 1920), which is what the sample's sky holds (3.75 pixels a game pixel). turf.png, sky_plain.png and backdrop.png are written at scale 2 whatever the scale: the turf's sample gives 3.2 pixels a game pixel and the plain sky is one colour a row."
 class = "block"
 
 [source]
@@ -9,7 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/lost-code/sports-sky.py"]
-script_sha256 = "9f027deb1ccc4a72d2979e5b80d8c4da442a255de1d679d4baa04754112ecfa0"
+script_sha256 = "937f5a18a0c63fb972d5adedcea2a833c594420f31ca170631b27b980d69d00a"
+
+[step.env]
+THEME_SCALE = "4"
+
+[[step.inputs]]
+name = "turf-fine.png"
+from = "file:runway/samples/turf-fine.png"
+sha256 = "5a1e11f1855062d30f4562180ba880dacd564eb3272cc139ee83b513a4905f41"
 
 [[step.inputs]]
 name = "sky16.png"
@@ -47,20 +55,20 @@ feeds = ["stage_piece sky"]
 [[output]]
 file = "pieces/sports/clouds.png"
 from = "clouds"
-size = [1024, 960]
-sha256 = "35d91ff54fc1fd909bf9fc8dc3ae74e619283e0c4d36b6ac3c0da4b254765ce6"
+size = [2048, 1920]
+sha256 = "e609fbae7071d9258be53e36897622fea116b68367961c342a9798c952c162a9"
 feeds = ["stage_piece clouds"]
 
 [[output]]
 file = "pieces/sports/turf.png"
 from = "turf"
-size = [1024, 960]
-sha256 = "9bed9dcf9f44f2f13871c9553a6537d4f7794508fc465a25d2e570c1ea1fd0eb"
+size = [2048, 1920]
+sha256 = "39477115c5129cf5f78faa0fa16d8fcbae5bb571048c166549a7135f09236ed0"
 feeds = ["stage_piece turf"]
 
 [[output]]
 file = "pieces/sports/backdrop.png"
 from = "backdrop"
-size = [1024, 960]
-sha256 = "4f4a41c65c6effc623b122a6b1d3c6b9ad63d80d2320ed7598d6e499c2aec8b9"
+size = [2048, 1920]
+sha256 = "e43509f874aefdd2345c1abb93de8879d4a0ff5d5cafd94e4d47f720dbd29a5e"
 feeds = ["stage_piece backdrop"]
