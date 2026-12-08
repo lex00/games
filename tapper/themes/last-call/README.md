@@ -19,7 +19,7 @@ A theme for Tapper on Game Printer: new pictures, drawn by you, for every body, 
 
 ## How the pictures were made
 
-Many of the pictures began as images made with Runway's image models (gen4_image, gen4_image_turbo and gpt_image_2) from our own words and our own earlier pictures, then were cut, fitted and repainted by hand and by script to the game's sizes. The rest were drawn by script.
+Many of the pictures began as images made with Runway's image models (seedream5.5, gen4_image, gen4_image_turbo and gpt_image_2) from our own words and our own earlier pictures, then were cut, fitted and repainted by hand and by script to the game's sizes. The rest were drawn by script.
 
 ## Check it
 
