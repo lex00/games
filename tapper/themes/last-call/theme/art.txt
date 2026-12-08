@@ -1392,7 +1392,9 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_at cask_top cask -3 0
 # The idle screen draws no tap sprites: its barrels get the brass tap where play draws it.
 #+ room_at cask_top idle_tap -20 8
-#+ room_at picture_top picture|painting01|painting02|painting03|painting04|painting05|painting06|painting07|painting08|painting09|painting10|painting11|painting12 -48 -58
+# The LAST CALL sign on the left wall where the wall painting hung, as in the playing rooms (the back wall is the
+# instruction board edge to edge, so no painting or lamps).
+#+ room_at picture_top sign_wall -44 14
 # The mounted buck on the right wall, as on the bars.
 #+ room_at picture_top buck_right 382 -8
 # The bonus round's room: the saloon's walls and floor, one of its paintings
