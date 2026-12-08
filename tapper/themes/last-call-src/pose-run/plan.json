@@ -3,36 +3,48 @@
   "calls": [
     {
       "background": null,
-      "credits": 2,
-      "id": "free:credits-drive-1",
+      "credits": 4,
+      "id": "enhance:HG08",
       "in_ledger": false,
-      "kind": "free",
+      "kind": "cell",
       "model": "seedream5.5",
-      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/free/credits-drive-1.png",
-      "prompt_chars": 1812,
-      "prompt_sha256": "b53224204c92b47e95b085bef8fd78d8b6b78065791d436ddfadc3a187240042",
+      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets/cells/HG08.enhanced.png",
+      "prompt_chars": 1690,
+      "prompt_sha256": "99c8541c188577a786f76976bee6238dbf2c524aecfbec28e36e5e70ab9f8abb",
       "quality": null,
-      "ratio": "1248:832",
+      "ratio": "auto_1k",
       "references": [
         {
           "from": {
-            "file": "/private/tmp/claude-501/s/737483194565/scratchpad/credits/last-call-src/refs/credits-wave.png"
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/HG08.png"
           },
-          "tag": "tender"
+          "tag": "orig"
+        },
+        {
+          "from": {
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/HG08.outline.png"
+          },
+          "tag": "outline"
+        },
+        {
+          "from": {
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/hints/a82627c64aae-ff00ff.png"
+          },
+          "tag": "look"
         }
       ]
     }
   ],
-  "cap": 8523,
+  "cap": 8563,
   "code": [],
-  "credits": 2,
-  "dollars": 0.02,
+  "credits": 4,
+  "dollars": 0.04,
   "game": "tapper",
-  "ledger_credits": 8517,
+  "ledger_credits": 8558,
   "problems": [],
   "retries": 2,
   "run": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
-  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
+  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets",
   "style": "last-call",
   "to_make": 1
 }

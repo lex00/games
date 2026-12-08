@@ -1,0 +1,102 @@
+cell = "HF04"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, face, moustache, build, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from behind: the back of his red hat with its green band, the golden-orange hair on the back of his head and his shoulders, with no face showing, the red bandana around the back of his neck, his peach hand raised at the right edge of the picture, as in @orig. His shirt is the same rust-orange as in @look, and the cuff at his wrist is rust-orange too, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "5cf43748cab079d71c9f2de525b62ae64e405efb5ef8fce4cccf36bbd9d5e119"
+approved = true
+approved_ms = 1796755669380
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, face, moustache, build, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from behind: the back of his red hat with its green band, the golden-orange hair on the back of his head and his shoulders, with no face showing, the red bandana around the back of his neck, his peach hand raised at the right edge of the picture, as in @orig. His shirt is the same rust-orange as in @look, and the cuff at his wrist is rust-orange too, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "5cf43748cab079d71c9f2de525b62ae64e405efb5ef8fce4cccf36bbd9d5e119"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, face, moustache, build, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from behind: the back of his red hat with its green band, the golden-orange hair on the back of his head and his shoulders, with no face showing, the red bandana around the back of his neck, his peach hand raised at the right edge of the picture, as in @orig. His shirt is the same rust-orange as in @look, and the cuff at his wrist is rust-orange too, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:HF04@da98ba0d39bb3c5e"
+task = "1cbcb711-69eb-44e6-b635-b9ee71adb79e"
+gp = "0.1.0"
+made_ms = 1796754913083
+approved_ms = 1796755669380
+outline = 0.9476762080640198
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [696, 62, 192, 192]
+fit_to = [696, 62, 192, 192]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "c35e5224d3800a22ea9431efa6f94bb9c9e1bdd8877da7fc6ec6e282dcfabe86"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "eead615bdba175c933870e4433088eb8d526ec1ac7ac45f6bd863572d4db149b"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "99c349b1ee10ed96bcd3082cb9261b136b6c90e8a5f40bc77817308940ec22cb"
+from = "file"
+file = "hints/7dc08c664a59-ff00ff.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:redhat:look_features"
+sha256 = "d3990439cd5bed392f6cc0e676da9c357c123c2dfc883559f414cbc6bbcb791b"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "redhat"
+pose = "He is seen from behind: the back of his red hat with its green band, the golden-orange hair on the back of his head and his shoulders, with no face showing, the red bandana around the back of his neck, his peach hand raised at the right edge of the picture, as in @orig. His shirt is the same rust-orange as in @look, and the cuff at his wrist is rust-orange too, as in @orig."
+
+[layers]
+scene = "room"
+character = "redhat"
+pose = "He is seen from behind: the back of his red hat with its green band, the golden-orange hair on the back of his head and his shoulders, with no face showing, the red bandana around the back of his neck, his peach hand raised at the right edge of the picture, as in @orig. His shirt is the same rust-orange as in @look, and the cuff at his wrist is rust-orange too, as in @orig."
