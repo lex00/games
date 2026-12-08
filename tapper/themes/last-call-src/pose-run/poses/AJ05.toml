@@ -8,15 +8,15 @@ Pose and expression, as in @orig: after its drink, a burp, facing us: its neck p
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "5bd07d00ec92f607d04c03f93966d9964b0861ebeb3c01498b5716abf6691010"
+picked = "9ec9070c1740a6898e561cecff0ed23f050bf5b5ae9784c275b87b1b685b710c"
 approved = true
-approved_ms = 1796663244231
+approved_ms = 1796753069935
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a small curled line on its belly, as in @orig.
+Its eyes are shut: two closed purple lids with no whites and no pupils. The mouth in its belly is open: a small dark open mouth with white teeth and a red tongue inside, clearly open, not a closed line and not a curled squiggle, where @orig has its mouth.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -25,21 +25,21 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "5bd07d00ec92f607d04c03f93966d9964b0861ebeb3c01498b5716abf6691010"
+candidate = "9ec9070c1740a6898e561cecff0ed23f050bf5b5ae9784c275b87b1b685b710c"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
 @look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a small curled line on its belly, as in @orig.
+Its eyes are shut: two closed purple lids with no whites and no pupils. The mouth in its belly is open: a small dark open mouth with white teeth and a red tongue inside, clearly open, not a closed line and not a curled squiggle, where @orig has its mouth.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:AJ05@1073aa6357f97d1a"
-task = "a8a5cfd1-0483-47e8-8851-0116f8296a9f"
+call = "enhance:AJ05@d72de1f93b2f8917"
+task = "4e73e14a-d412-4c06-8e07-44a6621078fb"
 gp = "0.1.0"
-made_ms = 1796660632154
-approved_ms = 1796663244231
-outline = 0.295166015625
+made_ms = 1796749646967
+approved_ms = 1796753069935
+outline = 0.302734375
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -63,9 +63,9 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "360022a77fc61f54c1e58f901c9fbcf554c9c8273d82e2ae558275f9a31bf1fe"
+sha256 = "4273eb24485163b69761a1f19e73cc070ef016dd8f75b56bfcce1fdd58d0acd4"
 from = "file"
-file = "hints/1c79e0549cea-00ff00.png"
+file = "hints/8c37f8077702-00ff00.png"
 
 [[approved_recipe.layers]]
 layer = "global"
@@ -94,9 +94,9 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "stalkeye"
-pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a small curled line on its belly, as in @orig."
+pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. The mouth in its belly is open: a small dark open mouth with white teeth and a red tongue inside, clearly open, not a closed line and not a curled squiggle, where @orig has its mouth."
 
 [layers]
 scene = "room"
 character = "stalkeye"
-pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. Its mouth is closed, a small curled line on its belly, as in @orig."
+pose = "Its eyes are shut: two closed purple lids with no whites and no pupils. The mouth in its belly is open: a small dark open mouth with white teeth and a red tongue inside, clearly open, not a closed line and not a curled squiggle, where @orig has its mouth."

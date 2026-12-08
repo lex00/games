@@ -101,8 +101,6 @@ placed sprite-customer-8c@0 sprite-customer-8e@0 sprite-customer-88@1 sprite-cus
 placed sprite-customer-90@1 sprite-customer-94@1 sprite-customer-91@1 sprite-customer-92@1 sprite-customer-93@1 sprite-customer-96@1 sprite-customer-90@3 sprite-customer-94@3
 placed sprite-customer-91@3 sprite-customer-92@3 sprite-customer-93@3 sprite-customer-96@3 sprite-customer-98@0 sprite-customer-9c@0 sprite-customer-99@0 sprite-customer-9a@0
 placed sprite-customer-9e@0 sprite-customer-9b@0 sprite-customer-98@3 sprite-customer-9c@3 sprite-customer-99@3 sprite-customer-9a@3 sprite-customer-9e@3 sprite-customer-9b@3
-placed sprite-customer-d5@0 sprite-customer-d4@0 sprite-customer-d8@0 sprite-customer-dd@0 sprite-customer-dc@0 sprite-customer-d6@0 sprite-customer-da@0 sprite-customer-d7@0
-placed sprite-customer-d5@1 sprite-customer-d4@1 sprite-customer-d8@1 sprite-customer-dd@1 sprite-customer-dc@1 sprite-customer-d6@1 sprite-customer-da@1 sprite-customer-d7@1
 placed sprite-customer-e4@0 sprite-customer-df@0 sprite-customer-e1@0 sprite-customer-de@0 sprite-customer-e0@0 sprite-customer-e2@0 sprite-customer-e7@0 sprite-customer-e6@0
 placed sprite-customer-e4@1 sprite-customer-df@1 sprite-customer-e1@1 sprite-customer-de@1 sprite-customer-e0@1 sprite-customer-e2@1 sprite-customer-e7@1 sprite-customer-e6@1
 placed sprite-customer-e8@0 sprite-customer-ec@0 sprite-customer-f1@0 sprite-customer-f0@0 sprite-customer-e9@0 sprite-customer-ea@0 sprite-customer-eb@0 sprite-customer-ee@0
@@ -757,7 +755,6 @@ fit model sprite-customer-23@1 sprite-customer-3c@1 sprite-scene_customer-23@1
 cell sheet-04 D01 sprite-customer-3d@1 sprite-customer-24@1
 placed sprite-scene_customer-24@1
 fit model sprite-customer-24@1 sprite-customer-3d@1 sprite-scene_customer-24@1
-placed sprite-customer-db@0 sprite-customer-db@1 sprite-customer-e5@0 sprite-customer-e5@1
 cell sheet-dancers GD07 sprite-dancer-4f sprite-dancer-50 sprite-dancer-51
 fit model sprite-dancer-4f sprite-dancer-50 sprite-dancer-51
 kept sprite-customer-24@0 (C01's; GA01 shares it)
@@ -790,3 +787,32 @@ cell sheet-200 GR10 sprite-dancer-fc@1 sprite-dancer-fd@1
 fit model sprite-dancer-fc@1 sprite-dancer-fd@1
 cell sheet-200 GR11 sprite-dancer-fe@1 sprite-dancer-ff@1
 fit model sprite-dancer-fe@1 sprite-dancer-ff@1
+kept sprite-customer-24@0 (C01's; DZ01 shares it)
+kept sprite-customer-d8@0 (DZ02's; DZ03 shares it)
+cell sheet-161 FE01 sprite-customer-d4@0
+fit model sprite-customer-d4@0
+cell sheet-161 FE02 sprite-customer-d5@0
+fit model sprite-customer-d5@0
+cell sheet-161 FE03 sprite-customer-d6@0
+fit model sprite-customer-d6@0
+cell sheet-161 FE04 sprite-customer-d7@0
+fit model sprite-customer-d7@0
+placed sprite-customer-d8@0 sprite-customer-dd@0 sprite-customer-dc@0
+cell sheet-161 FE05 sprite-customer-da@0
+fit model sprite-customer-da@0
+cell sheet-216 HH08 sprite-customer-db@0
+fit model sprite-customer-db@0
+kept sprite-customer-24@1 (D01's; EA01 shares it)
+kept sprite-customer-d8@1 (EA02's; EA03 shares it)
+cell sheet-162 FF01 sprite-customer-d4@1
+fit model sprite-customer-d4@1
+cell sheet-162 FF03 sprite-customer-d6@1
+fit model sprite-customer-d6@1
+cell sheet-162 FF04 sprite-customer-d7@1
+fit model sprite-customer-d7@1
+placed sprite-customer-d5@1 sprite-customer-d8@1 sprite-customer-dd@1 sprite-customer-dc@1
+cell sheet-162 FF05 sprite-customer-da@1
+fit model sprite-customer-da@1
+placed sprite-customer-e5@0 sprite-customer-e5@1
+cell sheet-216 HH09 sprite-customer-db@1
+fit model sprite-customer-db@1
