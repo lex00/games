@@ -10,7 +10,7 @@ model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "ab72d930c03ae5f1609e54e51dd23a3b00a68656c3f4c9dfb0788d42d6bb88e8"
 approved = true
-approved_ms = 1796758227431
+approved_ms = 1796758848849
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
@@ -38,7 +38,7 @@ call = "enhance:FY05@10d999d0e6a940f7"
 task = "8bd97e1d-e554-4d32-9b23-4d3e5068dbe3"
 gp = "0.1.0"
 made_ms = 1796757352064
-approved_ms = 1796758227431
+approved_ms = 1796758848849
 outline = 0.9006410256410257
 figure_box = "none"
 
@@ -99,4 +99,4 @@ pose = "He is seen from behind: the back of his head, dark brown skin with the s
 [layers]
 scene = "room"
 character = "bluehoop"
-pose = "He is seen from behind: the back of his head, dark brown skin with the short black bristly hair standing up on top and small black dots of shaved stubble on the back of the head, and his shoulders in the blue sleeveless jersey with a dark blue number on its back, with no face showing, his red basketball held up at the right beside his head, his other dark brown hand raised at the left edge of the picture, as in @orig. His bare arms are smooth dark brown skin."
+pose = "He is seen from behind: the back of his head, dark brown skin with the short black bristly hair standing up on top and small black dots of shaved stubble on the back of the head, and his shoulders in the blue sleeveless jersey with a dark blue number on its back, with no face showing, his red basketball held up at the right beside his head, his other dark brown hand raised at the left edge of the picture, as in @orig. His bare arms are smooth dark brown skin. He is drawn in the same smooth painted cartoon finish as @look, with soft shading and thin dark outlines: no square pixels, no dots of dithering and no thick blocky black outline."
