@@ -1,0 +1,125 @@
+cell = "GA01"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a cartoon tennis player, a young woman with fair peach skin: long wavy golden-orange hair, big white eyes with black pupils, a small round nose, a rosy red cheek, red lips, a plain rust-orange top, and a tennis racket with an orange frame and blue strings.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is as small as in @orig, with plain background above her head and plain background at the right of her fist and under her arm. Pose and expression, as in @orig: her head tipped back, her mouth open with red lips, her bare arm bent with the closed fist raised in front of her face at the right, both of her hands empty, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+model = "seedream5.5"
+refs = ["orig", "outline", "look"]
+picked = "25ea5bc00b2ab5470a712c69fada4542c1ee5d214010c03cc50caacca054a749"
+approved = true
+approved_ms = 1796701888352
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a cartoon tennis player, a young woman with fair peach skin: long wavy golden-orange hair, big white eyes with black pupils, a small round nose, a rosy red cheek, red lips, a plain rust-orange top, and a tennis racket with an orange frame and blue strings.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is as small as in @orig, with plain background above her head and plain background at the right of her fist and under her arm. Pose and expression, as in @orig: her head tipped back, her mouth open with red lips, her bare arm bent with the closed fist raised in front of her face at the right, both of her hands empty, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+approved_refs = ["orig", "outline", "look"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "25ea5bc00b2ab5470a712c69fada4542c1ee5d214010c03cc50caacca054a749"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+She is a cartoon tennis player, a young woman with fair peach skin: long wavy golden-orange hair, big white eyes with black pupils, a small round nose, a rosy red cheek, red lips, a plain rust-orange top, and a tennis racket with an orange frame and blue strings.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+She is as small as in @orig, with plain background above her head and plain background at the right of her fist and under her arm. Pose and expression, as in @orig: her head tipped back, her mouth open with red lips, her bare arm bent with the closed fist raised in front of her face at the right, both of her hands empty, just like @orig.
+Do not draw the glass: the game draws it itself, over the hand. Where the glass is in @orig, leave the flat magenta background, with nothing in it.
+Only the figure in the picture: no counter, machine or furniture.
+The hand is closed and empty: the picture has no glass, cup, mug or any other object."""
+call = "enhance:GA01@a86410c9e772054a"
+task = "86ca6fe7-6e87-4d8d-8c9c-7b7c90f8475a"
+gp = "0.1.0"
+made_ms = 1796698989910
+approved_ms = 1796701888352
+outline = 0.9051651143099069
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1440x720"
+
+[approved_recipe.paste]
+rect = [32, 190, 896, 448]
+fit_to = [74, 232, 406, 406]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "9d292d1cd5bc0c7ebbbf2a452bde282026fa5661ddd8f8c4f6d92cb835d85aaa"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "44f8f2c96a19703da3c7e8b96555afcaa7b98031ae09b655d4af2d9b43eb6f39"
+from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "b1557ae103694d41556dc9229e3beae0ead7bcb8248b1ab7f60b0eb156669d6a"
+from = "file"
+file = "hints/bdf05c171c0a-ff00ff-colours.png"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:goldracket:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[approved_recipe.layers]]
+layer = "game_draws"
+sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "goldracket"
+pose = "She is as small as in @orig, with plain background above her head and plain background at the right of her fist and under her arm. Pose and expression, as in @orig: her head tipped back, her mouth open with red lips, her bare arm bent with the closed fist raised in front of her face at the right, both of her hands empty, just like @orig."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
+
+[approved_recipe.own.replace]
+character = "She is a cartoon tennis player, a young woman with fair peach skin: long wavy golden-orange hair, big white eyes with black pupils, a small round nose, a rosy red cheek, red lips, a plain rust-orange top, and a tennis racket with an orange frame and blue strings."
+
+[layers]
+scene = "room"
+character = "goldracket"
+pose = "She is as small as in @orig, with plain background above her head and plain background at the right of her fist and under her arm. Pose and expression, as in @orig: her head tipped back, her mouth open with red lips, her bare arm bent with the closed fist raised in front of her face at the right, both of her hands empty, just like @orig."
+extra = "The hand is closed and empty: the picture has no glass, cup, mug or any other object."
+game_draws = "glass"
+
+[layers.replace]
+character = "She is a cartoon tennis player, a young woman with fair peach skin: long wavy golden-orange hair, big white eyes with black pupils, a small round nose, a rosy red cheek, red lips, a plain rust-orange top, and a tennis racket with an orange frame and blue strings."

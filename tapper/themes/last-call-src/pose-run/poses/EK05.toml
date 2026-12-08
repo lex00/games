@@ -9,40 +9,38 @@ Only him in the picture: no counter, machine or furniture.
 Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "26d2a7e75aa668f41b024fc156f873bd5a91c17494bfc1690649301f8ddd4e23"
+picked = "ba4545d1b669d4ff1c6f170b8cc26857a93844522f3ec926ebac89ee66799633"
 approved = true
-approved_ms = 1796416816905
+approved_ms = 1796701915521
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: after his drink, his arm lowered.
-Only him in the picture: no counter, machine or furniture.
-Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."""
-approved_refs = ["orig", "outline"]
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He belches: his mouth is open, the inside of the open mouth plain dark, three small orange bubbles beside his face at the right edge, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a soft dark brown shadow, a little darker than his skin, never black, and not a mask. His hat's brim hangs low over his eyes, so the eyes themselves do not show. His blue jacket hangs open over his orange shirt: at the left one blue sleeve runs straight down to the bottom edge of the picture, and where the sleeve meets his body there is only blue cloth beside orange cloth, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline", "look"]
 
 [recipe]
 placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "26d2a7e75aa668f41b024fc156f873bd5a91c17494bfc1690649301f8ddd4e23"
+candidate = "ba4545d1b669d4ff1c6f170b8cc26857a93844522f3ec926ebac89ee66799633"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cowhand in a big hat: a wide grey cowboy hat, pulled low, dark brown skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long round nose, a broad jaw with a wide mouth, a rosy red rouge cheek, a blue jacket over an orange shirt.
-@outline is @orig's exact silhouette: he fills that shape exactly, where @orig has him, his head and every limb where @outline has them.
-Keep @orig's proportions exactly: his head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: after his drink, his arm lowered.
-Only him in the picture: no counter, machine or furniture.
-Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."""
-call = "enhance:EK05@5b354c91727bc3cc"
-task = "f7a2e223-3476-4107-8575-666d905bb2b2"
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He belches: his mouth is open, the inside of the open mouth plain dark, three small orange bubbles beside his face at the right edge, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a soft dark brown shadow, a little darker than his skin, never black, and not a mask. His hat's brim hangs low over his eyes, so the eyes themselves do not show. His blue jacket hangs open over his orange shirt: at the left one blue sleeve runs straight down to the bottom edge of the picture, and where the sleeve meets his body there is only blue cloth beside orange cloth, as in @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:EK05@a58398a5f5340080"
+task = "c564c988-6653-4210-9838-bfd32cc7617e"
 gp = "0.1.0"
-made_ms = 1796358511148
-approved_ms = 1796416816905
-outline = 0.9417441029306648
+made_ms = 1796700693629
+approved_ms = 1796701915521
+outline = 0.9515496971856074
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -61,37 +59,45 @@ from = "orig"
 
 [[approved_recipe.references]]
 tag = "outline"
-sha256 = "94a6fa0a0bcb286e71449b0f21b1dc91f1e7bc3bcf55fcd63dbb5857f85e94f1"
+sha256 = "f297443558520fda2c43794b7d716943cb7b679b2553368b4c36a5a747b12b87"
 from = "outline"
+
+[[approved_recipe.references]]
+tag = "look"
+sha256 = "6f0c2a9f102d5680def2871dc833e3e0a072d7a525b87e1e050d321a2e4c94b7"
+from = "file"
+file = "hints/d0b49a0845ae-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
-sha256 = "c6ce1e99233a56082fada26dc2a89e2615674c6adeb89fc1f1596623ccb2a15e"
-
-[[approved_recipe.layers]]
-layer = "character:greyhat"
-sha256 = "633b2426047a3b6852ddba486f8444e8c99c0ebf27fc8361616d9bef683abd1f"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
-sha256 = "01d820dd24676b32bcb26ef95136241fb66c9693470ec05b646022af26033153"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
 [[approved_recipe.layers]]
 layer = "scene:room:proportions"
-sha256 = "eed3dbce756ab8e25f97d8e2dd3000ea3123f0e5ed06f70aabea59eb0fed2649"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "ref:look"
+sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
+
+[[approved_recipe.layers]]
+layer = "character:greyhat:look_features"
+sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
-sha256 = "2f9d47103770ebcbd3bb17209c86c12c7840550f62eb4f991cceab6ae10c52ae"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
 [approved_recipe.own]
 scene = "room"
 character = "greyhat"
-pose = "Pose and expression, as in @orig: after his drink, his arm lowered."
-extra = "Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."
+pose = "He belches: his mouth is open, the inside of the open mouth plain dark, three small orange bubbles beside his face at the right edge, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a soft dark brown shadow, a little darker than his skin, never black, and not a mask. His hat's brim hangs low over his eyes, so the eyes themselves do not show. His blue jacket hangs open over his orange shirt: at the left one blue sleeve runs straight down to the bottom edge of the picture, and where the sleeve meets his body there is only blue cloth beside orange cloth, as in @orig."
 
 [layers]
 scene = "room"
 character = "greyhat"
-pose = "Pose and expression, as in @orig: after his drink, his arm lowered."
-extra = "Paint him smooth, like the other pictures of this theme, with clean curved edges: do not copy the square pixel steps of @orig's edges, and leave out the loose specks beside him."
+pose = "He belches: his mouth is open, the inside of the open mouth plain dark, three small orange bubbles beside his face at the right edge, just like @orig. The dark band across his eyes in @orig is only the soft shadow of his hat brim on his skin: draw it as a soft dark brown shadow, a little darker than his skin, never black, and not a mask. His hat's brim hangs low over his eyes, so the eyes themselves do not show. His blue jacket hangs open over his orange shirt: at the left one blue sleeve runs straight down to the bottom edge of the picture, and where the sleeve meets his body there is only blue cloth beside orange cloth, as in @orig."
