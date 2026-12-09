@@ -62,16 +62,6 @@ fit model sprite-customer-22 sprite-scene_customer-1e sprite-scene_customer-22
 cell sheet-02 B02 sprite-customer-1e sprite-customer-23
 placed sprite-scene_customer-23
 fit model sprite-customer-1e sprite-customer-23 sprite-scene_customer-23
-cell sheet-24 X01 sprite-customer-1a
-fit model sprite-customer-1a
-cell sheet-24 X02 sprite-customer-1b
-fit model sprite-customer-1b
-cell sheet-24 X03 sprite-customer-1c
-fit model sprite-customer-1c
-cell sheet-24 X05 sprite-customer-20
-fit model sprite-customer-20
-cell sheet-24 X04 sprite-customer-1d
-fit model sprite-customer-1d
 cell sheet-18 R07 sprite-player-01@3 sprite-bartender_part-02@3 sprite-bartender_part-03@3
 fit model sprite-bartender_part-02@3 sprite-bartender_part-03@3 sprite-player-01@3
 cell sheet-18 R08 sprite-player-04@3 sprite-bartender_part-05@3 sprite-bartender_part-06@3 sprite-bartender_part-0f@3
@@ -89,15 +79,13 @@ not placed sprite-scene_customer-24 (not sprite-bartender_part-24's figure)
 placed sprite-bonus_object-22 with
 placed with
 placed screen_attract_logo-8 screen_attract_logo-9 screen_attract_logo-10 screen_attract_logo-11 screen_attract_logo-12 screen_attract_logo-13 screen_attract_logo-14
-cell sheet-30 AD05 sprite-customer-c2
+placed sprite-customer-c2
 fit model sprite-customer-c2
-cell sheet-38 AL06 sprite-customer-ef
+placed sprite-customer-ef
 fit model sprite-customer-ef
-cell sheet-39 AM06 sprite-customer-f9
+placed sprite-customer-f9
 fit model sprite-customer-f9
 placed sprite-legend-be@0
-cell sheet-176 FT16 sprite-customer-8f
-fit model sprite-customer-8f
 cell sheet-01 A01 sprite-bonus_object-6a
 fit model sprite-bonus_object-6a
 kept sprite-bonus_object-6a (A01's; A02 shares it)
@@ -1110,3 +1098,6 @@ fit model sprite-customer-ca@0
 placed sprite-customer-e2@3 with sprite-customer-e6@3
 placed sprite-customer-e2@0 with sprite-customer-e6@0
 placed sprite-customer-e2@1 with sprite-customer-e6@1
+placed sprite-bonus_object-5c sprite-bonus_object-5d sprite-bonus_object-5e sprite-bonus_object-5f sprite-bonus_object-60 sprite-bonus_object-61 sprite-bonus_object-62 sprite-bonus_object-63 sprite-bonus_object-64 sprite-bonus_object-65 sprite-bonus_object-66 sprite-bonus_object-67
+placed sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-f7@0
+placed sprite-customer-8f
