@@ -21,6 +21,8 @@ from PIL import Image
 
 wave, theme = sys.argv[1], sys.argv[2]
 SCALE, HEAD_AT = 0.63, (8, -31)      # measured: his head is 413 wide in WAVE and 260 in A06
+# (measured on the old look's wave picture; the bald look's, credits-wave-bald, was made with that
+# picture as its pose reference and has his shoulders, hands and head at the same places, so it keeps them)
 
 a = np.asarray(Image.open(wave).convert("RGB")).astype(np.int32)
 r, g, b = a[..., 0], a[..., 1], a[..., 2]
@@ -53,17 +55,38 @@ def keyed(path):
     out[m] = 0
     return Image.fromarray(out)
 
-def eyes(im):
-    """The whites of his eyes: their left end, right end and top row (white, solid, in the top 38 rows of 100)."""
+def head(im):
+    """The top row of his head, the middle column of his head 50 rows (of 832) below it, and the
+    top row of his red bow tie (the first row, 150 rows of 832 or more below the head's top, with
+    pure red, green and blue each under a third of red, across a 25th of the picture's width in
+    the middle half of the figure's columns: his brown-red outlines are not that red). The bald
+    look of 2026-12-09 has big dark pupils and a light shine on his head, so the whites of his
+    eyes, which placed the old look's driving picture, are no measure of him now."""
     c = np.asarray(im).astype(np.int32)
-    w = (c[..., 3] > 200) & (c[..., :3].min(2) > 215)
-    w[int(c.shape[0] * 0.38):] = False
-    rows = np.nonzero(w.sum(1) >= 6)[0]
-    cols = np.nonzero(w[rows.min():rows.max() + 1].sum(0) >= 3)[0]
-    return float(cols.min()), float(cols.max() + 1), float(rows.min())
+    solid = c[..., 3] > 200
+    top = int(np.nonzero(solid.sum(1) >= 20)[0].min())
+    row = solid[top + round(c.shape[0] * 50 / 832)]
+    best, x = (0, 0), 0
+    while x < len(row):
+        if row[x]:
+            s = x
+            while x < len(row) and row[x]:
+                x += 1
+            if x - s > best[1] - best[0]:
+                best = (s, x)
+        x += 1
+    cols = np.nonzero(solid.any(0))[0]
+    x0, x1 = cols.min(), cols.max()
+    rr = c[..., 0]
+    red = solid & (rr > 140) & (c[..., 1] < 0.35 * rr) & (c[..., 2] < 0.3 * rr)
+    xx = np.arange(c.shape[1])[None, :]
+    red &= (xx > x0 + (x1 - x0) * 0.25) & (xx < x0 + (x1 - x0) * 0.75)
+    red[:top + round(c.shape[0] * 150 / 832)] = False
+    bow = int(np.nonzero(red.sum(1) >= c.shape[1] / 25)[0].min())
+    return float(top), (best[0] + best[1]) / 2.0, float(bow)
 
 def bow_and_top(im):
-    """The middle column of his red bow tie and the top row of his hair."""
+    """The middle column of his red bow tie and the top row of his head (his hair, in the old look)."""
     c = np.asarray(im).astype(np.int32)
     solid = c[..., 3] > 200
     cols = np.nonzero(solid.any(0))[0]
@@ -75,19 +98,19 @@ def bow_and_top(im):
     top = np.nonzero(solid.sum(1) >= 20)[0].min()
     return (xs.min() + xs.max() + 1) / 2.0, float(top)
 
-# The first is placed by his eyes. In the second his head is turned, so his eyes are no
-# measure: it has the first one's scale (both came from the same reference at one size)
-# and is placed by his bow tie's middle column and the top of his hair, as in the first.
-wave_im = keyed(wave)
-wx0, wx1, wy0 = eyes(wave_im)
+# The first is scaled so the height from the top of his head to the top of his bow tie is
+# the wave picture's, and placed by the top and middle of his head. In the second his head is
+# turned: it has the first one's scale (both came from the same reference at one size) and is
+# placed by his bow tie's middle column and the top of his head, as in the first.
+wt, wm, wb = head(keyed(wave))
 first = None
 for n, path in enumerate(sys.argv[3:], 1):
     im = keyed(path)
     if first is None:
-        x0, x1, y0 = eyes(im)
-        sc = SCALE * (wx1 - wx0) / (x1 - x0)
-        ox = round(HEAD_AT[0] + (wx0 + wx1) / 2 * SCALE - (x0 + x1) / 2 * sc)
-        oy = round(HEAD_AT[1] + wy0 * SCALE - y0 * sc)
+        t, mid, bow = head(im)
+        sc = SCALE * (wb - wt) / (bow - t)
+        ox = round(HEAD_AT[0] + wm * SCALE - mid * sc)
+        oy = round(HEAD_AT[1] + wt * SCALE - t * sc)
     else:
         sc = first[0]
         bx, ty = bow_and_top(im)
