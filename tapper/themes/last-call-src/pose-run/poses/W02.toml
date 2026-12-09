@@ -11,7 +11,7 @@ His hair is very thin on top like his hair in @A05, his eyes are blue, and his m
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
 picked = "580597d5ff78df584092c17adc848ab00e2e321d3274af4ea03fe8c93551fa11"
-approved = true
+approved = false
 approved_ms = 1796763456887
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -129,3 +129,12 @@ sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
 [[kept.layers]]
 layer = "ref:face"
 sha256 = "18314e254457d87722d980479cfe0e91343357f427cd25dc6e35058e7b785577"
+
+[unapproved]
+by = "owner"
+given = "chat"
+at = "2026-12-09"
+at_ms = 1796774978842
+why = "Bartender: A. The owner looked at the one whole close-up bartender beside the head and torso made separately and chose the whole one."
+picture = "580597d5ff78df584092c17adc848ab00e2e321d3274af4ea03fe8c93551fa11"
+approved_ms = 1796763456887
