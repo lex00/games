@@ -3,42 +3,42 @@
   "calls": [
     {
       "background": null,
-      "credits": 2,
-      "id": "free:credits-wave-bald",
+      "credits": 4,
+      "id": "enhance:A01",
       "in_ledger": false,
-      "kind": "free",
+      "kind": "cell",
       "model": "seedream5.5",
-      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/free/credits-wave-bald.png",
-      "prompt_chars": 2553,
-      "prompt_sha256": "f9e5b175cd76538cfc87b20735677ba18a7d87c5da17811534f4fc1cb8a4f2ee",
+      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets/cells/A01.enhanced.png",
+      "prompt_chars": 3533,
+      "prompt_sha256": "1cca3e2d6c62d623c5db33228dac533ada40e30ce75dbfe582bb2bb7f447b57b",
       "quality": null,
-      "ratio": "1248:832",
+      "ratio": "auto_1k",
       "references": [
         {
           "from": {
-            "file": "refs/credits-wave.png"
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/A01.png"
           },
-          "tag": "pose"
+          "tag": "orig"
         },
         {
           "from": {
-            "file": "refs/bartender-r09.png"
+            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/A01.outline.png"
           },
-          "tag": "tender"
+          "tag": "outline"
         }
       ]
     }
   ],
-  "cap": 9727,
+  "cap": 9749,
   "code": [],
-  "credits": 2,
-  "dollars": 0.02,
+  "credits": 4,
+  "dollars": 0.04,
   "game": "tapper",
-  "ledger_credits": 9723,
+  "ledger_credits": 9744,
   "problems": [],
   "retries": 2,
   "run": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
-  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
+  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets",
   "style": "last-call",
   "to_make": 1
 }
