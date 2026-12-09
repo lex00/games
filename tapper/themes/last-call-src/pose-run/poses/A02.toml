@@ -11,15 +11,16 @@ Only him in the picture: no counter, can, spray or furniture. Where @orig shows 
 reduce the size of his hat by 10% and ensure that both sides of his have ZERO straight edges"""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "236b62fedbedb782caf6a5757b6706885592332c1170202fef7cce7a92c0eecf"
+picked = "f33e7fd7eb111ecaa81441a7ad22e123587550a96706c26c34d5ee21c664d86c"
 approved = true
-approved_ms = 1796691813227
+approved_ms = 1796857956647
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one. He is a person in a hat, not a creature.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Both eyes are open, white with black pupils looking at us, his mouth open in the huge grin with one row of white teeth. At the right, apart from his head, one bare orange hand gives a thumbs-up: a closed fist with the thumb pointing straight up, just like @orig. Below his collar his shoulders are one plain flat black shape, cut off straight along the bottom.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, collar, eyes, grin, lips, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+His head and shoulders showing, a huge grin. At the right, his right fist is held up with the thumb pointing up, seen from behind: the back of the hand and its knuckles face us, the thumb on the hand's left side, as in @orig. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -28,21 +29,22 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "236b62fedbedb782caf6a5757b6706885592332c1170202fef7cce7a92c0eecf"
+candidate = "f33e7fd7eb111ecaa81441a7ad22e123587550a96706c26c34d5ee21c664d86c"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one. He is a person in a hat, not a creature.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-Both eyes are open, white with black pupils looking at us, his mouth open in the huge grin with one row of white teeth. At the right, apart from his head, one bare orange hand gives a thumbs-up: a closed fist with the thumb pointing straight up, just like @orig. Below his collar his shoulders are one plain flat black shape, cut off straight along the bottom.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, collar, eyes, grin, lips, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+His head and shoulders showing, a huge grin. At the right, his right fist is held up with the thumb pointing up, seen from behind: the back of the hand and its knuckles face us, the thumb on the hand's left side, as in @orig. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand."""
-call = "enhance:A02@ea79b6ef1f74bf0c"
-task = "abaca8ed-95cd-44f0-b6ed-50591fcc9efb"
+call = "enhance:A02@04356f079c30139e"
+task = "403d3891-c999-4873-b346-d1942c754843"
 gp = "0.1.0"
-made_ms = 1796690116637
-approved_ms = 1796691813227
-outline = 0.9513641755634639
+made_ms = 1796857555073
+approved_ms = 1796857956647
+outline = 0.8732227488151659
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -66,13 +68,17 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "f4da2d50d63f5cb06b914ebb8317e9f3d94631d008592d3872e48f9e1870f4a4"
+sha256 = "f7ed341701e527f104d7f36aac14d265533e4d9388126d50d6e4dca2415ab11f"
 from = "file"
-file = "hints/791bbc597b8e-ff00ff.png"
+file = "hints/a877c74313ac-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "character:trickster"
+sha256 = "d36a7b8156c55997d0b2986efa90d998984751647e60616d2068d34efc00ba07"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -88,7 +94,7 @@ sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:trickster:look_features"
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+sha256 = "3764c1ae4cadad539ea3972dd7acd6cb0a901ab9ee5227cf2ce2d88627240abe"
 
 [[approved_recipe.layers]]
 layer = "scene:behind-counter:only"
@@ -97,9 +103,9 @@ sha256 = "af0c09c710f8840797799d92c19482ce0831967583ccef4df642e7782709ebba"
 [approved_recipe.own]
 scene = "behind-counter"
 character = "trickster"
-pose = "Both eyes are open, white with black pupils looking at us, his mouth open in the huge grin with one row of white teeth. At the right, apart from his head, one bare orange hand gives a thumbs-up: a closed fist with the thumb pointing straight up, just like @orig. Below his collar his shoulders are one plain flat black shape, cut off straight along the bottom."
+pose = "His head and shoulders showing, a huge grin. At the right, his right fist is held up with the thumb pointing up, seen from behind: the back of the hand and its knuckles face us, the thumb on the hand's left side, as in @orig. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot."
 
 [layers]
 scene = "behind-counter"
 character = "trickster"
-pose = "Both eyes are open, white with black pupils looking at us, his mouth open in the huge grin with one row of white teeth. At the right, apart from his head, one bare orange hand gives a thumbs-up: a closed fist with the thumb pointing straight up, just like @orig. Below his collar his shoulders are one plain flat black shape, cut off straight along the bottom."
+pose = "His head and shoulders showing, a huge grin. At the right, his right fist is held up with the thumb pointing up, seen from behind: the back of the hand and its knuckles face us, the thumb on the hand's left side, as in @orig. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot."

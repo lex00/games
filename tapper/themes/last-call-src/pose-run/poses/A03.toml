@@ -9,18 +9,18 @@ Only him in the picture: no counter, can, spray or furniture. Where @orig shows 
 In @orig the top third of the picture holds a drink can lying on its side. The game draws that can itself: leave the whole top third flat magenta, with nothing in it. He is only in the middle third, exactly where and as small as @orig has him, his right arm is raised with hand at the top of the middle third. The bottom third stays flat magenta too."""
 model = "seedream5.5"
 refs = ["orig", "look"]
-picked = "9b6d2e566d9063c731f059a777b481447a841b82be3c3b563efdae71a0fac079"
+picked = "aae787777d8d7e0395b066bba205519834ef22bbc5975ffdb328f588c0b3c963"
 approved = true
-approved_ms = 1796691819606
+approved_ms = 1796857963376
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one. He is a person in a hat, not a creature.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is as small as in @orig, in the middle of the picture, with plain background above his hand and below his shoulders. One bare orange arm is raised straight up above his hat, its open hand at the top with the fingers spread; both eyes are open, white with black pupils, his mouth open in the grin with one row of white teeth, just like @orig.
-Do not draw the can: the game draws it itself, over the hand. Where the can is in @orig, leave the flat magenta background, with nothing in it.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, collar, eyes, grin, lips, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+One bare orange hand raised straight up above his head, both eyes wide open with black pupils looking down, a big toothy smile. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand.
-The raised hand is open and empty, and the top third of the picture is plain background."""
+The game draws the drink can of @orig's top third itself: leave the top third and the bottom third plain background. He is only in the middle third, as small as in @orig."""
 approved_refs = ["orig", "outline", "look"]
 figure_box = [0, 128, 128, 128]
 
@@ -29,23 +29,23 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "9b6d2e566d9063c731f059a777b481447a841b82be3c3b563efdae71a0fac079"
+candidate = "aae787777d8d7e0395b066bba205519834ef22bbc5975ffdb328f588c0b3c963"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon trickster in a cowboy outfit, flatly coloured, as in @orig: a dark cowboy hat with a wide brim and a dent in the top of its crown (the two points on top in @orig are that dented crown; he has no animal ears), and a large dark collar standing up around his neck. The hat's brim throws a deep shadow over his eyes, where his two eyes show: each a white eye with a black pupil, the lids slanted down toward his nose in a sly, narrowed squint, as in @orig; below it a huge wide grin of white teeth inside orange lips. A bare orange hand where @orig shows one. He is a person in a hat, not a creature.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is as small as in @orig, in the middle of the picture, with plain background above his hand and below his shoulders. One bare orange arm is raised straight up above his hat, its open hand at the top with the fingers spread; both eyes are open, white with black pupils, his mouth open in the grin with one row of white teeth, just like @orig.
-Do not draw the can: the game draws it itself, over the hand. Where the can is in @orig, leave the flat magenta background, with nothing in it.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his hat, collar, eyes, grin, lips, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+One bare orange hand raised straight up above his head, both eyes wide open with black pupils looking down, a big toothy smile. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot.
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background. His whole hat fits inside the picture: its brim is no wider than the points of the hat in @orig, with a little flat magenta showing between the brim and the left edge and between the brim and the right edge; nothing of him is cut off by the left or top edge. Below his collar, draw only what @orig shows: a plain flat dark shape, the top of his shoulders, cut off straight along the bottom where the counter hides the rest of him. No chest, belly, torso, lapels, buttons, folds or arms below the collar, and no sleeve except where @orig shows his hand.
-The raised hand is open and empty, and the top third of the picture is plain background."""
-call = "enhance:A03@26f32620bdbb85eb"
-task = "3ef80aba-99e8-456c-a4c9-e2fbeab899ac"
+The game draws the drink can of @orig's top third itself: leave the top third and the bottom third plain background. He is only in the middle third, as small as in @orig."""
+call = "enhance:A03@a3cec5a6e7f986ef"
+task = "c8511693-bc95-4e28-89c8-a65cdd800935"
 gp = "0.1.0"
-made_ms = 1796690376374
-approved_ms = 1796691819606
-outline = 0.8918128654970761
+made_ms = 1796857554840
+approved_ms = 1796857963376
+outline = 0.8187919463087249
 figure_box = [0, 128, 128, 128]
 
 [approved_recipe.settings]
@@ -71,13 +71,17 @@ figure_box = [0, 128, 128, 128]
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "f4da2d50d63f5cb06b914ebb8317e9f3d94631d008592d3872e48f9e1870f4a4"
+sha256 = "f7ed341701e527f104d7f36aac14d265533e4d9388126d50d6e4dca2415ab11f"
 from = "file"
-file = "hints/791bbc597b8e-ff00ff.png"
+file = "hints/a877c74313ac-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "character:trickster"
+sha256 = "d36a7b8156c55997d0b2986efa90d998984751647e60616d2068d34efc00ba07"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -93,11 +97,7 @@ sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:trickster:look_features"
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-
-[[approved_recipe.layers]]
-layer = "game_draws"
-sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
+sha256 = "3764c1ae4cadad539ea3972dd7acd6cb0a901ab9ee5227cf2ce2d88627240abe"
 
 [[approved_recipe.layers]]
 layer = "scene:behind-counter:only"
@@ -106,16 +106,14 @@ sha256 = "af0c09c710f8840797799d92c19482ce0831967583ccef4df642e7782709ebba"
 [approved_recipe.own]
 scene = "behind-counter"
 character = "trickster"
-pose = "He is as small as in @orig, in the middle of the picture, with plain background above his hand and below his shoulders. One bare orange arm is raised straight up above his hat, its open hand at the top with the fingers spread; both eyes are open, white with black pupils, his mouth open in the grin with one row of white teeth, just like @orig."
-extra = "The raised hand is open and empty, and the top third of the picture is plain background."
-game_draws = "can"
+pose = "One bare orange hand raised straight up above his head, both eyes wide open with black pupils looking down, a big toothy smile. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot."
+extra = "The game draws the drink can of @orig's top third itself: leave the top third and the bottom third plain background. He is only in the middle third, as small as in @orig."
 
 [layers]
 scene = "behind-counter"
 character = "trickster"
-pose = "He is as small as in @orig, in the middle of the picture, with plain background above his hand and below his shoulders. One bare orange arm is raised straight up above his hat, its open hand at the top with the fingers spread; both eyes are open, white with black pupils, his mouth open in the grin with one row of white teeth, just like @orig."
-extra = "The raised hand is open and empty, and the top third of the picture is plain background."
-game_draws = "can"
+pose = "One bare orange hand raised straight up above his head, both eyes wide open with black pupils looking down, a big toothy smile. His hat is small and whole: a fifth narrower than @orig's hat, centred over his head, with plain background between each rounded tip of its brim and the side of the picture; no side of the hat ends in a straight vertical line. His clothes are plain dark cloth with no dot."
+extra = "The game draws the drink can of @orig's top third itself: leave the top third and the bottom third plain background. He is only in the middle third, as small as in @orig."
 
 [kept]
 by = "owner"
