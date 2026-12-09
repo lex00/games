@@ -9,15 +9,16 @@ Pose and expression, as in @orig: one arm raised with its hand closed around the
 Draw only him. His lower hand is a closed, empty fist: nothing in it and nothing beside it. Everything to the right of that fist is flat magenta background."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "70de8eb1a336e55c9590534e2804d2c3446f6361d1ad996def27a6eb5e3b4f40"
+picked = "6bc34ee25dfb3ca0edb07cd433c02533e04f1927cd467e059c1c831eff0dda3c"
 approved = true
-approved_ms = 1796682475696
+approved_ms = 1796853413452
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon bartender, a slim man: his head is a perfect smooth oval, completely bald and shiny with no hair anywhere on it, two thick dark eyebrows, level and relaxed, over two round friendly dark eyes, no glasses, a straight nose, and a big dark brown handlebar moustache that covers his mouth, its two long waxed ends sweeping out past his cheeks and curling up into sharp points; a red bow tie, a blue vest with small gold buttons over a white long-sleeved shirt with one red band around the upper arm on the left of the picture, brown trousers and orange-tan shoes.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open with blue pupils. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest, just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his bald oval head, eyebrows, upturned moustache, face, slim build, vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand.
 Do not draw the tap handle: the game draws it itself, over the hand. Where the tap handle is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
 The raised hand is closed and empty: the picture has no tap, handle or any other object."""
@@ -28,23 +29,24 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "70de8eb1a336e55c9590534e2804d2c3446f6361d1ad996def27a6eb5e3b4f40"
+candidate = "6bc34ee25dfb3ca0edb07cd433c02533e04f1927cd467e059c1c831eff0dda3c"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon bartender, a slim man: his head is a perfect smooth oval, completely bald and shiny with no hair anywhere on it, two thick dark eyebrows, level and relaxed, over two round friendly dark eyes, no glasses, a straight nose, and a big dark brown handlebar moustache that covers his mouth, its two long waxed ends sweeping out past his cheeks and curling up into sharp points; a red bow tie, a blue vest with small gold buttons over a white long-sleeved shirt with one red band around the upper arm on the left of the picture, brown trousers and orange-tan shoes.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open with blue pupils. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest, just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his bald oval head, eyebrows, upturned moustache, face, slim build, vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand.
 Do not draw the tap handle: the game draws it itself, over the hand. Where the tap handle is in @orig, leave the flat magenta background, with nothing in it.
 Only the figure in the picture: no counter, machine or furniture.
 The raised hand is closed and empty: the picture has no tap, handle or any other object."""
-call = "enhance:R07@1743a0be40519242"
-task = "22c0e3df-158a-4227-b157-fc2c8c7fa77f"
+call = "enhance:R07@9176502eb61f498f"
+task = "82c484fb-0e8d-485c-9c86-2a1acd95784f"
 gp = "0.1.0"
-made_ms = 1796682357195
-approved_ms = 1796682475696
-outline = 0.9042769857433809
+made_ms = 1796853133652
+approved_ms = 1796853413452
+outline = 0.8739837398373984
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -68,13 +70,17 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "9f34456ab9ed551ae901730b05dbe934b553078093b5ee0a3c3c87cd5655ddab"
+sha256 = "971f118456e1c7b69a4bbcee957200e5908ddd082e2b0b1b57e53d9c6ba703a6"
 from = "file"
-file = "hints/1f840a4a7ff9-ff00ff.png"
+file = "hints/8d2544bae0ac-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "character:bartender"
+sha256 = "4000d4594c50d19cb555e203807ac7dcf2c66ba2c07996d7533ef43f04b69080"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -90,7 +96,7 @@ sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:bartender:look_features"
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+sha256 = "c658b8e65c93b80eb1bfd80ecd92660e973350d01223679b9e41df3664556799"
 
 [[approved_recipe.layers]]
 layer = "game_draws"
@@ -103,13 +109,13 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "bartender"
-pose = "He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open with blue pupils. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest, just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand."
+pose = "He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand."
 extra = "The raised hand is closed and empty: the picture has no tap, handle or any other object."
 game_draws = "tap handle"
 
 [layers]
 scene = "room"
 character = "bartender"
-pose = "He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open with blue pupils. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest, just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand."
+pose = "He is as small as in @orig, with plain background above his head. He is half turned to the right, both eyes open. One arm is raised up to the right and its hand is a closed fist. His other hand is a closed fist in front of his chest. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig. The raised hand at the top is a closed, empty fist: it holds nothing, and the picture has no tap, handle, lever, stick or any other object in or above the hand."
 extra = "The raised hand is closed and empty: the picture has no tap, handle or any other object."
 game_draws = "tap handle"

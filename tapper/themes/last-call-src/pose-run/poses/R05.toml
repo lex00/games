@@ -9,15 +9,16 @@ Pose and expression, as in @orig: running, his hair blowing back.
 Only him in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig"]
-picked = "29f81fce0a125c87c7b85ac817c82d9c90815780458d86d1fdbf8019302f8dd2"
+picked = "aa7deae85607cfb4ca01b2fb13d88070a7a5c8e47634a9f841a725ab9533837d"
 approved = true
-approved_ms = 1796682465429
+approved_ms = 1796853398098
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon bartender, a slim man: his head is a perfect smooth oval, completely bald and shiny with no hair anywhere on it, two thick dark eyebrows, level and relaxed, over two round friendly dark eyes, no glasses, a straight nose, and a big dark brown handlebar moustache that covers his mouth, its two long waxed ends sweeping out past his cheeks and curling up into sharp points; a red bow tie, a blue vest with small gold buttons over a white long-sleeved shirt with one red band around the upper arm on the left of the picture, brown trousers and orange-tan shoes.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the blue pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right, his hair blown back to the left. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his bald oval head, eyebrows, upturned moustache, face, slim build, vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
 approved_refs = ["orig", "outline", "look"]
 
@@ -26,21 +27,22 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "29f81fce0a125c87c7b85ac817c82d9c90815780458d86d1fdbf8019302f8dd2"
+candidate = "aa7deae85607cfb4ca01b2fb13d88070a7a5c8e47634a9f841a725ab9533837d"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon bartender, a slim man: his head is a perfect smooth oval, completely bald and shiny with no hair anywhere on it, two thick dark eyebrows, level and relaxed, over two round friendly dark eyes, no glasses, a straight nose, and a big dark brown handlebar moustache that covers his mouth, its two long waxed ends sweeping out past his cheeks and curling up into sharp points; a red bow tie, a blue vest with small gold buttons over a white long-sleeved shirt with one red band around the upper arm on the left of the picture, brown trousers and orange-tan shoes.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the blue pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right, his hair blown back to the left. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his bald oval head, eyebrows, upturned moustache, face, slim build, vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig.
 Only the figure in the picture: no counter, machine or furniture."""
-call = "enhance:R05@ea7e572f89fe919e"
-task = "edcc9673-e6fb-4bea-903c-802b75db0e35"
+call = "enhance:R05@821c86d644323fe8"
+task = "3c3b9810-dad3-4f92-bff2-1bfe11da31d5"
 gp = "0.1.0"
-made_ms = 1796682311784
-approved_ms = 1796682465429
-outline = 0.9091743119266055
+made_ms = 1796853102395
+approved_ms = 1796853398098
+outline = 0.8739800543970988
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -64,13 +66,17 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "9f34456ab9ed551ae901730b05dbe934b553078093b5ee0a3c3c87cd5655ddab"
+sha256 = "971f118456e1c7b69a4bbcee957200e5908ddd082e2b0b1b57e53d9c6ba703a6"
 from = "file"
-file = "hints/1f840a4a7ff9-ff00ff.png"
+file = "hints/8d2544bae0ac-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "character:bartender"
+sha256 = "4000d4594c50d19cb555e203807ac7dcf2c66ba2c07996d7533ef43f04b69080"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -86,7 +92,7 @@ sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:bartender:look_features"
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+sha256 = "c658b8e65c93b80eb1bfd80ecd92660e973350d01223679b9e41df3664556799"
 
 [[approved_recipe.layers]]
 layer = "scene:room:only"
@@ -95,12 +101,12 @@ sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 [approved_recipe.own]
 scene = "room"
 character = "bartender"
-pose = "He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the blue pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right, his hair blown back to the left. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left, just like @orig."
+pose = "He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig."
 
 [layers]
 scene = "room"
 character = "bartender"
-pose = "He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the blue pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right, his hair blown back to the left. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left, just like @orig."
+pose = "He is running, seen from the side, and screaming: his mouth is wide open under his moustache, a big dark open mouth, and both eyes are wide open with the pupils looking straight ahead, the way he runs. He is seen from the side, leaning to the right. Both eyes are wide open: white with black pupils. Both arms are pushed straight out to the right edge with the hands open and upright, palms out. He is in a long stride: the front shoe flat on the ground and the back leg stretched far out to the lower left. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig."
 
 [kept]
 by = "owner"

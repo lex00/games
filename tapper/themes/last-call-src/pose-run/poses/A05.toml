@@ -12,15 +12,16 @@ Only him in the picture: no counter, machine or furniture, and nothing in his ha
 @orig shows a magenta area in the center which represents a can of beer. Leave this magenta in the final version exactly as it is rendered in @orig. The very top of his right fingers barely visible on the right side of the can. In @orig his left index finger is opening the tab on top of the can."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look", "face"]
-picked = "e138fcb91390a0cf97b7524fcb02f271bf3f39a18d9adf196b4fefa2c007caa1"
+picked = "ab8561fe6e4efc9b0a69b3246db6db12fcb5098d71c825a2f88feb1592b986ae"
 approved = true
-approved_ms = 1796682432822
+approved_ms = 1796853351749
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon bartender, a slim man: his head is a perfect smooth oval, completely bald and shiny with no hair anywhere on it, two thick dark eyebrows, level and relaxed, over two round friendly dark eyes, no glasses, a straight nose, and a big dark brown handlebar moustache that covers his mouth, its two long waxed ends sweeping out past his cheeks and curling up into sharp points; a red bow tie, a blue vest with small gold buttons over a white long-sleeved shirt with one red band around the upper arm on the left of the picture, brown trousers and orange-tan shoes.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his bald oval head, eyebrows, upturned moustache, face, slim build, vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig.
 Do not draw the can: the game draws it itself, over the hand. Where the can is in @orig, leave the flat magenta background, with nothing in it.
 Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
 Under the pressing finger, the area between his two hands at the bottom of the picture is plain flat background, exactly as in @orig. The picture has no can, lid, tab, glass or any other object."""
@@ -31,23 +32,24 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "e138fcb91390a0cf97b7524fcb02f271bf3f39a18d9adf196b4fefa2c007caa1"
+candidate = "ab8561fe6e4efc9b0a69b3246db6db12fcb5098d71c825a2f88feb1592b986ae"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+He is a cartoon bartender, a slim man: his head is a perfect smooth oval, completely bald and shiny with no hair anywhere on it, two thick dark eyebrows, level and relaxed, over two round friendly dark eyes, no glasses, a straight nose, and a big dark brown handlebar moustache that covers his mouth, its two long waxed ends sweeping out past his cheeks and curling up into sharp points; a red bow tie, a blue vest with small gold buttons over a white long-sleeved shirt with one red band around the upper arm on the left of the picture, brown trousers and orange-tan shoes.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
 Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down, just like @orig.
+@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his bald oval head, eyebrows, upturned moustache, face, slim build, vest, shirt, bow tie, colours, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
+He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig.
 Do not draw the can: the game draws it itself, over the hand. Where the can is in @orig, leave the flat magenta background, with nothing in it.
 Only him in the picture: no counter, machine or furniture, and nothing in his hands: no bar rag, no can, no glass.
 Under the pressing finger, the area between his two hands at the bottom of the picture is plain flat background, exactly as in @orig. The picture has no can, lid, tab, glass or any other object."""
-call = "enhance:A05@6b270b3056803ab2"
-task = "5f53c1e1-7caf-42af-a898-293476395587"
+call = "enhance:A05@1bb0514645ede9e6"
+task = "5d87864d-4dff-411c-b93b-5eb3b4e7ee38"
 gp = "0.1.0"
-made_ms = 1796681809859
-approved_ms = 1796682432822
-outline = 0.9506222400642312
+made_ms = 1796853045240
+approved_ms = 1796853351749
+outline = 0.9102362204724409
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -71,13 +73,17 @@ from = "outline"
 
 [[approved_recipe.references]]
 tag = "look"
-sha256 = "9f34456ab9ed551ae901730b05dbe934b553078093b5ee0a3c3c87cd5655ddab"
+sha256 = "971f118456e1c7b69a4bbcee957200e5908ddd082e2b0b1b57e53d9c6ba703a6"
 from = "file"
-file = "hints/1f840a4a7ff9-ff00ff.png"
+file = "hints/8d2544bae0ac-ff00ff.png"
 
 [[approved_recipe.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "character:bartender"
+sha256 = "4000d4594c50d19cb555e203807ac7dcf2c66ba2c07996d7533ef43f04b69080"
 
 [[approved_recipe.layers]]
 layer = "ref:outline"
@@ -93,7 +99,7 @@ sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
 [[approved_recipe.layers]]
 layer = "character:bartender:look_features"
-sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+sha256 = "c658b8e65c93b80eb1bfd80ecd92660e973350d01223679b9e41df3664556799"
 
 [[approved_recipe.layers]]
 layer = "game_draws"
@@ -102,7 +108,7 @@ sha256 = "85d0bb1562fd08814d901672bf2d61db48b4a8bc2a17b451831018cf65d7f4c6"
 [approved_recipe.own]
 scene = "room"
 character = "bartender"
-pose = "He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down, just like @orig."
+pose = "He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig."
 extra = "Under the pressing finger, the area between his two hands at the bottom of the picture is plain flat background, exactly as in @orig. The picture has no can, lid, tab, glass or any other object."
 game_draws = "can"
 
@@ -112,7 +118,7 @@ game_draws = "can"
 [layers]
 scene = "room"
 character = "bartender"
-pose = "He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down, just like @orig."
+pose = "He is seen from the waist up, facing us. Both eyes are squeezed shut: each is a closed lid drawn as dark lines, with no white and no pupil. The arm on the left of the picture, with the red band, is bent and its hand is at the bottom edge. His other hand is in the middle of the picture with the index finger pressed straight down. His oval head is completely bald with no hair anywhere on it, he wears no glasses, and the two waxed ends of his moustache curl up into points, as in @look; everything else just like @orig."
 extra = "Under the pressing finger, the area between his two hands at the bottom of the picture is plain flat background, exactly as in @orig. The picture has no can, lid, tab, glass or any other object."
 game_draws = "can"
 
