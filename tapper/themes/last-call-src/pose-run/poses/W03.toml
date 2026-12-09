@@ -10,8 +10,8 @@ Only him in the picture: no counter, can, spray or furniture. Where @orig shows 
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
-approved = false
-approved_ms = 1796776959799
+approved = true
+approved_ms = 1796780543737
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
@@ -39,7 +39,7 @@ call = "enhance:W03@f893f6cc261da89d"
 task = "4f2956ab-92ec-4a06-bcd8-53fe98ef9222"
 gp = "0.1.0"
 made_ms = 1796696053042
-approved_ms = 1796776959799
+approved_ms = 1796780543737
 outline = 0.9580152671755725
 figure_box = "none"
 
@@ -126,12 +126,3 @@ sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
 [[kept.layers]]
 layer = "scene:close-up:only"
 sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
-
-[unapproved]
-by = "owner"
-given = "chat"
-at = "2026-12-09"
-at_ms = 1796780468876
-why = "Bartender: A. Approved again on the page at 17:45 in a batch; the owner, asked: 'unapprove anything you think is waiting on me'."
-picture = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
-approved_ms = 1796776959799
