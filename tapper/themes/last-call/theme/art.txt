@@ -4078,6 +4078,12 @@ pic sprite-bonus_object-6a art/sprite-bonus_object-6a.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Picture 00 is the game's empty sprite, which it shows where a body has nothing to draw: nothing here too.
+pic sprite-bartender_part-00 art/obj/blank.png 32 32 0 0
+pic sprite-dancer-00 art/obj/blank.png 32 32 0 0
+pic sprite-mug-00 art/obj/blank.png 32 32 0 0
+pic sprite-player-00 art/obj/blank.png 32 32 0 0
+pic sprite-tap-00 art/obj/blank.png 32 32 0 0
 pic sprite-tap-09 art/obj/tap-09.png 32 32 0 0
 # On the instruction screen the game keeps the tap at rest (09) drawn 6 below his reaching or pulling arm (06, 03), and each of those is drawn with a whole tap of ours (tap-06, tap-03), so two taps showed, the pulled one with the upright handle behind it (the owner, 2026-12-09). The tap at rest draws nothing while his arm is at it.
 #+ with sprite-bartender_part-03*1+0 pic sprite-tap-09 art/obj/blank.png 32 32 0 0
