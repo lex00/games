@@ -1,7 +1,8 @@
 # cut.py: the eight punk guests' drinking fists past the seam, sprite-customer-24@K, cut from each guest's approved
 # drinking pick as the theme's fit placed it (the run's filled sheet grid, the cell's rect, at the theme's scale 8),
 # by area averaging: a pixel is opaque when half its footprint is figure, coloured by the mean of the figure in it.
-# The same cut of the left half is checked against the theme's fitted head picture. No paid call; writes only under out/.
+# The same cut of the left half is checked against the theme's fitted head picture. No paid call; writes only under OUTDIR.
+# Usage: python3 cut.py [OUTDIR [CELL...]]   (default: out/ and every guest below)
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -10,7 +11,9 @@ T = os.path.expanduser('~/Documents/checkouts/lex00/games/tapper/themes/last-cal
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 SCALE = 8
 GUESTS = [('greenmohawk', 'DX01', '85', 1), ('purplemohawk', 'DY01', '85', 3), ('goldpin', 'DT01', '8d', 0), ('redpin', 'DU01', '8d', 1),
-          ('greyjacket', 'DV01', '95', 1), ('bluejacket', 'DW01', '95', 3), ('plummop', 'DR01', '9d', 0), ('redmop', 'DS01', '9d', 3)]
+          ('greyjacket', 'DV01', '95', 1), ('bluejacket', 'DW01', '95', 3), ('plummop', 'DR01', '9d', 0), ('redmop', 'DS01', '9d', 3),
+          # the original-bank punk guests (2026-12-08, second pass)
+          ('flattop', 'M01', '85', 0), ('safetypin', 'K01', '8d', 3), ('spikes', 'L01', '95', 0), ('mop', 'J01', '9d', 1)]
 
 def fitted(cell):
     p = json.load(open(R + cell + '/frame.json'))['paste']
@@ -41,8 +44,11 @@ def fitted(cell):
     return out
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1: OUT = os.path.abspath(sys.argv[1])
+    only = set(sys.argv[2:])
     os.makedirs(OUT, exist_ok=True)
     for name, cell, head, bank in GUESTS:
+        if only and cell not in only: continue
         c = fitted(cell)
         left, right = c[:, :256], c[:, 256:]
         theme = np.array(Image.open(f'{T}sprite-customer-{head}-bank{bank}.png').convert('RGBA'))
