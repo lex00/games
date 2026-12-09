@@ -5500,5 +5500,11 @@ pic sprite-player-28 art/sprite-player-28.png 32 32 0 0
 pic sprite-player-29 art/sprite-player-29.png 32 32 0 0
 pic sprite-player-2a art/sprite-player-2a.png 32 32 0 0
 pic sprite-player-2b art/sprite-player-2b.png 32 32 0 0
-pic sprite-player-68 art/sprite-player-68.png 32 32 0 0
-pic sprite-bonus_object-6d art/sprite-bonus_object-6d.png 32 32 0 0
+# The spray's pieces under the player's name draw nothing, as sprite-bonus_object-68 does: the spray is the one painted
+# fountain on sprite-bonus_object-69. On 2026-12-09 the approved burst AT06 (art/sprite-player-68.png) was drawn on each
+# piece of the stack, over the fountain (the owner: 'the old spray is back and rendering on top of the new spray').
+pic sprite-player-68 art/obj/blank.png 32 32 0 0
+# The drops that fall on him after the spray draw nothing too: his sprayed picture (A07) is painted wet. The owner,
+# 2026-12-09, of the approved drops W06 drawn over him: 'the 2nd phase still shows the old sprite dripping on him ...
+# we could replace it or remove it'.
+pic sprite-bonus_object-6d art/obj/blank.png 32 32 0 0
