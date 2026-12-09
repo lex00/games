@@ -165,9 +165,10 @@ pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 # The drink's bands, which the board stacks in the mug and takes away as he drinks: our amber.
 pic sprite-bonus_object-15 art/drink/band.png 32 32 0 0
 # Where he drinks at a keg at a bar's left end he faces left, and the board puts the bands at the glass's left end: every
-# keg in the ballpark, and the top two in the loud club (x=0-255, the screen's left half; its bottom two are at the right).
-# keg in the ballpark and the sports bar, and the left-hand kegs (x=0-255, the screen's left half) in the loud club and the second and third saloons.
-#+ on screen_69a1 screen_7121 screen_78a1 screen_9e21 screen_a5a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
+# keg in the ballpark and the sports bar, and the left-hand kegs (x=0-255, the screen's left half) in the loud club, the
+# second and third saloons and the space bar, whose bars alternate sides too (owner, 2026-12-08: at the first space level's
+# lower left keg the bottom half of his glass was empty).
+#+ on screen_69a1 screen_7121 screen_78a1 screen_9e21 screen_a5a1 screen_8021 screen_87a1 screen_8f21 screen_96a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
 # A guest's own bands stay at his glass's right end wherever he drinks: the left-end bands above are the bartender's
 # at a keg, and on the second and third saloons they took a guest's bands in the screen's left half out of his glass
 # (level 14, the grey hat by the door). A band 12 right of a guest's drinking picture (every guest's drink in the clips,
