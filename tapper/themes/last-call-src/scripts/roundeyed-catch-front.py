@@ -9,7 +9,11 @@ which art.txt draws after the mug.
 
     python3 -I roundeyed-catch-front.py THEME_DIR      (the folder holding art.txt)
 
-Run it again after a refit or a new approval of Q02, EF02 or EG02.
+It writes the same for his drinking picture (Q01, EF01, EG01; sprite-customer-e3), which he slides back
+in: theme/art/drink/drink-front-bankB.png, the columns of art/sprite-customer-e3-bankB.png from his raised
+arm and legs rightward, which art.txt draws after his glass.
+
+Run it again after a refit or a new approval of any of those six poses.
 """
 import sys
 from PIL import Image
@@ -26,3 +30,14 @@ for bank, top in ARM_TOP.items():
     out.paste(src.crop(box), box)
     out.save(f'{theme}/art/drink/catch-front-bank{bank}.png')
     print(f'catch-front-bank{bank}.png: rows {top * scale} to {src.height} of {src.size}')
+
+# The first column kept of his drinking picture, in game pixels from its left: where his raised arm starts.
+LIMBS_LEFT = {'0': 17, '1': 17, '3': 17}
+for bank, left in LIMBS_LEFT.items():
+    src = Image.open(f'{theme}/art/sprite-customer-e3-bank{bank}.png').convert('RGBA')
+    scale = src.width // 32
+    out = Image.new('RGBA', src.size, (0, 0, 0, 0))
+    box = (left * scale, 0, src.width, src.height)
+    out.paste(src.crop(box), box)
+    out.save(f'{theme}/art/drink/drink-front-bank{bank}.png')
+    print(f'drink-front-bank{bank}.png: columns {left * scale} to {src.width} of {src.size}')

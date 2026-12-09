@@ -2966,18 +2966,6 @@ also sprite-scene_customer-23@0 art/obj/mug-held.png 32 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/drink/beer-redfin-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/drink/beer-redfin-1.png 48 32 0 0
 # The round-eyed alien's legs half, held with each of his beer rules: while a `with ... also` rule holds the page draws no plain `also`, so the legs went missing whenever his beer showed. The page mirrors it with the body when he faces left.
-#+ with sprite-bonus_object-15*6+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*5+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*4+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*3+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*2+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*1+12&sprite-customer-24@3*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*6-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*5-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*4-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*3-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*2-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
-#+ with sprite-bonus_object-15*1-22&sprite-customer-24@3*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
 # The flat-top punk in red glasses, bank 0, drinking as customer-85@0: guest_beer.py flattop.
 #+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-85@0 art/drink/beer-flattop-6.png 48 32 0 0
 #+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-85@0 art/drink/beer-flattop-5.png 48 32 0 0
@@ -3484,7 +3472,11 @@ pic sprite-customer-f9 art/sprite-customer-f9.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-e3@3 art/sprite-customer-24-with-e3-bank3.png 32 32 32 0
+# The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
+#+ with sprite-customer-e3@3 also sprite-customer-24@3 art/drink/glass-24.png 48 32 -32 0
+#+ with sprite-customer-e3@3 also sprite-customer-24@3 art/drink/drink-front-bank3.png 32 32 -32 0
+#+ with sprite-customer-e3@3 also sprite-customer-24 art/drink/glass-24.png 48 32 -32 0
+#+ with sprite-customer-e3@3 also sprite-customer-24 art/drink/drink-front-bank3.png 32 32 -32 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
@@ -4679,23 +4671,15 @@ pic sprite-customer-db@1 art/sprite-customer-db-bank1.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/drink/beer-redfin-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/drink/beer-redfin-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/drink/beer-redfin-1.png 48 32 0 0
-#+ with sprite-bonus_object-15*6+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*5+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*4+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*3+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*2+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*1+12&sprite-customer-24@0*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*6-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*5-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*4-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*3-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*2-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
-#+ with sprite-bonus_object-15*1-22&sprite-customer-24@0*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
 # The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug').
 also sprite-customer-e7@0 art/obj/mug-23.png 22 22 11 9
 also sprite-customer-e7@0 art/drink/catch-front-bank0.png 32 32 0 0
 #+ with sprite-customer-e6@0 pic sprite-customer-e2@0 art/sprite-customer-e2-bank0-with-customer-e6-bank0.png 32 32 0 0
-also sprite-customer-e3@0 art/sprite-customer-24-with-e3-bank0.png 32 32 32 0
+# The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
+#+ with sprite-customer-e3@0 also sprite-customer-24@0 art/drink/glass-24.png 48 32 -32 0
+#+ with sprite-customer-e3@0 also sprite-customer-24@0 art/drink/drink-front-bank0.png 32 32 -32 0
+#+ with sprite-customer-e3@0 also sprite-customer-24 art/drink/glass-24.png 48 32 -32 0
+#+ with sprite-customer-e3@0 also sprite-customer-24 art/drink/drink-front-bank0.png 32 32 -32 0
 pic sprite-customer-e2@0 art/sprite-customer-e2-bank0.png 32 36 0 0
 pic sprite-customer-e7@0 art/sprite-customer-e7-bank0.png 32 32 0 0
 pic sprite-customer-e6@0 art/sprite-customer-e6-bank0.png 32 32 0 0
@@ -4719,23 +4703,15 @@ pic sprite-customer-e5@0 art/sprite-customer-e5-bank0.png 32 32 0 0
 #+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/drink/beer-redfin-3.png 48 32 0 0
 #+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/drink/beer-redfin-2.png 48 32 0 0
 #+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/drink/beer-redfin-1.png 48 32 0 0
-#+ with sprite-bonus_object-15*6+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*6+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*5+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*5+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*4+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*4+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*3+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*3+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*2+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*2+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*1+12&sprite-customer-24@1*1+32 sprite-bonus_object-15*1+12&sprite-customer-24*1+32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*6-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*6-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*5-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*5-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*4-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*4-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*3-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*3-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*2-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*2-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
-#+ with sprite-bonus_object-15*1-22&sprite-customer-24@1*1-32 sprite-bonus_object-15*1-22&sprite-customer-24*1-32 also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
 # The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug').
 also sprite-customer-e7@1 art/obj/mug-23.png 22 22 11 9
 also sprite-customer-e7@1 art/drink/catch-front-bank1.png 32 32 0 0
 #+ with sprite-customer-e6@1 pic sprite-customer-e2@1 art/sprite-customer-e2-bank1-with-customer-e6-bank1.png 32 32 0 0
-also sprite-customer-e3@1 art/sprite-customer-24-with-e3-bank1.png 32 32 32 0
+# The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
+#+ with sprite-customer-e3@1 also sprite-customer-24@1 art/drink/glass-24.png 48 32 -32 0
+#+ with sprite-customer-e3@1 also sprite-customer-24@1 art/drink/drink-front-bank1.png 32 32 -32 0
+#+ with sprite-customer-e3@1 also sprite-customer-24 art/drink/glass-24.png 48 32 -32 0
+#+ with sprite-customer-e3@1 also sprite-customer-24 art/drink/drink-front-bank1.png 32 32 -32 0
 pic sprite-customer-e2@1 art/sprite-customer-e2-bank1.png 32 36 0 0
 pic sprite-customer-e7@1 art/sprite-customer-e7-bank1.png 32 32 0 0
 pic sprite-customer-e6@1 art/sprite-customer-e6-bank1.png 32 32 0 0
