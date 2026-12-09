@@ -11,8 +11,8 @@ His hand is empty: no glass, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "2fe9179f266c8ac0cf3f577aad85b9a0211c72c3629471be0f86ad80ad090888"
-approved = false
-approved_ms = 1796776871818
+approved = true
+approved_ms = 1796780811150
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a cartoon punk with dark brown skin: a bald head shaped like a pear with a big blue safety pin lying across the top of it, two big round white eyes with black pupils, a wide grin with a red tongue, and a shirt with orange-red and black stripes.
@@ -44,7 +44,7 @@ call = "enhance:DU02@1f67cea6892a4754"
 task = "001cd1fc-3b60-4554-a8a7-2a9cf9ebc648"
 gp = "0.1.0"
 made_ms = 1796774616340
-approved_ms = 1796776871818
+approved_ms = 1796780811150
 outline = 0.237548828125
 figure_box = "none"
 
@@ -113,17 +113,9 @@ character = "He is a cartoon punk with dark brown skin: a bald head shaped like 
 [layers]
 scene = "room"
 character = "redpin"
+pose = "His skin is a warm medium brown, the light milk-chocolate brown of the face in @look, just as light as in @look and lighter than the dark brown of @orig: not dark brown, not red-brown. Only the pose is taken from @orig."
 extra = "His hand is empty: no glass, no handle and no ring in it or beside it."
 game_draws = "glass"
 
 [layers.replace]
 character = "He is a cartoon punk with dark brown skin: a bald head shaped like a pear with a big blue safety pin lying across the top of it, two big round white eyes with black pupils, a wide grin with a red tongue, and a shirt with orange-red and black stripes."
-
-[unapproved]
-by = "owner"
-given = "chat"
-at = "2026-12-09"
-at_ms = 1796780475363
-why = "DU01 and DU02 have darker skin tone than the rest. Approved on the page at 17:45 in a batch after being sent back; the owner, asked: 'unapprove anything you think is waiting on me'."
-picture = "2fe9179f266c8ac0cf3f577aad85b9a0211c72c3629471be0f86ad80ad090888"
-approved_ms = 1796776871818

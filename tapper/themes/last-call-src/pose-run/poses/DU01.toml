@@ -10,9 +10,9 @@ Only the figure in the picture: no counter, machine or furniture.
 His fist is closed and empty: no glass, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "f8f9772c934dec2254b8eaf0b37fe5fe3cb16545589fe90d0241ef07b94b3bef"
-approved = false
-approved_ms = 1796776822245
+picked = "4146489ab1e7e22cad40ba0a96a7d6e70650108f4970e5a4b0a16a632400de68"
+approved = true
+approved_ms = 1796780795844
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
@@ -29,7 +29,7 @@ placement = "height"
 edge = "model"
 
 [approved_recipe]
-candidate = "f8f9772c934dec2254b8eaf0b37fe5fe3cb16545589fe90d0241ef07b94b3bef"
+candidate = "4146489ab1e7e22cad40ba0a96a7d6e70650108f4970e5a4b0a16a632400de68"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -41,11 +41,11 @@ Do not draw the glass: the game draws it itself, over the hand. Where the glass 
 Only the figure in the picture: no counter, machine or furniture.
 His fist is closed and empty: no glass, no handle and no ring in it or beside it."""
 call = "enhance:DU01@a24b6938f3031132"
-task = "164974c4-f906-467c-9374-fd1c17e627f2"
+task = "f0d55957-8b7a-4c88-8004-e9cf06676f8b"
 gp = "0.1.0"
-made_ms = 1796774894447
-approved_ms = 1796776822245
-outline = 0.28564453125
+made_ms = 1796780597351
+approved_ms = 1796780795844
+outline = 0.26904296875
 figure_box = "none"
 
 [approved_recipe.settings]
@@ -114,12 +114,3 @@ character = "redpin"
 pose = "This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig."
 extra = "His fist is closed and empty: no glass, no handle and no ring in it or beside it."
 game_draws = "glass"
-
-[unapproved]
-by = "owner"
-given = "chat"
-at = "2026-12-09"
-at_ms = 1796780475363
-why = "DU01 and DU02 have darker skin tone than the rest. Approved on the page at 17:45 in a batch after being sent back; the owner, asked: 'unapprove anything you think is waiting on me'."
-picture = "f8f9772c934dec2254b8eaf0b37fe5fe3cb16545589fe90d0241ef07b94b3bef"
-approved_ms = 1796776822245
