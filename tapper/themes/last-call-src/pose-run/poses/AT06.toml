@@ -1,0 +1,94 @@
+cell = "AT06"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a cartoon burst of fizzing beer spray and foam, not a person: small drops and blobs of white foam, orange beer and a little bright sky blue, packed into a tall ragged cloud.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+A tall burst of spray filling the picture from top to bottom, widest in the middle and narrowing to a ragged point at the bottom: many small specks, drops and blobs of white foam, orange beer and a little light blue, packed close with dark gaps between them, and loose white specks flying out round its edge, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+model = "seedream5.5"
+refs = ["orig", "outline"]
+picked = "f80f376495047179fe0f2a833fed1df9c8ab8e2a8150720d6e4cba1a1d2d3b8a"
+approved = true
+approved_ms = 1796843636875
+approved_prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a cartoon burst of fizzing beer spray and foam, not a person: small drops and blobs of white foam, orange beer and a little bright sky blue, packed into a tall ragged cloud.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+A tall burst of spray filling the picture from top to bottom, widest in the middle and narrowing to a ragged point at the bottom: many small specks, drops and blobs of white foam, orange beer and a little light blue, packed close with dark gaps between them, and loose white specks flying out round its edge, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+approved_refs = ["orig", "outline"]
+
+[recipe]
+placement = "height"
+edge = "model"
+
+[approved_recipe]
+candidate = "f80f376495047179fe0f2a833fed1df9c8ab8e2a8150720d6e4cba1a1d2d3b8a"
+model = "seedream5.5"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is a cartoon burst of fizzing beer spray and foam, not a person: small drops and blobs of white foam, orange beer and a little bright sky blue, packed into a tall ragged cloud.
+@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
+Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
+A tall burst of spray filling the picture from top to bottom, widest in the middle and narrowing to a ragged point at the bottom: many small specks, drops and blobs of white foam, orange beer and a little light blue, packed close with dark gaps between them, and loose white specks flying out round its edge, just like @orig.
+Only the figure in the picture: no counter, machine or furniture."""
+call = "enhance:AT06@a8114e6dcdb1f663"
+task = "2024e3aa-870b-4ab6-95ff-9a5247ac8c9b"
+gp = "0.1.0"
+made_ms = 1796842814623
+approved_ms = 1796843636875
+outline = 0.8533944189920867
+figure_box = "none"
+
+[approved_recipe.settings]
+ratio = "auto_1k"
+size = "1024x1024"
+
+[approved_recipe.paste]
+rect = [886, 558, 384, 384]
+fit_to = [886, 558, 384, 384]
+placement = "height"
+
+[[approved_recipe.references]]
+tag = "orig"
+sha256 = "dcae9f1060720cf7fa7829cc3d54a46cfcded594c9dcf92db24086cb3bfa1e70"
+from = "orig"
+
+[[approved_recipe.references]]
+tag = "outline"
+sha256 = "586e54bdcb957e2f49c166848c2dee6c67c61262ba0e90e03864dfb49af811e2"
+from = "outline"
+
+[[approved_recipe.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[approved_recipe.layers]]
+layer = "ref:outline"
+sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:proportions"
+sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
+
+[[approved_recipe.layers]]
+layer = "scene:room:only"
+sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
+
+[approved_recipe.own]
+scene = "room"
+character = "spray"
+pose = "A tall burst of spray filling the picture from top to bottom, widest in the middle and narrowing to a ragged point at the bottom: many small specks, drops and blobs of white foam, orange beer and a little light blue, packed close with dark gaps between them, and loose white specks flying out round its edge, just like @orig."
+
+[approved_recipe.own.replace]
+character = "It is a cartoon burst of fizzing beer spray and foam, not a person: small drops and blobs of white foam, orange beer and a little bright sky blue, packed into a tall ragged cloud."
+
+[layers]
+scene = "room"
+character = "spray"
+pose = "A tall burst of spray filling the picture from top to bottom, widest in the middle and narrowing to a ragged point at the bottom: many small specks, drops and blobs of white foam, orange beer and a little light blue, packed close with dark gaps between them, and loose white specks flying out round its edge, just like @orig."
+
+[layers.replace]
+character = "It is a cartoon burst of fizzing beer spray and foam, not a person: small drops and blobs of white foam, orange beer and a little bright sky blue, packed into a tall ragged cloud."
