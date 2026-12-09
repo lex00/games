@@ -3,48 +3,42 @@
   "calls": [
     {
       "background": null,
-      "credits": 4,
-      "id": "enhance:R02",
+      "credits": 2,
+      "id": "free:credits-wave-bald",
       "in_ledger": false,
-      "kind": "cell",
+      "kind": "free",
       "model": "seedream5.5",
-      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets/cells/R02.enhanced.png",
-      "prompt_chars": 2804,
-      "prompt_sha256": "3bdb06aa753a14aa69deedeacbaf6f2db2e856f04506db1d2f7cb0696a165200",
+      "out": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/free/credits-wave-bald.png",
+      "prompt_chars": 2553,
+      "prompt_sha256": "f9e5b175cd76538cfc87b20735677ba18a7d87c5da17811534f4fc1cb8a4f2ee",
       "quality": null,
-      "ratio": "auto_1k",
+      "ratio": "1248:832",
       "references": [
         {
           "from": {
-            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/R02.png"
+            "file": "refs/credits-wave.png"
           },
-          "tag": "orig"
+          "tag": "pose"
         },
         {
           "from": {
-            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/pieces/R02.outline.png"
+            "file": "refs/bartender-r09.png"
           },
-          "tag": "outline"
-        },
-        {
-          "from": {
-            "file": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/hints/8d2544bae0ac-ff00ff.png"
-          },
-          "tag": "look"
+          "tag": "tender"
         }
       ]
     }
   ],
-  "cap": 9713,
+  "cap": 9727,
   "code": [],
-  "credits": 4,
-  "dollars": 0.04,
+  "credits": 2,
+  "dollars": 0.02,
   "game": "tapper",
-  "ledger_credits": 9708,
+  "ledger_credits": 9723,
   "problems": [],
   "retries": 2,
   "run": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
-  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call/sheets",
+  "sheets": "/Users/alex/.gameprinter/work/theme-runs/tapper/last-call",
   "style": "last-call",
   "to_make": 1
 }
