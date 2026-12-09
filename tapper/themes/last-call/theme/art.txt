@@ -1059,6 +1059,21 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_front 0 16 1 21
 #+ room_front 2 16 2 17
 #+ room_front 0 22 0 23
+# The door leaf at each bar's door end over the bodies, in the cells the original's own door masks hide
+# (bar_end pictures 74 and 7b, which draw nothing and hide the sprites under them): two columns of four rows
+# a bar, less the upper leaf's inner cell, which the original leaves behind him.
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
 # The third look, the last saloon: the first look's rules, with the moose in place of the buck.
 # This screen's bars with smooth ends (runway/bar_ends.py), over the finished room.
 #+ room_cells bar_ends_cells
@@ -1176,6 +1191,21 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_front 0 16 1 21
 #+ room_front 2 16 2 17
 #+ room_front 0 22 0 23
+# The door leaf at each bar's door end over the bodies, in the cells the original's own door masks hide
+# (bar_end pictures 74 and 7b, which draw nothing and hide the sprites under them): two columns of four rows
+# a bar, less the upper leaf's inner cell, which the original leaves behind him.
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 26 11 26 14
+#+ room_front 25 11 25 11
+#+ room_front 25 13 25 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 30 23 30 26
+#+ room_front 29 23 29 23
+#+ room_front 29 25 29 26
 # The second look (mirrored, with a figure hanging on the wall): the same
 # rules, and the figure.
 # This screen's bars with smooth ends (runway/bar_ends.py), over the finished room.
@@ -1284,12 +1314,27 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_at picture_top sign_wall -44 14
 # The walls beside its doorways over the bodies (its doors alternate
 # sides: right, left, right, left).
-#+ room_front 25 4 31 9
+#+ room_front 25 4 25 9
 #+ room_front 24 4 24 5
 #+ room_front 0 10 4 11
 #+ room_front 0 12 3 15
 #+ room_front 28 16 31 17
 #+ room_front 29 18 31 21
+# The door leaf at each bar's door end over the bodies, in the cells the original's own door masks hide
+# (bar_end pictures 74 and 7b, which draw nothing and hide the sprites under them): two columns of four rows
+# a bar, less the upper leaf's inner cell, which the original leaves behind him.
+#+ room_front 24 5 24 8
+#+ room_front 23 5 23 5
+#+ room_front 23 7 23 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 28 17 28 20
+#+ room_front 27 17 27 17
+#+ room_front 27 19 27 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
 # The trophy the original hangs here: a goofy moose, its tongue out, whole and at its own size.
 # The anchor's cell is one the board mirrors, so the page mirrors the piece and its offset: the picture is stored
 # turned round and the offset given from the cell's other side, and he comes out facing into the room.
@@ -1728,6 +1773,21 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 # This screen's bars with smooth ends (runway/bar_ends.py), over the finished room.
 #+ room_cells bar_ends_cells
 #+ room_fill bar_ends_cells bar_ends_7121
+# The door leaf at each bar's door end over the bodies, in the cells the original's own door masks hide
+# (bar_end pictures 74 and 7b, which draw nothing and hide the sprites under them): two columns of four rows
+# a bar, less the upper leaf's inner cell, which the original leaves behind him.
+#+ room_front 24 5 24 8
+#+ room_front 23 5 23 5
+#+ room_front 23 7 23 8
+#+ room_front 26 11 26 14
+#+ room_front 25 11 25 11
+#+ room_front 25 13 25 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
 #+ room screen_78a1 sets=tapper,tapperg,tappera
 #+ room_cells pside tile=0x200
 #+ room_cells pback tile=0x008
@@ -1860,6 +1920,21 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 # This screen's bars with smooth ends (runway/bar_ends.py), over the finished room.
 #+ room_cells bar_ends_cells
 #+ room_fill bar_ends_cells bar_ends_78a1
+# The door leaf at each bar's door end over the bodies, in the cells the original's own door masks hide
+# (bar_end pictures 74 and 7b, which draw nothing and hide the sprites under them): two columns of four rows
+# a bar, less the upper leaf's inner cell, which the original leaves behind him.
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 28 17 28 20
+#+ room_front 27 17 27 17
+#+ room_front 27 19 27 20
+#+ room_front 30 23 30 26
+#+ room_front 29 23 29 23
+#+ room_front 29 25 29 26
 #+ room screen_8021 screen_87a1 screen_8f21 screen_96a1 sets=tapper,tapperg,tappera
 #+ room_cells svoid tile=0x000
 #+ room_cells sship tile=0x377 tile=0x375 tile=0x38d tile=0x38e tile=0x2e8 tile=0x320 tile=0x36a tile=0x36b tile=0x38b tile=0x394 tile=0x300 tile=0x374 tile=0x370 tile=0x36c tile=0x38f tile=0x395 tile=0x388 tile=0x387 tile=0x390 tile=0x391
