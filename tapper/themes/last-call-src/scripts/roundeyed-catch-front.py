@@ -41,3 +41,22 @@ for bank, left in LIMBS_LEFT.items():
     out.paste(src.crop(box), box)
     out.save(f'{theme}/art/drink/drink-front-bank{bank}.png')
     print(f'drink-front-bank{bank}.png: columns {left * scale} to {src.width} of {src.size}')
+
+# His throw-back (Q03, EF03, EG03; sprite-customer-e6, the half with his arm and legs): the empty mug he
+# throws (sprite-bonus_object-17) starts 6 below that sprite and slides right 2 pixels a step, to 36. The
+# board draws the mug after him, so the theme's mug covered his arm and legs. For each place the mug stands,
+# theme/art/drink/mug-17-behind-bankB-DX.png is the mug with every pixel of his picture cut out of it, so he
+# is in front of it. Facing right only: where he faces left the mug goes left, and no picture is made.
+MUG_DY = 6
+mug = Image.open(f'{theme}/art/obj/mug-17.png').convert('RGBA')
+for bank in ARM_TOP:
+    him = Image.open(f'{theme}/art/sprite-customer-e6-bank{bank}.png').convert('RGBA')
+    scale = him.width // 32
+    solid = him.split()[3].point(lambda a: 255 if a > 96 else 0)
+    for dx in range(0, 38, 2):
+        mask = Image.new('L', mug.size, 0)
+        mask.paste(solid, (-dx * scale, -MUG_DY * scale))
+        out = mug.copy()
+        out.paste((0, 0, 0, 0), (0, 0), mask)
+        out.save(f'{theme}/art/drink/mug-17-behind-bank{bank}-{dx}.png')
+    print(f'mug-17-behind-bank{bank}-0.png to -36.png')
