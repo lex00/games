@@ -4789,12 +4789,17 @@ pic letter-6 art/font/letter-6.png 16 16 0 0
 pic letter-8 art/font/letter-8.png 16 16 0 0
 pic letter-9 art/font/letter-9.png 16 16 0 0
 pic letter-Q art/font/letter-Q.png 16 16 0 0
-# The scene: after the space port's bonus round ends, once: on the frame bonus goes back to 0 when the bar
+# The scene: after the space port's bonus round ends: on the frame bonus goes back to 0 when the bar
 # shown had already gone back to 0 the frame before, which holds only after the fourth round (after rounds 1
 # to 3 the bar shown is 1, 2 or 3 by then). The game changes the bar shown 36 frames before it ends the round,
 # and from the settings screen's Credits line.
 #+ scene credits scenes/credits.txt settings Credits
-#+ scene_when credits once after bonus == 1 shown == 0 then bonus == 0
+# It holds whether the round was won, lost by a wrong can or lost by the time, and for every start (a settings start
+# on level 10 comes to the round with the counters of a played one), so it plays every time, with no `once`.
+#+ scene_when credits after bonus == 1 shown == 0 then bonus == 0
+# And at the end of each attract cycle, nobody playing: as the high scores (attract screen 3) give way to the logo
+# (1) again, every 50 s or so. A coin or a start pressed in them ends them and counts.
+#+ scene_when credits after attract_screen == 3 mode == 1 then attract_screen == 1 mode == 1
 pic sprite-customer-b3@0 art/sprite-customer-b3-bank0.png 32 32 0 0
 pic sprite-customer-b3@1 art/sprite-customer-b3-bank1.png 32 32 0 0
 pic sprite-customer-bb@0 art/sprite-customer-bb-bank0.png 32 32 0 0
