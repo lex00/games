@@ -1495,8 +1495,7 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_fill panel panel
 #+ room_at door_top door -16 0
 #+ room_at cask_top cask -3 0
-# The idle screen draws no tap sprites: its barrels get the brass tap where play draws it.
-#+ room_at cask_top idle_tap -20 8
+# No tap is painted on this screen's barrels: the game draws each tap as a sprite here whenever the instructions play, and a painted one stood upright behind his pulled handle (the owner, 2026-12-09).
 # The LAST CALL sign on the left wall where the wall painting hung, as in the playing rooms (the back wall is the
 # instruction board edge to edge, so no painting or lamps).
 #+ room_at picture_top sign_wall -44 14
@@ -3598,6 +3597,9 @@ pic sprite-bonus_object-6a art/sprite-bonus_object-6a.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-tap-09 art/obj/tap-09.png 32 32 0 0
+# On the instruction screen the game keeps the tap at rest (09) drawn 6 below his reaching or pulling arm (06, 03), and each of those is drawn with a whole tap of ours (tap-06, tap-03), so two taps showed, the pulled one with the upright handle behind it (the owner, 2026-12-09). The tap at rest draws nothing while his arm is at it.
+#+ with sprite-bartender_part-03*1+0 pic sprite-tap-09 art/obj/blank.png 32 32 0 0
+#+ with sprite-bartender_part-06*1+0 pic sprite-tap-09 art/obj/blank.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-30@1 art/sprite-customer-30-bank1.png 32 32 0 0
