@@ -2664,6 +2664,2488 @@ stage_piece logo14 pieces/logo/fill-14.png 3328 1280
 #+ room_react_when logo11 attract_frames < 77
 #+ room_react_when logo12 attract_frames < 83
 #+ room_react_when logo13 attract_frames < 89
+# rootbeer rooms begin: written by last-call-src/scripts/rootbeer-rooms/rootbeer_rooms.py, do not edit by hand
+# The rooms on rbtapper, its own background tile codes for the same cells as tapper's.
+# One-cell pieces mirrored, for the cells the two sets mirror otherwise.
+stage_piece br187__mx pieces/rootbeer/br187-mx.png 128 128
+stage_piece e013__mx pieces/rootbeer/e013-mx.png 128 128
+stage_piece t001__mx pieces/rootbeer/t001-mx.png 128 128
+stage_piece t004__mx pieces/rootbeer/t004-mx.png 128 128
+stage_piece t008__mx pieces/rootbeer/t008-mx.png 128 128
+stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
+#+ room screen_saloon sets=rbtapper
+#+ room_cells t007__x1 tile=7 col=4 row=12
+#+ room_cells t007 tile=7 !t007__x1
+#+ room_cells t008__x1 tile=8 col=10 row=0
+#+ room_cells t008__x2 tile=8 col=11 row=0
+#+ room_cells t008__x3 tile=8 col=10 row=1
+#+ room_cells t008__x4 tile=8 col=11 row=1
+#+ room_cells t008__x5 tile=8 col=10 row=2
+#+ room_cells t008__x6 tile=8 col=11 row=2
+#+ room_cells t008__x7 tile=8 col=10 row=3
+#+ room_cells t008__x8 tile=8 col=11 row=3
+#+ room_cells t008__x9 tile=8 col=10 row=4
+#+ room_cells t008__x10 tile=8 col=11 row=4
+#+ room_cells t008__x11 tile=8 col=10 row=5
+#+ room_cells t008__x12 tile=8 col=11 row=5
+#+ room_cells t008__x13 tile=8 col=18 row=6
+#+ room_cells t008 tile=8-17 tile=98 tile=104-109 tile=115 tile=140-141 !t008__x1 !t008__x2 !t008__x3 !t008__x4 !t008__x5 !t008__x6 !t008__x7 !t008__x8 !t008__x9 !t008__x10 !t008__x11 !t008__x12 !t008__x13
+#+ room_cells t015 tile=23
+#+ room_cells t004 tile=4
+#+ room_cells t001 tile=2
+#+ room_cells t01b tile=26
+#+ room_cells t01a tile=28
+#+ room_cells t017 tile=24
+#+ room_cells t018 tile=25
+#+ room_cells t019 tile=27
+#+ room_cells t011 tile=22
+#+ room_cells t012 tile=21
+#+ room_cells t013 tile=20
+#+ room_cells t014 tile=19
+#+ room_cells door tile=38-97 tile=99-100
+#+ room_cells door__1 tile=7 col=4 row=12
+#+ room_cells door_floor tile=38-97 tile=99-100 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_floor__1 tile=7 col=4 row=12 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_ctop tile=44 tile=95
+#+ room_cells door_cfront tile=45 tile=96
+#+ room_cells door_cfoot tile=46 tile=97
+#+ room_cells door_top tile=41
+#+ room_cells b02b tile=44
+#+ room_cells b02c tile=45
+#+ room_cells b02d tile=46
+#+ room_cells fl027 tile=40 tile=92
+#+ room_cells fl05c tile=93
+#+ room_cells door_grey tile=38-39 tile=41-91 tile=95-97 tile=99-100
+#+ room_cells door_grey__1 tile=7 col=4 row=12
+#+ room_cells fl05d tile=94
+#+ room_cells fl062 tile=99
+#+ room_cells fl063 tile=100
+#+ room_cells fl02e tile=47
+#+ room_cells top_leaf tile=98
+#+ room_cells cask tile=30-37
+#+ room_cells cask_top tile=30
+#+ room_cells cask_corner tile=37
+#+ room_cells cask_edge tile=30-36
+#+ room_cells sign tile=110-114 tile=116-139 tile=142 tile=1015-1017
+#+ room_cells sign__1 tile=8 col=10 row=0
+#+ room_cells sign__2 tile=8 col=11 row=0
+#+ room_cells sign__3 tile=8 col=10 row=1
+#+ room_cells sign__4 tile=8 col=11 row=1
+#+ room_cells sign__5 tile=8 col=10 row=2
+#+ room_cells sign__6 tile=8 col=11 row=2
+#+ room_cells sign__7 tile=8 col=10 row=3
+#+ room_cells sign__8 tile=8 col=11 row=3
+#+ room_cells sign__9 tile=8 col=10 row=4
+#+ room_cells sign__10 tile=8 col=11 row=4
+#+ room_cells sign__11 tile=8 col=10 row=5
+#+ room_cells sign__12 tile=8 col=11 row=5
+#+ room_cells sign__13 tile=8 col=18 row=6
+#+ room_cells sign_at tile=8 col=10 row=1
+#+ room_cells picture tile=143-177
+#+ room_cells picture_top tile=143
+#+ room_fill t007 wall64
+#+ room_fill t008 t008
+#+ room_fill t015 t015
+#+ room_fill t004 t004
+#+ room_cells t001__n !t001
+#+ room_cells t001__m1 tile=2 col=9-19 row=7
+#+ room_cells t001__m2 tile=2 col=7-21 row=13
+#+ room_cells t001__m3 tile=2 col=5-23 row=19
+#+ room_cells t001__m4 tile=2 col=3-25 row=25
+#+ room_cells t001__s !t001__n !t001__m1 !t001__m2 !t001__m3 !t001__m4
+#+ room_cells t001__d !t001__n !t001__s
+#+ room_fill t001__s t001
+#+ room_fill t001__d t001__mx
+#+ room_fill t01b t01b
+#+ room_fill t01a t01a
+#+ room_fill t017 t017
+#+ room_fill t018 t018
+#+ room_fill t019 t019
+#+ room_fill t011 wall64
+#+ room_fill t011 e011
+#+ room_fill t012 wall64
+#+ room_fill t012 e012
+#+ room_fill t013 wall64
+#+ room_fill t013 e013
+#+ room_fill t014 wall64
+#+ room_fill t014 e014
+#+ room_fill door wall64
+#+ room_fill door__1 wall64
+#+ room_fill fl027 fl027
+#+ room_fill fl05c fl05c
+#+ room_fill fl05d fl05d
+#+ room_fill fl062 fl062
+#+ room_fill fl063 fl063
+#+ room_fill fl02e fl02e
+#+ room_at top_leaf t007 0 16
+#+ room_at door_top hole -16 0
+#+ room_fill door_ctop t001
+#+ room_fill door_cfront t01b
+#+ room_fill door_cfoot t01a
+#+ room_fill b02b dk
+#+ room_fill b02c dk
+#+ room_fill b02d ft02d
+#+ room_fill cask wall64
+#+ room_fill cask_corner wall64
+#+ room_fill cask_corner e024
+#+ room_mask door_grey t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask door_grey__1 t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask cask_edge t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_fill sign t008
+#+ room_fill sign__1 t008
+#+ room_fill sign__2 t008
+#+ room_fill sign__3 t008
+#+ room_fill sign__4 t008
+#+ room_fill sign__5 t008
+#+ room_fill sign__6 t008
+#+ room_fill sign__7 t008
+#+ room_fill sign__8 t008
+#+ room_fill sign__9 t008
+#+ room_fill sign__10 t008
+#+ room_fill sign__11 t008
+#+ room_fill sign__12 t008
+#+ room_fill sign__13 t008
+#+ room_fill picture wall64
+#+ room_at door_top door -16 0
+#+ room_at cask_top cask -3 0
+#+ room_at sign_at wallpic00|wallpic01|wallpic02|wallpic03|wallpic04|wallpic05|wallpic06|wallpic07|wallpic08|wallpic09|wallpic10|wallpic11|wallpic12 25 -12
+#+ room_at sign_at walllamp_l 10 6
+#+ room_at sign_at walllamp_r 138 6
+#+ room_at picture_top sign_wall -44 14
+#+ room_react picture_top 382 -8 buck_right:1
+#+ room_react_when buck_right_oh life_lost == 1
+#+ room_react_when buck_right_hearts dancers_on == 1
+#+ room_front 0 4 5 9
+#+ room_front 0 10 3 15
+#+ room_front 4 10 4 11
+#+ room_front 0 16 1 21
+#+ room_front 2 16 2 17
+#+ room_front 0 22 0 23
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_saloon
+#+ room screen_a5a1 sets=rbtapper
+#+ room_cells t007__x1 tile=7 col=26 row=12
+#+ room_cells t007 tile=7 !t007__x1
+#+ room_cells t008__x1 tile=8 col=10 row=0
+#+ room_cells t008__x2 tile=8 col=11 row=0
+#+ room_cells t008__x3 tile=8 col=10 row=1
+#+ room_cells t008__x4 tile=8 col=11 row=1
+#+ room_cells t008__x5 tile=8 col=10 row=2
+#+ room_cells t008__x6 tile=8 col=11 row=2
+#+ room_cells t008__x7 tile=8 col=10 row=3
+#+ room_cells t008__x8 tile=8 col=11 row=3
+#+ room_cells t008__x9 tile=8 col=10 row=4
+#+ room_cells t008__x10 tile=8 col=11 row=4
+#+ room_cells t008__x11 tile=8 col=10 row=5
+#+ room_cells t008__x12 tile=8 col=11 row=5
+#+ room_cells t008__x13 tile=8 col=18 row=6
+#+ room_cells t008 tile=8-17 tile=98 tile=104-109 tile=115 tile=140-141 !t008__x1 !t008__x2 !t008__x3 !t008__x4 !t008__x5 !t008__x6 !t008__x7 !t008__x8 !t008__x9 !t008__x10 !t008__x11 !t008__x12 !t008__x13
+#+ room_cells t015 tile=23
+#+ room_cells t004 tile=4
+#+ room_cells t001 tile=2
+#+ room_cells t01b tile=26
+#+ room_cells t01a tile=28
+#+ room_cells t017 tile=24
+#+ room_cells t018 tile=25
+#+ room_cells t019 tile=27
+#+ room_cells t011 tile=22
+#+ room_cells t012 tile=21
+#+ room_cells t013 tile=20
+#+ room_cells t014 tile=19
+#+ room_cells door tile=38-97 tile=99-100
+#+ room_cells door__1 tile=7 col=26 row=12
+#+ room_cells door_floor tile=38-97 tile=99-100 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_floor__1 tile=7 col=26 row=12 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_ctop tile=44 tile=95
+#+ room_cells door_cfront tile=45 tile=96
+#+ room_cells door_cfoot tile=46 tile=97
+#+ room_cells door_top tile=41
+#+ room_cells b02b tile=44
+#+ room_cells b02c tile=45
+#+ room_cells b02d tile=46
+#+ room_cells fl027 tile=40
+#+ room_cells fl027__1 tile=39 col=6 row=10
+#+ room_cells fl027__2 tile=39 col=26 row=16
+#+ room_cells fl027__3 tile=39 col=2 row=22
+#+ room_cells fl05c tile=93
+#+ room_cells door_grey__x1 tile=39 col=6 row=10
+#+ room_cells door_grey__x2 tile=39 col=26 row=16
+#+ room_cells door_grey__x3 tile=39 col=2 row=22
+#+ room_cells door_grey tile=38-39 tile=41-47 tile=95-97 tile=99-100 !door_grey__x1 !door_grey__x2 !door_grey__x3
+#+ room_cells door_grey__1 tile=7 col=26 row=12 !door_grey__x1 !door_grey__x2 !door_grey__x3
+#+ room_cells fl05d tile=94
+#+ room_cells fl062 tile=99
+#+ room_cells fl063 tile=100
+#+ room_cells fl02e tile=47
+#+ room_cells top_leaf tile=98
+#+ room_cells cask tile=30-37
+#+ room_cells cask_top tile=30
+#+ room_cells cask_corner tile=37
+#+ room_cells cask_edge tile=30-36
+#+ room_cells sign tile=110-114 tile=116-139 tile=142 tile=1015-1017
+#+ room_cells sign__1 tile=8 col=10 row=0
+#+ room_cells sign__2 tile=8 col=11 row=0
+#+ room_cells sign__3 tile=8 col=10 row=1
+#+ room_cells sign__4 tile=8 col=11 row=1
+#+ room_cells sign__5 tile=8 col=10 row=2
+#+ room_cells sign__6 tile=8 col=11 row=2
+#+ room_cells sign__7 tile=8 col=10 row=3
+#+ room_cells sign__8 tile=8 col=11 row=3
+#+ room_cells sign__9 tile=8 col=10 row=4
+#+ room_cells sign__10 tile=8 col=11 row=4
+#+ room_cells sign__11 tile=8 col=10 row=5
+#+ room_cells sign__12 tile=8 col=11 row=5
+#+ room_cells sign__13 tile=8 col=18 row=6
+#+ room_cells sign_at tile=8 col=10 row=1
+#+ room_cells picture tile=143-177
+#+ room_cells picture_top tile=143
+#+ room_fill t007 wall64
+#+ room_fill t008 t008
+#+ room_fill t015 t015
+#+ room_cells t004__n !t004
+#+ room_cells t004__m1 tile=4 col=21 row=7
+#+ room_cells t004__m2 tile=4 col=21-22 row=8
+#+ room_cells t004__m3 tile=4 col=21-22 row=9
+#+ room_cells t004__m4 tile=4 col=6-24 row=16
+#+ room_cells t004__m5 tile=4 col=6-25 row=17
+#+ room_cells t004__m6 tile=4 col=6-25 row=18
+#+ room_cells t004__m7 tile=4 col=25 row=19
+#+ room_cells t004__m8 tile=4 col=25-26 row=20
+#+ room_cells t004__m9 tile=4 col=25-26 row=21
+#+ room_cells t004__s !t004__n !t004__m1 !t004__m2 !t004__m3 !t004__m4 !t004__m5 !t004__m6 !t004__m7 !t004__m8 !t004__m9
+#+ room_cells t004__d !t004__n !t004__s
+#+ room_fill t004__s t004
+#+ room_fill t004__d t004__mx
+#+ room_cells t001__n !t001
+#+ room_cells t001__m1 tile=2 col=9-19 row=7
+#+ room_cells t001__m2 tile=2 col=5-23 row=19
+#+ room_cells t001__s !t001__n !t001__m1 !t001__m2
+#+ room_cells t001__d !t001__n !t001__s
+#+ room_fill t001__s t001
+#+ room_fill t001__d t001__mx
+#+ room_fill t01b t01b
+#+ room_fill t01a t01a
+#+ room_fill t017 t017
+#+ room_fill t018 t018
+#+ room_fill t019 t019
+#+ room_fill t011 wall64
+#+ room_fill t011 e011
+#+ room_fill t012 wall64
+#+ room_fill t012 e012
+#+ room_fill t013 wall64
+#+ room_fill t013 e013
+#+ room_fill t014 wall64
+#+ room_fill t014 e014
+#+ room_fill door wall64
+#+ room_fill door__1 wall64
+#+ room_fill fl027 fl027
+#+ room_fill fl027__1 fl027
+#+ room_fill fl027__2 fl027
+#+ room_fill fl027__3 fl027
+#+ room_fill fl05c fl05c
+#+ room_fill fl05d fl05d
+#+ room_fill fl062 fl062
+#+ room_fill fl063 fl063
+#+ room_fill fl02e fl02e
+#+ room_at top_leaf t007 0 16
+#+ room_at door_top hole -16 0
+#+ room_fill door_ctop t001
+#+ room_fill door_cfront t01b
+#+ room_fill door_cfoot t01a
+#+ room_fill b02b dk
+#+ room_fill b02c dk
+#+ room_fill b02d ft02d
+#+ room_fill cask wall64
+#+ room_fill cask_corner wall64
+#+ room_fill cask_corner e024
+#+ room_mask door_grey t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask door_grey__1 t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask cask_edge t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_fill sign t008
+#+ room_fill sign__1 t008
+#+ room_fill sign__2 t008
+#+ room_fill sign__3 t008
+#+ room_fill sign__4 t008
+#+ room_fill sign__5 t008
+#+ room_fill sign__6 t008
+#+ room_fill sign__7 t008
+#+ room_fill sign__8 t008
+#+ room_fill sign__9 t008
+#+ room_fill sign__10 t008
+#+ room_fill sign__11 t008
+#+ room_fill sign__12 t008
+#+ room_fill sign__13 t008
+#+ room_fill picture wall64
+#+ room_at door_top door -16 0
+#+ room_at cask_top cask -3 0
+#+ room_at sign_at wallpic00|wallpic01|wallpic02|wallpic03|wallpic04|wallpic05|wallpic06|wallpic07|wallpic08|wallpic09|wallpic10|wallpic11|wallpic12 25 -12
+#+ room_at sign_at walllamp_l 10 6
+#+ room_at sign_at walllamp_r 138 6
+#+ room_at picture_top sign_wall -44 14
+#+ room_react picture_top 370 38 moose_right:1
+#+ room_react_when moose_right_oh life_lost == 1
+#+ room_react_when moose_right_hearts dancers_on == 1
+#+ room_front 0 4 5 9
+#+ room_front 0 10 3 15
+#+ room_front 4 10 4 11
+#+ room_front 0 16 1 21
+#+ room_front 2 16 2 17
+#+ room_front 0 22 0 23
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 26 11 26 14
+#+ room_front 25 11 25 11
+#+ room_front 25 13 25 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 30 23 30 26
+#+ room_front 29 23 29 23
+#+ room_front 29 25 29 26
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_a5a1
+#+ room screen_9e21 sets=rbtapper
+#+ room_cells t007__x1 tile=7 col=26 row=4
+#+ room_cells t007__x2 tile=7 col=27 row=4
+#+ room_cells t007__x3 tile=7 col=28 row=5
+#+ room_cells t007__x4 tile=7 col=29 row=5
+#+ room_cells t007__x5 tile=7 col=30 row=6
+#+ room_cells t007__x6 tile=7 col=4 row=12
+#+ room_cells t007 tile=7 tile=713 tile=718-721 !t007__x1 !t007__x2 !t007__x3 !t007__x4 !t007__x5 !t007__x6
+#+ room_cells t008__x1 tile=8 col=10 row=0
+#+ room_cells t008__x2 tile=8 col=11 row=0
+#+ room_cells t008__x3 tile=8 col=10 row=1
+#+ room_cells t008__x4 tile=8 col=11 row=1
+#+ room_cells t008__x5 tile=8 col=10 row=2
+#+ room_cells t008__x6 tile=8 col=11 row=2
+#+ room_cells t008__x7 tile=8 col=10 row=3
+#+ room_cells t008__x8 tile=8 col=11 row=3
+#+ room_cells t008__x9 tile=8 col=10 row=4
+#+ room_cells t008__x10 tile=8 col=11 row=4
+#+ room_cells t008__x11 tile=8 col=10 row=5
+#+ room_cells t008__x12 tile=8 col=11 row=5
+#+ room_cells t008__x13 tile=8 col=18 row=6
+#+ room_cells t008 tile=8-17 tile=98 tile=104-109 tile=115 tile=140-141 !t008__x1 !t008__x2 !t008__x3 !t008__x4 !t008__x5 !t008__x6 !t008__x7 !t008__x8 !t008__x9 !t008__x10 !t008__x11 !t008__x12 !t008__x13
+#+ room_cells t015 tile=23
+#+ room_cells t004 tile=4
+#+ room_cells t001 tile=2
+#+ room_cells t01b tile=26
+#+ room_cells t01a tile=28
+#+ room_cells t017 tile=24
+#+ room_cells t018 tile=25
+#+ room_cells t019 tile=27
+#+ room_cells t011 tile=22
+#+ room_cells t012 tile=21
+#+ room_cells t013 tile=20
+#+ room_cells t014 tile=19
+#+ room_cells door tile=38-97 tile=99-100
+#+ room_cells door__1 tile=7 col=4 row=12
+#+ room_cells door_floor tile=38-97 tile=99-100 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_floor__1 tile=7 col=4 row=12 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_ctop tile=44 tile=95
+#+ room_cells door_cfront tile=45 tile=96
+#+ room_cells door_cfoot tile=46 tile=97
+#+ room_cells door_top tile=41
+#+ room_cells b02b tile=44
+#+ room_cells b02c tile=45
+#+ room_cells b02d tile=46
+#+ room_cells fl027 tile=40
+#+ room_cells fl027__1 tile=39 col=24 row=10
+#+ room_cells fl027__2 tile=39 col=4 row=16
+#+ room_cells fl027__3 tile=39 col=28 row=22
+#+ room_cells fl05c tile=93
+#+ room_cells door_grey__x1 tile=39 col=24 row=10
+#+ room_cells door_grey__x2 tile=39 col=4 row=16
+#+ room_cells door_grey__x3 tile=39 col=28 row=22
+#+ room_cells door_grey tile=38-39 tile=41-47 tile=95-97 tile=99-100 !door_grey__x1 !door_grey__x2 !door_grey__x3
+#+ room_cells door_grey__1 tile=7 col=4 row=12 !door_grey__x1 !door_grey__x2 !door_grey__x3
+#+ room_cells fl05d tile=94
+#+ room_cells fl062 tile=99
+#+ room_cells fl063 tile=100
+#+ room_cells fl02e tile=47
+#+ room_cells top_leaf tile=98
+#+ room_cells cask tile=30-37
+#+ room_cells cask_top tile=30
+#+ room_cells cask_corner tile=37
+#+ room_cells cask_edge tile=30-36
+#+ room_cells sign tile=110-114 tile=116-139 tile=142 tile=1015-1017
+#+ room_cells sign__1 tile=8 col=10 row=0
+#+ room_cells sign__2 tile=8 col=11 row=0
+#+ room_cells sign__3 tile=8 col=10 row=1
+#+ room_cells sign__4 tile=8 col=11 row=1
+#+ room_cells sign__5 tile=8 col=10 row=2
+#+ room_cells sign__6 tile=8 col=11 row=2
+#+ room_cells sign__7 tile=8 col=10 row=3
+#+ room_cells sign__8 tile=8 col=11 row=3
+#+ room_cells sign__9 tile=8 col=10 row=4
+#+ room_cells sign__10 tile=8 col=11 row=4
+#+ room_cells sign__11 tile=8 col=10 row=5
+#+ room_cells sign__12 tile=8 col=11 row=5
+#+ room_cells sign__13 tile=8 col=18 row=6
+#+ room_cells sign_at tile=8 col=10 row=1
+#+ room_cells picture tile=143-177
+#+ room_cells picture_top tile=143
+#+ room_cells figure tile=677-712 tile=714-717
+#+ room_cells figure__1 tile=7 col=26 row=4
+#+ room_cells figure__2 tile=7 col=27 row=4
+#+ room_cells figure__3 tile=7 col=28 row=5
+#+ room_cells figure__4 tile=7 col=29 row=5
+#+ room_cells figure__5 tile=7 col=30 row=6
+#+ room_cells figure_top tile=711
+#+ room_fill t007 wall64
+#+ room_cells t008__n !t008
+#+ room_cells t008__m1 tile=8 col=10 row=6
+#+ room_cells t008__s !t008__n !t008__m1
+#+ room_cells t008__d !t008__n !t008__s
+#+ room_fill t008__s t008
+#+ room_fill t008__d t008__mx
+#+ room_fill t015 t015
+#+ room_cells t004__n !t004
+#+ room_cells t004__m1 tile=4 col=9 row=7
+#+ room_cells t004__m2 tile=4 col=8-9 row=8
+#+ room_cells t004__m3 tile=4 col=8-9 row=9
+#+ room_cells t004__m4 tile=4 col=6-24 row=16
+#+ room_cells t004__m5 tile=4 col=6-24 row=17
+#+ room_cells t004__m6 tile=4 col=6-24 row=18
+#+ room_cells t004__m7 tile=4 col=5 row=19
+#+ room_cells t004__m8 tile=4 col=4-5 row=20
+#+ room_cells t004__m9 tile=4 col=4-5 row=21
+#+ room_cells t004__s !t004__n !t004__m1 !t004__m2 !t004__m3 !t004__m4 !t004__m5 !t004__m6 !t004__m7 !t004__m8 !t004__m9
+#+ room_cells t004__d !t004__n !t004__s
+#+ room_fill t004__s t004
+#+ room_fill t004__d t004__mx
+#+ room_cells t001__n !t001
+#+ room_cells t001__m1 tile=2 col=7-21 row=13
+#+ room_cells t001__m2 tile=2 col=3-25 row=25
+#+ room_cells t001__s !t001__n !t001__m1 !t001__m2
+#+ room_cells t001__d !t001__n !t001__s
+#+ room_fill t001__s t001
+#+ room_fill t001__d t001__mx
+#+ room_fill t01b t01b
+#+ room_fill t01a t01a
+#+ room_fill t017 t017
+#+ room_fill t018 t018
+#+ room_fill t019 t019
+#+ room_fill t011 wall64
+#+ room_fill t011 e011
+#+ room_fill t012 wall64
+#+ room_fill t012 e012
+#+ room_fill t013 wall64
+#+ room_fill t013 e013
+#+ room_fill t014 wall64
+#+ room_fill t014 e014
+#+ room_fill door wall64
+#+ room_fill door__1 wall64
+#+ room_fill fl027 fl027
+#+ room_fill fl027__1 fl027
+#+ room_fill fl027__2 fl027
+#+ room_fill fl027__3 fl027
+#+ room_fill fl05c fl05c
+#+ room_fill fl05d fl05d
+#+ room_fill fl062 fl062
+#+ room_fill fl063 fl063
+#+ room_fill fl02e fl02e
+#+ room_at top_leaf t007 0 16
+#+ room_at door_top hole -16 0
+#+ room_fill door_ctop t001
+#+ room_fill door_cfront t01b
+#+ room_fill door_cfoot t01a
+#+ room_fill b02b dk
+#+ room_fill b02c dk
+#+ room_fill b02d ft02d
+#+ room_fill cask wall64
+#+ room_fill cask_corner wall64
+#+ room_fill cask_corner e024
+#+ room_mask door_grey t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask door_grey__1 t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask cask_edge t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_fill sign t008
+#+ room_cells sign__1__n !sign__1
+#+ room_cells sign__1__m1 tile=8 col=10 row=0
+#+ room_cells sign__1__s !sign__1__n !sign__1__m1
+#+ room_cells sign__1__d !sign__1__n !sign__1__s
+#+ room_fill sign__1__s t008
+#+ room_fill sign__1__d t008__mx
+#+ room_fill sign__2 t008
+#+ room_cells sign__3__n !sign__3
+#+ room_cells sign__3__m1 tile=8 col=10 row=1
+#+ room_cells sign__3__s !sign__3__n !sign__3__m1
+#+ room_cells sign__3__d !sign__3__n !sign__3__s
+#+ room_fill sign__3__s t008
+#+ room_fill sign__3__d t008__mx
+#+ room_fill sign__4 t008
+#+ room_cells sign__5__n !sign__5
+#+ room_cells sign__5__m1 tile=8 col=10 row=2
+#+ room_cells sign__5__s !sign__5__n !sign__5__m1
+#+ room_cells sign__5__d !sign__5__n !sign__5__s
+#+ room_fill sign__5__s t008
+#+ room_fill sign__5__d t008__mx
+#+ room_fill sign__6 t008
+#+ room_cells sign__7__n !sign__7
+#+ room_cells sign__7__m1 tile=8 col=10 row=3
+#+ room_cells sign__7__s !sign__7__n !sign__7__m1
+#+ room_cells sign__7__d !sign__7__n !sign__7__s
+#+ room_fill sign__7__s t008
+#+ room_fill sign__7__d t008__mx
+#+ room_fill sign__8 t008
+#+ room_cells sign__9__n !sign__9
+#+ room_cells sign__9__m1 tile=8 col=10 row=4
+#+ room_cells sign__9__s !sign__9__n !sign__9__m1
+#+ room_cells sign__9__d !sign__9__n !sign__9__s
+#+ room_fill sign__9__s t008
+#+ room_fill sign__9__d t008__mx
+#+ room_fill sign__10 t008
+#+ room_cells sign__11__n !sign__11
+#+ room_cells sign__11__m1 tile=8 col=10 row=5
+#+ room_cells sign__11__s !sign__11__n !sign__11__m1
+#+ room_cells sign__11__d !sign__11__n !sign__11__s
+#+ room_fill sign__11__s t008
+#+ room_fill sign__11__d t008__mx
+#+ room_fill sign__12 t008
+#+ room_fill sign__13 t008
+#+ room_fill picture wall64
+#+ room_fill figure wall64
+#+ room_fill figure__1 wall64
+#+ room_fill figure__2 wall64
+#+ room_fill figure__3 wall64
+#+ room_fill figure__4 wall64
+#+ room_fill figure__5 wall64
+#+ room_at door_top door -16 0
+#+ room_at cask_top cask -3 0
+#+ room_cells sign_at__at1_wallpic00 tile=8 col=11 row=1
+#+ room_at sign_at__at1_wallpic00 wallpic00|wallpic01|wallpic02|wallpic03|wallpic04|wallpic05|wallpic06|wallpic07|wallpic08|wallpic09|wallpic10|wallpic11|wallpic12 25 -12
+#+ room_cells sign_at__at1_walllamp_l tile=8 col=11 row=1
+#+ room_at sign_at__at1_walllamp_l walllamp_l 10 6
+#+ room_cells sign_at__at1_walllamp_r tile=8 col=11 row=1
+#+ room_at sign_at__at1_walllamp_r walllamp_r 138 6
+#+ room_at picture_top sign_wall -44 14
+#+ room_front 25 4 25 9
+#+ room_front 24 4 24 5
+#+ room_front 0 10 4 11
+#+ room_front 0 12 3 15
+#+ room_front 28 16 31 17
+#+ room_front 29 18 31 21
+#+ room_front 24 5 24 8
+#+ room_front 23 5 23 5
+#+ room_front 23 7 23 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 28 17 28 20
+#+ room_front 27 17 27 17
+#+ room_front 27 19 27 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
+#+ room_react figure_top -61 -10 moose:1
+#+ room_react_when moose_oh life_lost == 1
+#+ room_react_when moose_hearts dancers_on == 1
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_9e21
+#+ room screen_attract_demo sets=rbtapper
+#+ room_cells t007__x1 tile=7 col=24 row=10
+#+ room_cells t007__x2 tile=7 col=4 row=12
+#+ room_cells t007 tile=7 !t007__x1 !t007__x2
+#+ room_cells t007__1 tile=20 col=6 row=10 !t007__x1 !t007__x2
+#+ room_cells t008 tile=0x008 tile=0x016 tile=0x01c tile=0x090
+#+ room_cells t015 tile=0x015
+#+ room_cells t004 tile=4
+#+ room_cells t001 tile=2
+#+ room_cells t01b tile=26
+#+ room_cells t01a tile=28
+#+ room_cells t017 tile=24
+#+ room_cells t018 tile=25
+#+ room_cells t019 tile=27
+#+ room_cells t011 tile=22
+#+ room_cells t012 tile=21
+#+ room_cells t013__x1 tile=20 col=6 row=10
+#+ room_cells t013 tile=20 !t013__x1
+#+ room_cells t013__1 tile=7 col=24 row=10 !t013__x1
+#+ room_cells t014 tile=19
+#+ room_cells door tile=38-100
+#+ room_cells door__1 tile=7 col=4 row=12
+#+ room_cells door_floor tile=38-100 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_floor__1 tile=7 col=4 row=12 min>0+50 r>b-20 b>r-20 r>g-20 share=25
+#+ room_cells door_ctop tile=44 tile=95
+#+ room_cells door_cfront tile=45 tile=96
+#+ room_cells door_cfoot tile=46 tile=97
+#+ room_cells door_top tile=41
+#+ room_cells b02b tile=44
+#+ room_cells b02c tile=45
+#+ room_cells b02d tile=46
+#+ room_cells fl027 tile=92
+#+ room_cells fl027__1 tile=39 col=2 row=22
+#+ room_cells fl05c tile=93
+#+ room_cells door_grey__x1 tile=39 col=2 row=22
+#+ room_cells door_grey tile=38-91 tile=95-100 !door_grey__x1
+#+ room_cells door_grey__1 tile=7 col=4 row=12 !door_grey__x1
+#+ room_cells fl05d tile=94
+#+ room_cells fl062 tile=99
+#+ room_cells fl063 tile=100
+#+ room_cells fl02e tile=47
+#+ room_cells top_leaf tile=0x01c
+#+ room_cells cask tile=30-37
+#+ room_cells cask_top tile=30
+#+ room_cells cask_corner tile=37
+#+ room_cells cask_edge tile=30-36
+#+ room_cells picture tile=143-177
+#+ room_cells picture_top tile=143
+#+ room_cells frame tile=101-103
+#+ room_cells panel tile=0
+#+ room_fill t007 wall64
+#+ room_fill t007__1 wall64
+#+ room_cells t004__n !t004
+#+ room_cells t004__m1 tile=4 col=4-18 row=22
+#+ room_cells t004__m2 tile=4 col=3-18 row=23
+#+ room_cells t004__m3 tile=4 col=3-18 row=24
+#+ room_cells t004__m4 tile=4 col=3-20 row=25
+#+ room_cells t004__m5 tile=4 col=3-18 row=26
+#+ room_cells t004__m6 tile=4 col=28 row=26
+#+ room_cells t004__m7 tile=4 col=2-18 row=27
+#+ room_cells t004__m8 tile=4 col=2-20 row=28
+#+ room_cells t004__m9 tile=4 col=2-4 row=29
+#+ room_cells t004__m10 tile=4 col=6-18 row=29
+#+ room_cells t004__s !t004__n !t004__m1 !t004__m2 !t004__m3 !t004__m4 !t004__m5 !t004__m6 !t004__m7 !t004__m8 !t004__m9 !t004__m10
+#+ room_cells t004__d !t004__n !t004__s
+#+ room_fill t004__s t004
+#+ room_fill t004__d t004__mx
+#+ room_cells t001__n !t001
+#+ room_cells t001__m1 tile=2 col=7-21 row=13
+#+ room_cells t001__m2 tile=2 col=5-23 row=19
+#+ room_cells t001__s !t001__n !t001__m1 !t001__m2
+#+ room_cells t001__d !t001__n !t001__s
+#+ room_fill t001__s t001
+#+ room_fill t001__d t001__mx
+#+ room_fill t01b t01b
+#+ room_fill t01a t01a
+#+ room_fill t017 t017
+#+ room_fill t018 t018
+#+ room_fill t019 t019
+#+ room_fill t011 wall64
+#+ room_fill t011 e011
+#+ room_fill t012 wall64
+#+ room_fill t012 e012
+#+ room_fill t013 wall64
+#+ room_fill t013__1 wall64
+#+ room_fill t013 e013
+#+ room_cells t013__1__n !t013__1
+#+ room_cells t013__1__m1 tile=7 col=24 row=10
+#+ room_cells t013__1__s !t013__1__n !t013__1__m1
+#+ room_cells t013__1__d !t013__1__n !t013__1__s
+#+ room_fill t013__1__s e013
+#+ room_fill t013__1__d e013__mx
+#+ room_fill t014 wall64
+#+ room_fill t014 e014
+#+ room_fill door wall64
+#+ room_fill door__1 wall64
+#+ room_fill fl027 fl027
+#+ room_fill fl027__1 fl027
+#+ room_fill fl05c fl05c
+#+ room_fill fl05d fl05d
+#+ room_fill fl062 fl062
+#+ room_fill fl063 fl063
+#+ room_fill fl02e fl02e
+#+ room_at door_top hole -16 0
+#+ room_fill door_ctop t001
+#+ room_fill door_cfront t01b
+#+ room_fill door_cfoot t01a
+#+ room_fill b02b dk
+#+ room_fill b02c dk
+#+ room_fill b02d ft02d
+#+ room_fill cask wall64
+#+ room_fill cask_corner wall64
+#+ room_fill cask_corner e024
+#+ room_mask door_grey t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask door_grey__1 t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_mask cask_edge t004 min>0+50 r>b-20 b>r-20 r>g-20
+#+ room_fill picture wall64
+#+ room_cells frame__n !frame
+#+ room_cells frame__m1 tile=103 col=23 row=1
+#+ room_cells frame__m2 tile=103 col=23 row=2
+#+ room_cells frame__m3 tile=103 col=23 row=3
+#+ room_cells frame__m4 tile=103 col=23 row=4
+#+ room_cells frame__m5 tile=103 col=23 row=5
+#+ room_cells frame__m6 tile=103 col=23 row=6
+#+ room_cells frame__m7 tile=103 col=23 row=7
+#+ room_cells frame__m8 tile=103 col=23 row=8
+#+ room_cells frame__m9 tile=103 col=23 row=9
+#+ room_cells frame__s !frame__n !frame__m1 !frame__m2 !frame__m3 !frame__m4 !frame__m5 !frame__m6 !frame__m7 !frame__m8 !frame__m9
+#+ room_cells frame__d !frame__n !frame__s
+#+ room_fill frame__s t015
+#+ room_fill frame__d t015__mx
+#+ room_fill panel panel
+#+ room_at door_top door -16 0
+#+ room_at cask_top cask -3 0
+#+ room_at picture_top sign_wall -44 14
+#+ room_at picture_top buck_right 382 -8
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_attract_demo
+#+ room screen_bonus sets=rbtapper
+#+ room_cells w7__x1 tile=7 col=31 row=21
+#+ room_cells w7 tile=7 !w7__x1
+#+ room_cells w8__x1 tile=8 col=8 row=2
+#+ room_cells w8__x2 tile=8 col=9 row=2
+#+ room_cells w8__x3 tile=8 col=10 row=2
+#+ room_cells w8__x4 tile=8 col=19 row=2
+#+ room_cells w8__x5 tile=8 col=20 row=2
+#+ room_cells w8__x6 tile=8 col=8 row=3
+#+ room_cells w8__x7 tile=8 col=9 row=3
+#+ room_cells w8__x8 tile=8 col=10 row=3
+#+ room_cells w8__x9 tile=8 col=20 row=3
+#+ room_cells w8__x10 tile=8 col=8 row=4
+#+ room_cells w8__x11 tile=8 col=9 row=4
+#+ room_cells w8__x12 tile=8 col=10 row=4
+#+ room_cells w8__x13 tile=8 col=20 row=4
+#+ room_cells w8__x14 tile=8 col=8 row=5
+#+ room_cells w8__x15 tile=8 col=9 row=5
+#+ room_cells w8__x16 tile=8 col=20 row=5
+#+ room_cells w8__x17 tile=8 col=8 row=6
+#+ room_cells w8__x18 tile=8 col=9 row=6
+#+ room_cells w8__x19 tile=8 col=20 row=6
+#+ room_cells w8__x20 tile=8 col=8 row=7
+#+ room_cells w8__x21 tile=8 col=9 row=7
+#+ room_cells w8__x22 tile=8 col=10 row=7
+#+ room_cells w8__x23 tile=8 col=20 row=7
+#+ room_cells w8__x24 tile=8 col=8 row=8
+#+ room_cells w8__x25 tile=8 col=9 row=8
+#+ room_cells w8__x26 tile=8 col=10 row=8
+#+ room_cells w8__x27 tile=8 col=20 row=8
+#+ room_cells w8__x28 tile=8 col=8 row=9
+#+ room_cells w8__x29 tile=8 col=9 row=9
+#+ room_cells w8__x30 tile=8 col=10 row=9
+#+ room_cells w8__x31 tile=8 col=19 row=9
+#+ room_cells w8__x32 tile=8 col=20 row=9
+#+ room_cells w8__x33 tile=8 col=8 row=10
+#+ room_cells w8__x34 tile=8 col=9 row=10
+#+ room_cells w8__x35 tile=8 col=10 row=10
+#+ room_cells w8__x36 tile=8 col=11 row=10
+#+ room_cells w8__x37 tile=8 col=19 row=10
+#+ room_cells w8__x38 tile=8 col=20 row=10
+#+ room_cells w8__x39 tile=8 col=8 row=11
+#+ room_cells w8__x40 tile=8 col=9 row=11
+#+ room_cells w8__x41 tile=8 col=10 row=11
+#+ room_cells w8__x42 tile=8 col=11 row=11
+#+ room_cells w8__x43 tile=8 col=12 row=11
+#+ room_cells w8__x44 tile=8 col=13 row=11
+#+ room_cells w8__x45 tile=8 col=17 row=11
+#+ room_cells w8__x46 tile=8 col=18 row=11
+#+ room_cells w8__x47 tile=8 col=19 row=11
+#+ room_cells w8__x48 tile=8 col=20 row=11
+#+ room_cells w8 tile=8-255 !w8__x1 !w8__x2 !w8__x3 !w8__x4 !w8__x5 !w8__x6 !w8__x7 !w8__x8 !w8__x9 !w8__x10 !w8__x11 !w8__x12 !w8__x13 !w8__x14 !w8__x15 !w8__x16 !w8__x17 !w8__x18 !w8__x19 !w8__x20 !w8__x21 !w8__x22 !w8__x23 !w8__x24 !w8__x25 !w8__x26 !w8__x27 !w8__x28 !w8__x29 !w8__x30 !w8__x31 !w8__x32 !w8__x33 !w8__x34 !w8__x35 !w8__x36 !w8__x37 !w8__x38 !w8__x39 !w8__x40 !w8__x41 !w8__x42 !w8__x43 !w8__x44 !w8__x45 !w8__x46 !w8__x47 !w8__x48
+#+ room_cells logo tile=256-334
+#+ room_cells logo__1 tile=8 col=8 row=2
+#+ room_cells logo__2 tile=8 col=9 row=2
+#+ room_cells logo__3 tile=8 col=10 row=2
+#+ room_cells logo__4 tile=0 col=14 row=2
+#+ room_cells logo__5 tile=0 col=15 row=2
+#+ room_cells logo__6 tile=0 col=16 row=2
+#+ room_cells logo__7 tile=8 col=19 row=2
+#+ room_cells logo__8 tile=8 col=20 row=2
+#+ room_cells logo__9 tile=8 col=8 row=3
+#+ room_cells logo__10 tile=8 col=9 row=3
+#+ room_cells logo__11 tile=8 col=10 row=3
+#+ room_cells logo__12 tile=8 col=20 row=3
+#+ room_cells logo__13 tile=8 col=8 row=4
+#+ room_cells logo__14 tile=8 col=9 row=4
+#+ room_cells logo__15 tile=8 col=10 row=4
+#+ room_cells logo__16 tile=8 col=20 row=4
+#+ room_cells logo__17 tile=8 col=8 row=5
+#+ room_cells logo__18 tile=8 col=9 row=5
+#+ room_cells logo__19 tile=8 col=20 row=5
+#+ room_cells logo__20 tile=8 col=8 row=6
+#+ room_cells logo__21 tile=8 col=9 row=6
+#+ room_cells logo__22 tile=8 col=20 row=6
+#+ room_cells logo__23 tile=8 col=8 row=7
+#+ room_cells logo__24 tile=8 col=9 row=7
+#+ room_cells logo__25 tile=8 col=10 row=7
+#+ room_cells logo__26 tile=8 col=20 row=7
+#+ room_cells logo__27 tile=8 col=8 row=8
+#+ room_cells logo__28 tile=8 col=9 row=8
+#+ room_cells logo__29 tile=8 col=10 row=8
+#+ room_cells logo__30 tile=8 col=20 row=8
+#+ room_cells logo__31 tile=8 col=8 row=9
+#+ room_cells logo__32 tile=8 col=9 row=9
+#+ room_cells logo__33 tile=8 col=10 row=9
+#+ room_cells logo__34 tile=0 col=16 row=9
+#+ room_cells logo__35 tile=8 col=19 row=9
+#+ room_cells logo__36 tile=8 col=20 row=9
+#+ room_cells logo__37 tile=8 col=8 row=10
+#+ room_cells logo__38 tile=8 col=9 row=10
+#+ room_cells logo__39 tile=8 col=10 row=10
+#+ room_cells logo__40 tile=8 col=11 row=10
+#+ room_cells logo__41 tile=8 col=19 row=10
+#+ room_cells logo__42 tile=8 col=20 row=10
+#+ room_cells logo__43 tile=8 col=8 row=11
+#+ room_cells logo__44 tile=8 col=9 row=11
+#+ room_cells logo__45 tile=8 col=10 row=11
+#+ room_cells logo__46 tile=8 col=11 row=11
+#+ room_cells logo__47 tile=8 col=12 row=11
+#+ room_cells logo__48 tile=8 col=13 row=11
+#+ room_cells logo__49 tile=8 col=17 row=11
+#+ room_cells logo__50 tile=8 col=18 row=11
+#+ room_cells logo__51 tile=8 col=19 row=11
+#+ room_cells logo__52 tile=8 col=20 row=11
+#+ room_cells logo_top tile=8 col=8 row=2
+#+ room_cells btop tile=1 tile=335
+#+ room_cells bend tile=335
+#+ room_cells bfront tile=336-343
+#+ room_cells bfloor__x1 tile=0 col=14 row=2
+#+ room_cells bfloor__x2 tile=0 col=15 row=2
+#+ room_cells bfloor__x3 tile=0 col=16 row=2
+#+ room_cells bfloor__x4 tile=0 col=16 row=9
+#+ room_cells bfloor tile=0 !bfloor__x1 !bfloor__x2 !bfloor__x3 !bfloor__x4
+#+ room_cells bside tile=338 tile=340 tile=342
+#+ room_cells bside_lip tile=336
+#+ room_cells bgap tile=344
+#+ room_cells brail tile=345-353
+#+ room_cells brail__1 tile=7 col=31 row=21
+#+ room_cells br185 tile=345
+#+ room_cells br186 tile=346
+#+ room_cells br187 tile=347
+#+ room_cells br187__1 tile=7 col=31 row=21
+#+ room_cells br188 tile=348
+#+ room_cells br189 tile=349
+#+ room_cells br18a tile=353
+#+ room_cells br18b tile=352
+#+ room_cells br18c tile=350
+#+ room_fill w7 wall64
+#+ room_fill w8 t008
+#+ room_fill logo t008
+#+ room_fill logo__1 t008
+#+ room_fill logo__2 t008
+#+ room_fill logo__3 t008
+#+ room_fill logo__4 t008
+#+ room_fill logo__5 t008
+#+ room_fill logo__6 t008
+#+ room_fill logo__7 t008
+#+ room_fill logo__8 t008
+#+ room_fill logo__9 t008
+#+ room_fill logo__10 t008
+#+ room_fill logo__11 t008
+#+ room_fill logo__12 t008
+#+ room_fill logo__13 t008
+#+ room_fill logo__14 t008
+#+ room_fill logo__15 t008
+#+ room_fill logo__16 t008
+#+ room_fill logo__17 t008
+#+ room_fill logo__18 t008
+#+ room_fill logo__19 t008
+#+ room_fill logo__20 t008
+#+ room_fill logo__21 t008
+#+ room_fill logo__22 t008
+#+ room_fill logo__23 t008
+#+ room_fill logo__24 t008
+#+ room_fill logo__25 t008
+#+ room_fill logo__26 t008
+#+ room_fill logo__27 t008
+#+ room_fill logo__28 t008
+#+ room_fill logo__29 t008
+#+ room_fill logo__30 t008
+#+ room_fill logo__31 t008
+#+ room_fill logo__32 t008
+#+ room_fill logo__33 t008
+#+ room_fill logo__34 t008
+#+ room_fill logo__35 t008
+#+ room_fill logo__36 t008
+#+ room_fill logo__37 t008
+#+ room_fill logo__38 t008
+#+ room_fill logo__39 t008
+#+ room_fill logo__40 t008
+#+ room_fill logo__41 t008
+#+ room_fill logo__42 t008
+#+ room_fill logo__43 t008
+#+ room_fill logo__44 t008
+#+ room_fill logo__45 t008
+#+ room_fill logo__46 t008
+#+ room_fill logo__47 t008
+#+ room_fill logo__48 t008
+#+ room_fill logo__49 t008
+#+ room_fill logo__50 t008
+#+ room_fill logo__51 t008
+#+ room_fill logo__52 t008
+#+ room_fill bgap wall64
+#+ room_fill brail wall64
+#+ room_fill brail__1 wall64
+#+ room_at logo_top wide00|wide01|wide02|wide03|wide04|wide05|wide06|wide07|wide08|wide09|wide10|wide11|wide12 -5 -10
+#+ room_at logo_top sign_left -120 8
+#+ room_at logo_top buck 290 10
+#+ room_at logo_top lamp_l -28 32
+#+ room_at logo_top lamp_r 248 32
+#+ room_fill bfloor t004
+#+ room_fill bgap bgap
+#+ room_fill br185 br185
+#+ room_fill br186 br186
+#+ room_fill br187 br187
+#+ room_cells br187__1__n !br187__1
+#+ room_cells br187__1__m1 tile=7 col=31 row=21
+#+ room_cells br187__1__s !br187__1__n !br187__1__m1
+#+ room_cells br187__1__d !br187__1__n !br187__1__s
+#+ room_fill br187__1__s br187
+#+ room_fill br187__1__d br187__mx
+#+ room_fill br188 br188
+#+ room_fill br189 br189
+#+ room_fill br18a br18a
+#+ room_fill br18b br18b
+#+ room_fill br18c br18c
+#+ room_at logo_top brr21_31 368 304
+#+ room_at logo_top brr22_31 368 320
+#+ room_at logo_top brr23_31 368 336
+#+ room_fill btop btop2
+#+ room_fill bend bwedge
+#+ room_fill bfront bfront
+#+ room_fill bside bside
+#+ room_fill bside_lip bside_lip
+#+ room_at logo_top bwedge_r 320 192
+#+ room_at logo_top bwedge_r 336 208
+#+ room_at logo_top bside_lip_r 336 224
+#+ room_at logo_top bside_r 336 240
+#+ room_at logo_top bside_r 336 256
+#+ room_at logo_top bside_r 336 272
+#+ room_at logo_top bside_r 336 288
+#+ room_at logo_top bside_r 336 304
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_punk shown == 2
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_sky shown == 1
+#+ room_react logo_top 72 -16 snone:1
+#+ room_react_when blimp shown == 1
+#+ room_react_drift -1 0 6
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_front shown == 1
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_back shown == 3
+#+ room_react logo_top 32 24 snone:1
+#+ room_react_when bonus_space_ship shown == 3
+#+ room_react_drift -1 0 2
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_front shown == 3
+#+ room screen_69a1 sets=rbtapper
+#+ room_cells sky tile=6 tile=762-765 tile=772 tile=905-924
+#+ room_cells turf tile=10 tile=816 tile=883
+#+ room_cells blimp_top tile=906
+#+ room_fill sky sky
+#+ room_fill sky clouds
+#+ room_fill sky blimp_strip
+#+ room_fill turf turf
+#+ room_scroll clouds 1 2
+#+ room_scroll blimp_strip -4 3
+#+ room_cells stand tile=11-617 tile=766-771 tile=773-807 tile=860-864 tile=866 tile=870-882 tile=884-897
+#+ room_cells tunnel_at tile=869
+#+ room_fill stand backdrop
+#+ room_mask stand sky b>r+150
+#+ room_mask stand clouds b>r+150
+#+ room_mask stand blimp_strip b>r+150
+#+ room_mask stand bleachers r>b-150
+#+ room_cells bar tile=853-859 tile=865 tile=867-869
+#+ room_cells cart tile=808-815 tile=817-852
+#+ room_cells rest !sky !turf !stand !bar !cart
+#+ room_cells barend tile=865 tile=867-869 tile=898
+#+ room_fill rest dk
+#+ room_mask rest turf g>r+60 g>b+60
+#+ room_mask rest sky b>r+150 g>r+80
+#+ room_mask rest clouds b>r+150 g>r+80
+#+ room_mask rest blimp_strip b>r+150 g>r+80
+#+ room_mask rest sw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask rest swff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask rest sw492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw922400 r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw00006d r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask rest sw6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask rest swffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask rest swdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask rest sw0024b6 r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask rest sw494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask rest swff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask barend turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask barend bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_fill bar bar_all
+#+ room_mask bar turf g>r+60 g>b+60
+#+ room_mask bar turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask bar bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask bar bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all 0>max-20
+#+ room_mask barend bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_fill bar bar_ends
+#+ room_fill barend bar_ends
+#+ room_fill stand bar_ends
+#+ room_fill turf bar_ends
+#+ room_fill rest bar_ends
+#+ room_at tunnel_at tunnel -68 -100
+#+ room_fill cart backdrop
+#+ room_fill cart clouds
+#+ room_fill cart blimp_strip
+#+ room_at blimp_top umbrella -186 30
+#+ room_at blimp_top cart -158 53
+#+ room_at blimp_top umbrella -218 126
+#+ room_at blimp_top cart -190 149
+#+ room_at blimp_top umbrella -250 222
+#+ room_at blimp_top cart -222 245
+#+ room_at blimp_top umbrella -282 318
+#+ room_at blimp_top cart -254 341
+#+ room_at blimp_top prop_towel 226 30
+#+ room_at blimp_top prop_cooler 240 1
+#+ room_at blimp_top prop_hand 244 56
+#+ room_at blimp_top prop_mugtrio 221 216
+#+ room_at blimp_top prop_keys 267 148
+#+ room_at blimp_top prop_mugs 191 126
+#+ room_at blimp_top prop_dog 256 112
+#+ room screen_7121 sets=rbtapper
+#+ room_cells pside__x1 tile=617 col=4 row=2
+#+ room_cells pside__x2 tile=617 col=27 row=2
+#+ room_cells pside__x3 tile=617 col=23 row=3
+#+ room_cells pside__x4 tile=617 col=27 row=3
+#+ room_cells pside__x5 tile=617 col=27 row=4
+#+ room_cells pside__x6 tile=617 col=27 row=5
+#+ room_cells pside__x7 tile=631 col=24 row=6
+#+ room_cells pside__x8 tile=617 col=27 row=6
+#+ room_cells pside__x9 tile=617 col=29 row=9
+#+ room_cells pside__x10 tile=617 col=30 row=9
+#+ room_cells pside__x11 tile=700 col=29 row=10
+#+ room_cells pside__x12 tile=699 col=30 row=10
+#+ room_cells pside__x13 tile=702 col=29 row=11
+#+ room_cells pside__x14 tile=704 col=29 row=12
+#+ room_cells pside tile=617 tile=622 tile=631 tile=665 tile=669 tile=699-700 tile=702 tile=704 tile=706 !pside__x1 !pside__x2 !pside__x3 !pside__x4 !pside__x5 !pside__x6 !pside__x7 !pside__x8 !pside__x9 !pside__x10 !pside__x11 !pside__x12 !pside__x13 !pside__x14
+#+ room_cells pside__1 tile=682 col=30 row=14 !pside__x1 !pside__x2 !pside__x3 !pside__x4 !pside__x5 !pside__x6 !pside__x7 !pside__x8 !pside__x9 !pside__x10 !pside__x11 !pside__x12 !pside__x13 !pside__x14
+#+ room_cells pback__x1 tile=8 col=10 row=0
+#+ room_cells pback__x2 tile=8 col=11 row=0
+#+ room_cells pback__x3 tile=8 col=10 row=1
+#+ room_cells pback__x4 tile=8 col=11 row=1
+#+ room_cells pback__x5 tile=8 col=9 row=2
+#+ room_cells pback__x6 tile=8 col=10 row=2
+#+ room_cells pback__x7 tile=8 col=11 row=2
+#+ room_cells pback__x8 tile=8 col=9 row=3
+#+ room_cells pback__x9 tile=8 col=10 row=3
+#+ room_cells pback__x10 tile=8 col=11 row=3
+#+ room_cells pback__x11 tile=8 col=21 row=3
+#+ room_cells pback__x12 tile=8 col=10 row=4
+#+ room_cells pback__x13 tile=8 col=11 row=4
+#+ room_cells pback__x14 tile=8 col=21 row=4
+#+ room_cells pback__x15 tile=8 col=10 row=5
+#+ room_cells pback__x16 tile=8 col=11 row=5
+#+ room_cells pback__x17 tile=8 col=10 row=6
+#+ room_cells pback__x18 tile=8 col=11 row=6
+#+ room_cells pback__x19 tile=8 col=17 row=6
+#+ room_cells pback__x20 tile=8 col=18 row=6
+#+ room_cells pback tile=8 tile=697-698 tile=722-727 tile=731 tile=742 !pback__x1 !pback__x2 !pback__x3 !pback__x4 !pback__x5 !pback__x6 !pback__x7 !pback__x8 !pback__x9 !pback__x10 !pback__x11 !pback__x12 !pback__x13 !pback__x14 !pback__x15 !pback__x16 !pback__x17 !pback__x18 !pback__x19 !pback__x20
+#+ room_cells pfl tile=4
+#+ room_cells pkeg tile=647-655 tile=657-660
+#+ room_cells pkegat tile=651
+#+ room_cells pbar tile=2 tile=646 tile=950
+#+ room_cells pbarfoot tile=664
+#+ room_cells pdoor_at tile=637
+#+ room_cells pdoorup_at tile=629
+#+ room_cells psign tile=158-170 tile=728-730 tile=732-741 tile=743-761
+#+ room_cells psign__1 tile=8 col=10 row=0
+#+ room_cells psign__2 tile=8 col=11 row=0
+#+ room_cells psign__3 tile=8 col=10 row=1
+#+ room_cells psign__4 tile=8 col=11 row=1
+#+ room_cells psign__5 tile=8 col=10 row=2
+#+ room_cells psign__6 tile=8 col=11 row=2
+#+ room_cells psign__7 tile=8 col=10 row=3
+#+ room_cells psign__8 tile=8 col=11 row=3
+#+ room_cells psign__9 tile=8 col=10 row=4
+#+ room_cells psign__10 tile=8 col=11 row=4
+#+ room_cells psign__11 tile=8 col=10 row=5
+#+ room_cells psign__12 tile=8 col=11 row=5
+#+ room_cells psign__13 tile=8 col=10 row=6
+#+ room_cells psign__14 tile=8 col=11 row=6
+#+ room_cells psign__15 tile=8 col=17 row=6
+#+ room_cells psign__16 tile=8 col=18 row=6
+#+ room_cells psign_at tile=8 col=10 row=0
+#+ room_cells ppuke__x1 tile=672 col=3 row=8
+#+ room_cells ppuke__x2 tile=672 col=2 row=11
+#+ room_cells ppuke tile=672 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__1 tile=8 col=9 row=2 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__2 tile=8 col=9 row=3 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__3 tile=8 col=21 row=3 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__4 tile=8 col=21 row=4 !ppuke__x1 !ppuke__x2
+#+ room_cells plampcell tile=680-681
+#+ room_cells plamp tile=681
+#+ room_cells pra__x1 tile=700 col=25 row=1
+#+ room_cells pra__x2 tile=699 col=26 row=1
+#+ room_cells pra__x3 tile=702 col=25 row=2
+#+ room_cells pra__x4 tile=704 col=25 row=3
+#+ room_cells pra__x5 tile=682 col=30 row=14
+#+ room_cells pra tile=623 tile=625 tile=629-630 tile=632-634 tile=636-642 tile=656 tile=666-668 tile=670-679 tile=682-696 tile=699-705 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__1 tile=617 col=4 row=2 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__2 tile=617 col=27 row=2 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__3 tile=617 col=23 row=3 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__4 tile=617 col=27 row=3 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__5 tile=617 col=27 row=4 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__6 tile=617 col=27 row=5 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__7 tile=631 col=24 row=6 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__8 tile=617 col=27 row=6 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__9 tile=617 col=29 row=9 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__10 tile=617 col=30 row=9 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells prb tile=619-621 tile=624 tile=626-628 tile=635 tile=643-645 tile=661-663
+#+ room_fill pside steel
+#+ room_fill pside__1 steel
+#+ room_fill pback blocks
+#+ room_fill pfl pfloor
+#+ room_fill pra dk
+#+ room_fill pra__1 dk
+#+ room_fill pra__2 dk
+#+ room_fill pra__3 dk
+#+ room_fill pra__4 dk
+#+ room_fill pra__5 dk
+#+ room_fill pra__6 dk
+#+ room_fill pra__7 dk
+#+ room_fill pra__8 dk
+#+ room_fill pra__9 dk
+#+ room_fill pra__10 dk
+#+ room_mask pra steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__1 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__2 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__3 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__4 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__5 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__6 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__7 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__8 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__9 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__10 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__1 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__2 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__3 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__4 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__5 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__6 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__7 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__8 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__9 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__10 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__1 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__2 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__3 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__4 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__5 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__6 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__7 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__8 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__9 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__10 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__10 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__1 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__2 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__3 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__4 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__5 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__6 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__7 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__8 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__9 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__10 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__1 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__2 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__3 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__4 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__5 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__6 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__7 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__8 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__9 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__10 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__1 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__2 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__3 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__4 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__5 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__6 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__7 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__8 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__9 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__10 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__10 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__1 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__2 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__3 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__4 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__5 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__6 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__7 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__8 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__9 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__10 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__10 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__10 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__10 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__10 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__1 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__2 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__3 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__4 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__5 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__6 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__7 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__8 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__9 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__10 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__10 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__10 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__1 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__2 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__3 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__4 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__5 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__6 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__7 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__8 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__9 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__10 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__10 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__1 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__2 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__3 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__4 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__5 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__6 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__7 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__8 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__9 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__10 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill prb dk
+#+ room_mask prb steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask prb steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask prb pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask prb pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask prb dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask prb pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask prb pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask prb dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill pbar pbartex
+#+ room_fill pbarfoot pfloor
+#+ room_mask pbarfoot pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_fill pkeg dk
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pkeg steel r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pkeg pfloor r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill psign blocks
+#+ room_fill psign__1 blocks
+#+ room_fill psign__2 blocks
+#+ room_fill psign__3 blocks
+#+ room_fill psign__4 blocks
+#+ room_fill psign__5 blocks
+#+ room_fill psign__6 blocks
+#+ room_fill psign__7 blocks
+#+ room_fill psign__8 blocks
+#+ room_fill psign__9 blocks
+#+ room_fill psign__10 blocks
+#+ room_fill psign__11 blocks
+#+ room_fill psign__12 blocks
+#+ room_fill psign__13 blocks
+#+ room_fill psign__14 blocks
+#+ room_fill psign__15 blocks
+#+ room_fill psign__16 blocks
+#+ room_cells psign_at__at1_psignpic tile=8 col=11 row=0
+#+ room_at psign_at__at1_psignpic psignpic 5 16
+#+ room_fill ppuke blocks
+#+ room_fill ppuke__1 blocks
+#+ room_fill ppuke__2 blocks
+#+ room_fill ppuke__3 blocks
+#+ room_fill ppuke__4 blocks
+#+ room_cells psign_at__at1_puke0 tile=8 col=11 row=0
+#+ room_at psign_at__at1_puke0 puke0 -36 32
+#+ room_cells psign_at__at1_puke1 tile=8 col=11 row=0
+#+ room_at psign_at__at1_puke1 puke1 154 48
+#+ room_cells psign_at__at1_pposters tile=8 col=11 row=0
+#+ room_at psign_at__at1_pposters pposters -176 24
+#+ room_cells psign_at__at1_pspeaker0 tile=8 col=11 row=0
+#+ room_at psign_at__at1_pspeaker0 pspeaker0 244 32
+#+ room_cells psign_at__at1_pspeaker1 tile=8 col=11 row=0
+#+ room_at psign_at__at1_pspeaker1 pspeaker1 292 144
+#+ room_fill plampcell steel
+#+ room_react plamp -3 -5 lamp_mid:9
+#+ room_react_when lamp_dim cycle_step == 1
+#+ room_react_when lamp_bright cycle_step == 3
+#+ room_at pkegat pkegpic -32 -38
+#+ room_react pkegat -32 -38 leak0:6 leak1:6 leak2:6 leak3:6
+#+ room_at pdoorup_at pdoorupper -4 -20
+#+ room_at pdoor_at pdoormain -16 -52
+#+ room_react pdoorup_at -4 -20 pdoorupper:60
+#+ room_react pdoor_at -16 -52 pdoormain:60
+#+ on screen_8021 screen_87a1 screen_8f21 screen_96a1 under player 0 26 craft0:4 craft1:4 craft2:4 craft1:4
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_7121
+#+ room_front 24 5 24 8
+#+ room_front 23 5 23 5
+#+ room_front 23 7 23 8
+#+ room_front 26 11 26 14
+#+ room_front 25 11 25 11
+#+ room_front 25 13 25 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
+#+ room screen_78a1 sets=rbtapper
+#+ room_cells pside__x1 tile=617 col=27 row=2
+#+ room_cells pside__x2 tile=617 col=7 row=3
+#+ room_cells pside__x3 tile=617 col=27 row=3
+#+ room_cells pside__x4 tile=617 col=27 row=4
+#+ room_cells pside__x5 tile=617 col=27 row=5
+#+ room_cells pside__x6 tile=631 col=6 row=6
+#+ room_cells pside__x7 tile=617 col=27 row=6
+#+ room_cells pside__x8 tile=617 col=29 row=9
+#+ room_cells pside__x9 tile=617 col=30 row=9
+#+ room_cells pside__x10 tile=700 col=29 row=10
+#+ room_cells pside__x11 tile=699 col=30 row=10
+#+ room_cells pside__x12 tile=702 col=29 row=11
+#+ room_cells pside__x13 tile=704 col=29 row=12
+#+ room_cells pside tile=617 tile=622 tile=631 tile=665 tile=669 tile=699-700 tile=702 tile=704 tile=706 !pside__x1 !pside__x2 !pside__x3 !pside__x4 !pside__x5 !pside__x6 !pside__x7 !pside__x8 !pside__x9 !pside__x10 !pside__x11 !pside__x12 !pside__x13
+#+ room_cells pside__1 tile=682 col=30 row=14 !pside__x1 !pside__x2 !pside__x3 !pside__x4 !pside__x5 !pside__x6 !pside__x7 !pside__x8 !pside__x9 !pside__x10 !pside__x11 !pside__x12 !pside__x13
+#+ room_cells pback__x1 tile=8 col=10 row=0
+#+ room_cells pback__x2 tile=8 col=11 row=0
+#+ room_cells pback__x3 tile=8 col=10 row=1
+#+ room_cells pback__x4 tile=8 col=11 row=1
+#+ room_cells pback__x5 tile=8 col=9 row=2
+#+ room_cells pback__x6 tile=8 col=10 row=2
+#+ room_cells pback__x7 tile=8 col=11 row=2
+#+ room_cells pback__x8 tile=8 col=9 row=3
+#+ room_cells pback__x9 tile=8 col=10 row=3
+#+ room_cells pback__x10 tile=8 col=11 row=3
+#+ room_cells pback__x11 tile=8 col=21 row=3
+#+ room_cells pback__x12 tile=8 col=10 row=4
+#+ room_cells pback__x13 tile=8 col=11 row=4
+#+ room_cells pback__x14 tile=8 col=21 row=4
+#+ room_cells pback__x15 tile=8 col=10 row=5
+#+ room_cells pback__x16 tile=8 col=11 row=5
+#+ room_cells pback__x17 tile=8 col=10 row=6
+#+ room_cells pback__x18 tile=8 col=11 row=6
+#+ room_cells pback__x19 tile=8 col=17 row=6
+#+ room_cells pback__x20 tile=8 col=18 row=6
+#+ room_cells pback tile=8 tile=697-698 tile=722-727 tile=731 tile=742 !pback__x1 !pback__x2 !pback__x3 !pback__x4 !pback__x5 !pback__x6 !pback__x7 !pback__x8 !pback__x9 !pback__x10 !pback__x11 !pback__x12 !pback__x13 !pback__x14 !pback__x15 !pback__x16 !pback__x17 !pback__x18 !pback__x19 !pback__x20
+#+ room_cells pfl tile=4
+#+ room_cells pkeg tile=647-655 tile=657-660
+#+ room_cells pkegat tile=651
+#+ room_cells pbar tile=2 tile=646 tile=950
+#+ room_cells pbarfoot tile=664
+#+ room_cells pdoor_at tile=637
+#+ room_cells pdoorup_at tile=629
+#+ room_cells psign tile=158-170 tile=728-730 tile=732-741 tile=743-761
+#+ room_cells psign__1 tile=8 col=10 row=0
+#+ room_cells psign__2 tile=8 col=11 row=0
+#+ room_cells psign__3 tile=8 col=10 row=1
+#+ room_cells psign__4 tile=8 col=11 row=1
+#+ room_cells psign__5 tile=8 col=10 row=2
+#+ room_cells psign__6 tile=8 col=11 row=2
+#+ room_cells psign__7 tile=8 col=10 row=3
+#+ room_cells psign__8 tile=8 col=11 row=3
+#+ room_cells psign__9 tile=8 col=10 row=4
+#+ room_cells psign__10 tile=8 col=11 row=4
+#+ room_cells psign__11 tile=8 col=10 row=5
+#+ room_cells psign__12 tile=8 col=11 row=5
+#+ room_cells psign__13 tile=8 col=10 row=6
+#+ room_cells psign__14 tile=8 col=11 row=6
+#+ room_cells psign__15 tile=8 col=17 row=6
+#+ room_cells psign__16 tile=8 col=18 row=6
+#+ room_cells psign_at tile=8 col=10 row=0
+#+ room_cells ppuke__x1 tile=672 col=3 row=8
+#+ room_cells ppuke__x2 tile=672 col=2 row=11
+#+ room_cells ppuke tile=672 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__1 tile=8 col=9 row=2 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__2 tile=8 col=9 row=3 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__3 tile=8 col=21 row=3 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__4 tile=8 col=21 row=4 !ppuke__x1 !ppuke__x2
+#+ room_cells plampcell tile=680-681
+#+ room_cells plamp tile=681
+#+ room_cells pra__x1 tile=700 col=25 row=1
+#+ room_cells pra__x2 tile=699 col=26 row=1
+#+ room_cells pra__x3 tile=702 col=25 row=2
+#+ room_cells pra__x4 tile=704 col=25 row=3
+#+ room_cells pra__x5 tile=682 col=30 row=14
+#+ room_cells pra tile=623 tile=625 tile=629-630 tile=632-634 tile=636-642 tile=656 tile=666-668 tile=670-679 tile=682-696 tile=699-705 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__1 tile=617 col=27 row=2 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__2 tile=617 col=7 row=3 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__3 tile=617 col=27 row=3 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__4 tile=617 col=27 row=4 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__5 tile=617 col=27 row=5 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__6 tile=631 col=6 row=6 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__7 tile=617 col=27 row=6 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__8 tile=617 col=29 row=9 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__9 tile=617 col=30 row=9 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells prb tile=619-621 tile=624 tile=626-628 tile=635 tile=643-645 tile=661-663
+#+ room_fill pside steel
+#+ room_fill pside__1 steel
+#+ room_fill pback blocks
+#+ room_fill pfl pfloor
+#+ room_fill pra dk
+#+ room_fill pra__1 dk
+#+ room_fill pra__2 dk
+#+ room_fill pra__3 dk
+#+ room_fill pra__4 dk
+#+ room_fill pra__5 dk
+#+ room_fill pra__6 dk
+#+ room_fill pra__7 dk
+#+ room_fill pra__8 dk
+#+ room_fill pra__9 dk
+#+ room_mask pra steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__1 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__2 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__3 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__4 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__5 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__6 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__7 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__8 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__9 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__1 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__2 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__3 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__4 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__5 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__6 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__7 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__8 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__9 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__1 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__2 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__3 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__4 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__5 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__6 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__7 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__8 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__9 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__1 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__2 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__3 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__4 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__5 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__6 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__7 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__8 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__9 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__1 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__2 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__3 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__4 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__5 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__6 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__7 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__8 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__9 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__1 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__2 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__3 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__4 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__5 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__6 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__7 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__8 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__9 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__1 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__2 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__3 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__4 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__5 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__6 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__7 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__8 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__9 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__1 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__2 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__3 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__4 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__5 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__6 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__7 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__8 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__9 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__1 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__2 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__3 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__4 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__5 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__6 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__7 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__8 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__9 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__1 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__2 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__3 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__4 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__5 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__6 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__7 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__8 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__9 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill prb dk
+#+ room_mask prb steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask prb steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask prb pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask prb pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask prb dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask prb pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask prb pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask prb dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill pbar pbartex
+#+ room_fill pbarfoot pfloor
+#+ room_mask pbarfoot pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_fill pkeg dk
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pkeg steel r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pkeg pfloor r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill psign blocks
+#+ room_fill psign__1 blocks
+#+ room_fill psign__2 blocks
+#+ room_fill psign__3 blocks
+#+ room_fill psign__4 blocks
+#+ room_fill psign__5 blocks
+#+ room_fill psign__6 blocks
+#+ room_fill psign__7 blocks
+#+ room_fill psign__8 blocks
+#+ room_fill psign__9 blocks
+#+ room_fill psign__10 blocks
+#+ room_fill psign__11 blocks
+#+ room_fill psign__12 blocks
+#+ room_fill psign__13 blocks
+#+ room_fill psign__14 blocks
+#+ room_fill psign__15 blocks
+#+ room_fill psign__16 blocks
+#+ room_at psign_at psignpic 21 16
+#+ room_fill ppuke blocks
+#+ room_fill ppuke__1 blocks
+#+ room_fill ppuke__2 blocks
+#+ room_fill ppuke__3 blocks
+#+ room_fill ppuke__4 blocks
+#+ room_at psign_at puke0 -20 32
+#+ room_at psign_at puke1 170 48
+#+ room_at psign_at pposters -160 24
+#+ room_at psign_at pspeaker0 260 32
+#+ room_at psign_at pspeaker1 308 144
+#+ room_fill plampcell steel
+#+ room_react plamp -3 -5 lamp_mid:9
+#+ room_react_when lamp_dim cycle_step == 1
+#+ room_react_when lamp_bright cycle_step == 3
+#+ room_at pkegat pkegpic -32 -38
+#+ room_react pkegat -32 -38 leak0:6 leak1:6 leak2:6 leak3:6
+#+ room_at pdoorup_at pdoorupper -4 -20
+#+ room_at pdoor_at pdoormain -16 -52
+#+ room_react pdoorup_at -4 -20 pdoorupper:60
+#+ room_react pdoor_at -16 -52 pdoormain:60
+#+ on screen_8021 screen_87a1 screen_8f21 screen_96a1 under player 0 26 craft0:4 craft1:4 craft2:4 craft1:4
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_78a1
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 28 17 28 20
+#+ room_front 27 17 27 17
+#+ room_front 27 19 27 20
+#+ room_front 30 23 30 26
+#+ room_front 29 23 29 23
+#+ room_front 29 25 29 26
+#+ room screen_8021 sets=rbtapper
+#+ room_cells svoid__x1 tile=0 col=18 row=1
+#+ room_cells svoid__x2 tile=0 col=13 row=3
+#+ room_cells svoid__x3 tile=0 col=14 row=3
+#+ room_cells svoid__x4 tile=0 col=18 row=3
+#+ room_cells svoid__x5 tile=0 col=15 row=4
+#+ room_cells svoid__x6 tile=0 col=16 row=4
+#+ room_cells svoid__x7 tile=0 col=17 row=4
+#+ room_cells svoid__x8 tile=0 col=18 row=4
+#+ room_cells svoid__x9 tile=0 col=23 row=11
+#+ room_cells svoid__x10 tile=0 col=23 row=12
+#+ room_cells svoid__x11 tile=0 col=25 row=17
+#+ room_cells svoid__x12 tile=0 col=27 row=23
+#+ room_cells svoid__x13 tile=0 col=1 row=29
+#+ room_cells svoid tile=0 tile=925-930 tile=934 !svoid__x1 !svoid__x2 !svoid__x3 !svoid__x4 !svoid__x5 !svoid__x6 !svoid__x7 !svoid__x8 !svoid__x9 !svoid__x10 !svoid__x11 !svoid__x12 !svoid__x13
+#+ room_cells sship tile=931-933 tile=935-943
+#+ room_cells sship__1 tile=0 col=18 row=1
+#+ room_cells sship__2 tile=0 col=13 row=3
+#+ room_cells sship__3 tile=0 col=14 row=3
+#+ room_cells sship__4 tile=0 col=18 row=3
+#+ room_cells sship__5 tile=0 col=15 row=4
+#+ room_cells sship__6 tile=0 col=16 row=4
+#+ room_cells sship__7 tile=0 col=17 row=4
+#+ room_cells sship__8 tile=0 col=18 row=4
+#+ room_cells sship_at tile=931
+#+ room_cells sbar tile=223-224 tile=229-230
+#+ room_cells sbarin tile=225-226
+#+ room_cells sbartopa tile=223 tile=226-229 tile=232
+#+ room_cells sbarblue tile=223 tile=226-229 tile=232 b>r+60
+#+ room_cells sbarwhite tile=223 tile=226-229 tile=232 !sbarblue
+#+ room_cells sbarcap tile=231-232
+#+ room_cells sbay tile=187-189 tile=192-193 tile=201-216 tile=225-226 tile=233-239
+#+ room_cells skeg tile=178-185
+#+ room_cells skeg_at tile=182
+#+ room_cells skeg_left tile=182 col=0-15
+#+ room_cells skeg_right tile=182 col=16-31
+#+ room_cells sb0f7 tile=226
+#+ room_cells sb0f6 tile=225
+#+ room_cells sbay_at tile=207
+#+ room_cells sbarend tile=225-226
+#+ room_cells sb0be tile=208
+#+ room_cells sb0bf tile=213
+#+ room_cells sb0c0 tile=214
+#+ room_cells sb0c1 tile=209
+#+ room_cells sb0c2 tile=212
+#+ room_cells sb0c3 tile=215
+#+ room_cells sb0c4 tile=210
+#+ room_cells sb0c5 tile=211
+#+ room_cells sb0c6 tile=216
+#+ room_cells sb0cd tile=238
+#+ room_cells sb0ce tile=239
+#+ room_cells sb0b7 tile=204
+#+ room_cells sb0b8 tile=203
+#+ room_cells sb0b9 tile=202
+#+ room_cells sb0ba tile=201
+#+ room_cells sb0bb tile=205
+#+ room_cells sb0bc tile=206
+#+ room_cells sb0bd tile=207
+#+ room_cells sb0c7 tile=233
+#+ room_cells sb0c8 tile=234
+#+ room_cells sb0ca tile=235
+#+ room_cells sb0cb tile=236
+#+ room_cells spad tile=194-199
+#+ room_cells spad_at tile=194
+#+ room_cells spylon tile=200
+#+ room_cells sjoint tile=217 tile=220
+#+ room_cells srail tile=218-219
+#+ room_cells srest !svoid !sship !sship__1 !sship__2 !sship__3 !sship__4 !sship__5 !sship__6 !sship__7 !sship__8 !sbar !sbay !skeg !spad !spylon !sjoint !srail
+#+ room_fill svoid stars_far
+#+ room_fill svoid stars_near
+#+ room_fill sship stars_far
+#+ room_fill sship__1 stars_far
+#+ room_fill sship__2 stars_far
+#+ room_fill sship__3 stars_far
+#+ room_fill sship__4 stars_far
+#+ room_fill sship__5 stars_far
+#+ room_fill sship__6 stars_far
+#+ room_fill sship__7 stars_far
+#+ room_fill sship__8 stars_far
+#+ room_fill sship stars_near
+#+ room_fill sship__1 stars_near
+#+ room_fill sship__2 stars_near
+#+ room_fill sship__3 stars_near
+#+ room_fill sship__4 stars_near
+#+ room_fill sship__5 stars_near
+#+ room_fill sship__6 stars_near
+#+ room_fill sship__7 stars_near
+#+ room_fill sship__8 stars_near
+#+ room_scroll stars_near -2 3
+#+ room_fill sbay stars_far
+#+ room_fill skeg stars_far
+#+ room_fill spad stars_far
+#+ room_fill spylon stars_far
+#+ room_fill srail stars_far
+#+ room_fill sjoint stars_far
+#+ room_fill srest dk
+#+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_at sship_at planets -240 148
+#+ room_at sship_at comet -240 254
+#+ room_at sship_at convoy -240 348
+#+ room_at sship_at ship_strip -240 12
+#+ room_scroll planets -2 15
+#+ room_scroll comet -12 1
+#+ room_scroll convoy 4 3
+#+ room_scroll ship_strip -4 3
+#+ room_fill sbar sbarpaint
+#+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask srest sp242424 r>0+35 0>r-37 g>0+35 0>g-37 b>0+35 0>b-37
+#+ room_mask srest spff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask srest spff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+#+ room_at sbay_at sbaypic -246 0
+#+ room_fill sbarin sbarpaint
+#+ room_fill sbarcap sbarpaint
+#+ room_fill sbar sbarpaint
+#+ room_at sbay_at sportfront -246 0
+#+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
+#+ room_react_stagger 41
+#+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
+#+ room_react_stagger 67
+#+ room_react sbay_at -246 0 snone:71 lamps2:8 snone:131 lamps2:10
+#+ room_react_stagger 53
+#+ room_react sbay_at -246 0 snone:19 lamps3:7 snone:157 lamps3:9 snone:43
+#+ room_react_stagger 79
+#+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
+#+ room_react_stagger 37
+#+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbay_at -246 0 sportfront:60
+#+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
+#+ room_react_stagger 31
+#+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
+#+ room_react_stagger 43
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 26 11 26 14
+#+ room_front 25 11 25 11
+#+ room_front 25 13 25 14
+#+ room_front 28 17 28 20
+#+ room_front 27 17 27 17
+#+ room_front 27 19 27 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
+#+ room screen_87a1 sets=rbtapper
+#+ room_cells svoid__x1 tile=0 col=18 row=1
+#+ room_cells svoid__x2 tile=0 col=13 row=3
+#+ room_cells svoid__x3 tile=0 col=14 row=3
+#+ room_cells svoid__x4 tile=0 col=18 row=3
+#+ room_cells svoid__x5 tile=0 col=15 row=4
+#+ room_cells svoid__x6 tile=0 col=16 row=4
+#+ room_cells svoid__x7 tile=0 col=17 row=4
+#+ room_cells svoid__x8 tile=0 col=18 row=4
+#+ room_cells svoid__x9 tile=0 col=7 row=11
+#+ room_cells svoid__x10 tile=0 col=7 row=12
+#+ room_cells svoid__x11 tile=0 col=5 row=17
+#+ room_cells svoid__x12 tile=0 col=3 row=23
+#+ room_cells svoid__x13 tile=0 col=29 row=29
+#+ room_cells svoid tile=0 tile=925-930 tile=934 !svoid__x1 !svoid__x2 !svoid__x3 !svoid__x4 !svoid__x5 !svoid__x6 !svoid__x7 !svoid__x8 !svoid__x9 !svoid__x10 !svoid__x11 !svoid__x12 !svoid__x13
+#+ room_cells sship tile=931-933 tile=935-943
+#+ room_cells sship__1 tile=0 col=18 row=1
+#+ room_cells sship__2 tile=0 col=13 row=3
+#+ room_cells sship__3 tile=0 col=14 row=3
+#+ room_cells sship__4 tile=0 col=18 row=3
+#+ room_cells sship__5 tile=0 col=15 row=4
+#+ room_cells sship__6 tile=0 col=16 row=4
+#+ room_cells sship__7 tile=0 col=17 row=4
+#+ room_cells sship__8 tile=0 col=18 row=4
+#+ room_cells sship_at tile=931
+#+ room_cells sbar tile=223-224 tile=229-230
+#+ room_cells sbarin tile=225-226
+#+ room_cells sbartopa tile=223 tile=226-229 tile=232
+#+ room_cells sbarblue tile=223 tile=226-229 tile=232 b>r+60
+#+ room_cells sbarwhite tile=223 tile=226-229 tile=232 !sbarblue
+#+ room_cells sbarcap tile=231-232
+#+ room_cells sbay__x1 tile=238 col=31 row=29
+#+ room_cells sbay tile=187-193 tile=201-216 tile=225-226 tile=233-239 !sbay__x1
+#+ room_cells skeg tile=178-185
+#+ room_cells skeg_at tile=182
+#+ room_cells skeg_left tile=182 col=0-15
+#+ room_cells skeg_right tile=182 col=16-31
+#+ room_cells sb0f7 tile=226
+#+ room_cells sb0f6 tile=225
+#+ room_cells sbay_at tile=207
+#+ room_cells sbarend tile=225-226
+#+ room_cells sb0be tile=208
+#+ room_cells sb0bf tile=213
+#+ room_cells sb0c0 tile=214
+#+ room_cells sb0c1 tile=209
+#+ room_cells sb0c2 tile=212
+#+ room_cells sb0c3 tile=215
+#+ room_cells sb0c4 tile=210
+#+ room_cells sb0c5 tile=211
+#+ room_cells sb0c6 tile=216
+#+ room_cells sb0cd__x1 tile=238 col=31 row=28
+#+ room_cells sb0cd__x2 tile=238 col=31 row=29
+#+ room_cells sb0cd tile=238 !sb0cd__x1 !sb0cd__x2
+#+ room_cells sb0ce tile=239
+#+ room_cells sb0b7 tile=204
+#+ room_cells sb0b8 tile=203
+#+ room_cells sb0b9 tile=202
+#+ room_cells sb0ba tile=201
+#+ room_cells sb0bb tile=205
+#+ room_cells sb0bc tile=206
+#+ room_cells sb0bd tile=207
+#+ room_cells sb0c7 tile=233
+#+ room_cells sb0c8 tile=234
+#+ room_cells sb0ca tile=235
+#+ room_cells sb0cb tile=236
+#+ room_cells spad tile=194-199
+#+ room_cells spad_at tile=194
+#+ room_cells spylon tile=200
+#+ room_cells sjoint tile=217 tile=220
+#+ room_cells srail tile=218-219
+#+ room_cells srest !svoid !sship !sship__1 !sship__2 !sship__3 !sship__4 !sship__5 !sship__6 !sship__7 !sship__8 !sbar !sbay !skeg !spad !spylon !sjoint !srail
+#+ room_fill svoid stars_far
+#+ room_fill svoid stars_near
+#+ room_fill sship stars_far
+#+ room_fill sship__1 stars_far
+#+ room_fill sship__2 stars_far
+#+ room_fill sship__3 stars_far
+#+ room_fill sship__4 stars_far
+#+ room_fill sship__5 stars_far
+#+ room_fill sship__6 stars_far
+#+ room_fill sship__7 stars_far
+#+ room_fill sship__8 stars_far
+#+ room_fill sship stars_near
+#+ room_fill sship__1 stars_near
+#+ room_fill sship__2 stars_near
+#+ room_fill sship__3 stars_near
+#+ room_fill sship__4 stars_near
+#+ room_fill sship__5 stars_near
+#+ room_fill sship__6 stars_near
+#+ room_fill sship__7 stars_near
+#+ room_fill sship__8 stars_near
+#+ room_scroll stars_near -2 3
+#+ room_fill sbay stars_far
+#+ room_fill skeg stars_far
+#+ room_fill spad stars_far
+#+ room_fill spylon stars_far
+#+ room_fill srail stars_far
+#+ room_fill sjoint stars_far
+#+ room_fill srest dk
+#+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_at sship_at planets -240 148
+#+ room_at sship_at comet -240 254
+#+ room_at sship_at convoy -240 348
+#+ room_at sship_at ship_strip -240 12
+#+ room_scroll planets -2 15
+#+ room_scroll comet -12 1
+#+ room_scroll convoy 4 3
+#+ room_scroll ship_strip -4 3
+#+ room_fill sbar sbarpaint
+#+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask srest sp242424 r>0+35 0>r-37 g>0+35 0>g-37 b>0+35 0>b-37
+#+ room_mask srest spff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask srest spff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+#+ room_at sbay_at sbaypic -246 0
+#+ room_fill sbarin sbarpaint
+#+ room_fill sbarcap sbarpaint
+#+ room_fill sbar sbarpaint
+#+ room_at sbay_at sportfront -246 0
+#+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
+#+ room_react_stagger 41
+#+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
+#+ room_react_stagger 67
+#+ room_react sbay_at -246 0 snone:71 lamps2:8 snone:131 lamps2:10
+#+ room_react_stagger 53
+#+ room_react sbay_at -246 0 snone:19 lamps3:7 snone:157 lamps3:9 snone:43
+#+ room_react_stagger 79
+#+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
+#+ room_react_stagger 37
+#+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbay_at -246 0 sportfront:60
+#+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
+#+ room_react_stagger 31
+#+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
+#+ room_react_stagger 43
+#+ room_front 24 5 24 8
+#+ room_front 23 5 23 5
+#+ room_front 23 7 23 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 30 23 30 26
+#+ room_front 29 23 29 23
+#+ room_front 29 25 29 26
+#+ room screen_8f21 sets=rbtapper
+#+ room_cells svoid__x1 tile=0 col=18 row=1
+#+ room_cells svoid__x2 tile=0 col=13 row=3
+#+ room_cells svoid__x3 tile=0 col=14 row=3
+#+ room_cells svoid__x4 tile=0 col=18 row=3
+#+ room_cells svoid__x5 tile=0 col=15 row=4
+#+ room_cells svoid__x6 tile=0 col=16 row=4
+#+ room_cells svoid__x7 tile=0 col=17 row=4
+#+ room_cells svoid__x8 tile=0 col=18 row=4
+#+ room_cells svoid__x9 tile=0 col=7 row=11
+#+ room_cells svoid__x10 tile=0 col=7 row=12
+#+ room_cells svoid__x11 tile=0 col=25 row=17
+#+ room_cells svoid__x12 tile=0 col=27 row=23
+#+ room_cells svoid__x13 tile=0 col=1 row=29
+#+ room_cells svoid tile=0 tile=925-930 tile=934 !svoid__x1 !svoid__x2 !svoid__x3 !svoid__x4 !svoid__x5 !svoid__x6 !svoid__x7 !svoid__x8 !svoid__x9 !svoid__x10 !svoid__x11 !svoid__x12 !svoid__x13
+#+ room_cells sship tile=931-933 tile=935-943
+#+ room_cells sship__1 tile=0 col=18 row=1
+#+ room_cells sship__2 tile=0 col=13 row=3
+#+ room_cells sship__3 tile=0 col=14 row=3
+#+ room_cells sship__4 tile=0 col=18 row=3
+#+ room_cells sship__5 tile=0 col=15 row=4
+#+ room_cells sship__6 tile=0 col=16 row=4
+#+ room_cells sship__7 tile=0 col=17 row=4
+#+ room_cells sship__8 tile=0 col=18 row=4
+#+ room_cells sship_at tile=931
+#+ room_cells sbar tile=223-224 tile=229-230
+#+ room_cells sbarin tile=225-226
+#+ room_cells sbartopa tile=223 tile=226-229 tile=232
+#+ room_cells sbarblue tile=223 tile=226-229 tile=232 b>r+60
+#+ room_cells sbarwhite tile=223 tile=226-229 tile=232 !sbarblue
+#+ room_cells sbarcap tile=231-232
+#+ room_cells sbay tile=187-189 tile=192-193 tile=201-216 tile=225-226 tile=233-239
+#+ room_cells skeg tile=178-185
+#+ room_cells skeg_at tile=182
+#+ room_cells skeg_left tile=182 col=0-15
+#+ room_cells skeg_right tile=182 col=16-31
+#+ room_cells sb0f7 tile=226
+#+ room_cells sb0f6 tile=225
+#+ room_cells sbay_at tile=207
+#+ room_cells sbarend tile=225-226
+#+ room_cells sb0be tile=208
+#+ room_cells sb0bf tile=213
+#+ room_cells sb0c0 tile=214
+#+ room_cells sb0c1 tile=209
+#+ room_cells sb0c2 tile=212
+#+ room_cells sb0c3 tile=215
+#+ room_cells sb0c4 tile=210
+#+ room_cells sb0c5 tile=211
+#+ room_cells sb0c6 tile=216
+#+ room_cells sb0cd tile=238
+#+ room_cells sb0ce tile=239
+#+ room_cells sb0b7 tile=204
+#+ room_cells sb0b8 tile=203
+#+ room_cells sb0b9 tile=202
+#+ room_cells sb0ba tile=201
+#+ room_cells sb0bb tile=205
+#+ room_cells sb0bc tile=206
+#+ room_cells sb0bd tile=207
+#+ room_cells sb0c7 tile=233
+#+ room_cells sb0c8 tile=234
+#+ room_cells sb0ca tile=235
+#+ room_cells sb0cb tile=236
+#+ room_cells spad tile=194-199
+#+ room_cells spad_at tile=194
+#+ room_cells spylon tile=200
+#+ room_cells sjoint tile=217 tile=220
+#+ room_cells srail tile=218-219
+#+ room_cells srest !svoid !sship !sship__1 !sship__2 !sship__3 !sship__4 !sship__5 !sship__6 !sship__7 !sship__8 !sbar !sbay !skeg !spad !spylon !sjoint !srail
+#+ room_fill svoid stars_far
+#+ room_fill svoid stars_near
+#+ room_fill sship stars_far
+#+ room_fill sship__1 stars_far
+#+ room_fill sship__2 stars_far
+#+ room_fill sship__3 stars_far
+#+ room_fill sship__4 stars_far
+#+ room_fill sship__5 stars_far
+#+ room_fill sship__6 stars_far
+#+ room_fill sship__7 stars_far
+#+ room_fill sship__8 stars_far
+#+ room_fill sship stars_near
+#+ room_fill sship__1 stars_near
+#+ room_fill sship__2 stars_near
+#+ room_fill sship__3 stars_near
+#+ room_fill sship__4 stars_near
+#+ room_fill sship__5 stars_near
+#+ room_fill sship__6 stars_near
+#+ room_fill sship__7 stars_near
+#+ room_fill sship__8 stars_near
+#+ room_scroll stars_near -2 3
+#+ room_fill sbay stars_far
+#+ room_fill skeg stars_far
+#+ room_fill spad stars_far
+#+ room_fill spylon stars_far
+#+ room_fill srail stars_far
+#+ room_fill sjoint stars_far
+#+ room_fill srest dk
+#+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_at sship_at planets -240 148
+#+ room_at sship_at comet -240 254
+#+ room_at sship_at convoy -240 348
+#+ room_at sship_at ship_strip -240 12
+#+ room_scroll planets -2 15
+#+ room_scroll comet -12 1
+#+ room_scroll convoy 4 3
+#+ room_scroll ship_strip -4 3
+#+ room_fill sbar sbarpaint
+#+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask srest sp242424 r>0+35 0>r-37 g>0+35 0>g-37 b>0+35 0>b-37
+#+ room_mask srest spff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask srest spff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+#+ room_at sbay_at sbaypic -246 0
+#+ room_fill sbarin sbarpaint
+#+ room_fill sbarcap sbarpaint
+#+ room_fill sbar sbarpaint
+#+ room_at sbay_at sportfront -246 0
+#+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
+#+ room_react_stagger 41
+#+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
+#+ room_react_stagger 67
+#+ room_react sbay_at -246 0 snone:71 lamps2:8 snone:131 lamps2:10
+#+ room_react_stagger 53
+#+ room_react sbay_at -246 0 snone:19 lamps3:7 snone:157 lamps3:9 snone:43
+#+ room_react_stagger 79
+#+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
+#+ room_react_stagger 37
+#+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbay_at -246 0 sportfront:60
+#+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
+#+ room_react_stagger 31
+#+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
+#+ room_react_stagger 43
+#+ room_front 24 5 24 8
+#+ room_front 23 5 23 5
+#+ room_front 23 7 23 8
+#+ room_front 4 11 4 14
+#+ room_front 5 11 5 11
+#+ room_front 5 13 5 14
+#+ room_front 28 17 28 20
+#+ room_front 27 17 27 17
+#+ room_front 27 19 27 20
+#+ room_front 0 23 0 26
+#+ room_front 1 23 1 23
+#+ room_front 1 25 1 26
+#+ room screen_96a1 sets=rbtapper
+#+ room_cells svoid__x1 tile=0 col=18 row=1
+#+ room_cells svoid__x2 tile=0 col=13 row=3
+#+ room_cells svoid__x3 tile=0 col=14 row=3
+#+ room_cells svoid__x4 tile=0 col=18 row=3
+#+ room_cells svoid__x5 tile=0 col=15 row=4
+#+ room_cells svoid__x6 tile=0 col=16 row=4
+#+ room_cells svoid__x7 tile=0 col=17 row=4
+#+ room_cells svoid__x8 tile=0 col=18 row=4
+#+ room_cells svoid__x9 tile=0 col=23 row=11
+#+ room_cells svoid__x10 tile=0 col=23 row=12
+#+ room_cells svoid__x11 tile=0 col=5 row=17
+#+ room_cells svoid__x12 tile=0 col=3 row=23
+#+ room_cells svoid__x13 tile=0 col=29 row=29
+#+ room_cells svoid tile=0 tile=925-930 tile=934 !svoid__x1 !svoid__x2 !svoid__x3 !svoid__x4 !svoid__x5 !svoid__x6 !svoid__x7 !svoid__x8 !svoid__x9 !svoid__x10 !svoid__x11 !svoid__x12 !svoid__x13
+#+ room_cells sship tile=931-933 tile=935-943
+#+ room_cells sship__1 tile=0 col=18 row=1
+#+ room_cells sship__2 tile=0 col=13 row=3
+#+ room_cells sship__3 tile=0 col=14 row=3
+#+ room_cells sship__4 tile=0 col=18 row=3
+#+ room_cells sship__5 tile=0 col=15 row=4
+#+ room_cells sship__6 tile=0 col=16 row=4
+#+ room_cells sship__7 tile=0 col=17 row=4
+#+ room_cells sship__8 tile=0 col=18 row=4
+#+ room_cells sship_at tile=931
+#+ room_cells sbar tile=223-224 tile=229-230
+#+ room_cells sbarin tile=225-226
+#+ room_cells sbartopa tile=223 tile=226-229 tile=232
+#+ room_cells sbarblue tile=223 tile=226-229 tile=232 b>r+60
+#+ room_cells sbarwhite tile=223 tile=226-229 tile=232 !sbarblue
+#+ room_cells sbarcap tile=231-232
+#+ room_cells sbay__x1 tile=238 col=31 row=29
+#+ room_cells sbay tile=187-193 tile=201-216 tile=225-226 tile=233-239 !sbay__x1
+#+ room_cells skeg tile=178-185
+#+ room_cells skeg_at tile=182
+#+ room_cells skeg_left tile=182 col=0-15
+#+ room_cells skeg_right tile=182 col=16-31
+#+ room_cells sb0f7 tile=226
+#+ room_cells sb0f6 tile=225
+#+ room_cells sbay_at tile=207
+#+ room_cells sbarend tile=225-226
+#+ room_cells sb0be tile=208
+#+ room_cells sb0bf tile=213
+#+ room_cells sb0c0 tile=214
+#+ room_cells sb0c1 tile=209
+#+ room_cells sb0c2 tile=212
+#+ room_cells sb0c3 tile=215
+#+ room_cells sb0c4 tile=210
+#+ room_cells sb0c5 tile=211
+#+ room_cells sb0c6 tile=216
+#+ room_cells sb0cd__x1 tile=238 col=31 row=28
+#+ room_cells sb0cd__x2 tile=238 col=31 row=29
+#+ room_cells sb0cd tile=238 !sb0cd__x1 !sb0cd__x2
+#+ room_cells sb0ce tile=239
+#+ room_cells sb0b7 tile=204
+#+ room_cells sb0b8 tile=203
+#+ room_cells sb0b9 tile=202
+#+ room_cells sb0ba tile=201
+#+ room_cells sb0bb tile=205
+#+ room_cells sb0bc tile=206
+#+ room_cells sb0bd tile=207
+#+ room_cells sb0c7 tile=233
+#+ room_cells sb0c8 tile=234
+#+ room_cells sb0ca tile=235
+#+ room_cells sb0cb tile=236
+#+ room_cells spad tile=194-199
+#+ room_cells spad_at tile=194
+#+ room_cells spylon tile=200
+#+ room_cells sjoint tile=217 tile=220
+#+ room_cells srail tile=218-219
+#+ room_cells srest !svoid !sship !sship__1 !sship__2 !sship__3 !sship__4 !sship__5 !sship__6 !sship__7 !sship__8 !sbar !sbay !skeg !spad !spylon !sjoint !srail
+#+ room_fill svoid stars_far
+#+ room_fill svoid stars_near
+#+ room_fill sship stars_far
+#+ room_fill sship__1 stars_far
+#+ room_fill sship__2 stars_far
+#+ room_fill sship__3 stars_far
+#+ room_fill sship__4 stars_far
+#+ room_fill sship__5 stars_far
+#+ room_fill sship__6 stars_far
+#+ room_fill sship__7 stars_far
+#+ room_fill sship__8 stars_far
+#+ room_fill sship stars_near
+#+ room_fill sship__1 stars_near
+#+ room_fill sship__2 stars_near
+#+ room_fill sship__3 stars_near
+#+ room_fill sship__4 stars_near
+#+ room_fill sship__5 stars_near
+#+ room_fill sship__6 stars_near
+#+ room_fill sship__7 stars_near
+#+ room_fill sship__8 stars_near
+#+ room_scroll stars_near -2 3
+#+ room_fill sbay stars_far
+#+ room_fill skeg stars_far
+#+ room_fill spad stars_far
+#+ room_fill spylon stars_far
+#+ room_fill srail stars_far
+#+ room_fill sjoint stars_far
+#+ room_fill srest dk
+#+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_at sship_at planets -240 148
+#+ room_at sship_at comet -240 254
+#+ room_at sship_at convoy -240 348
+#+ room_at sship_at ship_strip -240 12
+#+ room_scroll planets -2 15
+#+ room_scroll comet -12 1
+#+ room_scroll convoy 4 3
+#+ room_scroll ship_strip -4 3
+#+ room_fill sbar sbarpaint
+#+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask srest sp242424 r>0+35 0>r-37 g>0+35 0>g-37 b>0+35 0>b-37
+#+ room_mask srest spff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask srest spff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+#+ room_at sbay_at sbaypic -246 0
+#+ room_fill sbarin sbarpaint
+#+ room_fill sbarcap sbarpaint
+#+ room_fill sbar sbarpaint
+#+ room_at sbay_at sportfront -246 0
+#+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
+#+ room_react_stagger 41
+#+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
+#+ room_react_stagger 67
+#+ room_react sbay_at -246 0 snone:71 lamps2:8 snone:131 lamps2:10
+#+ room_react_stagger 53
+#+ room_react sbay_at -246 0 snone:19 lamps3:7 snone:157 lamps3:9 snone:43
+#+ room_react_stagger 79
+#+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
+#+ room_react_stagger 37
+#+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
+#+ room_react_stagger 35 rows
+#+ room_react sbay_at -246 0 sportfront:60
+#+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
+#+ room_react_stagger 31
+#+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
+#+ room_react_stagger 43
+#+ room_front 6 5 6 8
+#+ room_front 7 5 7 5
+#+ room_front 7 7 7 8
+#+ room_front 26 11 26 14
+#+ room_front 25 11 25 11
+#+ room_front 25 13 25 14
+#+ room_front 2 17 2 20
+#+ room_front 3 17 3 17
+#+ room_front 3 19 3 20
+#+ room_front 30 23 30 26
+#+ room_front 29 23 29 23
+#+ room_front 29 25 29 26
+#+ room screen_bonus_card sets=rbtapper
+#+ room_cells call tile=0-1023
+#+ room_cells card_at tile=0 col=9 row=9
+#+ room_fill call cardnavy
+#+ room_at card_at sign 32 16
+#+ room screen_attract_logo sets=rbtapper
+#+ room_cells lnight tile=0-1023
+#+ room_cells logo_at tile=358
+#+ room_fill lnight logoblack
+#+ room_react logo_at -16 -16 logo14:1
+#+ room_react_when logo01 attract_frames < 17
+#+ room_react_when logo02 attract_frames < 23
+#+ room_react_when logo03 attract_frames < 29
+#+ room_react_when logo04 attract_frames < 35
+#+ room_react_when logo05 attract_frames < 41
+#+ room_react_when logo06 attract_frames < 47
+#+ room_react_when logo07 attract_frames < 53
+#+ room_react_when logo08 attract_frames < 59
+#+ room_react_when logo09 attract_frames < 65
+#+ room_react_when logo10 attract_frames < 71
+#+ room_react_when logo11 attract_frames < 77
+#+ room_react_when logo12 attract_frames < 83
+#+ room_react_when logo13 attract_frames < 89
+# rootbeer rooms end
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
