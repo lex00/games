@@ -57,12 +57,13 @@ To make the whole theme again from the run into another folder (after the scale 
 
 `scripts/scale/build_at_scale.py` is how the records came to 8: it rewrote the records as they were at scale 2 (the commit before this section was written) and built them outside the theme. It multiplies by the scale over 2, so it is not to be run on the records as they are now.
 
-What the sprite layer still draws at 2, 17 pictures, each drawn smoothed up by the page:
+What the sprite layer still draws at 2, 14 pictures, each drawn smoothed up by the page:
 
 - Eight catching hands (`art/sprite-customer-23-with-*.png`) and three drinking fists (`art/sprite-customer-24-with-e3-bank*.png`) of the second-room guests and the red-finned guest. An earlier gp wrote them as a pose's own copy of a hand another pose owns; the fit no longer writes that copy for a pose that shares the part, so nothing makes them at 8 yet.
-- `art/sprite-customer-e2-bank*-q03.png`, the round-eyed guest's throw-back, placed by hand in three banks.
 - `art/sprite-legend-be-bank0.png` (`runway/legend_player_bank0.py`, which has no scale) and `art/sprite-bar_end-4e.png` (cell T01, never approved).
 - `art/obj/counter-4e.png`, the counter top over the rising trickster: it is cut from a room piece and matches the counter at the stage's scale.
+
+The round-eyed guest's throw-back (Q03, EF03, EG03) was drawn until 2026-12-09 with a left half placed by hand at 2 (`art/sprite-customer-e2-bank*-q03.png`, from an older figure, no longer drawn); it is now the fit's own copy held to its right half, `art/sprite-customer-e2-bank*-with-customer-e6-bank*.png`, both halves cut from the one approved pick (`gp theme refit --only Q03,EF03,EG03`). EG03's pick drew the guest half the original's height and cast a green shadow under him: its run record has the figure box `figure_box = [84, 0, 116, 128]` (the original's figure) so the paste fits him to the original's height, and gp clears a shadow on the ground from gameprinter commit SHADOW_COMMIT.
 
 A pose approved from now on is fitted at 8. One opened again and not yet approved keeps its last picture.
 

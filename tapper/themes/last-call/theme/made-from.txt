@@ -429,7 +429,6 @@ cell sheet-176 FT16 sprite-customer-8f@3
 fit model sprite-customer-8f@3
 cell sheet-17 Q02 sprite-customer-e2@3 sprite-customer-e7@3
 fit model sprite-customer-e2@3 sprite-customer-e7@3
-kept sprite-customer-e2@3 (Q02's; Q03 shares it)
 cell sheet-17 Q03 sprite-customer-e6@3
 fit model sprite-customer-e6@3
 cell sheet-206 GX16 sprite-customer-9f@1
@@ -888,7 +887,6 @@ cell sheet-136 EF02 sprite-customer-e2@0 sprite-customer-e7@0
 fit model sprite-customer-e2@0 sprite-customer-e7@0
 placed sprite-customer-e4@0 sprite-customer-e1@0
 placed sprite-customer-df@0 sprite-customer-de@0 sprite-customer-e0@0
-kept sprite-customer-e2@0 (EF02's; EF03 shares it)
 cell sheet-136 EF03 sprite-customer-e6@0
 fit model sprite-customer-e6@0
 cell sheet-217 HI10 sprite-customer-e5@0
@@ -918,7 +916,6 @@ placed sprite-legend-f5@3
 fit model sprite-customer-f5@3 sprite-legend-f5@3
 cell sheet-168 FL05 sprite-customer-f8@3
 fit model sprite-customer-f8@3
-kept sprite-customer-e2@1 (EG02's; EG03 shares it)
 cell sheet-137 EG03 sprite-customer-e6@1
 fit model sprite-customer-e6@1
 cell sheet-164 FH02 sprite-customer-df@1
@@ -1115,3 +1112,6 @@ cell sheet-190 GH05 sprite-customer-c2@3
 fit model sprite-customer-c2@3
 cell sheet-191 GI05 sprite-customer-ca@0
 fit model sprite-customer-ca@0
+placed sprite-customer-e2@3 with sprite-customer-e6@3
+placed sprite-customer-e2@0 with sprite-customer-e6@0
+placed sprite-customer-e2@1 with sprite-customer-e6@1
