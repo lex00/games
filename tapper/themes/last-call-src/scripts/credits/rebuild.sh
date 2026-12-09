@@ -23,4 +23,10 @@ python3 "$D/credits_figures.py" "$SRC/refs/credits-wave.png" "$OUT" "$SRC/refs/c
 python3 "$D/credits_hands.py" "$OUT"
 # the dancer: GD11's approved candidate and the paid picture credits-dancer-1
 CREDITS_PLACE="$THEME/art" python3 "$D/credits_dancer.py" "$SRC/pose-run/kept" "$OUT" "$SRC/refs/credits-dancer-1.png"
+# her seated picture's antennae, which that paid picture's top edge cut off, from the later paid picture
+# credits-dancer-1b (the same step on it, in a temporary folder, then each antenna moved onto her stalks)
+WHOLE=$(mktemp -d)
+mkdir -p "$WHOLE/scenes"
+CREDITS_PLACE="$THEME/art" python3 "$D/credits_dancer.py" "$SRC/pose-run/kept" "$WHOLE" "$SRC/refs/credits-dancer-1b.png"
+python3 "$D/credits_antennae.py" "$OUT/scenes/space-1.png" "$WHOLE/scenes/space-1.png" "$OUT/scenes/space-1.png"
 python3 "$D/credits_scene.py" "$OUT"

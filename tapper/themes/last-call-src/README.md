@@ -141,6 +141,7 @@ With OUT a scratch folder, compare `OUT/scenes` with `../last-call/theme/scenes`
 | `tender-hands-wave.png`, `-drive-1.png`, `-drive-2.png` | `credits_hands.py` | the three pictures above: his hands at the wheel alone |
 | `space-2.png` | `credits_dancer.py` | GD11's approved candidate (`pose-run/kept/c312d39e...png`), placed by the theme's fitted `art/sprite-dancer-fe/ff-bank3.png` |
 | `space-1.png` | `credits_dancer.py` | paid picture `refs/credits-dancer-1.png`, her head made 1.093 larger about the neck and placed by her face against `space-2.png` |
+| `space-1.png`, its antennae | `credits_antennae.py` | paid picture `refs/credits-dancer-1b.png` (2026-12-09, 2 credits, the words of `prompts/dancer-seat-1.txt` as they are now, ratio 3:4, with its empty top 220 rows cut off and 250 rows of its green added below so the step above finds her head). The first picture's top edge cut both antennae off (the owner, 2026-12-09: "dancers antennae cut off at the top on her resting frame with her arm on the car"); each antenna of this one is moved onto her stalks. Her face, arm and body stay the first picture's, which the owner approved |
 
 The dancer's place is read from the theme's fitted pictures of her (`CREDITS_PLACE`, or `rebuild.sh OUT THEME`). Only their figure's box is used; the pictures at games commit 28b4cec8 and those of the trial, which differ in pixels, gave the same files. If a refit moves her box, read them from that commit.
 
