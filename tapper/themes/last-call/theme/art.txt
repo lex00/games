@@ -2660,6 +2660,15 @@ also sprite-scene_customer-23@1 art/obj/mug-held.png 32 32 0 0
 #+ with sprite-customer-b8@3 pic sprite-customer-23@3 art/sprite-customer-23-with-b8-bank3.png 32 32 0 0
 #+ with sprite-customer-c0@3 pic sprite-customer-23@3 art/sprite-customer-23-with-c0-bank3.png 32 32 0 0
 #+ with sprite-customer-c8@3 pic sprite-customer-23@3 art/sprite-customer-23-with-c8-bank3.png 32 32 0 0
+# The punk guests drinking: each draws the tip of his own fist past the seam (cut from his approved drinking pick by punk-drinks/cut.py) in place of the first-room guest's, before the shared lines further down.
+#+ with sprite-customer-85@1 pic sprite-customer-24@1 art/sprite-customer-24-with-85-bank1.png 32 32 0 0
+#+ with sprite-customer-85@3 pic sprite-customer-24@3 art/sprite-customer-24-with-85-bank3.png 32 32 0 0
+#+ with sprite-customer-8d@0 pic sprite-customer-24@0 art/sprite-customer-24-with-8d-bank0.png 32 32 0 0
+#+ with sprite-customer-8d@1 pic sprite-customer-24@1 art/sprite-customer-24-with-8d-bank1.png 32 32 0 0
+#+ with sprite-customer-95@1 pic sprite-customer-24@1 art/sprite-customer-24-with-95-bank1.png 32 32 0 0
+#+ with sprite-customer-95@3 pic sprite-customer-24@3 art/sprite-customer-24-with-95-bank3.png 32 32 0 0
+#+ with sprite-customer-9d@0 pic sprite-customer-24@0 art/sprite-customer-24-with-9d-bank0.png 32 32 0 0
+#+ with sprite-customer-9d@3 pic sprite-customer-24@3 art/sprite-customer-24-with-9d-bank3.png 32 32 0 0
 
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
@@ -4775,10 +4784,12 @@ pic letter-6 art/font/letter-6.png 16 16 0 0
 pic letter-8 art/font/letter-8.png 16 16 0 0
 pic letter-9 art/font/letter-9.png 16 16 0 0
 pic letter-Q art/font/letter-Q.png 16 16 0 0
-# The scene: after the space port's bonus round ends (bonus back to 0 with the fourth bar shown), once,
+# The scene: after the space port's bonus round ends, once: on the frame bonus goes back to 0 when the bar
+# shown had already gone back to 0 the frame before, which holds only after the fourth round (after rounds 1
+# to 3 the bar shown is 1, 2 or 3 by then). The game changes the bar shown 36 frames before it ends the round,
 # and from the settings screen's Credits line.
 #+ scene credits scenes/credits.txt settings Credits
-#+ scene_when credits once after bonus == 1 then bonus == 0 shown == 3
+#+ scene_when credits once after bonus == 1 shown == 0 then bonus == 0
 pic sprite-customer-b3@0 art/sprite-customer-b3-bank0.png 32 32 0 0
 pic sprite-customer-b3@1 art/sprite-customer-b3-bank1.png 32 32 0 0
 pic sprite-customer-bb@0 art/sprite-customer-bb-bank0.png 32 32 0 0
