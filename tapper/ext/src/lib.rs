@@ -1773,6 +1773,12 @@ fn set_attract_screen(cx: &mut ExtCx<'_>) {
         Some(1) => 1,
         _ => 0,
     };
+    // With a credit in by the boot's end, $22B8 goes to $4AAA, the demo's
+    // screen, and the logo never comes, so the bars go with the demo's
+    // screen instead (a coin during the boot test left them up for good).
+    if s == 2 && cx.counter("boot_bars").is_some_and(|b| b > 0) {
+        cx.set_counter("boot_bars", 0);
+    }
     if cx.counter("attract_screen") != Some(s) {
         cx.set_counter("attract_screen", s);
     }

@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.6.0"
+version = "3.7.0"
 title = "Tapper"
-recipes = "b3:4e444844e18625fb5fea5872699dc47c18398813cbf107547cb15a377f5266c7"
+recipes = "b3:d5731e938b51343788a81d7bb3dc6082704ab86661f1fc94be73d677ebce6927"
 
 [target]
 game = "tapper"
@@ -1147,6 +1147,16 @@ presses = "inputs/tapper.lastcall-sports-dancers.001.presses"
 frames = 437
 why = "a clip of the lastcall-sports-dancers mechanic session"
 
+[[clip]]
+id = "tapper.coin-during-boot.001"
+name = "A coin put in during the boot test, then a start"
+source = "played"
+start = "inputs/tapper.coin-during-boot.001.start.presses"
+presses = "inputs/tapper.coin-during-boot.001.presses"
+frames = 912
+why = "a coin on the boot test's first frames: with a credit the boot goes straight to the demo screen ($22B8 to $4AAA) and the logo never comes, so the boot test's bars must go with the demo screen; then a start and the first room"
+level = "attract"
+
 [[changelog]]
 version = "2.1.0"
 date = "2026-11-25"
@@ -1194,3 +1204,9 @@ version = "3.6.0"
 date = "2026-12-06"
 says = "two clips of the dancers' show: a tip picked up in the ballpark and in the punk club"
 added = ["tapper.lastcall-punk-dancers.001", "tapper.lastcall-sports-dancers.001"]
+
+[[changelog]]
+version = "3.7.0"
+date = "2026-12-08"
+says = "a coin put in during the boot test, then a start: the boot goes straight to the demo screen and the boot test's bars must go with it"
+added = ["tapper.coin-during-boot.001"]
