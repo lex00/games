@@ -11,7 +11,7 @@ His fist is closed and empty: no glass, no handle and no ring in it or beside it
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "f8f9772c934dec2254b8eaf0b37fe5fe3cb16545589fe90d0241ef07b94b3bef"
-approved = true
+approved = false
 approved_ms = 1796776822245
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -114,3 +114,12 @@ character = "redpin"
 pose = "This is the same character as in @look at the same size: the same face and head, the same eyes and mouth, the same build and colours, as large in the picture as in @look. Only the pose differs, as in @orig. He is as small as in @orig, with plain background above his head. His head is tipped back a little and his closed fist is raised at his mouth, just like @orig."
 extra = "His fist is closed and empty: no glass, no handle and no ring in it or beside it."
 game_draws = "glass"
+
+[unapproved]
+by = "owner"
+given = "chat"
+at = "2026-12-09"
+at_ms = 1796780475363
+why = "DU01 and DU02 have darker skin tone than the rest. Approved on the page at 17:45 in a batch after being sent back; the owner, asked: 'unapprove anything you think is waiting on me'."
+picture = "f8f9772c934dec2254b8eaf0b37fe5fe3cb16545589fe90d0241ef07b94b3bef"
+approved_ms = 1796776822245

@@ -11,7 +11,7 @@ His hand is empty: no glass, no handle and no ring in it or beside it."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
 picked = "2fe9179f266c8ac0cf3f577aad85b9a0211c72c3629471be0f86ad80ad090888"
-approved = true
+approved = false
 approved_ms = 1796776871818
 approved_prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat green background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -118,3 +118,12 @@ game_draws = "glass"
 
 [layers.replace]
 character = "He is a cartoon punk with dark brown skin: a bald head shaped like a pear with a big blue safety pin lying across the top of it, two big round white eyes with black pupils, a wide grin with a red tongue, and a shirt with orange-red and black stripes."
+
+[unapproved]
+by = "owner"
+given = "chat"
+at = "2026-12-09"
+at_ms = 1796780475363
+why = "DU01 and DU02 have darker skin tone than the rest. Approved on the page at 17:45 in a batch after being sent back; the owner, asked: 'unapprove anything you think is waiting on me'."
+picture = "2fe9179f266c8ac0cf3f577aad85b9a0211c72c3629471be0f86ad80ad090888"
+approved_ms = 1796776871818
