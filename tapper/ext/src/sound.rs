@@ -44,6 +44,7 @@ const PARAMS: &[Param] = &[
     Param::new("check_patterns", "frames", "frames"),
     Param::new("check_step", "frames", "frames"),
     Param::new("check_ready", "frames", "frames"),
+    Param::new("check_behind", "flag", "flag"),
 ];
 
 /// The queue holds this many bytes: 6 in `ext[1]`, 6 more in `ext[2]`
@@ -254,6 +255,54 @@ pub(crate) fn footstep(cx: &mut ExtCx<'_>, left: bool) {
     ask(cx, "sound_walk", &[at]);
 }
 
+/// The frames of the boot's sound check ($CFC5), from the model's
+/// `check_*` params.
+#[derive(Clone, Copy)]
+struct Check {
+    first: i64,
+    second: i64,
+    patterns: i64,
+    step: i64,
+    ready: i64,
+}
+
+/// What the boot's sound check does on its frame `boot` (1 the first): the
+/// request rows it asks for, and the byte of the table at $D06A (its row
+/// in `sound_check`, from 0xA5) it writes to the four latches. With
+/// `early` false (the game left state 0 before the check ended: the
+/// switch no_boot_test, `check_behind`, starts the attract mode at once)
+/// the requests before the patterns are left out; the patterns and the
+/// requests after them are kept. The sound board's program needs both:
+/// from its reset ($0060, $00BF) it waits at $09E9 until all four
+/// latches ($9000 to $9003) hold the same byte, for each of the four
+/// bytes the main CPU's table at $D06A holds in turn, answering each at
+/// $C000, and only after the fourth runs its sound program ($00D3,
+/// $0259), so a board that never sees them stays silent for good; once it
+/// runs, it plays until the boot's last requests ($00B9 to $00C6: 2, then
+/// 2 and 3) quiet it, as the original is quiet through the attract mode's
+/// first screens. The requests before the patterns reach a board that
+/// isn't reading requests yet.
+fn check_step(boot: i64, c: Check, early: bool) -> (&'static [(&'static str, i64)], Option<i64>) {
+    let rows: &'static [(&'static str, i64)] = if !early && boot < c.patterns {
+        &[]
+    } else if boot == c.first {
+        &[("sound_check", 1)]
+    } else if boot == c.second {
+        &[("sound_check", 0x18), ("sound_check", 0x1D)]
+    } else if boot == c.ready {
+        &[("sound_boot", 1)]
+    } else if boot == c.ready + 1 {
+        &[("sound_boot", 1), ("sound_boot", 12)]
+    } else {
+        &[]
+    };
+    let step = c.step.max(1);
+    let pattern =
+        (boot >= c.patterns && (boot - c.patterns) % step == 0 && (boot - c.patterns) / step < 4)
+            .then(|| 0xA5 + (boot - c.patterns) / step);
+    (rows, pattern)
+}
+
 /// A latch write as `ext[3]` keeps it.
 fn write(latch: i64, byte: i64) -> i64 {
     0x400 | ((latch & 3) << 8) | (byte & 0xff)
@@ -311,42 +360,30 @@ impl Ext for Sound {
         if boot == 0 && cx.frame > 1 {
             boot = if cx.frame <= 8 { i64::try_from(cx.frame).unwrap_or(1) - 1 } else { DONE };
         }
-        if st == 0 && boot != DONE {
+        // With `check_behind` (the switch no_boot_test) the check goes on
+        // after the attract mode has started, from its patterns.
+        let behind = p(cx, "check_behind") != 0;
+        if boot != DONE && (st == 0 || behind) {
             boot += 1;
-            let (first, second) = (p(cx, "check_first"), p(cx, "check_second"));
-            let (patterns, step, ready) = (
-                p(cx, "check_patterns"),
-                p(cx, "check_step"),
-                p(cx, "check_ready"),
-            );
-            let asks: &[(&str, i64)] = if boot == first {
-                &[("sound_check", 1)]
-            } else if boot == second {
-                &[("sound_check", 0x18), ("sound_check", 0x1D)]
-            } else if boot == ready {
-                &[("sound_boot", 1)]
-            } else if boot == ready + 1 {
-                &[("sound_boot", 1), ("sound_boot", 12)]
-            } else {
-                &[]
+            let c = Check {
+                first: p(cx, "check_first"),
+                second: p(cx, "check_second"),
+                patterns: p(cx, "check_patterns"),
+                step: p(cx, "check_step"),
+                ready: p(cx, "check_ready"),
             };
+            let (asks, pattern) = check_step(boot, c, st == 0);
             for &(rows, at) in asks {
                 if let Some(b) = code(cx, rows, at) {
                     queue(&mut q, b, st);
                 }
             }
-            if boot >= patterns
-                && (boot - patterns) % step.max(1) == 0
-                && (boot - patterns) / step.max(1) < 4
-            {
-                let k = (boot - patterns) / step.max(1);
-                if let Some(b) = code(cx, "sound_check", 0xA5 + k) {
-                    for latch in [3, 2, 1, 0] {
-                        writes.push(write(latch, b));
-                    }
+            if let Some(b) = pattern.and_then(|at| code(cx, "sound_check", at)) {
+                for latch in [3, 2, 1, 0] {
+                    writes.push(write(latch, b));
                 }
             }
-            if boot > ready {
+            if boot > c.ready {
                 boot = DONE;
             }
         }
@@ -419,5 +456,69 @@ impl Ext for Sound {
             ],
             ..Record::EMPTY
         }]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Check, check_step};
+
+    /// The model's check frames (model.toml's `check_*`).
+    const C: Check = Check { first: 1, second: 6, patterns: 12, step: 6, ready: 49 };
+
+    /// A frame of the check: its number, request rows and pattern row.
+    type Step = (i64, Vec<(&'static str, i64)>, Option<i64>);
+
+    /// The check's whole run: each frame's request rows and pattern row.
+    fn run(early: bool) -> Vec<Step> {
+        (1..=C.ready + 1)
+            .map(|boot| {
+                let (rows, pattern) = check_step(boot, C, early);
+                (boot, rows.to_vec(), pattern)
+            })
+            .filter(|(_, r, p)| !r.is_empty() || p.is_some())
+            .collect()
+    }
+
+    /// From power-on with the boot's wait (state 0 throughout): the
+    /// requests and the four patterns, at the frames the evidence of
+    /// check_first gives.
+    #[test]
+    fn the_boot_asks_and_writes_its_patterns() {
+        assert_eq!(
+            run(true),
+            [
+                (1, vec![("sound_check", 1)], None),
+                (6, vec![("sound_check", 0x18), ("sound_check", 0x1D)], None),
+                (12, vec![], Some(0xA5)),
+                (18, vec![], Some(0xA6)),
+                (24, vec![], Some(0xA7)),
+                (30, vec![], Some(0xA8)),
+                (49, vec![("sound_boot", 1)], None),
+                (50, vec![("sound_boot", 1), ("sound_boot", 12)], None),
+            ]
+        );
+    }
+
+    /// With the attract mode started at once (no_boot_test), the sound
+    /// board still gets all four patterns on the same frames, which its
+    /// program waits for before it plays anything ($09E9), and the
+    /// requests after them that quiet it ($00B9); the requests before the
+    /// patterns, which the board isn't reading yet, are left out. Before,
+    /// the check stopped with state 0 and the board was silent through the
+    /// whole attract mode and every game.
+    #[test]
+    fn the_patterns_go_on_when_the_boot_is_skipped() {
+        assert_eq!(
+            run(false),
+            [
+                (12, vec![], Some(0xA5)),
+                (18, vec![], Some(0xA6)),
+                (24, vec![], Some(0xA7)),
+                (30, vec![], Some(0xA8)),
+                (49, vec![("sound_boot", 1)], None),
+                (50, vec![("sound_boot", 1), ("sound_boot", 12)], None),
+            ]
+        );
     }
 }

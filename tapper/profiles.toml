@@ -38,11 +38,12 @@ name = "any_way_stick"
 "entities.player.ext_params.four_way" = 0
 
 [[groups.switches]]
-description = "The attract mode from the first frame, instead of after the boot's wait on the sound board's answers ($CFC5, 52 frames after the model's first, in which a start isn't taken)"
+description = "The attract mode from the first frame, instead of after the boot's wait on the sound board's answers ($CFC5, 52 frames after the model's first, in which a start isn't taken). The check's four latch patterns and its requests after them are still made on their frames, behind the attract mode (check_behind): the sound board's program waits for the patterns before it plays anything ($09E9), and the requests ($00B9) quiet it as the boot leaves it"
 name = "no_boot_test"
 
 [groups.switches.set]
 "entities.flow.ext_params.boot_wait" = 0
+"entities.sound.ext_params.check_behind" = 1
 
 [[groups.switches]]
 description = "A coin's credit on the frame it goes in, instead of the coin routine's on the frame its switch is let go ($0213 takes the switch let go after a coin as the coin)"
