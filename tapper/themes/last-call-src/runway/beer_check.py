@@ -13,9 +13,17 @@ reads the theme's half (x 512 on) in board pixels: the top row of beer in the ba
 half of the glass at his face, by the beer's own colours (beer-guest-6.png's and band.png's, exactly:
 an open door behind an empty glass is orange too). A frame is right when both tops are within a pixel,
 or, with no band left, there is no beer at his face. Which way he faces is read from the first frame.
-Frames where another guest stands over his glass can read wrong while the game is right: look at those.
-Prints a line a drink, `N frames wrong of M`, and exits 1 when any frame is wrong.
+
+A frame where the board draws another sprite after his bands, over his glass (another guest, a mug, an
+apron), is crowded, and the verdict above does not hold for it: the board draws that sprite over his bands,
+so the theme hides his beer where that sprite's picture is, and the two tops read whatever beer is left
+uncovered, or the other figure's own yellows and oranges. Such frames are counted on their own, by the
+board's sprite list (`gp theme where --clip`, written to $GP_HOME/work/theme-where/tapper/CLIP.jsonl, made
+here when it is missing), and listed for looking at, not judged. Look at them: a theme that draws his beer in
+front of the guest over his glass (Last Call before scripts/crowd_beer.py) passes this check too.
+Prints a line a drink, `N frames wrong of M, C crowded`, and exits 1 when any frame is wrong.
 """
+import json
 import os
 import re
 import subprocess
@@ -54,20 +62,53 @@ def top(m, c0, c1):
     return int(ys.min()) if len(ys) else None
 
 
-def drink(d, clip, px, py, a, b):
-    """(way, wrong frames, frames) of one drink, the body's top left at px,py."""
+def board_sprites(clip):
+    """The board's sprite list of a clip, a frame's list of (code, x, y) in the order the board lists them,
+    by the coverage's frame number (the list's frame is one more)."""
+    home = os.environ.get('GP_HOME', os.path.expanduser('~/.gameprinter'))
+    path = os.path.join(home, 'work', 'theme-where', 'tapper', f'{clip}.jsonl')
+    if not os.path.exists(path):
+        gp('theme', 'where', '--game', 'tapper', '--clip', clip)
+    out = {}
+    for line in open(path):
+        j = json.loads(line)
+        out[j['frame'] - 1] = [(c, b[0], b[1]) for c, b in j['original']]
+    return out
+
+
+def crowded(sprites, px, py, way):
+    """Is a sprite listed after his first band (so drawn over his bands) over his glass? Not his own body,
+    his glass outline (0x24) or a band (0x15)."""
+    bx = px + 12 if way == 'R' else px - 22
+    bands = [i for i, (c, x, y) in enumerate(sprites) if c == 0x15 and x == bx and abs(y - py) <= 16]
+    if not bands:
+        return False
+    lo, hi = (px + 23, px + 42) if way == 'R' else (px - 10, px + 9)
+    for i, (c, x, y) in enumerate(sprites):
+        if i <= min(bands) or c in (0x15, 0x24) or (x, y) == (px, py):
+            continue
+        if x + 2 < hi and x + 30 > lo and abs(y - py) < 24:
+            return True
+    return False
+
+
+def drink(d, clip, px, py, a, b, sprites=None):
+    """(way, wrong frames, frames, crowded frames) of one drink, the body's top left at px,py."""
     first = frame(d, clip, a)
     # Facing right his bands stand 12 right of him; facing left (the later saloons) 22 left.
     r = beer(first[py:py + 20, px + 36:px + 43]).sum()
     l = beer(first[py:py + 20, max(px - 12, 0):px - 4]).sum()
     way = 'L' if l > r else 'R'
-    bad = []
+    bad, crowd = [], []
     for f in range(a, b + 1):
         im = frame(d, clip, f)
         # A theme that drew nothing (a look that didn't load, art.txt read mid-write) has no beer and
         # no bands, which reads as right: it is wrong.
         if len(np.unique(im.reshape(-1, 3), axis=0)) < 1000:
             bad.append((f, 'blank', 'blank'))
+            continue
+        if sprites is not None and crowded(sprites.get(f, []), px, py, way):
+            crowd.append(f)
             continue
         x0 = px - 12 if way == 'L' else px
         m = beer(im[py:py + 20, max(x0, 0):x0 + 48])
@@ -78,7 +119,18 @@ def drink(d, clip, px, py, a, b):
             ok = near is None or near >= 10
         if not ok:
             bad.append((f, band, near))
-    return way, bad, b - a + 1
+    return way, bad, b - a + 1, crowd
+
+
+def spans(fs):
+    out, s = [], None
+    for f in fs:
+        if s and f == s[1] + 1:
+            s[1] = f
+        else:
+            s = [f, f]
+            out.append(s)
+    return ' '.join(f'{a}' if a == b else f'{a}-{b}' for a, b in out)
 
 
 def gp(*args):
@@ -102,10 +154,11 @@ def main():
                 continue
             c, a, b, body, x, y = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4), int(m.group(5)), int(m.group(6))
             gp('theme', 'look', 'coverage', theme, '--game', 'tapper', '--clip', c, '--look', f'{a}-{b}', '-o', out)
-            way, bad, n = drink(out, c, x, y, a, b)
+            way, bad, n, crowd = drink(out, c, x, y, a, b, board_sprites(c))
             any_bad |= bool(bad)
-            print(f'{c} {body} ({way}) frames {a}-{b}: {len(bad)} frames wrong of {n}'
-                  + ''.join(f'\n  frame {f}: band top {bt} near top {nt}' for f, bt, nt in bad))
+            print(f'{c} {body} ({way}) frames {a}-{b}: {len(bad)} frames wrong of {n}, {len(crowd)} crowded'
+                  + ''.join(f'\n  frame {f}: band top {bt} near top {nt}' for f, bt, nt in bad)
+                  + (f'\n  crowded: {spans(crowd)}' if crowd else ''))
     sys.exit(1 if any_bad else 0)
 
 
