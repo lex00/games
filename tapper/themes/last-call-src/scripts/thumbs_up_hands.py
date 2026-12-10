@@ -40,12 +40,26 @@ SAME = {'3c': ('0', '1', '3')}
 # Guest code: (the banks the clips show him with the hand, his drinking body's code, which has his skin).
 RECOLOURED = {
     '30': ('013', '31'),
-    '7a': ('03', '7e'),
+    '7a': ('013', '7e'),
     '84': ('013', '85'),
     '8c': ('013', '8d'),
     '94': ('013', '95'),
     '9c': ('013', '9d'),
+    # The sports room's guests (the batter b0, the helmeted player b8, the thin player c0 and the racket
+    # player c8): their drinking bodies are b1, b9, c1 and c9.
+    'b0': ('13', 'b1'),
+    'b8': ('013', 'b9'),
+    'c0': ('13', 'c1'),
+    'c8': ('13', 'c9'),
 }
+
+# A hand drawn beside two guests: it joins the figure of the nearest guest it touches, who is not always the
+# one giving it. Where the giver stands exactly DX right of the hand (the board's own offset, 32 or -32), this
+# line names him by that place (`sprite-customer-CODE@B*1+DX`), and the block puts these lines first so they
+# hold before the figure's. (code, bank, DX): in tapper.beer-drinks.009 the green guest 30 gives it facing
+# right while the hatted guest 3c walks past nearer (frames 288 to 293); in tapper.beer-drinks.012 the old man
+# 1e gives it facing left while guest 7a stands on the hand (frames 602 to 609).
+GIVER_AT = [('30', '1', -32), ('1e', '1', 32)]
 
 BEGIN = '# thumbs-up hands: begin (scripts/thumbs_up_hands.py writes this block; do not edit by hand)'
 END = '# thumbs-up hands: end'
@@ -95,8 +109,18 @@ def pictures(theme):
     return out
 
 
+def hand_of(code, b, made):
+    """The picture of guest CODE's hand in bank B."""
+    if (code, b) in made:
+        return made[(code, b)][0]
+    return f'art/sprite-customer-22-bank{b}.png'      # the old man's and SAME's
+
+
 def block(made):
     out = [BEGIN]
+    for code, b, dx in GIVER_AT:
+        out.append(f'#+ with sprite-customer-{code}@{b}*1{dx:+d} pic sprite-customer-22@{b} '
+                   f'{hand_of(code, b, made)} 32 32 0 0')
     for code, banks in SAME.items():
         for b in banks:
             out.append(f'#+ with sprite-customer-{code}@{b} pic sprite-customer-22@{b} '
