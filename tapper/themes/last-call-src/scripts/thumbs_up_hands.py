@@ -59,7 +59,11 @@ RECOLOURED = {
 # hold before the figure's. (code, bank, DX): in tapper.beer-drinks.009 the green guest 30 gives it facing
 # right while the hatted guest 3c walks past nearer (frames 288 to 293); in tapper.beer-drinks.012 the old man
 # 1e gives it facing left while guest 7a stands on the hand (frames 602 to 609).
-GIVER_AT = [('30', '1', -32), ('1e', '1', 32)]
+GIVER_AT = [('30', '1', -32), ('1e', '1', 32),
+            # The old man with a full glass sliding to him: the glass comes nearer the hand than he is, and
+            # for those frames the hand was the board's own (the owner, 2026-12-10, on the attract mode's
+            # instruction screen: "grey cowboys old 8bit hand shows while beer is sliding toward him").
+            ('1e', '0', -32), ('1e', '1', -32), ('1e', '3', -32), ('1e', '0', 32), ('1e', '3', 32)]
 
 BEGIN = '# thumbs-up hands: begin (scripts/thumbs_up_hands.py writes this block; do not edit by hand)'
 END = '# thumbs-up hands: end'
@@ -121,6 +125,11 @@ def block(made):
     for code, b, dx in GIVER_AT:
         out.append(f'#+ with sprite-customer-{code}@{b}*1{dx:+d} pic sprite-customer-22@{b} '
                    f'{hand_of(code, b, made)} 32 32 0 0')
+    # The attract mode's instruction screen draws the old man and his hand as scene_customer sprites.
+    for code, b, dx in GIVER_AT:
+        if code == '1e' and dx == -32:
+            out.append(f'#+ with sprite-scene_customer-1e@{b}*1{dx:+d} pic sprite-scene_customer-22@{b} '
+                       f'art/sprite-scene_customer-22-bank{b}.png 32 32 0 0')
     for code, banks in SAME.items():
         for b in banks:
             out.append(f'#+ with sprite-customer-{code}@{b} pic sprite-customer-22@{b} '
