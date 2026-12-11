@@ -7695,21 +7695,22 @@ pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
 pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-45 art/sprite-bartender_part-45.png 32 33 0 -1
-pic sprite-bartender_part-46 art/sprite-bartender_part-46.png 32 32 0 0
-pic sprite-player-44 art/sprite-player-44.png 32 32 0 0
+# The running figure (sprite-player-44 and the legs 45 to 4c, and the three `#+ with` lines of 44 below) is drawn 4 rows below the board's, so his feet land on the floor under the bar front (scripts/run_figure_down.py, owner 2026-12-11).
+pic sprite-bartender_part-45 art/sprite-bartender_part-45.png 32 33 0 3
+pic sprite-bartender_part-46 art/sprite-bartender_part-46.png 32 32 0 4
+pic sprite-player-44 art/sprite-player-44.png 32 32 0 4
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-47 art/sprite-bartender_part-47.png 32 33 0 -1
-pic sprite-bartender_part-48 art/sprite-bartender_part-48.png 32 32 0 0
+pic sprite-bartender_part-47 art/sprite-bartender_part-47.png 32 33 0 3
+pic sprite-bartender_part-48 art/sprite-bartender_part-48.png 32 32 0 4
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-49 art/sprite-bartender_part-49.png 32 36 0 -4
-pic sprite-bartender_part-4a art/sprite-bartender_part-4a.png 32 32 0 0
+pic sprite-bartender_part-49 art/sprite-bartender_part-49.png 32 36 0 0
+pic sprite-bartender_part-4a art/sprite-bartender_part-4a.png 32 32 0 4
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-4b art/sprite-bartender_part-4b.png 32 33 0 -1
-pic sprite-bartender_part-4c art/sprite-bartender_part-4c.png 32 32 0 0
+pic sprite-bartender_part-4b art/sprite-bartender_part-4b.png 32 33 0 3
+pic sprite-bartender_part-4c art/sprite-bartender_part-4c.png 32 32 0 4
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-bartender_part-02 art/sprite-bartender_part-02.png 32 32 0 0
@@ -8574,9 +8575,9 @@ pic sprite-player-68 art/obj/blank.png 32 32 0 0
 # 2026-12-09, of the approved drops W06 drawn over him: 'the 2nd phase still shows the old sprite dripping on him ...
 # we could replace it or remove it'.
 pic sprite-bonus_object-6d art/obj/blank.png 32 32 0 0
-#+ with sprite-bartender_part-47 sprite-bartender_part-48 pic sprite-player-44 art/sprite-player-44-with-bartender_part-47.png 32 32 0 0
-#+ with sprite-bartender_part-49 sprite-bartender_part-4a pic sprite-player-44 art/sprite-player-44-with-bartender_part-49.png 32 32 0 0
-#+ with sprite-bartender_part-4b sprite-bartender_part-4c pic sprite-player-44 art/sprite-player-44-with-bartender_part-4b.png 32 32 0 0
+#+ with sprite-bartender_part-47 sprite-bartender_part-48 pic sprite-player-44 art/sprite-player-44-with-bartender_part-47.png 32 32 0 4
+#+ with sprite-bartender_part-49 sprite-bartender_part-4a pic sprite-player-44 art/sprite-player-44-with-bartender_part-49.png 32 32 0 4
+#+ with sprite-bartender_part-4b sprite-bartender_part-4c pic sprite-player-44 art/sprite-player-44-with-bartender_part-4b.png 32 32 0 4
 #+ with sprite-bartender_part-05 sprite-bartender_part-06 sprite-player-04 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-bartender_part-05.png 32 32 0 0
 #+ with sprite-player-40 pic sprite-bartender_part-25 art/sprite-bartender_part-25-with-player-40.png 32 32 0 0
 #+ with sprite-bartender_part-24 sprite-player-41 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-bartender_part-24.png 32 32 0 0
