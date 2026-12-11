@@ -49,8 +49,11 @@
 //!
 //! A bar's line is y = 0x39 + 0x30*bar: customers stand on it, a customer
 //! drinking is at y - 4, a full mug sliding out is at y - 5, an empty mug
-//! sliding back (code 0x17) or a tip lying still is at y - 3, and the
-//! bartender at y - 9. Each bar's tap is a sprite at E346 + 4*bar, its
+//! sliding back (code 0x17) is at y - 3 or y - 6 (both are seen on the
+//! space bar's levels: on level 12 of one play a third of the empties slid
+//! at y - 6, and every life lost there was one of them falling), a tip
+//! lying still is at y - 3, and the bartender at y - 9 at a tap (y - 6 to
+//! y - 12 while he walks or stands mid-bar in pictures 34 and 35). Each bar's tap is a sprite at E346 + 4*bar, its
 //! flags' bit 4 set when it is on the left.
 
 use std::fmt::Write as _;
@@ -112,14 +115,29 @@ fn see(t: &Mcr) -> Seen {
         // In u16: a slot's y can be near 255 (a made-up board's or an
         // object off the screen), and y + 9 would overflow a u8.
         let y = u16::from(o.y);
+        // The bartender (slot E2E6): standing at a tap at the bar's line
+        // less 9; walking (pictures 40 to 4F) or in the pose he stands in
+        // mid-bar (34 and 35, after a tip or a walk) from less 6 to less 12.
+        if a == 0xe2e6 {
+            let off = |b: u8| u16::from(b).checked_sub(y);
+            let k = BAR_Y.iter().position(|&b| off(b) == Some(9)).or_else(|| {
+                (matches!(o.code, 0x34 | 0x35 | 0x40..=0x4f))
+                    .then(|| BAR_Y.iter().position(|&b| off(b).is_some_and(|d| (6..=12).contains(&d))))
+                    .flatten()
+            });
+            match k {
+                Some(k) => s.bart = Some((k, o.x)),
+                None => s.other.push((a, o)),
+            }
+            continue;
+        }
         let bar = BAR_Y
             .iter()
-            .position(|&b| [0, 4, 5, 9].iter().any(|d| y + d == u16::from(b)));
+            .position(|&b| [0, 4, 5].iter().any(|d| y + d == u16::from(b)));
         match bar {
             Some(k) if o.y == BAR_Y[k] && a < 0xe2e2 => s.customers[k].push(o.x),
             Some(k) if o.y + 4 == BAR_Y[k] && a < 0xe2e2 => s.drinking[k].push(o.x),
             Some(k) if o.y + 5 == BAR_Y[k] => s.mugs[k].push((o.code, o.x)),
-            Some(k) if o.y + 9 == BAR_Y[k] && a == 0xe2e6 => s.bart = Some((k, o.x)),
             _ => s.other.push((a, o)),
         }
     }
@@ -155,6 +173,17 @@ impl Rng {
 /// The player's own state between frames: what it is doing now.
 #[derive(Clone, Default)]
 struct Mind {
+    /// The job loop's job under way ([`decide`]).
+    job: Option<Job>,
+    /// A bar whose guests get no beer, so one reaches the tap end and
+    /// throws him down the bar: the one life the video shows lost.
+    neglect: Option<usize>,
+    /// The nearest unserved guest on the neglected bar, in pixels from its tap.
+    near: Option<i32>,
+    /// A job chosen ahead by playing each of the pressing ones on.
+    force_job: Option<Job>,
+    /// Last frame's guest x by object slot, for the job loop.
+    guest_x: Vec<(u16, u8)>,
     /// Frames the tap has been held, and how long to hold it.
     pour: Option<(u32, u32)>,
     /// Frames to keep the controls released after a pour or a move.
@@ -173,6 +202,14 @@ struct Mind {
     /// A bar chosen ahead by trying each ([`decide`]), kept until the
     /// bartender is there.
     force: Option<usize>,
+    /// A walk down his bar to meet the empties coming back: the bar and
+    /// the frame to give up by ([`decide`]).
+    walk: Option<(usize, u64)>,
+    /// Walks made, for the log's notes.
+    walks: u32,
+    /// Each wanting customer's slot, with the frame and x it was first
+    /// seen walking at, to measure its own speed.
+    cust_from: Vec<(u16, u64, u8)>,
 }
 
 /// Whether pouring now (the tap held `want` frames) and then doing nothing
@@ -198,8 +235,467 @@ fn wasted(t: &Mcr, want: u32) -> bool {
     lost(true) && !lost(false)
 }
 
-/// One decision.
+
+/// A job of the decision loop ([`decide`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Job {
+    /// Pour a mug on this bar for a guest no full mug is on its way to.
+    Pour(usize),
+    /// Meet the empties coming back on this bar: walk out to them, or wait
+    /// at the tap when they are near; `walking` once he has set off.
+    Mug { bar: usize, walking: bool, until: u64 },
+    /// Fetch the tip lying on this bar.
+    Tip { bar: usize, until: u64 },
+}
+
+fn job_bar(j: Job) -> usize {
+    match j {
+        Job::Pour(b) | Job::Mug { bar: b, .. } | Job::Tip { bar: b, .. } => b,
+    }
+}
+
+/// The decision loop's counts over a run (deep decisions only).
+pub static IDLE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static PLAY: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static POURS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static WALKS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static TIPS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static CHOICES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static CANDIDATES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn bump(c: &std::sync::atomic::AtomicU64, deep: bool) {
+    if deep {
+        c.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+
+/// Laya's counts over a run.
+pub static LAYA_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static LAYA_AGREE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static LAYA_CONF: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Ask Laya (the decision model gp serve keeps at 127.0.0.1:7720, Jev's
+/// wire format) one choice question about `state`, a JSON object's text:
+/// each option's name with its probability, most likely first.
+fn laya(state: &str, instructions: &str, options: &[(String, String)]) -> Option<Vec<(String, f64)>> {
+    use std::io::{Read as _, Write as _};
+    let addr = std::env::var("AUTOPLAY_LAYA").ok()?;
+    let addr = addr.trim_start_matches("http://").trim_end_matches('/').to_owned();
+    let _ = instructions;
+    let qs: Vec<String> = options
+        .iter()
+        .map(|(k, v)| format!("\"{k}\":{{\"type\":\"score\",\"instructions\":\"How urgent is this: {v} (30 frames are one second)?\",\"criteria\":[\"can wait many seconds\",\"a few seconds left\",\"about two seconds left\",\"under a second left\"]}}"))
+        .collect();
+    let body = format!("{{\"model\":\"laya\",\"state\":{state},\"questions\":{{{}}}}}", qs.join(","));
+    let mut c = std::net::TcpStream::connect(&addr).ok()?;
+    write!(c, "POST /v1/systemone HTTP/1.1\r\nHost: {addr}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len()).ok()?;
+    let mut out = String::new();
+    c.read_to_string(&mut out).ok()?;
+    let mut v: Vec<(String, f64)> = options
+        .iter()
+        .filter_map(|(k, _)| {
+            let rest = out.split(&format!("\"{k}\":{{")).nth(1)?;
+            let n = rest.split("\"score\":").nth(1)?;
+            let n: String = n.chars().take_while(|c| c.is_ascii_digit() || *c == '.').collect();
+            Some((k.clone(), n.parse().ok()?))
+        })
+        .collect();
+    if v.is_empty() {
+        eprintln!("laya: no answer in {}", &out[..out.len().min(300)]);
+        return None;
+    }
+    v.sort_by(|a, b| b.1.total_cmp(&a.1));
+    Some(v)
+}
+
+/// One decision: the decision loop. Each frame it lists the jobs (a pour
+/// for every guest no full mug is on its way to, the empties coming back,
+/// a tip lying on a bar), each with the frames until it costs a life and
+/// the frames it takes him, and does the one with least slack when any is
+/// short of time; otherwise pours before mugs before tips. He stands still
+/// only when there is no job, while a press is held, or while a bar change
+/// completes. AUTOPLAY_OLD=1 plays the earlier policy instead.
 fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Controls {
+    if std::env::var_os("AUTOPLAY_OLD").is_some() {
+        return decide_old(t, m, rng, wild, deep);
+    }
+    let none = Controls::default();
+    let tap_c = Controls { tap: true, ..none };
+    let taps: Vec<(bool, i32)> = (0..4).map(|k| tap(t, k)).collect();
+    let dist = |k: usize, x: i32| if taps[k].0 { x - taps[k].1 } else { taps[k].1 - x };
+    // Full mugs (line less 5) and empties (picture 17, line less 3 or 6)
+    // coming back to the tap, with their speed from last frame.
+    let mut fulls = [0usize; 4];
+    let mut empties: [Vec<(i32, i32)>; 4] = Default::default();
+    let mut mug_now = Vec::new();
+    let mut a = 0xe262u16;
+    while a < 0xe346 {
+        let y = u16::from(peek(t, a));
+        let x = peek(t, a + 3);
+        if y != 0 {
+            if let Some(k) = BAR_Y.iter().position(|&b| y + 5 == u16::from(b)) {
+                fulls[k] += 1;
+            } else if let Some(k) = BAR_Y
+                .iter()
+                .position(|&b| [3, 6].iter().any(|d| y + d == u16::from(b)) && peek(t, a + 2) == 0x17)
+            {
+                mug_now.push((a, x));
+                if let Some(b) = m.mug_x.iter().find(|p| p.0 == a).map(|p| p.1) {
+                    let step = i32::from(x) - i32::from(b);
+                    if step != 0 && (step < 0) == taps[k].0 {
+                        empties[k].push((i32::from(x), step.abs()));
+                    }
+                }
+            }
+        }
+        a += 4;
+    }
+    m.mug_x = mug_now;
+    // Guests: the customer objects (E262 + 8i, four a bar), on their bar's
+    // line, not sliding back to the door and not watching the dancers
+    // (state 6 at E4B2 + 32i).
+    let mut wanting: [Vec<i32>; 4] = Default::default();
+    let mut guest_now = Vec::new();
+    for i in 0..16u16 {
+        let k = usize::from(i / 4);
+        let a = 0xe262 + 8 * i;
+        if peek(t, a) != BAR_Y[k] {
+            continue;
+        }
+        let x = peek(t, a + 3);
+        guest_now.push((a, x));
+        let before = m.guest_x.iter().find(|p| p.0 == a).map(|p| p.1);
+        let away = before.is_some_and(|b| if taps[k].0 { x > b } else { x < b });
+        let watching = peek(t, 0xe4b2 + 32 * i) == 6;
+        if !away && !watching {
+            wanting[k].push(dist(k, i32::from(x)));
+        }
+    }
+    m.guest_x = guest_now;
+    let tip_at = {
+        let y = u16::from(peek(t, 0xe25e));
+        (y != 0 && peek(t, 0xe260) == 0x4d)
+            .then(|| BAR_Y.iter().position(|&b| y + 8 == u16::from(b)))
+            .flatten()
+            .map(|k| (k, dist(k, i32::from(peek(t, 0xe261)))))
+    };
+    let s = see(t);
+    let Some((bar, bx)) = s.bart else {
+        m.job = None;
+        m.pour = None;
+        m.moving = None;
+        return none;
+    };
+    bump(&PLAY, deep);
+    let here = dist(bar, i32::from(bx));
+    let at_tap = here.abs() <= 6;
+    // A press under way: a pour held, a rest after it, a bar change.
+    if let Some((held, want)) = m.pour {
+        if held < want {
+            m.pour = Some((held + 1, want));
+            return tap_c;
+        }
+        m.pour = None;
+        m.rest = 2;
+    }
+    if m.rest > 0 {
+        m.rest -= 1;
+        return none;
+    }
+    if let Some((from, waited)) = m.moving {
+        if bar == from && waited < 12 {
+            m.moving = Some((from, waited + 1));
+            return none;
+        }
+        m.moving = None;
+    }
+    // The last frame a guest of the neglected bar was within 30 pixels of its tap.
+    if m.neglect.is_some_and(|k| wanting[k].iter().any(|&d| d <= 30)) {
+        m.near = Some(t.frame() as i32);
+    }
+    // Frames to get to bar k's tap from here: 7 a bar the short way round,
+    // and a tap press when he is down the bar.
+    let travel = |k: usize| {
+        let n = (k + 4 - bar) % 4;
+        7 * n.min(4 - n) as i32 + if at_tap || k != bar { 0 } else { 2 }
+    };
+    // Each bar's unserved guests (no full mug on its way to them), nearest
+    // first, and the frames until the nearest takes him (10 pixels short of
+    // the tap, at 2/3 of a pixel a frame).
+    let mut jobs: Vec<(i32, i32, u8, Job)> = Vec::new(); // (slack, deadline, kind, job)
+    for k in 0..4 {
+        let mut ws = wanting[k].clone();
+        ws.sort_unstable();
+        if let Some(&d) = ws.iter().skip(fulls[k]).next()
+            && m.neglect != Some(k)
+        {
+            let deadline = (d - 10).max(0) * 3 / 2;
+            jobs.push((deadline - travel(k) - 10, deadline, 0, Job::Pour(k)));
+        }
+        if let Some(&(x, sp)) = empties[k].iter().min_by_key(|e| dist(k, e.0) / e.1) {
+            let deadline = dist(k, x) / sp;
+            jobs.push((deadline - travel(k), deadline, 1, Job::Mug { bar: k, walking: false, until: 0 }));
+        }
+    }
+    if let Some((k, d)) = tip_at
+        && peek(t, 0xe70f) == 0
+    {
+        jobs.push((i32::MAX / 2, i32::MAX / 2, 2, Job::Tip { bar: k, until: 0 }));
+        let _ = d;
+    }
+    // The job: the one short of time with least slack; else pours, then
+    // mugs, then tips, each by its deadline.
+    let urgent = jobs.iter().filter(|j| j.0 < 25).min_by_key(|j| j.0).copied();
+    let unserved = jobs.iter().any(|j| j.2 == 0);
+    let falling_soon = jobs.iter().any(|j| j.2 == 1 && j.0 < 60);
+    // A tip is fetched whenever every other job can wait for the walk
+    // there and back (2 pixels a frame out, a tap press back) and the
+    // change of bar. The owner, 2026-12-11: "level 2 he left a tip sitting
+    // forever and never picked it up".
+    let tip_trip = tip_at.map(|(k, d)| (d - if k == bar { here } else { 0 }).abs() / 2 + travel(k) + 30);
+    let tip_now = tip_trip.is_some_and(|trip| jobs.iter().filter(|j| j.2 != 2).all(|j| j.0 > trip));
+    let mut chosen = urgent.or_else(|| {
+        if tip_now {
+            return jobs.iter().find(|j| j.2 == 2).copied();
+        }
+        jobs.iter()
+            .filter(|j| j.2 != 2 || (!unserved && !falling_soon))
+            .min_by_key(|j| (j.2, j.1))
+            .copied()
+    });
+    // At a free decision, each candidate job is carried out on a copy of
+    // the board and played on with this loop (no nested play-ahead) for
+    // 240 frames; the game says which works. Best: no life lost (else the
+    // most frames before one), then the fewest guests wanting on the bars,
+    // then the score. Candidates: a pour on each bar with an unserved
+    // guest, the empties on each bar, the tip.
+    let same = |a: Job, b: Job| std::mem::discriminant(&a) == std::mem::discriminant(&b) && job_bar(a) == job_bar(b);
+    // A sweep: after a pour on his bar, pour again while a guest there has
+    // no mug coming and nothing elsewhere is short of time, so a bar's
+    // guests are pushed out together.
+    let sweep = matches!(m.job, Some(Job::Pour(k)) if k == bar)
+        && at_tap
+        && jobs.iter().any(|j| j.3 == Job::Pour(bar))
+        && !jobs.iter().any(|j| j.0 < 15 && j.3 != Job::Pour(bar));
+    if sweep {
+        chosen = jobs.iter().find(|j| j.3 == Job::Pour(bar)).copied();
+        m.force_job = None;
+    } else if let Some(f) = m.force_job {
+        match jobs.iter().find(|j| same(j.3, f)) {
+            Some(j) => chosen = Some(*j),
+            None => m.force_job = None,
+        }
+        if job_bar(f) == bar && !matches!(f, Job::Mug { .. } | Job::Tip { .. }) {
+            m.force_job = None;
+        }
+    } else if deep && jobs.len() >= 2 && std::env::var_os("AUTOPLAY_NO_AHEAD").is_none() {
+        // Laya, given the board as it is: it orders the jobs. In `pick`
+        // mode its first choice is the job; in `order` mode the jobs are
+        // played ahead in its order and the first that loses no life in
+        // the horizon is the job (gp farm's way: the model orders the
+        // moves, the game says which work).
+        let name = |j: Job| match j {
+            Job::Pour(k) => format!("pour_bar_{k}"),
+            Job::Mug { bar, .. } => format!("catch_mug_bar_{bar}"),
+            Job::Tip { bar, .. } => format!("tip_bar_{bar}"),
+        };
+        let mut cand: Vec<(i32, i32, u8, Job)> = jobs.iter().take(8).copied().collect();
+        let mode = std::env::var("AUTOPLAY_LAYA_MODE").unwrap_or_else(|_| "pick".into());
+        let mut laya_first: Option<Job> = None;
+        if std::env::var_os("AUTOPLAY_LAYA").is_some() {
+            let bars: Vec<String> = (0..4)
+                .map(|k| {
+                    let mut ws = wanting[k].clone();
+                    ws.sort_unstable();
+                    let unserved: Vec<i32> = ws.iter().skip(fulls[k]).map(|d| (d - 10).max(0) * 3 / 2).collect();
+                    let falls: Vec<i32> = empties[k].iter().map(|e| dist(k, e.0) / e.1).collect();
+                    format!(
+                        "{{\"bar\":{k},\"frames_to_walk_there\":{},\"guests_walking_to_the_tap\":{},\"full_mugs_already_sliding_to_them\":{},\"unserved_guests_reach_the_tap_in_frames\":{:?},\"empty_mugs_fall_off_the_tap_end_in_frames\":{:?},\"tip_lying_on_the_bar\":{}}}",
+                        travel(k), ws.len(), fulls[k], unserved, falls, tip_at.is_some_and(|t| t.0 == k)
+                    )
+                })
+                .collect();
+            let state = format!(
+                "{{\"game\":\"Tapper. Guests walk along four bars toward the bartender's tap end. Each guest needs one full mug sent down his bar before he reaches the tap end, or a life is lost. A full mug sent to a bar where every guest already has one coming falls off the far end and costs a life. Each empty mug sliding back must be caught at the tap end before it falls, or a life is lost. The level is won when no guest is left on any bar.\",\"lives\":{},\"guests_on_the_bars\":{},\"bartender\":{{\"on_bar\":{bar},\"at_the_tap\":{at_tap}}},\"bars\":[{}]}}",
+                peek(t, 0xe4a7), peek(t, 0xe711), bars.join(",")
+            );
+            let options: Vec<(String, String)> = cand
+                .iter()
+                .map(|j| {
+                    let about = match j.3 {
+                        Job::Pour(k) => format!("a guest with no mug coming reaches the end of bar {k} in {} frames", j.1),
+                        Job::Mug { bar, .. } => format!("an empty mug falls off the end of bar {bar} in {} frames", j.1),
+                        Job::Tip { bar, .. } => format!("a tip lies on bar {bar} and nothing is lost if it is left"),
+                    };
+                    (name(j.3), about)
+                })
+                .collect();
+            let small = state.split(",\"lives\"").next().unwrap_or("{").to_owned() + "}";
+            let _ = &state;
+            if let Some(order) = laya(&small, "Which job should the bartender do now so that no life is lost and every guest is served?", &options) {
+                LAYA_CALLS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                LAYA_CONF.fetch_add((order[0].1 * 1000.0 / 3.0) as u64, std::sync::atomic::Ordering::Relaxed);
+                let rank = |j: &(i32, i32, u8, Job)| order.iter().position(|o| o.0 == name(j.3)).unwrap_or(99);
+                if chosen.is_some_and(|c| rank(&c) == 0) {
+                    LAYA_AGREE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                }
+                cand.sort_by_key(rank);
+                laya_first = cand.first().map(|j| j.3);
+                if std::env::var_os("AUTOPLAY_LAYA_SAY").is_some() {
+                    eprintln!("{} laya {:?} rule {:?}\n  state {state}", t.frame(), order, chosen.map(|c| name(c.3)));
+                }
+            }
+        }
+        let mut best: Option<((u32, i32, u32), (i32, i32, u8, Job))> = None;
+        if let (Some(f), "pick") = (laya_first, mode.as_str()) {
+            let j = *cand.iter().find(|j| j.3 == f).expect("a candidate");
+            best = Some(((0, 0, 0), j));
+            cand.clear();
+        }
+        let first_safe = laya_first.is_some() && mode == "order";
+        for &j in cand.iter() {
+            if first_safe && best.is_some_and(|(b, _)| b.0 >= 300) {
+                break;
+            }
+            let mut u = t.clone();
+            let mut mm = m.clone();
+            mm.force_job = Some(j.3);
+            let mut r = Rng(rng.0);
+            let lives = peek(&u, 0xe4a7);
+            let cleared0 = peek(&u, 0xe4a8);
+            // One respawn wait and more (w + 16 a level cleared, 176 on
+            // level 12): the level clears when E711, the guests on the
+            // bars, reaches 0 before any of their refills arrive.
+            let mut lasted = 0u32;
+            let mut lowest = i32::from(peek(&u, 0xe711));
+            let mut done = false;
+            while lasted < 300 {
+                let c = decide(&u, &mut mm, &mut r, 0, false);
+                u.step(c);
+                if peek(&u, 0xe4a7) != lives || peek(&u, 0xe3bd) == 2 {
+                    break;
+                }
+                lasted += 1;
+                if peek(&u, 0xe4a8) != cleared0 {
+                    done = true;
+                    lasted = 300;
+                    lowest = 0;
+                    break;
+                }
+                lowest = lowest.min(i32::from(peek(&u, 0xe711)));
+            }
+            // A lost life is worst (it sets the level up again); then a
+            // level cleared, then the fewest guests left at any point.
+            let key = (lasted, done as i32 * 100 - lowest, score(&u));
+            bump(&CANDIDATES, true);
+            if best.is_none_or(|(b, _)| key > b) {
+                best = Some((key, j));
+            }
+        }
+        bump(&CHOICES, true);
+        if let Some((_, j)) = best {
+            chosen = Some(j);
+            m.force_job = Some(j.3);
+        }
+    }
+    if deep && std::env::var_os("AUTOPLAY_JOBS").is_some() {
+        eprintln!("{} bar {bar} here {here} jobs {jobs:?} chosen {chosen:?} empties {empties:?} fulls {fulls:?} wanting {wanting:?}", t.frame());
+    }
+    // A walk under way goes on while nothing more urgent comes up.
+    if let Some(job @ (Job::Mug { walking: true, .. } | Job::Tip { .. })) = m.job {
+        let (jbar, until, is_tip) = match job {
+            Job::Mug { bar, until, .. } => (bar, until, false),
+            Job::Tip { bar, until } => (bar, until, true),
+            Job::Pour(_) => unreachable!(),
+        };
+        let still = if is_tip {
+            tip_at.is_some_and(|(k, _)| k == jbar) && peek(t, 0xe70f) == 0
+        } else {
+            empties[jbar].iter().any(|&(x, _)| dist(jbar, x) > here - 4)
+        };
+        let pressed = urgent.is_some_and(|u| u.3 != job && u.0 < 10 + here / 2);
+        if jbar == bar && still && t.frame() < until && !pressed {
+            let away = if taps[bar].0 { Controls { right: true, ..none } } else { Controls { left: true, ..none } };
+            let toward_tip = tip_at.filter(|_| is_tip).map(|(_, d)| d);
+            return match toward_tip {
+                Some(d) if d < here => if taps[bar].0 { Controls { left: true, ..none } } else { Controls { right: true, ..none } },
+                _ => away,
+            };
+        }
+        if is_tip && peek(t, 0xe70f) != 0 {
+            bump(&TIPS, deep);
+        }
+        m.job = None;
+        m.force_job = None;
+        m.rest = 1;
+        return tap_c; // back to the tap at once
+    }
+    let Some((_, _, _, job)) = chosen else {
+        m.job = None;
+        bump(&IDLE, deep);
+        // No job: back to the tap if he is down the bar, with one short
+        // press, and nothing at all once the bars are empty (the level's
+        // end, where a held tap showed him pouring at nobody).
+        if at_tap || peek(t, 0xe711) == 0 {
+            return none;
+        }
+        m.rest = 8;
+        return tap_c;
+    };
+    m.job = Some(job);
+    let goto = |k: usize, m: &mut Mind| {
+        m.moving = Some((bar, 0));
+        if (k + 4 - bar) % 4 <= 2 { Controls { up: true, ..none } } else { Controls { down: true, ..none } }
+    };
+    match job {
+        Job::Pour(k) => {
+            if k != bar {
+                return goto(k, m);
+            }
+            if !at_tap {
+                m.rest = 1;
+                return tap_c;
+            }
+            let want = 8 + if wild > 0 { rng.below(6) as u32 } else { 0 };
+            m.pour = Some((1, want));
+            m.force_job = None;
+            bump(&POURS, deep);
+            tap_c
+        }
+        Job::Mug { bar: k, .. } => {
+            if k != bar {
+                return goto(k, m);
+            }
+            // Meet the farthest empty when that saves time and the rest of
+            // the bars can wait; else wait for them at the tap.
+            let &(x, sp) = empties[k].iter().max_by_key(|e| dist(k, e.0)).unwrap();
+            let d = dist(k, x);
+            let meet = (d - here).max(0) / (2 + sp);
+            let others = jobs.iter().filter(|j| !matches!(j.3, Job::Mug { bar, .. } if bar == k)).map(|j| j.0).min().unwrap_or(i32::MAX);
+            let guests_clear = wanting[k].iter().all(|&g| g > 2 * meet + here + 24);
+            let forced = matches!(m.force_job, Some(Job::Mug { bar, .. }) if bar == k);
+            if (forced && d / sp - (meet + 4) > 10) || (d / sp - (meet + 4) > 20 && others > meet + 20 && guests_clear) {
+                m.job = Some(Job::Mug { bar: k, walking: true, until: t.frame() + meet as u64 + 12 });
+                bump(&WALKS, deep);
+                return if taps[k].0 { Controls { right: true, ..none } } else { Controls { left: true, ..none } };
+            }
+            if at_tap { none } else { tap_c }
+        }
+        Job::Tip { bar: k, .. } => {
+            if k != bar {
+                return goto(k, m);
+            }
+            let d = tip_at.map_or(0, |p| p.1);
+            m.job = Some(Job::Tip { bar: k, until: t.frame() + (d.abs() as u64) / 2 + 40 });
+            bump(&WALKS, deep);
+            if d > here { if taps[k].0 { Controls { right: true, ..none } } else { Controls { left: true, ..none } } } else { if taps[k].0 { Controls { left: true, ..none } } else { Controls { right: true, ..none } } }
+        }
+    }
+}
+
+/// One decision of the earlier policy (stands at a tap and serves the most
+/// urgent trouble), kept for comparison: AUTOPLAY_OLD=1 plays it.
+fn decide_old(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Controls {
     let none = Controls::default();
     let s = see(t);
     let taps: Vec<(bool, i32)> = (0..4).map(|k| tap(t, k)).collect();
@@ -220,7 +716,7 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
             fulls[k] += 1;
         } else if let Some(k) = BAR_Y
             .iter()
-            .position(|&b| y != 0 && u16::from(y) + 3 == u16::from(b) && peek(t, a + 2) == 0x17)
+            .position(|&b| y != 0 && [3, 6].iter().any(|d| u16::from(y) + d == u16::from(b)) && peek(t, a + 2) == 0x17)
         {
             now_x.push((a, x));
             let before = m.mug_x.iter().find(|(s, _)| *s == a).map(|p| p.1);
@@ -236,6 +732,9 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
     m.mug_x = now_x;
     // Customers walking to the tap or standing; not those sliding back.
     let mut wanting: [Vec<i32>; 4] = Default::default();
+    // Each wanting customer's frames a pixel toward the tap, times 16.
+    let mut pace: [Vec<i32>; 4] = Default::default();
+    let mut from_now = Vec::new();
     let mut cust_now = Vec::new();
     for k in 0..4 {
         for i in 0..8u16 {
@@ -249,10 +748,32 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
             let away = before.is_some_and(|b| if taps[k].0 { x > b } else { x < b });
             if !away {
                 wanting[k].push(i32::from(x));
+                // Its speed measured from where it was first seen wanting,
+                // as the empties' is from frame to frame; 2/3 of a pixel a
+                // frame until 15 frames have passed.
+                let (f0, x0) = m
+                    .cust_from
+                    .iter()
+                    .find(|p| p.0 == a)
+                    .map_or((t.frame(), x), |p| (p.1, p.2));
+                from_now.push((a, f0, x0));
+                let frames = t.frame().saturating_sub(f0) as i32;
+                let moved = (i32::from(x) - i32::from(x0)).abs();
+                // Guests walk in spurts and stand between them, so a pace
+                // measured over the stands is slower than their walk: it
+                // counts only when it is faster than 2/3 of a pixel a frame
+                // (on level 12 of one play, trusting the slower measure let
+                // five guests reach the tap end).
+                pace[k].push(if frames >= 15 && moved > 0 {
+                    (frames * 16 / moved).min(24)
+                } else {
+                    24
+                });
             }
         }
     }
     m.cust_x = cust_now;
+    m.cust_from = from_now;
     let Some((bar, _)) = s.bart else {
         m.pour = None;
         m.moving = None;
@@ -284,14 +805,14 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
     for k in 0..4 {
         let (left, end) = taps[k];
         let dist = |x: i32| if left { x - end } else { end - x };
-        let mut cs: Vec<i32> = wanting[k].iter().map(|&x| dist(x)).collect();
+        let mut cs: Vec<(i32, i32)> = wanting[k].iter().zip(&pace[k]).map(|(&x, &p)| (dist(x), p)).collect();
         cs.sort_unstable();
         // Full mugs on the way serve the nearest customers first.
-        let uncovered: Vec<i32> = cs.into_iter().skip(fulls[k]).collect();
-        if let Some(&d) = uncovered.first() {
-            // A customer takes the bartender about 10 pixels short of the
-            // tap, and walks up to a pixel a frame.
-            trouble.push(((d - 10).max(0) * 3 / 2, k, false));
+        let uncovered: Vec<i32> = cs.iter().skip(fulls[k]).map(|c| c.0).collect();
+        // A customer takes the bartender about 10 pixels short of the
+        // tap, at its own measured pace (frames a pixel, times 16).
+        if let Some(eta) = cs.iter().skip(fulls[k]).map(|&(d, p)| (d - 10).max(0) * p / 16).min() {
+            trouble.push((eta, k, false));
         }
         // A customer near the door goes out of it when a mug hits them,
         // and the level ends when every customer has gone out.
@@ -300,6 +821,65 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
         }
         for &(x, speed) in &empties[k] {
             trouble.push((dist(x) / speed, k, true));
+        }
+    }
+    // Walking down his bar to meet the empties coming back (a person's
+    // way: an empty met halfway frees him sooner than one waited for).
+    // He walks about 2 pixels a frame; a press of the tap sends him back
+    // to the tap at once from anywhere on the bar.
+    let (left_tap, end) = taps[bar];
+    let away = if left_tap {
+        Controls { right: true, ..none }
+    } else {
+        Controls { left: true, ..none }
+    };
+    let dist = |x: i32| if left_tap { x - end } else { end - x };
+    let bx = i32::from(peek(t, 0xe2e9));
+    let others = trouble
+        .iter()
+        .filter(|p| !(p.1 == bar && p.2))
+        .map(|p| p.0)
+        .min()
+        .unwrap_or(i32::MAX);
+    if let Some((wbar, until)) = m.walk {
+        let mine: Vec<i32> = empties[bar].iter().map(|&(x, _)| dist(x)).collect();
+        // Done when nothing is left coming on his bar, in his reach or
+        // behind him, or time is up, or another bar needs him soon.
+        let ahead = mine.iter().any(|&d| d > dist(bx) - 4);
+        if wbar != bar || t.frame() >= until || !ahead || others < 14 {
+            m.walk = None;
+            m.rest = 1;
+            return Controls { tap: true, ..none };
+        }
+        return away;
+    }
+    let at_tap = (bx - end).abs() <= 6;
+    if at_tap
+        && m.pour.is_none()
+        && m.force.is_none()
+        && !empties[bar].is_empty()
+        && std::env::var_os("AUTOPLAY_NO_WALK").is_none()
+    {
+        let &(x, speed) = empties[bar].iter().max_by_key(|e| dist(e.0)).unwrap();
+        let d = dist(x);
+        // Frames to meet the farthest empty, and back (the tap press).
+        let meet = d / (2 + speed);
+        let cost = meet + 4;
+        let natural = d / speed;
+        let reach = 2 * meet + 24;
+        // No wanting guest on his bar between him and where they meet, and
+        // none that reaches the tap before he is back.
+        let guests_clear = wanting[bar]
+            .iter()
+            .zip(&pace[bar])
+            .all(|(&gx, &p)| dist(gx) > reach && (dist(gx) - 10).max(0) * p / 16 > cost + 10);
+        if natural - cost > 20 && others > cost + 20 && guests_clear {
+            m.walk = Some((bar, t.frame() + meet as u64 + 12));
+            m.walks += 1;
+            if deep {
+                eprintln!("walk out at frame {} on bar {bar} to an empty {d} pixels down", t.frame());
+            }
+            return away;
         }
     }
     if trouble.is_empty() {
@@ -351,7 +931,7 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
             let lives = peek(&u, 0xe4a7);
             let mut lasted = 0;
             while lasted < 240 {
-                let c = decide(&u, &mut mm, &mut r, 0, false);
+                let c = decide_old(&u, &mut mm, &mut r, 0, false);
                 u.step(c);
                 if peek(&u, 0xe4a7) != lives || peek(&u, 0xe3bd) == 2 {
                     break;
@@ -691,8 +1271,9 @@ fn choosing(t: &Mcr) -> bool {
 
 /// The bonus round's choice, found by trying each: hold left or right a while,
 /// then press the tap, and keep what scores most.
-fn bonus_choice(t: &Mcr) -> Vec<Controls> {
+fn bonus_choice(t: &Mcr, win: bool) -> Vec<Controls> {
     let none = Controls::default();
+    let mut all: Vec<(u32, u32, Vec<Controls>)> = Vec::new(); // (score, frames to the round's end, presses)
     let mut best: Option<(u32, Vec<Controls>)> = None;
     // Left of where the bartender stands, and the can or two right of it.
     for k in -6..24i32 {
@@ -711,13 +1292,35 @@ fn bonus_choice(t: &Mcr) -> Vec<Controls> {
         for &c in &plan {
             u.step(c);
         }
-        for _ in 0..400 {
+        // Played to the round's end: a press the game does not take (no
+        // can where he stands) leaves him waiting about 16 seconds for
+        // the game to choose, which the owner saw as "he sits there with
+        // his finger on the tap for like 10-15 seconds" (2026-12-11).
+        let mut took = plan.len() as u32;
+        while mode(&u) == Mode::Bonus && took < 1500 {
             u.step(none);
+            took += 1;
         }
         let s = score(&u);
+        all.push((s, took, plan.clone()));
         if best.as_ref().is_none_or(|(b, _)| s > *b) {
             best = Some((s, plan));
         }
+    }
+    if !win {
+        // A wrong can a short walk away (not the one he stands at): the
+        // lowest score, then the nearest of those he has to walk to.
+        // A wrong can: the lowest score, and of those the round that ends
+        // soonest.
+        let low = all.iter().map(|a| a.0).min().unwrap_or(0);
+        if let Some(a) = all.iter().filter(|a| a.0 == low).min_by_key(|a| a.1) {
+            return a.2.clone();
+        }
+    }
+    // The right can: the highest score, the round that ends soonest.
+    let high = all.iter().map(|a| a.0).max().unwrap_or(0);
+    if let Some(a) = all.iter().filter(|a| a.0 == high).min_by_key(|a| a.1) {
+        return a.2.clone();
     }
     best.map(|b| b.1).unwrap_or_default()
 }
@@ -861,6 +1464,13 @@ fn main_with(args: impl IntoIterator<Item = String>) {
     let mut fails_at: Option<(u64, u32)> = None;
     let mut plan: std::collections::VecDeque<Controls> = Default::default();
     let mut chose_at = 0u64;
+    let mut bonus_rounds = 0u32;
+    // AUTOPLAY_THROWN=N: on the level after N are cleared, one bar's
+    // guests are left unserved from 5 seconds in until one throws him down
+    // the bar, and that life is kept. The owner, 2026-12-11: "i never saw
+    // him get thrown down the bar did he?".
+    let thrown_level: Option<u8> = std::env::var("AUTOPLAY_THROWN").ok().and_then(|v| v.parse().ok());
+    let mut thrown_done = false;
     let mut cleared_at: Option<u64> = None;
     // The frame the current level's play began: backing up stops there.
     let mut level_start = t.frame();
@@ -880,15 +1490,23 @@ fn main_with(args: impl IntoIterator<Item = String>) {
             }
         }
         if !idle && plan.is_empty() && choosing(&t) && f > chose_at + 600 {
-            plan.extend(bonus_choice(&t));
+            // The owner, 2026-12-10: a lost round shows more than a won
+            // one, and one win is fine: the fourth (the space bar's) is won.
+            bonus_rounds += 1;
+            plan.extend(bonus_choice(&t, level(&t).0 >= 13));
             chose_at = f;
             let _ = writeln!(notes, "# bonus round choice made at frame {f}");
         }
         let wild = fails_at.map_or(0, |(_, n)| u64::from(n));
+        let neglecting = !thrown_done && thrown_level == Some(level(&t).0) && mode(&t) == Mode::Play;
+        mind.neglect = neglecting.then_some(1);
         let c = if idle {
             none
         } else if let Some(c) = plan.pop_front() {
             c
+        } else if mode(&t) == Mode::Bonus {
+            // Nothing is pressed in a bonus round but the choice.
+            none
         } else {
             decide(&t, &mut mind, &mut rng, wild, true)
         };
@@ -930,6 +1548,17 @@ fn main_with(args: impl IntoIterator<Item = String>) {
             push(&mut t, &mut log, none, 1800);
             break;
         }
+        // Kept only when a guest reached the tap of the neglected bar (he throws
+        // the bartender down it); a mug lost meanwhile is searched past.
+        if now < lives && !over && !idle && mind.neglect.is_some() && mind.near.is_some_and(|f| t.frame() as i32 - f < 150) {
+            thrown_done = true;
+            mind = Mind::default();
+            fails_at = None;
+            lives = now;
+            let _ = writeln!(notes, "# the life left to be lost (AUTOPLAY_THROWN) went at frame {}", t.frame());
+            eprintln!("the life left to be lost went at frame {}", t.frame());
+            continue;
+        }
         if (now < lives || over) && !idle {
             // A life lost: back up and try again, further back each time.
             let n = match fails_at {
@@ -959,6 +1588,7 @@ fn main_with(args: impl IntoIterator<Item = String>) {
                 recent.clear();
                 if chose_at > t.frame() {
                     chose_at = 0;
+                    bonus_rounds = bonus_rounds.saturating_sub(1);
                 }
                 fails_at = Some((fails_at.map_or(until, |(a, _)| a.max(until)), n));
                 // The way found, or the furthest any way got: play on from
@@ -1022,6 +1652,7 @@ fn main_with(args: impl IntoIterator<Item = String>) {
                 recent.clear();
                 if chose_at > t.frame() {
                     chose_at = 0;
+                    bonus_rounds = bonus_rounds.saturating_sub(1);
                 }
                 fails_at = Some((
                     fails_at.map_or(t.frame() + back, |(a, _)| a.max(t.frame())),
@@ -1087,6 +1718,29 @@ fn main_with(args: impl IntoIterator<Item = String>) {
                 t.frame()
             ),
         };
+    }
+    {
+        use std::sync::atomic::Ordering::Relaxed;
+        let (idle, play) = (IDLE.load(Relaxed), PLAY.load(Relaxed));
+        let _ = writeln!(
+            notes,
+            "# decisions in play {play}, with no job {idle} ({:.1}%); choices played ahead {}, {:.1} candidates each; pours {}, walks {}, tips {}",
+            100.0 * idle as f64 / play.max(1) as f64,
+            CHOICES.load(Relaxed),
+            CANDIDATES.load(Relaxed) as f64 / CHOICES.load(Relaxed).max(1) as f64,
+            POURS.load(Relaxed),
+            WALKS.load(Relaxed),
+            TIPS.load(Relaxed)
+        );
+        let calls = LAYA_CALLS.load(Relaxed);
+        if calls > 0 {
+            let _ = writeln!(
+                notes,
+                "# Laya asked {calls} times, mean confidence {:.2}, first choice the same as the rule's {:.0}%",
+                LAYA_CONF.load(Relaxed) as f64 / 1000.0 / calls as f64,
+                100.0 * LAYA_AGREE.load(Relaxed) as f64 / calls as f64
+            );
+        }
     }
     eprint!("{notes}");
     write_log(&out, &log, &notes);
@@ -1164,7 +1818,16 @@ fn print_trace(set: &Romset, file: &std::path::Path, from: u64, to: u64) {
                     .collect::<Vec<_>>()
             );
         }
+        if n as u64 == from && std::env::var_os("AUTOPLAY_AUDIO").is_some() {
+            t.set_audio(true);
+        }
         t.step(c);
+    }
+    // AUTOPLAY_AUDIO=FILE: the board's own sound over the traced frames, as
+    // raw 32-bit float stereo at 48 kHz.
+    if let Some(f) = std::env::var_os("AUTOPLAY_AUDIO") {
+        let bytes: Vec<u8> = t.take_audio().iter().flat_map(|s| [s[0].to_le_bytes(), s[1].to_le_bytes()].concat()).collect();
+        std::fs::write(f, bytes).unwrap();
     }
 }
 
