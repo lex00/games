@@ -1722,6 +1722,10 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_mask prb dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
 #+ room_mask prb pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
 #+ room_mask prb pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+# The board draws a corner of the loudspeaker box (tile 0x273) in this one cell right of the window's top, two of
+# its pixels the light blue the room paints flat: wall steel over it (scripts/punk_window_blue.py, owner 2026-12-11).
+#+ room_cells pstray tile=0x273 col=4 row=2
+#+ room_fill pstray steel
 # The bars: glossy red plastic. One painting with a bar's rows at each bar's height, laid on the bar's own cells and,
 # in the cells at its ends, on the bar's own colours, so the bar keeps the board's edges.
 #+ room_fill pbar pbartex
