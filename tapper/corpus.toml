@@ -9,7 +9,7 @@ format = "1.0.0"
 name = "tapper"
 version = "3.7.0"
 title = "Tapper"
-recipes = "b3:d5731e938b51343788a81d7bb3dc6082704ab86661f1fc94be73d677ebce6927"
+recipes = "b3:e7402b21fbf696f3c007d53c69a3c6d886e153075627bfa557436e6fd3d8ad1f"
 
 [target]
 game = "tapper"
@@ -1210,3 +1210,43 @@ version = "3.7.0"
 date = "2026-12-08"
 says = "a coin put in during the boot test, then a start: the boot goes straight to the demo screen and the boot test's bars must go with it"
 added = ["tapper.coin-during-boot.001"]
+
+[[clip]]
+id = "tapper.sh01a.001"
+name = "The room show: the level after 1 cleared and its bonus round"
+source = "generated"
+start = "inputs/tapper.sh01a.001.start.presses"
+presses = "inputs/tapper.sh01a.001.presses"
+frames = 2284
+why = "one room of the Last Call video: thrown once, a tip fetched, the level cleared, the bonus round (the owner, 2026-12-11)"
+level = "02"
+
+[[clip]]
+id = "tapper.sh04a.001"
+name = "The room show: the level after 4 cleared and its bonus round"
+source = "generated"
+start = "inputs/tapper.sh04a.001.start.presses"
+presses = "inputs/tapper.sh04a.001.presses"
+frames = 3061
+why = "one room of the Last Call video: thrown once, a tip fetched, the level cleared, the bonus round (the owner, 2026-12-11)"
+level = "05"
+
+[[clip]]
+id = "tapper.sh08a.001"
+name = "The room show: the level after 8 cleared and its bonus round"
+source = "generated"
+start = "inputs/tapper.sh08a.001.start.presses"
+presses = "inputs/tapper.sh08a.001.presses"
+frames = 4124
+why = "one room of the Last Call video: thrown once, a tip fetched, the level cleared, the bonus round (the owner, 2026-12-11)"
+level = "09"
+
+[[clip]]
+id = "tapper.sh12a.001"
+name = "The room show: the level after 12 cleared and its bonus round"
+source = "generated"
+start = "inputs/tapper.sh12a.001.start.presses"
+presses = "inputs/tapper.sh12a.001.presses"
+frames = 3843
+why = "one room of the Last Call video: thrown once, a tip fetched, the level cleared, the bonus round (the owner, 2026-12-11)"
+level = "13"

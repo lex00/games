@@ -34,6 +34,15 @@
 //! frame it first holds, a search values a way that reaches it above any
 //! other and stops there, and the log's notes say whether it held.
 //!
+//! `AUTOPLAY_SHOW=N` plays the level after N are cleared as a show: he
+//! presses nothing until a guest throws him down the bar (that life is
+//! kept lost), and when he is back he fetches the first tip that appears
+//! before anything not short of time, then plays on as usual.
+//! `AUTOPLAY_THROWN=N` leaves one bar of that level alone until a guest
+//! there throws him, and keeps that life lost. `AUTOPLAY_AUDIO=FILE` with
+//! `--trace LOG FROM TO` writes the board's own sound over those frames
+//! (raw f32 stereo, 48 kHz).
+//!
 //! What it reads, all in the main CPU's work RAM (found by experiment on
 //! the `tapper` set, which shares its code with tapperg):
 //!
@@ -180,6 +189,9 @@ struct Mind {
     neglect: Option<usize>,
     /// The nearest unserved guest on the neglected bar, in pixels from its tap.
     near: Option<i32>,
+    /// What to do about a tip: 0 as the slack allows, 1 leave it, 2 fetch it
+    /// before anything not short of time (AUTOPLAY_SHOW).
+    tip_rule: u8,
     /// A job chosen ahead by playing each of the pressing ones on.
     force_job: Option<Job>,
     /// Last frame's guest x by object slot, for the job loop.
@@ -439,13 +451,17 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
     }
     if let Some((k, d)) = tip_at
         && peek(t, 0xe70f) == 0
+        && m.tip_rule != 1
     {
         jobs.push((i32::MAX / 2, i32::MAX / 2, 2, Job::Tip { bar: k, until: 0 }));
         let _ = d;
     }
     // The job: the one short of time with least slack; else pours, then
     // mugs, then tips, each by its deadline.
-    let urgent = jobs.iter().filter(|j| j.0 < 25).min_by_key(|j| j.0).copied();
+    // A tip that must be fetched goes before all but a job about to cost a
+    // life: served first, the last guests would end the level with it lying there.
+    let must_tip = m.tip_rule == 2 && jobs.iter().any(|j| j.2 == 2);
+    let urgent = jobs.iter().filter(|j| j.2 != 2 && j.0 < if must_tip { 6 } else { 25 }).min_by_key(|j| j.0).copied();
     let unserved = jobs.iter().any(|j| j.2 == 0);
     let falling_soon = jobs.iter().any(|j| j.2 == 1 && j.0 < 60);
     // A tip is fetched whenever every other job can wait for the walk
@@ -453,7 +469,8 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
     // change of bar. The owner, 2026-12-11: "level 2 he left a tip sitting
     // forever and never picked it up".
     let tip_trip = tip_at.map(|(k, d)| (d - if k == bar { here } else { 0 }).abs() / 2 + travel(k) + 30);
-    let tip_now = tip_trip.is_some_and(|trip| jobs.iter().filter(|j| j.2 != 2).all(|j| j.0 > trip));
+    let tip_now = m.tip_rule != 1
+        && tip_trip.is_some_and(|trip| m.tip_rule == 2 || jobs.iter().filter(|j| j.2 != 2).all(|j| j.0 > trip));
     let mut chosen = urgent.or_else(|| {
         if tip_now {
             return jobs.iter().find(|j| j.2 == 2).copied();
@@ -474,6 +491,7 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
     // no mug coming and nothing elsewhere is short of time, so a bar's
     // guests are pushed out together.
     let sweep = matches!(m.job, Some(Job::Pour(k)) if k == bar)
+        && !must_tip
         && at_tap
         && jobs.iter().any(|j| j.3 == Job::Pour(bar))
         && !jobs.iter().any(|j| j.0 < 15 && j.3 != Job::Pour(bar));
@@ -488,7 +506,7 @@ fn decide(t: &Mcr, m: &mut Mind, rng: &mut Rng, wild: u64, deep: bool) -> Contro
         if job_bar(f) == bar && !matches!(f, Job::Mug { .. } | Job::Tip { .. }) {
             m.force_job = None;
         }
-    } else if deep && jobs.len() >= 2 && std::env::var_os("AUTOPLAY_NO_AHEAD").is_none() {
+    } else if deep && !must_tip && jobs.len() >= 2 && std::env::var_os("AUTOPLAY_NO_AHEAD").is_none() {
         // Laya, given the board as it is: it orders the jobs. In `pick`
         // mode its first choice is the job; in `order` mode the jobs are
         // played ahead in its order and the first that loses no life in
@@ -1013,6 +1031,19 @@ const ACTS: [Act; 6] = [
     Act::Right,
 ];
 
+/// Whether the bartender's bar has a guest on it with no full mug on its way to him.
+fn guest_to_serve(t: &Mcr) -> bool {
+    to_serve(&see(t))
+}
+
+/// The same of what was seen: more guests standing on his bar than full mugs
+/// sliding out on it. A search pours only then, so it never pours at a guest
+/// who has not come in yet (the owner, 2026-12-11: "it throws beers at
+/// customers who have yet to render onscreen like he is psychic").
+fn to_serve(s: &Seen) -> bool {
+    s.bart.is_some_and(|(k, _)| s.customers[k].len() > s.mugs[k].len())
+}
+
 /// Whether a life was lost (or the game ended) since `lives` was read.
 fn lost(t: &Mcr, lives: u8) -> bool {
     peek(t, 0xe4a7) < lives || peek(t, 0xe3bd) == 2
@@ -1188,6 +1219,12 @@ fn search(
                 let beam = &beam;
                 sc.spawn(move || {
                     for (&(i, a), o) in part.iter().zip(out.iter_mut()) {
+                        // No pour without someone to pour for: a mug sent down a bar
+                        // before its guest is on screen looks like he knew (the owner,
+                        // 2026-12-11: 'it throws beers at customers who have yet to render').
+                        if a == Act::Pour && !guest_to_serve(&beam[i].t) {
+                            continue;
+                        }
                         let mut n = beam[i].clone();
                         if play_act(&mut n.t, &mut n.log, a, lives, goal) {
                             n.value = value(&n.t, horizon, goal);
@@ -1470,6 +1507,9 @@ fn main_with(args: impl IntoIterator<Item = String>) {
     // the bar, and that life is kept. The owner, 2026-12-11: "i never saw
     // him get thrown down the bar did he?".
     let thrown_level: Option<u8> = std::env::var("AUTOPLAY_THROWN").ok().and_then(|v| v.parse().ok());
+    let show_level: Option<u8> = std::env::var("AUTOPLAY_SHOW").ok().and_then(|v| v.parse().ok());
+    let mut tips_seen = 0u32;
+    let mut tip_was = false;
     let mut thrown_done = false;
     let mut cleared_at: Option<u64> = None;
     // The frame the current level's play began: backing up stops there.
@@ -1500,7 +1540,21 @@ fn main_with(args: impl IntoIterator<Item = String>) {
         let wild = fails_at.map_or(0, |(_, n)| u64::from(n));
         let neglecting = !thrown_done && thrown_level == Some(level(&t).0) && mode(&t) == Mode::Play;
         mind.neglect = neglecting.then_some(1);
-        let c = if idle {
+        // AUTOPLAY_SHOW=N, the level after N are cleared as a show: he stands
+        // until a guest throws him down the bar, and after that leaves every
+        // fetches the first tip that lies on a bar.
+        let showing = show_level == Some(level(&t).0) && mode(&t) == Mode::Play;
+        let standing = showing && !thrown_done;
+        let tip_there = peek(&t, 0xe25e) != 0 && peek(&t, 0xe260) == 0x4d;
+        if showing && thrown_done && tip_there && !tip_was {
+            tips_seen += 1;
+            let _ = writeln!(notes, "# tip {tips_seen} of the show level lies on a bar at frame {}", t.frame());
+        }
+        tip_was = tip_there;
+        // The first tip after he is back is fetched (levels 2 and 5 leave one
+        // tip only); later ones as time allows.
+        mind.tip_rule = if !showing || !thrown_done { 0 } else if tips_seen == 1 { 2 } else { 0 };
+        let c = if idle || standing {
             none
         } else if let Some(c) = plan.pop_front() {
             c
@@ -1550,7 +1604,7 @@ fn main_with(args: impl IntoIterator<Item = String>) {
         }
         // Kept only when a guest reached the tap of the neglected bar (he throws
         // the bartender down it); a mug lost meanwhile is searched past.
-        if now < lives && !over && !idle && mind.neglect.is_some() && mind.near.is_some_and(|f| t.frame() as i32 - f < 150) {
+        if now < lives && !over && !idle && (standing || mind.neglect.is_some() && mind.near.is_some_and(|f| t.frame() as i32 - f < 150)) {
             thrown_done = true;
             mind = Mind::default();
             fails_at = None;
@@ -1895,6 +1949,25 @@ mod tests {
         assert!(value(&t, 3, Some(&goal)) < GOAL_VALUE / 2);
         let wrong = Condition::parse("nothing[0] == 1").unwrap();
         assert!(!reached(&u, Some(&wrong)));
+    }
+
+    /// A search pours only for a guest who is on his bar with no mug on its
+    /// way: not on an empty bar, not on another bar's guest, not a second
+    /// mug for one guest.
+    #[test]
+    fn a_pour_needs_a_guest_on_his_bar() {
+        let mut s = Seen::default();
+        assert!(!to_serve(&s));
+        s.bart = Some((1, 200));
+        assert!(!to_serve(&s));
+        s.customers[2].push(40);
+        assert!(!to_serve(&s));
+        s.customers[1].push(40);
+        assert!(to_serve(&s));
+        s.mugs[1].push((0x10, 120));
+        assert!(!to_serve(&s));
+        s.customers[1].push(60);
+        assert!(to_serve(&s));
     }
 
     /// `--help` (as `gp mechanic autoplay --help` passes it) prints the flags
