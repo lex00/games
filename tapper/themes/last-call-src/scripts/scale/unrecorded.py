@@ -7,18 +7,16 @@ the theme's source folder (last-call-src). Writes into OUT_THEME_DIR/art/obj:
 
     mug-23.png      a customer's full mug: the full mug mug-0e (scripts/adopted/mug-full.py) cut to its box and
                     fitted into 24 by 32 game pixels, standing on the bottom row. runway/objects.py's lines.
-    glass-pour.png  the glass under the tap: the frosted empty mug (the mug-17 that scripts/adopted/mug-clear.py
-                    makes on its way, frosted/mug-17.png) with its inside made faint. runway/objects.py's lines.
+    glass-pour.png  the glass under the tap, as scripts/adopted/mug-clear.py makes it (the record mug-clear,
+                    which has made it since 2026-12-14).
 
-At scale 2 both come out pixel for pixel as the theme has them, which is how the lines were told to be the
-ones that made them (checked 2026-12-07). No picture of the game is read, and no call is made.
+At scale 2 mug-23 came out pixel for pixel as the theme had it (checked 2026-12-07). No picture of the game is read, and no call is made.
 """
 import os
 import subprocess
 import sys
 import tempfile
 
-import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,6 +28,8 @@ def adopted(script, work, scale):
     i, o = os.path.join(work, script, 'in'), os.path.join(work, script, 'out')
     os.makedirs(i), os.makedirs(o)
     os.symlink(os.path.join(SRC, 'runway', 'samples', 'objects.png'), os.path.join(i, 'objects.png'))
+    os.symlink(os.path.join(SRC, 'elements', 'unshipped', 'art', 'obj', 'mug-empty-frosted.png'),
+               os.path.join(i, 'mug-empty-frosted.png'))
     env = dict(os.environ, ADOPTED_IN=i, ADOPTED_OUT=o, THEME_SCALE=str(scale), PYTHONDONTWRITEBYTECODE='1')
     env.pop('GP_ELEMENT_IN', None), env.pop('GP_ELEMENT_OUT', None)
     subprocess.run([sys.executable, os.path.join(SRC, 'scripts', 'adopted', script + '.py')], check=True, env=env,
@@ -44,7 +44,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     with tempfile.TemporaryDirectory() as work:
         full = Image.open(os.path.join(adopted('mug-full', work, scale), 'theme/art/obj/mug-0e.png')).convert('RGBA')
-        empty = Image.open(os.path.join(adopted('mug-clear', work, scale), 'frosted/mug-17.png')).convert('RGBA')
+        pour = Image.open(os.path.join(adopted('mug-clear', work, scale), 'theme/art/obj/glass-pour.png')).convert('RGBA')
     # objects.py: "A customer's full mug, its foam spilling (23, x 0 to 23): the full mug with its head, in that box."
     c23 = Image.new('RGBA', (64 * k, 64 * k))
     fm = full.crop(full.getbbox())
@@ -52,12 +52,8 @@ def main():
     fm = fm.resize((round(fm.width * f), round(fm.height * f)), Image.LANCZOS)
     c23.alpha_composite(fm, ((48 * k - fm.width) // 2, 64 * k - fm.height))
     c23.save(os.path.join(out, 'mug-23.png'))
-    # objects.py: "the frosted inside made faint (its walls, rim and base kept), so the beer shows through it."
-    ga = np.asarray(empty).copy()
-    inner = np.zeros(ga.shape[:2], bool)
-    inner[14 * k:58 * k, 16 * k:40 * k] = True
-    ga[inner, 3] = (ga[inner, 3] * 0.06).astype(np.uint8)
-    Image.fromarray(ga, 'RGBA').save(os.path.join(out, 'glass-pour.png'))
+    # The glass under the tap is scripts/adopted/mug-clear.py's own picture since 2026-12-14 (the record mug-clear).
+    pour.save(os.path.join(out, 'glass-pour.png'))
 
 
 if __name__ == '__main__':

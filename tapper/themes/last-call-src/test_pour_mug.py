@@ -86,6 +86,19 @@ class PourMug(unittest.TestCase):
                 for x in np.nonzero(mug[y, :np.nonzero(f[y])[0][0]])[0]]
         self.assertEqual(left, [], f'{name}: {mugs[0]} shows handle left of his fist at (y, x) {left[:5]}')
 
+    def test_the_hole_of_the_handle_is_not_filled_white(self):
+        """Inside the handle nothing is near-white (the owner, 2026-12-14: 'white pixels above his hand holding the
+        mug'). The mug was made on white and the cut left the handle's opening white; since 2026-12-14 the
+        mug is the element mug-empty's, made on magenta. The hole is columns 26 to 47 and rows 111 to 170 of the
+        256-pixel picture, inside the handle's outline: filled, 1,281 of its pixels were near-white in
+        glass-pour.png, and 441 and 507 in the pour pictures, where his fist covers the rest."""
+        for name in ('art/obj/glass-pour.png', 'art/obj/pour-02.png', 'art/obj/pour-05.png'):
+            a = np.asarray(Image.open(os.path.join(THEME, name)).convert('RGBA')).astype(int)
+            k = a.shape[1] // 256
+            box = a[111 * k:171 * k, 26 * k:48 * k]
+            white = int(((box[..., 3] > 200) & (box[..., :3].min(axis=-1) > 235)).sum())
+            self.assertLess(white, 40 * k * k, f'{name}: {white} near-white pixels inside the handle, a filled hole')
+
     def test_the_mug_by_player_04_has_its_handle_behind_his_fist(self):
         self.check('sprite-bartender_part-05')
 
