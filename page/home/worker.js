@@ -10,6 +10,11 @@ export default {
       url.pathname = PREFIX + "/";
       return Response.redirect(url.href, 308);
     }
+    // /play/ with no game named would show the play page's built-in game
+    // (Donkey Kong); here the list of games is the place to pick one.
+    if (url.pathname === PREFIX + "/" && !url.searchParams.has("g")) {
+      return Response.redirect(url.origin + "/", 302);
+    }
     if (!url.pathname.startsWith(PREFIX + "/")) return env.ASSETS.fetch(request);
     const inner = new URL(url);
     inner.pathname = url.pathname.slice(PREFIX.length);
