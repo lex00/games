@@ -19,23 +19,23 @@ THEME_SCALE = "8"
 
 [[step.inputs]]
 name = "picked.png"
-from = "pose:A04@02700ee99b1649fb2b3af3fe6fef0b7c4e2eb3871c45899f5f50e644635854c6"
-sha256 = "02700ee99b1649fb2b3af3fe6fef0b7c4e2eb3871c45899f5f50e644635854c6"
+from = "pose:A04@690da17df3b8a6a7019052fe234e63b77f8adaf701b5897a8778de91e5282359"
+sha256 = "690da17df3b8a6a7019052fe234e63b77f8adaf701b5897a8778de91e5282359"
 
 [[step.inputs]]
 name = "sprite-bonus_object-5c.png"
 from = "theme:art/sprite-bonus_object-5c.png"
-sha256 = "e9666672878abed875a5b3c984b24c1d47962b875e616fc7a265c6e1a7d78e04"
+sha256 = "ff6e7923d91a044d62d2500f775f1ece7ccd4faab9ac2e7ec330817f8eb76b13"
 
 [[step.inputs]]
 name = "sprite-bonus_object-5d.png"
 from = "theme:art/sprite-bonus_object-5d.png"
-sha256 = "0c539b57593d6b09e1a5c4bc4a8fc92c1c5fc15bc93e2e72f644fcf34c93204e"
+sha256 = "ef335eaabe3c6df06223f588b6210567f1439f06f3b54a27a39435f5ea3ffc17"
 
 [[step.inputs]]
 name = "sprite-bonus_object-5e.png"
 from = "theme:art/sprite-bonus_object-5e.png"
-sha256 = "aa097f1ac8e3822b6f0c1f3e3897a7e6bfe7d8c289046d0ea3d7181aa425cf1b"
+sha256 = "e5e3b40d354a2b959830bb520078fe0670ce85ba35bd1722704eaded116ddc1d"
 
 [[step.outputs]]
 name = "close"
@@ -45,5 +45,5 @@ file = "theme/art/close/bartender-A04.png"
 file = "art/close/bartender-A04.png"
 from = "close"
 size = [512, 512]
-sha256 = "7ecfbba61be712ecec547d9e42939caf167d0ae4d69886878dbe9f67da18530a"
+sha256 = "7432862a330e2730ea49dad668bf9a21ac487caeb8107f0259f94c2e26a6627c"
 feeds = ["pic sprite-bonus_object-5d"]
