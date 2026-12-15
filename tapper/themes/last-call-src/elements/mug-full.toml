@@ -9,7 +9,7 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/adopted/mug-full.py"]
-script_sha256 = "8abee1b672ffef897436bb522b7cf3cbbb1592cfd495761272cb5df2bc67d4bb"
+script_sha256 = "74fc55e6849a52f4db08c36ec7a16b4a9fc56bcfca07b55dcb95598b5b54551c"
 
 [step.env]
 THEME_SCALE = "8"
@@ -31,7 +31,7 @@ file = "theme/art/obj/mug-16.png"
 file = "art/obj/mug-0e.png"
 from = "mug-0e"
 size = [256, 256]
-sha256 = "303f2d9cd7eb8c3bc8e760ed13f8c6645924855e9f3d19c912076ec2c1018cd3"
+sha256 = "d88a4ffe884de09c3417e88946c5059eaf1b05ee0663ce42552391751a9d6388"
 feeds = ["pic sprite-mug-0e"]
 
 [[output]]

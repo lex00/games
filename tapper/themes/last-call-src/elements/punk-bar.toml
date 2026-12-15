@@ -9,10 +9,15 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/runway-step/punk-bar.py"]
-script_sha256 = "23c65c0f6390598f2fddd4b8e0b46b7517b300435a545ea21bb13b99528b0416"
+script_sha256 = "921d06c6cd8f9d7170bacedc75c2eb79142c649f5a41092d9b65f7afe3899a03"
 
 [step.env]
 THEME_SCALE = "8"
+
+[[step.inputs]]
+name = "floor.png"
+from = "theme:pieces/punk/floor.png"
+sha256 = "f3857571a4e93a91a099525959a1ab8b9f8dd49869dafc7a645b512d89ec9494"
 
 [[step.outputs]]
 name = "bar"
@@ -22,5 +27,5 @@ file = "theme/pieces/punk/bar.png"
 file = "pieces/punk/bar.png"
 from = "bar"
 size = [4096, 3840]
-sha256 = "2137242d27ad7f0a1b13fdc32b98e2654eb69fdc8e69e304b620c2a1dfe3e469"
+sha256 = "3c5075bae5483599f1dc1adea477b412736c7668cc456123db06862af6bd7fd4"
 feeds = ["stage_piece pbartex"]

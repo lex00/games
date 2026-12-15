@@ -6,59 +6,103 @@ class = "item"
 [source]
 kind = "derived"
 
-[[source.input]]
-name = "mug"
-sha256 = "931d02efc638bc9708445d20805a940a4f08760ae05bd185618ae7afd3271cfd"
+[[step]]
+op = "script"
+run = ["python3", "scripts/adopted/mug-held.py"]
+script_sha256 = "150b081ff22ec96120a65e7d1fc6eaa73e02908c3ef64d879e88dd2c107122c2"
+
+[[step.inputs]]
+name = "mug-23.png"
 from = "theme:art/obj/mug-23.png"
+sha256 = "77a972595cf5106944e837f48992463a9968f55937078b522ee7a513bb52e5d3"
 
-[[step]]
-op = "cut"
-on = "mug"
-as = "right"
-box = [48, 0, 208, 256]
+[[step.inputs]]
+name = "sprite-customer-23-bank0.png"
+from = "theme:art/sprite-customer-23-bank0.png"
+sha256 = "0af04b0a76d98f0e57622e23e076957e7bb1d94fee8c7e27b3a1af3f2b05a138"
 
-[[step]]
-op = "cut"
-on = "mug"
-as = "above"
-box = [0, 0, 48, 120]
+[[step.inputs]]
+name = "sprite-customer-23-bank1.png"
+from = "theme:art/sprite-customer-23-bank1.png"
+sha256 = "9f8ce7676e9240bc39e00ad2253801d1623f8b838bff9a697983fb1107224679"
 
-[[step]]
-op = "cut"
-on = "mug"
-as = "below"
-box = [0, 184, 48, 72]
+[[step.inputs]]
+name = "sprite-customer-23-bank3.png"
+from = "theme:art/sprite-customer-23-bank3.png"
+sha256 = "a419f905d35ce7a7d68a665c215862ee04b6e109ec6ad3b51bf418da579b02c0"
 
-[[step]]
-op = "cut"
-on = "mug"
-as = "notch"
-box = [24, 120, 8, 8]
+[[step.inputs]]
+name = "sprite-customer-23-with-b0-bank1.png"
+from = "theme:art/sprite-customer-23-with-b0-bank1.png"
+sha256 = "5b37e0bcf488d560396ea0d1be2694047885bc8e901eaa10dcf66f875a5971ed"
 
-[[step]]
-op = "compose"
-as = "held"
-size = [256, 256]
+[[step.inputs]]
+name = "sprite-customer-23-with-b0-bank3.png"
+from = "theme:art/sprite-customer-23-with-b0-bank3.png"
+sha256 = "d5e0de21483b119b609d964f92ac34f8538979187347432afeb13757f2d1944a"
 
-[[step.layer]]
-picture = "right"
-at = [48, 0]
+[[step.inputs]]
+name = "sprite-customer-23-with-b8-bank3.png"
+from = "theme:art/sprite-customer-23-with-b8-bank3.png"
+sha256 = "7047e8530d4b6ef48cc0815a7a268158ec54cc178545016321795b68f21c1904"
 
-[[step.layer]]
-picture = "above"
-at = [0, 0]
+[[step.inputs]]
+name = "sprite-customer-23-with-c0-bank1.png"
+from = "theme:art/sprite-customer-23-with-c0-bank1.png"
+sha256 = "df18b7ba24bc1a315fe574cc8ef958855915ddc63aeffb9397fe901bce7ac0c8"
 
-[[step.layer]]
-picture = "below"
-at = [0, 184]
+[[step.inputs]]
+name = "sprite-customer-23-with-c0-bank3.png"
+from = "theme:art/sprite-customer-23-with-c0-bank3.png"
+sha256 = "b92004f1e1c9d6b9866585c8d0459c3a0a8aa9a18bba50a2ad0c1f6a7a4925ad"
 
-[[step.layer]]
-picture = "notch"
-at = [24, 120]
+[[step.inputs]]
+name = "sprite-customer-23-with-c8-bank0.png"
+from = "theme:art/sprite-customer-23-with-c8-bank0.png"
+sha256 = "deca0d4d4a41d497a119b62e6bf131cda07ca9b8188dc28d1fa6c813e7dbe815"
+
+[[step.inputs]]
+name = "sprite-customer-23-with-c8-bank1.png"
+from = "theme:art/sprite-customer-23-with-c8-bank1.png"
+sha256 = "e47315791f4b8dc4a5ce890b197475e8a163af17702e73eb039b3b27428d69eb"
+
+[[step.inputs]]
+name = "sprite-customer-23-with-c8-bank3.png"
+from = "theme:art/sprite-customer-23-with-c8-bank3.png"
+sha256 = "b6aced3d1bc84cefe98197b8af6eb66ea9042b1bf0b5c4256090a99b8f4baba9"
+
+[[step.inputs]]
+name = "sprite-customer-23.png"
+from = "theme:art/sprite-customer-23.png"
+sha256 = "29cd9a88308125c2914c3b751c09ec925437ca3043585369737f2fa4d93bf162"
+
+[[step.inputs]]
+name = "sprite-scene_customer-23-bank0.png"
+from = "theme:art/sprite-scene_customer-23-bank0.png"
+sha256 = "0af04b0a76d98f0e57622e23e076957e7bb1d94fee8c7e27b3a1af3f2b05a138"
+
+[[step.inputs]]
+name = "sprite-scene_customer-23-bank1.png"
+from = "theme:art/sprite-scene_customer-23-bank1.png"
+sha256 = "9f8ce7676e9240bc39e00ad2253801d1623f8b838bff9a697983fb1107224679"
+
+[[step.inputs]]
+name = "sprite-scene_customer-23-bank3.png"
+from = "theme:art/sprite-scene_customer-23-bank3.png"
+sha256 = "a419f905d35ce7a7d68a665c215862ee04b6e109ec6ad3b51bf418da579b02c0"
+
+[[step.inputs]]
+name = "sprite-scene_customer-23.png"
+from = "theme:art/sprite-scene_customer-23.png"
+sha256 = "29cd9a88308125c2914c3b751c09ec925437ca3043585369737f2fa4d93bf162"
+
+[[step.outputs]]
+name = "held"
+file = "theme/art/obj/mug-held.png"
 
 [[output]]
 file = "art/obj/mug-held.png"
 from = "held"
 size = [256, 256]
-sha256 = "9afdc2c36e2428320e04bbea81902f81d8d58e681dd715c687aa7d51e7501891"
+sha256 = "c5bb90ce56aaddb0ef01ee25ab83ebdb6e4e64597bf30b7fe2da16d735909098"
 feeds = ["also sprite-customer-23", "also sprite-customer-dd", "also sprite-customer-f1", "also sprite-customer-fb", "also sprite-scene_customer-23", "also sprite-bonus_object-23", "#+ with sprite-customer-1e@3 also sprite-customer-23@3", "#+ with sprite-customer-1e@3 sprite-scene_customer-1e@3 also sprite-scene_customer-23@3"]
