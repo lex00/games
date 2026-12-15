@@ -29,7 +29,10 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.join(HERE, '..', 'last-call', 'theme')
-BODY_LEFT = 12   # the glass's body starts at x 12 of the 64-pixel cell; a mug pixel left of it is its handle
+BODY_LEFT = 12   # the glass's body starts at x 12 of a 64-pixel cell (the theme's scale 2); a mug pixel left of it is
+                 # its handle. check() multiplies it for the picture's own size: at scale 8 the cell is 256 pixels, and
+                 # read as 12 of 256 this took nearly all of the handle for body, so both tests failed from the day
+                 # the theme went to scale 8 until 2026-12-14.
 
 
 def opaque(path):
@@ -70,11 +73,12 @@ class PourMug(unittest.TestCase):
         f = fist(him)
         fy = np.nonzero(f.any(axis=1))[0]
         top, bottom = int(fy[0]), int(fy[-1])
+        left = BODY_LEFT * mug.shape[1] // 64
         handle = mug.copy()
-        handle[:, BODY_LEFT:] = False
-        handle[:10] = False
+        handle[:, left:] = False
+        handle[:10 * mug.shape[1] // 64] = False
         hy = np.nonzero(handle.any(axis=1))[0]
-        self.assertGreater(int(mug[:, BODY_LEFT:].sum()), 500, f'{name}: {mugs[0]} has no glass body')
+        self.assertGreater(int(mug[:, left:].sum()), 500, f'{name}: {mugs[0]} has no glass body')
         self.assertGreater(int(handle[:top].sum()), 0,
                            f'{name}: {mugs[0]} shows no handle above his fist (rows {top}-{bottom})')
         self.assertGreater(int(handle[bottom + 1:].sum()), 0,
