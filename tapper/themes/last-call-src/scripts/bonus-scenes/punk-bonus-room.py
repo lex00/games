@@ -8,7 +8,7 @@ punk bar which is red, theres no wood in the punk bar", and of this one: "punk b
 One whole screen, 512 by 480 game pixels at 8 picture pixels each, drawn by rule from the club's own pieces with
 no model call: the steel walls, the lower and darker half of the block wall, the concrete floor (lit behind the
 counter, where the bandit stands in black), the sprayed tag 1.6 times its size in the club and cut again from
-its sample so it is sharp, a cage lamp each side of it, a loudspeaker on each side wall with the piece of club
+its sample so it is sharp, a loudspeaker on each side wall with the piece of club
 steel its picture carries cleared, and the club's red bar as the round's counter: its top, its front edge, two
 rows of its studs at twice their size, and its top bent across the two corner rails.
 
@@ -228,6 +228,9 @@ def speaker(i):
     return sp, n
 
 
+STRIP = int(os.environ.get("STRIP", "450"))
+
+
 def punk():
     out = np.zeros((H, W, 4), np.uint8)
     steel = np.asarray(full("steel.png"))
@@ -256,12 +259,19 @@ def punk():
     sign[..., :3] = np.clip(sign[..., :3] * rel, 0, 255).astype(np.uint8)
     canvas.alpha_composite(Image.fromarray(sign), (sx, sy))
     print(f"  sign {sw // K} game pixels wide, {sw} picture pixels from the sample's {held}")
-    lamp = piece("lamp_mid.png")
-    canvas.alpha_composite(lamp.transpose(Image.FLIP_LEFT_RIGHT), (102 * K, 70 * K))
-    canvas.alpha_composite(lamp, (362 * K, 70 * K))
+    # no lamps: the club's cage lamp is drawn from its side, for a side wall, and this wall faces the player
+    # (the owner, 2026-12-14: "light bulbs are still side facing we need a front facing generated or remove them")
     for i, x in ((0, 30), (1, 436)):
         sp, n = speaker(i)
-        canvas.alpha_composite(Image.fromarray(sp), (x * K, 36 * K))
+        sp = Image.fromarray(sp)
+        if i == 0:
+            # the left wall's speaker is the right one's mirror, its side face toward the room
+            # (the owner, 2026-12-14: "left speaker needs to be horizontally flipped")
+            x0_, _, x1_, _ = sp.getbbox()
+            sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
+            canvas.alpha_composite(sp, (x * K + x0_ - (sp.width - x1_), 36 * K))
+        else:
+            canvas.alpha_composite(sp, (x * K, 36 * K))
         print(f"  speaker{i}: {n} pixels of the club's steel cleared")
     out = np.asarray(canvas).copy()
 
@@ -271,8 +281,11 @@ def punk():
     surface = tile_x(stretch(rows(bar, 400, 417, x0, x0 + 56), 56, 32), 512, period=48, fade=6, shift=-10)
     lip = tile_x(stretch(rows(bar, 417, 424, x0, x0 + 56), 56, 10), 512, period=48, fade=2, shift=-10)
     under = stretch(rows(bar, 424, 432, x0, x0 + 48), 48, 8)
-    studs = stretch(rows(bar, 432, 448, 192, 192 + 64), 128, 32)       # the studs twice their size
-    line = stretch(rows(bar, 448, 450, x0, x0 + 48), 48, 4)
+    # scripts/punk_bar_kick.py moved the bar's kick up over the dark strip under its studs (rows 446 and 447),
+    # and the two rows it left are floor: the strip is taken from the dark rows over the studs
+    strip = rows(bar, STRIP, STRIP + 2, 192, 192 + 64)
+    studs = stretch(np.concatenate([rows(bar, 432, 446, 192, 192 + 64), strip]), 128, 32)   # the studs twice their size
+    line = stretch(rows(bar, 446, 448, x0, x0 + 48), 48, 4)
     base = stretch(rows(bar, 450, 452, x0, x0 + 48), 48, 10)
     front = np.concatenate([tile_x(under, 512), tile_x(studs, 512, shift=-5), tile_x(studs, 512, shift=11),
                             tile_x(line, 512), tile_x(base, 512)])

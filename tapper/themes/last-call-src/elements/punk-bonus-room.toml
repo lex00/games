@@ -9,7 +9,7 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/bonus-scenes/punk-bonus-room.py"]
-script_sha256 = "d61decd6d149e35e2edb37ff21ff2501d521e58d161eead5501d72bdfa9d1c33"
+script_sha256 = "ca67956c4357bbe5cc3002340acff987245103264797fb8f10b4ba56ee91fca6"
 timeout_s = 600
 
 [[step.inputs]]
@@ -28,11 +28,6 @@ from = "theme:pieces/punk/floor.png"
 sha256 = "f3857571a4e93a91a099525959a1ab8b9f8dd49869dafc7a645b512d89ec9494"
 
 [[step.inputs]]
-name = "lamp_mid.png"
-from = "theme:pieces/punk/lamp_mid.png"
-sha256 = "31fcb12f163c16e119fb9bd8788e4d963b44b937544ac99623ae452333b7e2b8"
-
-[[step.inputs]]
 name = "speaker0.png"
 from = "theme:pieces/punk/speaker0.png"
 sha256 = "975d2f705b9e1998c2dff42866324e401fee9c54578b2b6c50829093eb2f6a4d"
@@ -45,7 +40,7 @@ sha256 = "041faec60b3fab3a45529d8ccb76fc1716855fcbc7acda8673382bdc9f72c703"
 [[step.inputs]]
 name = "bar.png"
 from = "theme:pieces/punk/bar.png"
-sha256 = "2137242d27ad7f0a1b13fdc32b98e2654eb69fdc8e69e304b620c2a1dfe3e469"
+sha256 = "3c5075bae5483599f1dc1adea477b412736c7668cc456123db06862af6bd7fd4"
 
 [[step.inputs]]
 name = "tag16.png"
@@ -64,7 +59,7 @@ file = "counter-4e-punk.png"
 file = "pieces/punk/bonus_room.png"
 from = "room"
 size = [4096, 3840]
-sha256 = "080996fd5c80cca8523a41ec2fc103585717c78542ad96af2c53e528f72e0dd4"
+sha256 = "41d5fcb9e7e49c897e274a06e13128b3e3d1cb8ad0a9b2bc913a113ece814595"
 feeds = ["stage_piece bonus_punk"]
 
 [[output]]
