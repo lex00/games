@@ -8,12 +8,13 @@ picture, the sprite of his drink pose's cell (sprite-customer-7e@1); CELL that c
 saying who he is ('the curly-haired woman with the navy hat, bank 1'); --her for a woman.
 
 It writes COPY/theme/art/drink/beer-NAME-1.png to -6.png (guest_beer.py, cut round his approved drinking
-picture COPY/theme/art/ART), puts guest_beer.art_lines(BODY, NAME) under a line saying who he is after the
-last guest's lines above the other-banks block in COPY/theme/art.txt (once: a second run changes nothing there), and writes
+picture COPY/theme/art/ART, across the whole glass), puts guest_beer.art_lines(BODY, NAME) under a line saying
+who he is after the last guest's drink above the other-banks block in COPY/theme/art.txt (once: a second run
+changes nothing there), for scripts/nested_beer.py to turn into his nested sprite, and writes
 scripts/leftovers/guest-beer-NAME.py and elements/drink-guest-beer-NAME.toml with every hash set. The six
 pictures often have the same bytes as another guest's for the counts where his figure covers none of the
-glass: that is right. Then copy the pictures and art.txt into the theme with the rest of his (skill step 9)
-and run runway/beer_check.py.
+glass: that is right. Then run scripts/nested_beer.py COPY --write, copy the pictures and art.txt into the
+theme with the rest of his (skill step 9) and run runway/beer_check.py.
 """
 import hashlib
 import os
@@ -61,8 +62,10 @@ def put_lines(art_txt, body, name, who):
     # Above the block runway/other_banks.py writes: that script writes its block again from nothing, so a line
     # put inside it would be lost at its next run (2026-12-07, when the block had come to hold the last guest's lines).
     end = next((i for i, l in enumerate(s) if l.startswith('# other-banks: begin')), len(s))
-    last = max(i for i, l in enumerate(s[:end]) if l.startswith('#+ with sprite-bonus_object-15*') and '-22&' in l
-               and 'also sprite-customer-' in l)
+    # After the last guest's drink: his nested sprite's last line (scripts/nested_beer.py), or a body line of
+    # the older form that script has not turned yet.
+    last = max(i for i, l in enumerate(s[:end]) if l.startswith('#+ sprite_slot guest-drink-')
+               or (l.startswith('#+ with sprite-bonus_object-15*') and '-22&' in l and 'also sprite-customer-' in l))
     new = [f'# {who[0].upper()}{who[1:]}, drinking as {body.removeprefix("sprite-")}: guest_beer.py {name}.'] \
         + art_lines(body, name).rstrip('\n').split('\n')
     s[last + 1:last + 1] = new
@@ -118,12 +121,12 @@ file = "art/drink/beer-{name}-{n}.png"
 from = "beer-{n}"
 size = [{48 * SCALE}, {32 * SCALE}]
 sha256 = "{sha(os.path.join(theme, f'art/drink/beer-{name}-{n}.png'))}"
-feeds = ["#+ with sprite-bonus_object-15"]
+feeds = ["#+ sprite_frame beer-{name} {n}"]
 ''' for n in range(1, BANDS + 1))
     record = os.path.join(SRC, f'elements/drink-guest-beer-{name}.toml')
     open(record, 'w').write(f'''format = "gp-element 1"
 id = "drink-guest-beer-{name}"
-note = "runway/guest_beer.py: the beer in the half of {name}'s glass at {his} face ({who}, pose {cell}), a picture for each count of the board's bands, cut round {his} approved drinking picture so {his} face and fist stay in front. art.txt draws picture N on {his} drinking body while at least N of {his} bands show (#+ with sprite-bonus_object-15*N)."
+note = "runway/guest_beer.py: the beer in {name}'s whole glass ({who}, pose {cell}), a picture for each count of the board's bands, cut round {his} approved drinking picture so {his} face and fist stay in front. Picture N is frame N of the sprite beer-{name}, the beer in the mug of {his} nested sprite (scripts/nested_beer.py), picked by the count of {his} bands."
 class = "block"
 
 [source]

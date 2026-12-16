@@ -18,6 +18,12 @@ pixels with the glass drawn on both sides across and down), left of where the ba
 guest's drinking picture FIGURE (his body's sprite, at the glass's 0,0) has no pixel, so his face and
 his fist stay in front. art.txt draws picture N with the glass while his glass has shown for the frames
 N or more of his bands show (`#+ with` lines that count the band, NAME*N). The beer is player_beer.py's.
+
+A guest in play (a FIGURE given) holds the whole glass's beer in each picture, the band columns too: his
+glass, his beer and his bands are one nested sprite of his (scripts/nested_beer.py), which claims the
+board's bands, so nothing else draws them, and frame N of his beer is picture N (the owner, 2026-12-16,
+of the red-hat guest at tapper.beer-drinks.008 frame 568: '568 approved'). The attract mode's one set
+(FIGURE `none`) still stops where the bands start, as the bands draw their own picture there.
 """
 import os
 import sys
@@ -72,10 +78,11 @@ def handle(glass):
     return out
 
 
-def pictures(glass_path, fig):
+def pictures(glass_path, fig, full=False):
+    """The six pictures; with `full`, across the whole glass, the band columns too."""
     glass = Image.open(glass_path).convert('RGBA')
     room = inside(glass) & ~fig & ~handle(glass)
-    x1 = BAND_DX * S + BAND_X[0]
+    x1 = glass.size[0] if full else BAND_DX * S + BAND_X[0]
     out = {}
     for n in range(1, BANDS + 1):
         im = Image.new('RGBA', glass.size, (0, 0, 0, 0))
@@ -101,9 +108,12 @@ def pictures(glass_path, fig):
     return out
 
 
-def write(theme, glass, fig_path, name):
-    """Write the six pictures into THEME/art/drink from GLASS, cut round the picture FIGURE."""
-    for n, im in pictures(glass, figure(fig_path)).items():
+def write(theme, glass, fig_path, name, full=None):
+    """Write the six pictures into THEME/art/drink from GLASS, cut round the picture FIGURE: across the whole
+    glass for a guest in play (`full` None: whenever a FIGURE is given), else left of the bands."""
+    if full is None:
+        full = fig_path != 'none'
+    for n, im in pictures(glass, figure(fig_path), full).items():
         im.save(f'{theme}/art/drink/beer-{name}-{n}.png')
         print(f'beer-{name}-{n}.png: {int((np.asarray(im)[..., 3] > 0).sum())} pixels of beer')
 

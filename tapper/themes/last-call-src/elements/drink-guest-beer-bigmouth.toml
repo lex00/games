@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "drink-guest-beer-bigmouth"
-note = "runway/guest_beer.py: the beer in the half of bigmouth's glass at his face (the big-mouthed space alien, bank 3, pose O01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. art.txt draws picture N on his drinking body while at least N of his bands show (#+ with sprite-bonus_object-15*N)."
+note = "runway/guest_beer.py: the beer in bigmouth's whole glass (the big-mouthed space alien, bank 3, pose O01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. Across the whole glass since 2026-12-16, the band columns too: picture N is frame N of the sprite beer-bigmouth, the beer in the mug of his nested sprite (scripts/nested_beer.py), picked by the count of his bands."
 class = "block"
 
 [source]
@@ -52,40 +52,40 @@ file = "theme/art/drink/beer-bigmouth-6.png"
 file = "art/drink/beer-bigmouth-1.png"
 from = "beer-1"
 size = [384, 256]
-sha256 = "0a8041a149267481431ab43769bc1ea9329c694df0847657f20af735ada32908"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "01a40b62f5bdf37652d79577c17f1729f23476097635d05a0c3511bc795ca031"
+feeds = ["#+ sprite_frame beer-bigmouth 1"]
 
 [[output]]
 file = "art/drink/beer-bigmouth-2.png"
 from = "beer-2"
 size = [384, 256]
-sha256 = "0a8041a149267481431ab43769bc1ea9329c694df0847657f20af735ada32908"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "a78ea1fa72a4b21bfcfca44cc3919eb5f25f8065a5efcdd594afda905c35344e"
+feeds = ["#+ sprite_frame beer-bigmouth 2"]
 
 [[output]]
 file = "art/drink/beer-bigmouth-3.png"
 from = "beer-3"
 size = [384, 256]
-sha256 = "57d7ae7762227b13e237a219c5cb992542841832e80040a7320f546eac3a475d"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "cae3078037cf4f794f017d4c28788e3df8e1750e2b7c749e12e57fee1fadc0bd"
+feeds = ["#+ sprite_frame beer-bigmouth 3"]
 
 [[output]]
 file = "art/drink/beer-bigmouth-4.png"
 from = "beer-4"
 size = [384, 256]
-sha256 = "75143136964910a32409d7150ac0d58acc5064e0f7472caa3f04429f86c77aa7"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "268525aa2ee11fa3705ea88f0397287f5abed7319fe609ae7570f0c9c07ad0d3"
+feeds = ["#+ sprite_frame beer-bigmouth 4"]
 
 [[output]]
 file = "art/drink/beer-bigmouth-5.png"
 from = "beer-5"
 size = [384, 256]
-sha256 = "db2c0caa5eec991a9b126006524bdd377f47ae43bca0d1f8311e9caf00bdbe7c"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "0c7b50f39ee915ddf47a4313905801367dcf413b63c16beb37ddc2340776e6c3"
+feeds = ["#+ sprite_frame beer-bigmouth 5"]
 
 [[output]]
 file = "art/drink/beer-bigmouth-6.png"
 from = "beer-6"
 size = [384, 256]
-sha256 = "3180781db046a477411d4da08a7e1a3542d0723d7a6bf77a35500e97ddc4fd0e"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "d2f516a04ac2126e6d7f273e665de7fcad2f576b2a33be55fab160362a99bb9b"
+feeds = ["#+ sprite_frame beer-bigmouth 6"]

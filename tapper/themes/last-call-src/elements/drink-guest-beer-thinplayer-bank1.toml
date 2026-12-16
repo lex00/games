@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "drink-guest-beer-thinplayer-bank1"
-note = "runway/guest_beer.py: the beer in the half of thinplayer-bank1's glass at his face (the second room's tall thin player, bank 1, pose DP01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. art.txt draws picture N on his drinking body while at least N of his bands show (#+ with sprite-bonus_object-15*N)."
+note = "runway/guest_beer.py: the beer in thinplayer-bank1's whole glass (the second room's tall thin player, bank 1, pose DP01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. Across the whole glass since 2026-12-16, the band columns too: picture N is frame N of the sprite beer-thinplayer-bank1, the beer in the mug of his nested sprite (scripts/nested_beer.py), picked by the count of his bands."
 class = "block"
 
 [source]
@@ -52,40 +52,40 @@ file = "theme/art/drink/beer-thinplayer-bank1-6.png"
 file = "art/drink/beer-thinplayer-bank1-1.png"
 from = "beer-1"
 size = [384, 256]
-sha256 = "31a48078e9c4ea36429ea0e5d33ebe007d404816a07da464a1b2501307fdf38c"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "01a40b62f5bdf37652d79577c17f1729f23476097635d05a0c3511bc795ca031"
+feeds = ["#+ sprite_frame beer-thinplayer-bank1 1"]
 
 [[output]]
 file = "art/drink/beer-thinplayer-bank1-2.png"
 from = "beer-2"
 size = [384, 256]
-sha256 = "31a48078e9c4ea36429ea0e5d33ebe007d404816a07da464a1b2501307fdf38c"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "a78ea1fa72a4b21bfcfca44cc3919eb5f25f8065a5efcdd594afda905c35344e"
+feeds = ["#+ sprite_frame beer-thinplayer-bank1 2"]
 
 [[output]]
 file = "art/drink/beer-thinplayer-bank1-3.png"
 from = "beer-3"
 size = [384, 256]
-sha256 = "b7c757e04c59dac60f69091fecfaad90b59271558f5a1f8cbcdc5454e6994840"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "cae3078037cf4f794f017d4c28788e3df8e1750e2b7c749e12e57fee1fadc0bd"
+feeds = ["#+ sprite_frame beer-thinplayer-bank1 3"]
 
 [[output]]
 file = "art/drink/beer-thinplayer-bank1-4.png"
 from = "beer-4"
 size = [384, 256]
-sha256 = "a4f50fbd1616fca6000ab976adfecf72b5676a21a0b50b369e66e0f0364c3d22"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "a5d84af1063b753740b45acdb4d35a1cee7399a497f82e719dac5c4fea61469b"
+feeds = ["#+ sprite_frame beer-thinplayer-bank1 4"]
 
 [[output]]
 file = "art/drink/beer-thinplayer-bank1-5.png"
 from = "beer-5"
 size = [384, 256]
-sha256 = "13ccd1294a342b5ba939a9150dfc201af2e57dc4999919024d62245af578e9a6"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "d1cfbbb74f9339c525647059e0fa649ed2563004b672ece0eb707937e8598fef"
+feeds = ["#+ sprite_frame beer-thinplayer-bank1 5"]
 
 [[output]]
 file = "art/drink/beer-thinplayer-bank1-6.png"
 from = "beer-6"
 size = [384, 256]
-sha256 = "e84994b96c6e5aa999e27a68cb5a5bc9e79399fbdc7abe7d4a21333aa4afe86f"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "9088cc2a464e2453e3d3a62bc06f06d5d50dd71c8be5232a9f43a73e9eba60bf"
+feeds = ["#+ sprite_frame beer-thinplayer-bank1 6"]

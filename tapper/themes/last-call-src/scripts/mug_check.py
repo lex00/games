@@ -30,6 +30,13 @@ For each pose it says:
     beer    for a drink: the body's six beer pictures, one for each count of bands, facing right and
             facing left, each file there and at the scale (the attract mode's guests: one set of six laid
             on their glass, facing one way). A guest with fewer has an empty half glass
+
+A play guest's drink is a nested sprite since 2026-12-16 (scripts/nested_beer.py; gameprinter issue 169): a
+`#+ sprite` anchored on his drinking body that claims his glass sprite (sprite-customer-24) and counts his
+bands (sprite-bonus_object-15). For him `glass` is the sprite in the slot drawn on the claimed glass and
+`beer` the sprite in the slot under it whose frame is the count of bands, frames 1 to 6, each file there and
+at the scale. Its parts turn with him, so one set serves both ways. The claimed glass sprite's own rules are
+not drawn while it is claimed, so they are not read for him.
 """
 import json
 import os
@@ -57,10 +64,17 @@ class Theme:
         self.also = {}       # build -> [(file, w, h, dx, dy)]
         self.with_also = {}  # build -> [(groups, file, w, h, dx, dy)]
         self.sizes = {}
+        self.frames = {}   # nested sprite -> {frame: (file, w, h, dx, dy)}
+        self.anchors = {}  # body build -> nested sprite
+        self.inputs = {}   # nested sprite -> {input: (claim|count|pose, build)}
+        self.slots = {}    # path -> [(slot, child, under, on, frame)]
         for line in open(os.path.join(self.dir, 'art.txt')).read().split('\n'):
             t = line.strip()
             if t.startswith('scale '):
                 self.scale = int(t.split()[1])
+            if t.startswith('#+ sprite'):
+                self.nested(t.split()[1:])
+                continue
             if t.startswith('#+'):
                 t = t[2:].strip()
             elif t.startswith('#'):
@@ -95,6 +109,38 @@ class Theme:
             elif not cond:
                 self.also.setdefault(build, []).append(rule)
 
+    def nested(self, w):
+        kind, rest = w[0], w[1:]
+        try:
+            if kind == 'sprite_frame':
+                self.frames.setdefault(rest[0], {})[int(rest[1])] = (rest[2], *map(int, rest[3:7]))
+            elif kind == 'sprite_anchor':
+                for b in rest[1:]:
+                    self.anchors[b] = rest[0]
+            elif kind == 'sprite_input':
+                self.inputs.setdefault(rest[0], {})[rest[1]] = (rest[2], rest[3])
+            elif kind == 'sprite_slot':
+                opt = rest[3:]
+                get = (lambda k: opt[opt.index(k) + 1] if k in opt else None)
+                self.slots.setdefault(rest[0], []).append((rest[1], rest[2], 'under' in opt, get('on'), get('frame')))
+        except (IndexError, ValueError):
+            pass
+
+    def nested_drink(self, body):
+        """For a body anchoring a nested sprite: (glass rules, {count: beer rule}, shown), else None."""
+        top = self.anchors.get(body)
+        if top is None:
+            return None
+        ins = self.inputs.get(top, {})
+        glass, counts = [], {}
+        for slot, child, under, on, frame in self.slots.get(top, []):
+            if on and ins.get(on, ('', ''))[0] == 'claim' and plain(ins[on][1]) == 'sprite-customer-24':
+                glass += [r for r in self.frames.get(child, {}).values() if GLASS.search(r[0])]
+                for s2, c2, u2, on2, fr2 in self.slots.get(f'{top}/{slot}', []):
+                    if fr2 and ins.get(fr2, ('', ''))[0] == 'count' and plain(ins[fr2][1]) == 'sprite-bonus_object-15':
+                        counts = {k: r for k, r in self.frames.get(c2, {}).items() if BEER.search(r[0])}
+        return glass, counts, top
+
     def name(self, n):
         return n if n in self.named else plain(n)
 
@@ -128,6 +174,19 @@ class Theme:
 
     def check(self, body, hand, kind):
         b, h = self.name(body), self.name(hand)
+        nest = self.nested_drink(body) if kind == 'drink' else None
+        if nest is not None:
+            glass, counts, top = nest
+            shown = ', '.join(sorted({f'{r[0]} {r[1]}x{r[2]} at {r[3]},{r[4]}' for r in glass})) or '-'
+            faults = [] if glass else [f'no glass in the mug of the nested sprite {top}']
+            faults += [x for x in (self.file_fault(r) for r in glass) if x]
+            missing = [n for n in range(1, 7) if n not in counts]
+            if missing:
+                faults.append(f'no beer frame in {top} for {len(missing)} of 6 counts of bands')
+            faults += sorted({x for x in (self.file_fault(r) for r in counts.values()) if x})
+            if counts:
+                shown += f'; {top}: ' + re.sub(r'-\d\.png$', '-N.png', counts[min(counts)][0])
+            return shown, ('ok' if not faults else 'WRONG: ' + '; '.join(faults))
         figure = {b, h}
         on_hand, hand_counted = self.overlays(h, figure)
         on_body, counted = self.overlays(b, figure)

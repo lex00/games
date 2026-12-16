@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "drink-guest-beer-greyhat"
-note = "runway/guest_beer.py: the beer in the half of greyhat's glass at his face (the grey-hat cowhand, bank 1, pose DJ01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. art.txt draws picture N on his drinking body while at least N of his bands show (#+ with sprite-bonus_object-15*N)."
+note = "runway/guest_beer.py: the beer in greyhat's whole glass (the grey-hat cowhand, bank 1, pose DJ01), a picture for each count of the board's bands, cut round his approved drinking picture so his face and fist stay in front. Across the whole glass since 2026-12-16, the band columns too: picture N is frame N of the sprite beer-greyhat, the beer in the mug of his nested sprite (scripts/nested_beer.py), picked by the count of his bands."
 class = "block"
 
 [source]
@@ -52,40 +52,40 @@ file = "theme/art/drink/beer-greyhat-6.png"
 file = "art/drink/beer-greyhat-1.png"
 from = "beer-1"
 size = [384, 256]
-sha256 = "0a8041a149267481431ab43769bc1ea9329c694df0847657f20af735ada32908"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "01a40b62f5bdf37652d79577c17f1729f23476097635d05a0c3511bc795ca031"
+feeds = ["#+ sprite_frame beer-greyhat 1"]
 
 [[output]]
 file = "art/drink/beer-greyhat-2.png"
 from = "beer-2"
 size = [384, 256]
-sha256 = "0a8041a149267481431ab43769bc1ea9329c694df0847657f20af735ada32908"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "a78ea1fa72a4b21bfcfca44cc3919eb5f25f8065a5efcdd594afda905c35344e"
+feeds = ["#+ sprite_frame beer-greyhat 2"]
 
 [[output]]
 file = "art/drink/beer-greyhat-3.png"
 from = "beer-3"
 size = [384, 256]
-sha256 = "57d7ae7762227b13e237a219c5cb992542841832e80040a7320f546eac3a475d"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "cae3078037cf4f794f017d4c28788e3df8e1750e2b7c749e12e57fee1fadc0bd"
+feeds = ["#+ sprite_frame beer-greyhat 3"]
 
 [[output]]
 file = "art/drink/beer-greyhat-4.png"
 from = "beer-4"
 size = [384, 256]
-sha256 = "b226cb6968be9a6ca6ac20e9933a9892a449ac48897aaa66902bd5d20ebbaabf"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "fbfa4c2540ea29d768541c79514451158415623bd24c49df0a923447e74eb0a3"
+feeds = ["#+ sprite_frame beer-greyhat 4"]
 
 [[output]]
 file = "art/drink/beer-greyhat-5.png"
 from = "beer-5"
 size = [384, 256]
-sha256 = "2fb10f1ef6070015fb4c88e56226c12c312f25d91dafee353fac14a74a45ef77"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "c268bc10cd774b36d2760145183c8d35d0e4098d86d7e82db1bfb3d6e7fedbab"
+feeds = ["#+ sprite_frame beer-greyhat 5"]
 
 [[output]]
 file = "art/drink/beer-greyhat-6.png"
 from = "beer-6"
 size = [384, 256]
-sha256 = "5b6cd638d2abc16951257b25f20968eb76d0dddd7604d7a18beec3fa51a6ee15"
-feeds = ["#+ with sprite-bonus_object-15"]
+sha256 = "7752349d00b341128d4262efbc1b6dbcb1d9bd32b13744a36d75f6279f17878d"
+feeds = ["#+ sprite_frame beer-greyhat 6"]
