@@ -1,0 +1,72 @@
+format = "gp-element 1"
+id = "punk-lamp-front"
+note = "The punk club's cage lamp seen from the front, for the back wall of the bonus round's room after the club, which faces the player. The owner, 2026-12-14: 'light bulbs are still side facing we need a front facing generated or remove them'; they were removed then, and on 2026-12-15 the owner set the front-facing lamp as a goal (about 2 credits). @orig is the theme's own lamp (pieces/punk/lamp_mid.png, drawn by scripts/runway-step/punk-lamps.py from its side) laid on the magenta ground without its glow."
+class = "item"
+
+[source]
+kind = "prompt"
+model = "seedream5.5"
+ratio = "1024:1024"
+quality = "none"
+prompt = """
+@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat {ground} background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
+It is the wall lamp of @orig seen exactly from the front, flat on, where @orig shows it from its side. We look straight along the bulb's axis, so the lamp is drawn like a target of rings with one centre: the red metal wall plate is a perfect circle with a thick dark outline, a narrow brass socket ring is a smaller circle in its exact centre, and the lit bulb of bright warm yellow glass is a round circle inside that ring, in the exact centre of the plate. Nothing sticks out to the left or the right: no side of the socket and no side of the bulb shows, and the lamp is the same on its left half and its right half. Under the plate a short flat dark grey bracket hangs down, as in @orig. The same red, brass, yellow and grey as @orig, the same thick dark cartoon outline and simple shading. The lamp is as tall as it is wide. No glow, halo, rays or light on the background around the bulb, and no shadow: the background is one flat magenta everywhere. Only the lamp: nothing else in the picture."""
+call = "element:punk-lamp-front#r2@82c97b36685a3d09"
+result = "58072a96a2d12870b631e773dac1dc185fcaaf0e48d44c6c94f1621bc8e5044a"
+
+[source.own]
+element = "It is the wall lamp of @orig seen exactly from the front, flat on, where @orig shows it from its side. We look straight along the bulb's axis, so the lamp is drawn like a target of rings with one centre: the red metal wall plate is a perfect circle with a thick dark outline, a narrow brass socket ring is a smaller circle in its exact centre, and the lit bulb of bright warm yellow glass is a round circle inside that ring, in the exact centre of the plate. Nothing sticks out to the left or the right: no side of the socket and no side of the bulb shows, and the lamp is the same on its left half and its right half. Under the plate a short flat dark grey bracket hangs down, as in @orig. The same red, brass, yellow and grey as @orig, the same thick dark cartoon outline and simple shading. The lamp is as tall as it is wide. No glow, halo, rays or light on the background around the bulb, and no shadow: the background is one flat magenta everywhere. Only the lamp: nothing else in the picture."
+
+[[source.layers]]
+layer = "global"
+sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
+
+[[source.reference]]
+tag = "orig"
+sha256 = "e161781201f6073cc4d350946009cf37154aed9b34e1155fd3a4eb5fd6636e77"
+from = "file:elements/kept/e161781201f6073cc4d350946009cf37154aed9b34e1155fd3a4eb5fd6636e77.png"
+
+[[step]]
+op = "key"
+as = "keyed"
+color = "auto"
+rim = true
+inside = true
+
+[[step]]
+op = "key"
+as = "unshadowed"
+color = "C814A0"
+near = 70
+
+[[step]]
+op = "cut"
+as = "object"
+object = 1
+
+[[step]]
+op = "fit_box"
+as = "boxed"
+size = [159, 174]
+by = "box"
+stand = "bottom"
+
+[[step]]
+op = "pad"
+as = "placed"
+size = [256, 248]
+at = [53, 44]
+
+[[output]]
+file = "pieces/punk/lamp_front.png"
+from = "placed"
+size = [256, 248]
+sha256 = "6e11e7de3910208a142ad555cbf1eed4f5e0aad4209b832887ac3f23b1e766f7"
+feeds = []
+
+[approved]
+at_ms = 1797391607681
+
+[[approved.output]]
+file = "pieces/punk/lamp_front.png"
+sha256 = "6e11e7de3910208a142ad555cbf1eed4f5e0aad4209b832887ac3f23b1e766f7"

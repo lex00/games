@@ -259,8 +259,13 @@ def punk():
     sign[..., :3] = np.clip(sign[..., :3] * rel, 0, 255).astype(np.uint8)
     canvas.alpha_composite(Image.fromarray(sign), (sx, sy))
     print(f"  sign {sw // K} game pixels wide, {sw} picture pixels from the sample's {held}")
-    # no lamps: the club's cage lamp is drawn from its side, for a side wall, and this wall faces the player
-    # (the owner, 2026-12-14: "light bulbs are still side facing we need a front facing generated or remove them")
+    # the club's cage lamp is drawn from its side, for a side wall, and this wall faces the player, so the
+    # lamps here are the element punk-lamp-front's picture: the same lamp seen from the front (the owner,
+    # 2026-12-14: "light bulbs are still side facing we need a front facing generated or remove them", and
+    # 2026-12-15, of the picture on the pending page: "all the new sprites look good")
+    lamp = piece("lamp_front.png")
+    for x in (102, 362):
+        canvas.alpha_composite(lamp, (x * K, 70 * K))
     for i, x in ((0, 30), (1, 436)):
         sp, n = speaker(i)
         sp = Image.fromarray(sp)

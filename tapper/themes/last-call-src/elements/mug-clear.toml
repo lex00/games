@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "mug-clear"
-note = "Since 2026-12-14 the upright mug (mug-17, and mug-10 turned from it) is the element mug-empty's picture, made on magenta so the handle's opening is clear, and this record also makes art/obj/glass-pour.png, the glass under the tap; scripts/adopted/mug-clear.py says how. What follows is the record's note from before, and holds for mug-14. Replaces the adopted record mug-clear (why script, runway/clear_mugs.py), which only pinned hashes. The three empty mugs as clear glass. The frosted pictures clear_mugs.py read are made again first, from samples/objects.png by runway/objects.py's own lines (mug-14 and mug-17 from cells 4 and 5 of the sheet, mirrored, fitted into their sprites' boxes; mug-10 is mug-17 turned 45 degrees in its box); they are byte for byte the files of games commit 3fa388f. Then runway/clear_mugs.py as kept, clear(path, 2). The three boxes are numbers in scripts/adopted/_mugs.py (BOX), measured once on 2026-12-02 from the lifted sprites with objects.py's own box(), not from the shipped pictures. From the original: measure (the box of sprites 10, 14 and 17, as x0, x1, y0, y1). The script step runs a wrapper in scripts/adopted that lays the step's folder out as the script expects and runs the kept script's own code from a byte copy (scripts/adopted/kept)."
+note = "Since 2026-12-14 the upright mug (mug-17, and mug-10 turned from it) is the element mug-empty's picture, made on magenta so the handle's opening is clear, and this record also makes art/obj/glass-pour.png, the glass under the tap; scripts/adopted/mug-clear.py says how. Since 2026-12-15 the tipped mug (mug-14) is the element mug-tipped's picture, written as that record makes it. What follows is the record's note from before; of its mugs only the sheet's lines for turning mug-10 are still run. Replaces the adopted record mug-clear (why script, runway/clear_mugs.py), which only pinned hashes. The three empty mugs as clear glass. The frosted pictures clear_mugs.py read are made again first, from samples/objects.png by runway/objects.py's own lines (mug-14 and mug-17 from cells 4 and 5 of the sheet, mirrored, fitted into their sprites' boxes; mug-10 is mug-17 turned 45 degrees in its box); they are byte for byte the files of games commit 3fa388f. Then runway/clear_mugs.py as kept, clear(path, 2). The three boxes are numbers in scripts/adopted/_mugs.py (BOX), measured once on 2026-12-02 from the lifted sprites with objects.py's own box(), not from the shipped pictures. From the original: measure (the box of sprites 10, 14 and 17, as x0, x1, y0, y1). The script step runs a wrapper in scripts/adopted that lays the step's folder out as the script expects and runs the kept script's own code from a byte copy (scripts/adopted/kept)."
 class = "item"
 
 [source]
@@ -9,7 +9,7 @@ kind = "derived"
 [[step]]
 op = "script"
 run = ["python3", "scripts/adopted/mug-clear.py"]
-script_sha256 = "cfdeab2e44d3c5a018050cf56bcfc3265576a6186b65cad05a4040f8ccfc3ef0"
+script_sha256 = "68b0b01e0ce6746c025453ea834974b4ae0eebf0b401826f62e81a7a9ba5128b"
 
 [step.env]
 THEME_SCALE = "8"
@@ -23,6 +23,11 @@ sha256 = "6c2f0cedd1898d674bf36f9ff26cd37ef3b647a5c48e87b4b310017871ebd68c"
 name = "mug-empty-frosted.png"
 from = "file:elements/unshipped/art/obj/mug-empty-frosted.png"
 sha256 = "11a4c038b7ea9f216964d20377bee31cfc9b4548a700c8093eeab990a30c6595"
+
+[[step.inputs]]
+name = "mug-tipped.png"
+from = "file:elements/unshipped/art/obj/mug-tipped.png"
+sha256 = "84f666af67bf70359e7bd14bf69c5b029e40ca5b5e6e220d9b1747caffbbee83"
 
 [[step.outputs]]
 name = "glass-pour"
@@ -51,7 +56,7 @@ feeds = ["pic sprite-mug-10", "pic sprite-bonus_object-10"]
 file = "art/obj/mug-14.png"
 from = "mug-14"
 size = [256, 256]
-sha256 = "0f913c1dda244dab48b98107794e3bb593e6ce25d2d073496e137c97f6948c3d"
+sha256 = "84f666af67bf70359e7bd14bf69c5b029e40ca5b5e6e220d9b1747caffbbee83"
 feeds = ["pic sprite-mug-14", "pic sprite-bonus_object-14"]
 
 [[output]]
