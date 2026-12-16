@@ -45600,6 +45600,131 @@
         1536,
         1024
       ]
+    },
+    {
+      "cells": [
+        {
+          "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+          "baseline": 446,
+          "body": [
+            24,
+            62,
+            384,
+            384
+          ],
+          "cell": "HJ01",
+          "frame_names": [],
+          "frames": [],
+          "keep": [
+            114,
+            62,
+            234,
+            360
+          ],
+          "label": "server",
+          "parts": [
+            {
+              "at": [
+                22,
+                0
+              ],
+              "picture": "sprite-player-43"
+            },
+            {
+              "at": [
+                0,
+                32
+              ],
+              "picture": "sprite-bartender_part-45"
+            },
+            {
+              "at": [
+                32,
+                32
+              ],
+              "picture": "sprite-bartender_part-46"
+            }
+          ],
+          "pose": "at a level's end, one arm stretched out, watching the glass go; with the server's legs walking, step 1: the front leg, knee up; also his legs dragged along the counter, or his leg kicked out at a level's end; with the server's legs walking, step 1: the back leg; also dragged along the counter, or at a level's end, the whole figure in one picture",
+          "rect": [
+            18,
+            50,
+            396,
+            408
+          ],
+          "size": [
+            64,
+            64
+          ],
+          "slot": "entity.player"
+        },
+        {
+          "anchor": "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it",
+          "baseline": 906,
+          "body": [
+            518,
+            522,
+            228,
+            384
+          ],
+          "cell": "HJ05",
+          "frame_names": [],
+          "frames": [],
+          "keep": [
+            518,
+            522,
+            192,
+            384
+          ],
+          "label": "server",
+          "parts": [
+            {
+              "at": [
+                0,
+                0
+              ],
+              "picture": "sprite-player-40"
+            },
+            {
+              "at": [
+                6,
+                32
+              ],
+              "flip": true,
+              "picture": "sprite-bartender_part-0f"
+            }
+          ],
+          "pose": "standing facing out at a level's end, pleased, hands at his middle; also just after catching the glass; with the server's lower half standing still, trousers and shoes, feet together, as he pours or waits, the whole figure in one picture",
+          "rect": [
+            434,
+            510,
+            396,
+            408
+          ],
+          "size": [
+            38,
+            64
+          ],
+          "slot": "entity.player"
+        }
+      ],
+      "id": "sheet-218",
+      "image": "sheet-218.png",
+      "model": "gpt_image_2",
+      "out": "sheet-218.out.png",
+      "prompts": {
+        "gen4_image": "sheet-07.gen4_image.txt",
+        "gpt_image_2": "sheet-07.gpt_image_2.txt"
+      },
+      "refs": [
+        "style-board",
+        "turn-hero"
+      ],
+      "scale": 6,
+      "size": [
+        1536,
+        1024
+      ]
     }
   ],
   "style": {
