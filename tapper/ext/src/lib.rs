@@ -5658,12 +5658,31 @@ impl Ext for Bars {
                 };
             }
             // $4E46 sets the level's timers at $4B80, before $575B: in the
-            // space bar (shown 3) that draws and waits 30 frames ($232B)
-            // and $5E99 one more before the bartender and the arrivals
-            // ($4BCB, $4C2D), and the main loop counts the timers ($60C1)
-            // through those waits, so they have counted 32 frames by then
-            // (tapper.l13.001: set on 19641, the arrivals on 19672).
-            let ahead = if shown == 3 { 32 } else { 0 };
+            // space bar (shown 3) that draws and waits 30 frames ($232B),
+            // through which the main loop counts the timers ($60C1). Then
+            // the rest of the setup ($4A65, $4937) waits two frames in
+            // $5E99 ($60F6) before the bartender and the arrivals ($4BCB,
+            // $4C2D), and $60C1 doesn't run on those two, so the timers
+            // have counted 30 frames by the arrivals' frame, the second of
+            // them (tapper.l13.001: set on 19641, held on 19671 and 19672,
+            // the arrivals on 19672; tapper.lr10.001: set on 13951, held on
+            // 13981 and 13982). The model counts them on this frame, after
+            // the setup, so they are set 30 less, plus late's one.
+            let ahead = if shown == 3 { 30 } else { 0 };
+            // A setup coming back after its waits in the space bar: the
+            // level timers the start carried are held on this frame too
+            // (tapper.l10.001 and tapper.l11.001 start on the first held
+            // frame and the arrivals come on their next), so the count below is
+            // undone for each running one. The arrivals scheduled below
+            // count from here as they do in the whole setup.
+            if !whole && shown == 3 {
+                for (n, (_, t)) in timers.iter_mut().enumerate() {
+                    if t.ext[0] > 0 {
+                        t.ext[0] += 1;
+                        timers_changed.push(n);
+                    }
+                }
+            }
             if whole {
                 w_word = row_word(level, 0);
                 for (at, routine) in [(2, 0x2023), (4, 0x1B02), (6, 0x2209)] {
