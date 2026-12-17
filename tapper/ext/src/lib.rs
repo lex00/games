@@ -1779,6 +1779,12 @@ fn set_attract_screen(cx: &mut ExtCx<'_>) {
     if s == 2 && cx.counter("boot_bars").is_some_and(|b| b > 0) {
         cx.set_counter("boot_bars", 0);
     }
+    // The demo's screen sets IY on its first frame ($2F08, ld iy,$E346:
+    // frame 363 after the logo, 147 after a boot with a credit in), the
+    // first code since power-on to set it (counter iy_set).
+    if s == 2 && cx.counter("iy_set") != Some(1) {
+        cx.set_counter("iy_set", 1);
+    }
     if cx.counter("attract_screen") != Some(s) {
         cx.set_counter("attract_screen", s);
     }
@@ -2401,10 +2407,22 @@ fn shuffle_start(cx: &ExtCx<'_>, shaking: i64) -> i64 {
 /// the one under the bandit (E226, E229) by bonus_bandit_places, the walk
 /// 2 a frame left of it. tapper.enemies.001 starts in the last shake's second wait of 2
 /// (round frame 195).
-fn bonus_resume(cx: &ExtCx<'_>, word1: i64, left: i64) -> Option<(i64, i64)> {
+///
+/// The round's other waits (bonus_late_resume) give the frame and the
+/// fields too, and with them the choice's B and next read (bonus_round's
+/// word 3 from bit 40), the third of what this returns: the wait of 30
+/// as the cans come in ($2579, call 2: it returns on 53, the first
+/// shake's frame), the shuffle and everything after it up to $296F.
+fn bonus_resume(cx: &ExtCx<'_>, word1: i64, left: i64, cleared: i64) -> Option<(i64, i64, i64)> {
     let place = (word1 >> 16) & 0xffff;
     let b = (word1 >> 32) & 0xff;
-    let r = (3..=9).find(|&n| wait_return(cx, "bonus_code", "bonus_start", n) == Some(place))?;
+    if wait_return(cx, "bonus_code", "bonus_start", 2) == Some(place) {
+        let c = 53 - 1 - left;
+        return (c >= 23).then_some((c, 0, 0));
+    }
+    let Some(r) = (3..=9).find(|&n| wait_return(cx, "bonus_code", "bonus_start", n) == Some(place)) else {
+        return bonus_late_resume(cx, word1, left, cleared);
+    };
     let ok = cx.kind("bonus_object")?;
     // E226 is place 39.
     let bandit = cx.world.bodies.iter().find(|o| o.alive && o.kind == ok && o.ext[1] == 39)?;
@@ -2442,7 +2460,189 @@ fn bonus_resume(cx: &ExtCx<'_>, word1: i64, left: i64) -> Option<(i64, i64)> {
     }
     let shaken = flagged | (1 << shaking);
     let unshaken = if shaken.count_ones() == 5 { (0..6).find(|k| shaken & (1 << k) == 0).unwrap_or(0) } else { 0 };
-    Some((c, (unshaken << 40) | (shaken << 49) | (shaking << 55)))
+    Some((c, (unshaken << 40) | (shaken << 49) | (shaking << 55), 0))
+}
+
+/// Where a wait of the shuffle returns, in frames from the shuffle's start
+/// (shuffle_start), from its call of $232B in shuffle_code (`call`, 1 to
+/// 3 the slow shuffle's, 4 to 6 the fast one's), B in it and the swap
+/// (16 less C, which counts the swaps left from 16 and is taken one from
+/// as a swap ends, $4FF9 and $50E5); and whether it is the fast one. The
+/// slow swap ($4F17, 9 frames) lifts the pair 4 a frame three frames
+/// ($4F57, its waits at $4F6A, B from 3), moves them 8 a frame three
+/// ($4F71, $4F92) and puts them down three ($4F99, $4FAC); the fast one
+/// ($5003, 5 frames) lifts the second can 8 one frame ($5045, $5060,
+/// B 1), moves both 8 a frame three ($5067, $509A, B from 3) and puts it
+/// down one ($50A1, $50BC). A swap's pick runs on its first frame, before
+/// its first wait.
+fn shuffle_wait_return(call: i64, b: i64, swap: i64) -> Option<(i64, bool)> {
+    if !(0..16).contains(&swap) {
+        return None;
+    }
+    let (off, fast) = match (call, b) {
+        (1, 1..=3) => (4 - b, false),
+        (2, 1..=3) => (3 + 4 - b, false),
+        (3, 1..=3) => (6 + 4 - b, false),
+        (4, 1) => (1, true),
+        (5, 1..=3) => (1 + 4 - b, true),
+        (6, 1) => (5, true),
+        _ => return None,
+    };
+    let d = if fast { 5 } else { 9 };
+    Some((d * swap + off, fast))
+}
+
+/// The frame of the first read of the stick, from the shuffle's end: the
+/// wait of 10 ($26E6) and the pointer's first wait of 8 ($2780).
+const FIRST_READ: i64 = 18;
+
+/// Where a wait of the round after the shuffle returns, in frames from the
+/// shuffle's end, from its call of $232B in bonus_code (10 to 21) and B in
+/// it; and whether the choice is made by then. The choice's frame isn't in
+/// RAM, nor how many moves of the pointer came before it, so the reads
+/// are taken as 2 frames apart with no move between, and a wait after the
+/// choice as after a choice on the first read (FIRST_READ): bonus_round
+/// times the choice from its next read and what follows it from the
+/// choice, so every later frame is the original's. $26E3 waits 10 as the
+/// shuffle ends ($26E6, 10), the pointer comes to 5 and $2780 waits 8
+/// (12, B 255; the read of the stick on the frame it returns, after one is
+/// taken from B, $2783); a read with no input waits 2 ($270D, 11; B one
+/// less on its return, $2710), B at 0 chooses. The choice ($2787) waits
+/// 20 ($27A6, 13), then a win waits 10 ($282B, 14) and six of 10 ($2844,
+/// 15, B from 6) before $296F; a loss ($284D) waits 1 twice ($289D,
+/// $28A5: 16, 17), puts in the burst one a frame ($28BC, 18, B from 27),
+/// takes it away one a frame ($28E1, 19, B from 27), calls $3BFF twice
+/// (40 frames each, in waits of its own) and blinks the can 1 frame off
+/// and 1 on 12 times ($2961, $296A: 20, 21, B from 12).
+fn after_shuffle_return(call: i64, b: i64) -> Option<(i64, bool)> {
+    let at = FIRST_READ;
+    let ret = match (call, b) {
+        (10, _) => return Some((10, false)),
+        (11 | 12, 1..=255) => return Some((FIRST_READ + 2 * (255 - b), b == 1)),
+        (13, _) => at + 20,
+        (14, _) => at + 30,
+        (15, 1..=6) => at + 30 + 10 * (7 - b),
+        (16, _) => at + 21,
+        (17, _) => at + 22,
+        (18, 1..=27) => at + 22 + 28 - b,
+        (19, 1..=27) => at + 49 + 28 - b,
+        (20, 1..=12) => at + 156 + 2 * (12 - b) + 1,
+        (21, 1..=12) => at + 156 + 2 * (12 - b) + 2,
+        _ => return None,
+    };
+    Some((ret, true))
+}
+
+/// A start inside the bonus round's shuffle, or after it in the wait of
+/// 10, the choice, the check's wait or the win's or the loss's waits up to
+/// the last ($296F, which the flow waits out on its own): the round's
+/// frame on the loaded frame, its word 2 and word 3's choice (bonus_round
+/// reads B from bit 40 and the next read of the stick from bit 48, or the
+/// choice's frame plus 0x8000 once chosen). From where $232B goes on
+/// (E3A9) in shuffle_code or bonus_code, B (E39F), C (E39E, `word1` byte
+/// 6), the shuffle's pick (E719, byte 7) and the wait's frames left. The
+/// can shaken last (word 2 from bit 55, which times the shuffle's start)
+/// is one the bandit stands above after his walk (E226: 16 below its
+/// place's y, at the x bandit_walk leaves him at); the unshaken can is the
+/// one whose +5 is 0 (counter bonus_shaken) as the swaps so far have
+/// traded them ($4FE1, $50D9), with the trade of the swap under way too,
+/// which bonus_round makes as the swap starts; the pointer (E6FB) is the
+/// place the bartender stands at ($2720: E292 16 below and 5 right of it).
+fn bonus_late_resume(cx: &ExtCx<'_>, word1: i64, left: i64, cleared: i64) -> Option<(i64, i64, i64)> {
+    let place = (word1 >> 16) & 0xffff;
+    let b = (word1 >> 32) & 0xff;
+    let swaps_left = (word1 >> 48) & 0xff;
+    let pick = (word1 >> 56) & 0xff;
+    let in_shuffle = (1..=6usize).find(|&n| wait_return(cx, "shuffle_code", "shuffle_start", n) == Some(place)).and_then(|n| i64::try_from(n).ok());
+    let late = (10..=21usize).find(|&n| wait_return(cx, "bonus_code", "bonus_start", n) == Some(place)).and_then(|n| i64::try_from(n).ok());
+    if in_shuffle.is_none() && late.is_none() {
+        return None;
+    }
+    let ok = cx.kind("bonus_object")?;
+    let object = |key: i64| cx.world.bodies.iter().find(|o| o.alive && o.kind == ok && o.ext[1] == key);
+    // E226 is place 39, E292 66.
+    let bandit = object(39)?;
+    let (by, bx) = (bandit.y.floor(), bandit.x.floor());
+    let marks = cx.counter("bonus_shaken").unwrap_or(0);
+    let flagged: i64 = (0..6).filter(|&k| (marks >> (8 * k)) & 0xff != 0).map(|k| 1 << k).sum();
+    if flagged.count_ones() != 5 {
+        return None;
+    }
+    let places = cx.table("bonus_bandit_places");
+    let at = |k: i64| -> (i64, i64) {
+        let k = usize::try_from(k).unwrap_or(0);
+        (places.get(2 * k).copied().unwrap_or(0), places.get(2 * k + 1).copied().unwrap_or(0))
+    };
+    let shaking = (0..6).find(|&k| {
+        let (ty, tx) = at(k);
+        flagged & (1 << k) != 0 && by == ty + 16 && ((tx - 2 * bandit_walk(cx, k)) & 0xff) == bx
+    })?;
+    let start = shuffle_start(cx, shaking);
+    let unshaken = (0..6).find(|k| flagged & (1 << k) == 0)?;
+    let fields = |unshaken: i64, pick: i64, ptr: i64| (unshaken << 40) | (pick << 43) | (ptr << 46) | (flagged << 49) | (shaking << 55);
+    if let Some(call) = in_shuffle {
+        let (ret, fast) = shuffle_wait_return(call, b, 16 - swaps_left)?;
+        if !(0..=4).contains(&pick) {
+            return None;
+        }
+        let unshaken = swap_unshaken(cx, fast, pick, unshaken);
+        return Some((start + ret - 1 - left, fields(unshaken, pick, 0), 0));
+    }
+    let call = late?;
+    let end = start + 16 * if cleared >= 6 { 5 } else { 9 };
+    // The win's blink ($2830) keeps its B on the stack while its line's
+    // $5F44 takes BC ($283A push bc, $2847 pop bc): at E7FD in its waits
+    // (counter bonus_win_b), E39F holding $1A.
+    let b = if call == 15 { cx.counter("bonus_win_b").unwrap_or(0) } else { b };
+    let (ret, chosen) = after_shuffle_return(call, b)?;
+    let c = end + ret - 1 - left;
+    if call == 10 {
+        return Some((c, fields(unshaken, pick & 7, 0), 0));
+    }
+    let bartender = object(66)?;
+    let (y, x) = (bartender.y.floor(), bartender.x.floor());
+    let ptr = (0..6).find(|&k| {
+        let (ty, tx) = at(k);
+        ty + 16 == y && ((tx + 5) & 0xff) == x
+    })?;
+    // A win's waits only with the pointer on the unshaken can, a loss's
+    // only with it on another.
+    if ((call == 14 || call == 15) && ptr != unshaken) || (call >= 16 && ptr == unshaken) {
+        return None;
+    }
+    let choice = if !chosen {
+        // The next read on the wait's return, B one less ($2783, $2710).
+        ((b - 1) << 40) | ((end + ret) << 48)
+    } else {
+        // B at 0 chooses on the wait's return ($2712, $2784 falling
+        // through); after the choice it was on the first read.
+        let at = if call <= 12 { end + ret } else { end + FIRST_READ };
+        (at + 0x8000) << 48
+    };
+    Some((c, fields(unshaken, pick & 7, ptr), choice))
+}
+
+/// The unshaken can after a swap of the shuffle (pick `pick`): each word
+/// of bonus_pairs it takes names a can whose object trades places and
+/// shakes with the next can's ($4FB1 to $4FF6: ix and ix+8, iy and iy+8;
+/// $50C1 to $50E2: ix and ix+8); the slow shuffle ($4F17) takes words
+/// 2 pick and 2 pick + 1, the fast one ($5003) word pick.
+fn swap_unshaken(cx: &ExtCx<'_>, fast: bool, pick: i64, mut unshaken: i64) -> i64 {
+    let pairs = flow_table(cx, "bonus_pairs");
+    let can = |w: usize| -> i64 {
+        let a = pairs.get(2 * w).copied().unwrap_or(0) + 256 * pairs.get(2 * w + 1).copied().unwrap_or(0);
+        (a - 0xE262).div_euclid(8)
+    };
+    let p = usize::try_from(pick).unwrap_or(0);
+    let firsts = if fast { vec![can(p)] } else { vec![can(2 * p), can(2 * p + 1)] };
+    for a in firsts {
+        if unshaken == a {
+            unshaken = a + 1;
+        } else if unshaken == a + 1 {
+            unshaken = a;
+        }
+    }
+    unshaken
 }
 
 /// The bonus round ($2500), sub 12 of a level's end, a frame: true on the
@@ -2535,23 +2735,7 @@ fn bonus_round(cx: &mut ExtCx<'_>, fb: &mut gp_sim::world::Body, cleared: i64, p
                 }
             }
         };
-        let pairs = flow_table(cx, "bonus_pairs");
-        let can = |w: usize| -> i64 {
-            let a = pairs.get(2 * w).copied().unwrap_or(0) + 256 * pairs.get(2 * w + 1).copied().unwrap_or(0);
-            (a - 0xE262).div_euclid(8)
-        };
-        // Each word names a can whose object trades places and shakes
-        // with the next can's ($4FB1 to $4FF6: ix and ix+8, iy and
-        // iy+8; $50C1 to $50E2: ix and ix+8).
-        let p = usize::try_from(pick).unwrap_or(0);
-        let firsts = if fast { vec![can(p)] } else { vec![can(2 * p), can(2 * p + 1)] };
-        for a in firsts {
-            if unshaken == a {
-                unshaken = a + 1;
-            } else if unshaken == a + 1 {
-                unshaken = a;
-            }
-        }
+        unshaken = swap_unshaken(cx, fast, pick, unshaken);
     } else if c == shuffle_end + 10 {
         ptr = 5;
         // The first read of the stick, 8 on, B 254.
@@ -5756,8 +5940,8 @@ impl Ext for Bars {
             } else {
                 timers.iter().find(|(_, t)| t.ext[1] == 0x2346).map_or(0, |(_, t)| t.ext[0])
             };
-            if let Some((n, word2)) = bonus_resume(cx, fb.ext[1], left) {
-                fb.ext[3] = (fb.ext[3] & 0xff00) | 15 | (12 << 16) | (n << 24);
+            if let Some((n, word2, choice)) = bonus_resume(cx, fb.ext[1], left, cleared) {
+                fb.ext[3] = (fb.ext[3] & 0xff00) | 15 | (12 << 16) | (n << 24) | choice;
                 fb.ext[2] = (fb.ext[2] & !BONUS_MASK) | word2;
                 fb.ext[1] &= !(0xffff << 16);
                 cx.set_body(fid, fb);
@@ -6163,6 +6347,10 @@ impl Ext for Bars {
                 // $24E2's $5E99 empties the palette cycles.
                 cx.set_counter("cycle_on", 0);
             }
+            // $24E8's $600F loads the whole palette again.
+            if c >= 121 && cx.counter("pen_63_dark") == Some(1) {
+                cx.set_counter("pen_63_dark", 0);
+            }
             let st = if c == 122 || (c == 121 && sports) {
                 13
             } else if c == 121 {
@@ -6266,6 +6454,10 @@ impl Ext for Bars {
                     cx.set_counter("cycle_on", 0);
                 }
                 _ => {
+                    // $24C6's $600F loads the whole palette again.
+                    if cx.counter("pen_63_dark") == Some(1) {
+                        cx.set_counter("pen_63_dark", 0);
+                    }
                     // $24CC: back to the level's setup (lives left; game
                     // over isn't modelled).
                     fb.ext[3] = (fb.ext[3] & !0xff) | 9;
@@ -6297,6 +6489,10 @@ impl Ext for Bars {
                 removed.push(*id);
             }
             set_up = true;
+            // $4B5B's $600F loads the whole palette again.
+            if cx.counter("pen_63_dark") == Some(1) {
+                cx.set_counter("pen_63_dark", 0);
+            }
             if let Some((Some(id), _)) = tip.take() {
                 tips_gone.push(id);
             }
@@ -6425,6 +6621,20 @@ impl Ext for Bars {
             // pour's last picture 30 frames on ($5489), and $54DB's $5F31
             // empties him as the stage comes (tapper.l5.001: 5642, 5672
             // and 5677).
+            // $5489 writes 0 through IY as $232B gave it back: still $FFFF
+            // from power-on if nothing has set it (counter iy_set 0, a game
+            // started from the logo or the boot), so on palette RAM's last
+            // byte, F87F's mirror, and colour $3F is dark red until the next
+            // $600F (counter pen_63_dark, which the looks write; gameprinter
+            // issue 249). Play sets IY from here on ($067C).
+            if left == 5 {
+                if cx.counter("iy_set") == Some(0) {
+                    cx.set_counter("pen_63_dark", 1);
+                }
+                if cx.counter("iy_set") != Some(1) {
+                    cx.set_counter("iy_set", 1);
+                }
+            }
             if left == 35 || left == 5 || left <= 1 {
                 let pose = match left {
                     35 => Some(false),
@@ -8774,5 +8984,116 @@ mod pour_end {
         let frames = run(&[TAP, TAP, TAP, NOTHING, TAP, TAP, NOTHING], false);
         assert_eq!(frames[5].1, PourBytes::FULL);
         assert_eq!(frames[6].0, PourTurn::Send { finished: false });
+    }
+}
+
+/// Gameprinter issue 248: a start translated inside the bonus round's
+/// shuffle, choice or win or loss resumes on the round's own frame. The
+/// round's waits after the shakes walked as the code runs them (each wait
+/// of N returns N frames after its call; the code after it runs on that
+/// frame), against the frames shuffle_wait_return and after_shuffle_return
+/// give for each wait and B.
+#[cfg(test)]
+mod bonus_resume_frames {
+    use super::{FIRST_READ, after_shuffle_return, shuffle_wait_return};
+
+    /// Each wait of a run of code: (its call, B in it, the frame it
+    /// returns on), from frame 0.
+    struct Run {
+        now: i64,
+        waits: Vec<(i64, i64, i64)>,
+    }
+
+    impl Run {
+        fn new() -> Self {
+            Run { now: 0, waits: Vec::new() }
+        }
+        fn wait(&mut self, call: i64, b: i64, frames: i64) {
+            self.now += frames;
+            self.waits.push((call, b, self.now));
+        }
+    }
+
+    /// The slow shuffle ($4F17) and the fast one ($5003): 16 swaps, C from
+    /// 16, each swap's waits of 1 with B counting down from its loop's.
+    #[test]
+    fn the_shuffles_waits_return_on_their_frames() {
+        for fast in [false, true] {
+            let mut run = Run::new();
+            let loops: &[(i64, i64)] = if fast { &[(4, 1), (5, 3), (6, 1)] } else { &[(1, 3), (2, 3), (3, 3)] };
+            let mut swaps = Vec::new();
+            for c in (1..=16).rev() {
+                for &(call, from) in loops {
+                    for b in (1..=from).rev() {
+                        run.wait(call, b, 1);
+                        swaps.push(16 - c);
+                    }
+                }
+            }
+            assert_eq!(run.now, 16 * if fast { 5 } else { 9 });
+            for (&(call, b, ret), &swap) in run.waits.iter().zip(&swaps) {
+                assert_eq!(shuffle_wait_return(call, b, swap), Some((ret, fast)), "call {call}, B {b}, swap {swap}");
+            }
+        }
+        assert_eq!(shuffle_wait_return(1, 4, 0), None);
+        assert_eq!(shuffle_wait_return(4, 2, 0), None);
+        assert_eq!(shuffle_wait_return(1, 1, 16), None);
+    }
+
+    /// From the shuffle's end: $26E3's wait of 10, the pointer's first
+    /// wait of 8 (B 255), reads 2 apart with no input ($270D) until B is
+    /// 0, or a choice on the first read; then the win's or the loss's
+    /// waits, to the round's last ($296F) on the frame bonus_round ends it
+    /// (20 + 70 or 160 + 15 from the choice).
+    #[test]
+    fn the_waits_after_the_shuffle_return_on_their_frames() {
+        // No input: B runs out.
+        let mut run = Run::new();
+        run.wait(10, 0, 10);
+        run.wait(12, 255, 8);
+        assert_eq!(run.now, FIRST_READ);
+        let mut b = 254;
+        while b > 0 {
+            run.wait(11, b, 2);
+            b -= 1;
+        }
+        for &(call, b, ret) in &run.waits {
+            let chosen = call != 10 && b == 1;
+            assert_eq!(after_shuffle_return(call, b), Some((ret, chosen)), "call {call}, B {b}");
+        }
+        // A choice on the first read, then a win and a loss.
+        for won in [true, false] {
+            let mut run = Run::new();
+            run.now = FIRST_READ;
+            run.wait(13, 0, 20);
+            if won {
+                run.wait(14, 0, 10);
+                for b in (1..=6).rev() {
+                    run.wait(15, b, 10);
+                }
+            } else {
+                run.wait(16, 0, 1);
+                run.wait(17, 0, 1);
+                for b in (1..=27).rev() {
+                    run.wait(18, b, 1);
+                }
+                for b in (1..=27).rev() {
+                    run.wait(19, b, 1);
+                }
+                // $2931, $2934: $3BFF twice, 40 frames each.
+                run.now += 80;
+                for b in (1..=12).rev() {
+                    run.wait(20, b, 1);
+                    run.wait(21, b, 1);
+                }
+            }
+            for &(call, b, ret) in &run.waits {
+                assert_eq!(after_shuffle_return(call, b), Some((ret, true)), "won {won}, call {call}, B {b}");
+            }
+            // $296F's 15: the round's end, as bonus_round times it.
+            assert_eq!(run.now + 15 - FIRST_READ, 20 + if won { 70 } else { 160 } + 15);
+        }
+        assert_eq!(after_shuffle_return(15, 7), None);
+        assert_eq!(after_shuffle_return(9, 1), None);
     }
 }

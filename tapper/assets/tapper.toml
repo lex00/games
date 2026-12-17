@@ -1622,19 +1622,58 @@ tappera = 0x4999
 # routine shifted). The routines' code, their starts from the calls that
 # reach them ($569D, $48F1), and the call's own bytes ($252C) are lifted from
 # each set, so a set whose code sits elsewhere resumes at its own places.
-# The round's 448 bytes reach the blink's last wait ($26A4, its call 9).
+# The round's 1147 bytes ($2500 to its return at $297A) hold its 22 waits:
+# the cans' wait of 30 ($2579, call 2), the shakes, walk and blink (3 to
+# 9), the wait of 10 after the shuffle ($26E6, 10), the choice's ($270D,
+# $2780: 11, 12), the check's wait of 20 ($27A6, 13), the win's ($282B,
+# $2844: 14, 15), the loss's ($289D to $296A: 16 to 21) and the last
+# ($2972, 22). rbtapper's round is 14 bytes longer, its call 21 at $2978.
 [[asset]]
 name = "bonus_code"
 format = "byte-rows"
 region = "maincpu"
 offset = 0x2500
 count = 1
-width = 448
+width = 1147
 
 [asset.at]
 rbtapper = 0x2500
 sutapper = 0x2500
 tappera = 0x2500
+
+# The bonus round's shuffle: the slow one ($4F17, fewer than 6 levels
+# cleared) and the fast one ($5003) after it, to the fast one's return
+# ($50EE); their waits of 1 are its calls of $232B 1 to 3 ($4F6A, $4F92,
+# $4FAC, B from 3) and 4 to 6 ($5060, $509A B from 3, $50BC). A clip that
+# starts inside the shuffle has one of them at E3A9. rbtapper's are at
+# $50A7 and $5193.
+[[asset]]
+name = "shuffle_code"
+format = "byte-rows"
+region = "maincpu"
+offset = 0x4F17
+count = 1
+width = 472
+
+[asset.at]
+rbtapper = 0x50A7
+sutapper = 0x4F17
+tappera = 0x4F17
+
+# $26B0: call $4F17, the slow shuffle's start, the operand of the call that
+# reaches it (rbtapper's at $26BE).
+[[asset]]
+name = "shuffle_start"
+format = "byte-rows"
+region = "maincpu"
+offset = 0x26B1
+count = 1
+width = 2
+
+[asset.at]
+rbtapper = 0x26BF
+sutapper = 0x26B1
+tappera = 0x26B1
 
 # $284A: jp $296F, the bonus round's end the win jumps to (ld de,$000F,
 # call $232B, then the return). A clip that starts in that last wait has
@@ -2023,6 +2062,25 @@ tappera = 0x54DF
 # from F823 lit ($FF, $3DA4) and, six frames later, dimmed ($C4, $3DA2), the
 # letters shimmering one by one. rbtapper's logo cycles six of its own, at
 # its own places; these are the bytes it starts from.
+# $5489, the first level's intro after its wait of 30 ($5486): ld (iy+$00),$00
+# with IY as $232B gave it back (E3A6). Nothing in the intro sets IY, so it is
+# what the code before the game left: after power-on, until the attract mode's
+# first $2F08 (ld iy,$E346, the demo's screen) or play's $067C sets it, it is
+# $FFFF, and the write lands on palette RAM's last byte ($FFFF is F87F's
+# mirror): colour $3F becomes this byte with the ninth bit, dark red.
+[[asset]]
+name = "intro_stale_zero"
+format = "byte-rows"
+region = "maincpu"
+offset = 0x548C
+count = 1
+width = 1
+
+[asset.at]
+rbtapper = 0x561C
+sutapper = 0x548C
+tappera = 0x548C
+
 [[asset]]
 name = "logo_color_zero"
 format = "byte-rows"

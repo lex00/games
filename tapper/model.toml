@@ -1202,6 +1202,15 @@ description = "The bartender's pictures: the level's intro, $5404 from $543D: hi
 source = "tapper"
 asset = "intro_pose"
 
+[assets.intro_stale_zero]
+kind = "rows"
+role = "palettes"
+description = "The byte the first level's intro writes through a stale IY ($5489: ld (iy+$00),$00, the code's byte at $548C): with IY still $FFFF from power-on it lands on palette RAM's last byte, F87F's mirror"
+
+[assets.intro_stale_zero.from]
+source = "tapper"
+asset = "intro_stale_zero"
+
 [assets.intro_start]
 kind = "rows"
 role = "behavior"
@@ -1642,6 +1651,24 @@ description = "The dancers' lists and pictures: each bar shown's list of eight a
 [assets.show_pictures.from]
 source = "tapper"
 asset = "show_pictures"
+
+[assets.shuffle_code]
+kind = "rows"
+role = "behavior"
+description = "Where a clip resumes: the bonus round's shuffle, the slow one ($4F17) and the fast one ($5003), searched for its waits"
+
+[assets.shuffle_code.from]
+source = "tapper"
+asset = "shuffle_code"
+
+[assets.shuffle_start]
+kind = "rows"
+role = "behavior"
+description = "Where a clip resumes: the slow shuffle's start, the operand of the call that reaches it ($26B0)"
+
+[assets.shuffle_start.from]
+source = "tapper"
+asset = "shuffle_start"
 
 [assets.slide_objects]
 kind = "rows"
@@ -2379,6 +2406,8 @@ show_first = "show_first"
 show_first_ptrs = "show_first_ptrs"
 show_lists = "show_lists"
 show_pictures = "show_pictures"
+shuffle_code = "shuffle_code"
+shuffle_start = "shuffle_start"
 slide_objects = "slide_objects"
 stage_screens = "stage_screens"
 stand_x = "stand_x"
@@ -16901,10 +16930,69 @@ slot = "intro_back_color"
 at = 77
 slot = "intro_line_color"
 
+[[levels.main.present.board.looks.palette_writes]]
+at = 127
+slot = "intro_stale_zero"
+
 [[levels.main.present.board.looks.when]]
 cmp = "=="
 counter = "intro"
 value = 2
+
+[[levels.main.present.board.looks.when]]
+cmp = "=="
+counter = "pen_63_dark"
+value = 1
+
+[[levels.main.present.board.looks]]
+clear = true
+sprites_off = true
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 0
+slot = "intro_back_color"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 64
+slot = "intro_back_color"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 77
+slot = "intro_line_color"
+
+[[levels.main.present.board.looks.when]]
+cmp = "=="
+counter = "intro"
+value = 2
+
+[[levels.main.present.board.looks]]
+clear = true
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 0
+slot = "intro_back_color"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 64
+slot = "intro_back_color"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 77
+slot = "intro_line_color"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 127
+slot = "intro_stale_zero"
+
+[[levels.main.present.board.looks.when]]
+cmp = ">="
+counter = "intro"
+value = 2
+
+[[levels.main.present.board.looks.when]]
+cmp = "=="
+counter = "pen_63_dark"
+value = 1
 
 [[levels.main.present.board.looks]]
 clear = true
@@ -19666,6 +19754,37 @@ value = 1
 [[levels.main.present.board.looks.when]]
 cmp = "=="
 counter = "demo"
+value = 1
+
+[[levels.main.present.board.looks]]
+screen = "screen_saloon"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 96
+slot = "bar_colors"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 108
+column = 1
+slot = "bar_colors"
+
+[[levels.main.present.board.looks.palette_writes]]
+at = 127
+slot = "intro_stale_zero"
+
+[[levels.main.present.board.looks.when]]
+cmp = "=="
+counter = "screen"
+value = 0
+
+[[levels.main.present.board.looks.when]]
+cmp = "=="
+counter = "shown"
+value = 0
+
+[[levels.main.present.board.looks.when]]
+cmp = "=="
+counter = "pen_63_dark"
 value = 1
 
 [[levels.main.present.board.looks]]
@@ -39008,6 +39127,9 @@ description = "The bonus round's line of text: 1 its first ($253D), 2 the four a
 [counters.bonus_tint]
 description = "1 on the bonus round's frame 1 alone: $251F has written the card's palette (bonus_colors over the board's) but the screen's lines are the last level's until the next frame's copy, so its stage and HUD show in the card's colours; tapper_bars sets it from the round's frame count"
 
+[counters.bonus_win_b]
+description = "Loaded at a clip's start only: the bonus round's win's blink count ($282E: B from 6, $2848's djnz), which its waits of 10 ($2844) keep on the stack (E7FD: $283A pushes BC before $5F44 takes it), so a start in them knows its turn (bonus_late_resume). The hooks never change it"
+
 [counters.boot_bars]
 description = "30 while the screen still shows the self-test's colour bars ($C64A in the boot), the rows of them drawn; 0 from the logo's first screen on. tapper_flow clears it on the logo's second frame, when the vblank's $5CED has copied the logo's screen ($3D76 sets E395 on the frame before)"
 start = 30
@@ -39106,6 +39228,9 @@ description = "1 while the initials wait for the tapper's release ($2D20), the l
 [counters.intro]
 description = "The level's intro ($5404), counted by tapper_bars from the setup: 1 on the setup's frame (2 in a game's first level and after a life lost, whose screen is cleared on the setup's frame), then the frames since plus 1 while the screen is cleared and its lines are up, one past its count on the frame the screen keeps it after the stage is drawn ($5DF6, counter stage_late), then 0"
 
+[counters.iy_set]
+description = "1 once the program has set IY since power-on: the attract mode's demo screen ($2F08, ld iy,$E346, on its first frame: after the logo, or after the boot with a credit in) or play ($067C). 0 from power-on to then, when $232B keeps IY as $FFFF (E3A6). tapper_flow sets it on the attract's screen 2 and tapper_bars at the first level's intro's $5489, whose write it decides (counter pen_63_dark)"
+
 [counters.level_end]
 description = "1 while a level's end script runs: from the frame $55F4 starts it (the last customer gone, the level's points) through its waits to its return, where $5681 counts the level (counter cleared) and the setup or the bonus round comes next; 0 otherwise. Presentation only, for a theme's room: tapper_bars sets it each frame from the flow's state"
 
@@ -39127,6 +39252,9 @@ description = "E3BD: 0 in a game, 1 in attract mode ($4AB8, $4E3D), 2 at game ov
 
 [counters.mode_shown]
 description = "The mode as the screen shows it, which the board reads: E3BD, except on the frame a start is taken in the attract mode ($584F, $4AEF), when the attract's screen is still up (1) and $4B3F empties it on the next (tapper_flow)"
+
+[counters.pen_63_dark]
+description = "1 from the first level's intro's $5489 (ld (iy+$00),$00) when IY was still $FFFF (counter iy_set 0: a game started from the logo or the boot before the attract's demo screen): the write lands on F87F's mirror, so colour $3F, white in the board's palette (the lives' mugs' foam, the customers' eyes), is dark red ($100) until the next $600F loads the palette again (the life lost's $24C6, the game over's $24E8, the setup's $4B5B). tapper_bars sets and clears it; the looks write the byte"
 
 [counters.score]
 description = "The score, six decimal digits a byte at E3F5 to E3FA, most significant first; the points routine at $5EE7 adds an entry of the points rows from the last digit up, carrying (tapper_bars), only in a game (E3BD 0, $5EEB)"
@@ -40395,6 +40523,14 @@ note = "gp element inputs on tapper.l5.001 frames 563 and 593: $5404 writes E2E8
 [[evidence."assets.intro_pose".refs]]
 at = "clip:tapper.l5.001"
 
+[evidence."assets.intro_stale_zero"]
+source = "observed"
+confidence = 70
+note = "gp trace instructions on power-on with a coin at frame 160 and a start at 173 (gameprinter issue 249): $5489 runs ld (iy+$00),$00 with IY $FFFF, restored by $232B's $5FE1 from E3A6, on frame 307, and palette RAM's F87F is 0 from then (colour $3F $100) to the life lost's $600F on 994; IY first leaves $FFFF at $2F08 (frame 363 on tapper.start.001's way in, 147 on tapper.coin-during-boot.001's), and with it set $5489 writes RAM. The same bytes at $5619 in rbtapper and $5489 in tappera and tapperg"
+
+[[evidence."assets.intro_stale_zero".refs]]
+at = "clip:tapper.start.001"
+
 [evidence."assets.intro_start"]
 source = "observed"
 confidence = 70
@@ -40789,6 +40925,22 @@ note = "gp code listing on tapper.tip.001: each list's word names 36 bytes copie
 
 [[evidence."assets.show_pictures".refs]]
 at = "clip:tapper.tip.001"
+
+[evidence."assets.shuffle_code"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $4F17 and $5003 on tapper.bonus.005: the slow shuffle's waits of 1 at $4F6A, $4F92 and $4FAC (B from 3 each, nine frames a swap), the fast one's at $5060, $509A (B from 3) and $50BC (five frames a swap), C counting the swaps from 16 ($4FF9, $50E5) and E719 the pick ($4F3B, $5027). rbtapper's are at $50A7 and $5193 (the call at $26BE), tappera and tapperg match tapper"
+
+[[evidence."assets.shuffle_code".refs]]
+at = "clip:tapper.bonus.005"
+
+[evidence."assets.shuffle_start"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $26A9: E4A8 below 6 calls $4F17 ($26B0), else $5003 ($26B5); rbtapper's calls at $26BE and $26C3"
+
+[[evidence."assets.shuffle_start".refs]]
+at = "clip:tapper.bonus.005"
 
 [evidence."assets.slide_objects"]
 source = "observed"

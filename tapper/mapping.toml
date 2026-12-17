@@ -488,6 +488,20 @@ entity = "bonus_object"
 ids = [0]
 
 [[field]]
+note = "Not compared: the bonus round's win's blink count, B of $282E's loop, which $283A pushes before the line's $5F44 takes BC, so in the loop's waits of 10 ($2844) it is on the stack at E7FD (the script's stack from E7FE) and E39F holds $1A. Loaded so a start in those waits knows its turn (tapper.bonus.005 from 21221 to 21280: 6 down to 1)"
+path = "counters.bonus_win_b"
+presentation = true
+ram = [0xE7FD]
+
+[[field]]
+lookup = [[0, 0], [65535, 0]]
+lookup_else = 1
+note = "Not compared: 1 once the program has set IY since power-on, read from IY as $232B's $5FE6 last kept it (E3A6:E3A7): $FFFF from power-on until the attract's demo screen ($2F08) or play sets it, 0 before the boot's first wait has kept it (a start at power-on). Loaded so a clip that starts before then has the first level's intro write colour $3F through IY $FFFF as the original does (counter pen_63_dark), and one that starts after doesn't"
+path = "counters.iy_set"
+presentation = true
+ram = [0xE3A6, 0xE3A7]
+
+[[field]]
 note = "Not compared: 1 while the palette cycles run ($01CC). Loaded so a clip's start shows the lamps as they stand"
 path = "counters.cycle_on"
 presentation = true
@@ -750,10 +764,10 @@ number = 0
 when = "ram[0xE2E6] != 0 || (ram[0xE397] != 8 && ram[0xE397] != 9 && ram[0xE397] != 11)"
 
 [[field]]
-note = "Not compared: the level's layout, E3AF: bit k set puts bar k's tap on its left end. The setup reads it to draw the taps and to place the bartender ($4BF9). Above it the wait a script is in: $232B keeps the state it was called in at E3A8 and where it goes on at E3A9, and $5FE6 its registers from E39D (B at E39F), so a start inside $1CE1 knows its frame; then the lives, E4A7 ($1D71, $23AF)"
+note = "Not compared: the level's layout, E3AF: bit k set puts bar k's tap on its left end. The setup reads it to draw the taps and to place the bartender ($4BF9). Above it the wait a script is in: $232B keeps the state it was called in at E3A8 and where it goes on at E3A9, and $5FE6 its registers from E39D (B at E39F), so a start inside $1CE1 knows its frame; then the lives, E4A7 ($1D71, $23AF); then C as the wait keeps it (E39E: the bonus round's shuffle counts its swaps left in it from 16, $4FF9 and $50E5) and the shuffle's last pick, E719 ($4F3B, $5027), so a start inside the shuffle knows its swap and the cans it moves"
 path = "entities.flow[0].ext[1]"
 presentation = true
-ram = [0xE3AF, 0xE3A8, 0xE3A9, 0xE3AA, 0xE39F, 0xE4A7]
+ram = [0xE3AF, 0xE3A8, 0xE3A9, 0xE3AA, 0xE39F, 0xE4A7, 0xE39E, 0xE719]
 
 [[field]]
 note = "Not compared: the game's state E397 at a clip's start (the main loop's dispatch at $22B2: 10 in play, 8 starting the first level, 11 the next one), which says when a level's setup runs against the frame's timers, and 256 times the bar shown, E3B8, whose records the setup copies in; above them a life lost's step E6FF and its count E706 ($236E)"
