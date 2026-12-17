@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-blimp"
-note = "Replaces the adopted record sports-blimp (why script, runway/object16.py), which only pinned hashes. runway/object16.py blimp16 OUT 224 104: samples/blimp16.png cut out and brought down. The strip is that picture at (388, 8) of a clear 1344 by 960 canvas, which is gp's own pad here (it was inline code, not kept). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record sports-blimp (why script, runway/object16.py), which only pinned hashes. runway/object16.py blimp16 OUT 224 104: samples/blimp16.png cut out and brought down. The strip is that picture at (388, 8) of a clear 1344 by 128 canvas (only the top four rows of cells the rooms lay it on, issue 245), which is gp's own pad here (it was inline code, not kept). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
 
 [source]
@@ -27,7 +27,7 @@ file = "blimp.png"
 op = "pad"
 on = "blimp"
 as = "strip"
-size = [5376, 3840]
+size = [5376, 512]
 at = [1552, 32]
 
 [[output]]
@@ -40,6 +40,6 @@ feeds = ["stage_piece blimp"]
 [[output]]
 file = "pieces/sports/blimp_strip.png"
 from = "strip"
-size = [5376, 3840]
-sha256 = "c980b4a04a73d5e64718a82e514b66ad14764e4eded42e2f4b56fd906013578d"
+size = [5376, 512]
+sha256 = "b36b89ed84d2088b99377118ef9fc6a14819c2ce4de91dcd9832f2fd7d383e5b"
 feeds = ["stage_piece blimp_strip"]

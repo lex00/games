@@ -781,7 +781,7 @@ stage_piece bgap pieces/saloon/bgap.png 128 128
 stage_piece wall64 pieces/saloon/wall64.png 256 128
 stage_piece sky pieces/sports/sky_plain.png 4096 640
 stage_piece clouds pieces/sports/clouds.png 4096 3840
-stage_piece blimp_strip pieces/sports/blimp_strip.png 5376 3840
+stage_piece blimp_strip pieces/sports/blimp_strip.png 5376 512
 stage_piece turf pieces/sports/turf.png 4096 3840
 stage_piece blimp pieces/sports/blimp.png 896 416
 stage_piece backdrop pieces/sports/backdrop.png 4096 3840
@@ -1561,7 +1561,11 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_cells blimp_top tile=0x37a
 #+ room_fill sky sky
 #+ room_fill sky clouds
-#+ room_fill sky blimp_strip
+# The airship's strip is only the top four rows of cells tall (the airship flies there), so each layer of it
+# is laid on just those rows of its class: the cells not in the class, then rows 0 to 3 that are not those.
+#+ room_cells not_sky !sky
+#+ room_cells sky_top row=0-3 !not_sky
+#+ room_fill sky_top blimp_strip
 #+ room_fill turf turf
 # The sky moves: the clouds drift right and the airship crosses to the left, each behind the stand, the hoods and the
 # umbrellas, and wraps round (the airship's strip is wider than the screen, so it leaves wholly first).
@@ -1577,7 +1581,9 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_fill stand backdrop
 #+ room_mask stand sky b>r+150
 #+ room_mask stand clouds b>r+150
-#+ room_mask stand blimp_strip b>r+150
+#+ room_cells not_stand !stand
+#+ room_cells stand_top row=0-3 !not_stand
+#+ room_mask stand_top blimp_strip b>r+150
 #+ room_mask stand bleachers r>b-150
 # What is not redrawn yet (the bars, the taps' crates and umbrellas) keeps the board's own colours for now: each of
 # its colours laid as a flat swatch on the pixels the player's own romset draws in it, with the field and the sky
@@ -1590,7 +1596,6 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_mask rest turf g>r+60 g>b+60
 #+ room_mask rest sky b>r+150 g>r+80
 #+ room_mask rest clouds b>r+150 g>r+80
-#+ room_mask rest blimp_strip b>r+150 g>r+80
 #+ room_mask rest sw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
 #+ room_mask rest swff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
 #+ room_mask rest sw492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
@@ -1639,7 +1644,9 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 # in ice and its wheel, placed whole, one at each bar's end.
 #+ room_fill cart backdrop
 #+ room_fill cart clouds
-#+ room_fill cart blimp_strip
+#+ room_cells not_cart !cart
+#+ room_cells cart_top row=0-3 !not_cart
+#+ room_fill cart_top blimp_strip
 #+ room_at blimp_top umbrella -186 30
 #+ room_at blimp_top cart -158 53
 #+ room_at blimp_top umbrella -218 126
@@ -3488,7 +3495,9 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 #+ room_cells blimp_top tile=906
 #+ room_fill sky sky
 #+ room_fill sky clouds
-#+ room_fill sky blimp_strip
+#+ room_cells not_sky !sky
+#+ room_cells sky_top row=0-3 !not_sky
+#+ room_fill sky_top blimp_strip
 #+ room_fill turf turf
 #+ room_scroll clouds 1 2
 #+ room_scroll blimp_strip -4 3
@@ -3497,7 +3506,9 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 #+ room_fill stand backdrop
 #+ room_mask stand sky b>r+150
 #+ room_mask stand clouds b>r+150
-#+ room_mask stand blimp_strip b>r+150
+#+ room_cells not_stand !stand
+#+ room_cells stand_top row=0-3 !not_stand
+#+ room_mask stand_top blimp_strip b>r+150
 #+ room_mask stand bleachers r>b-150
 #+ room_cells bar tile=853-859 tile=865 tile=867-869
 #+ room_cells cart tile=808-815 tile=817-852
@@ -3507,7 +3518,9 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 #+ room_mask rest turf g>r+60 g>b+60
 #+ room_mask rest sky b>r+150 g>r+80
 #+ room_mask rest clouds b>r+150 g>r+80
-#+ room_mask rest blimp_strip b>r+150 g>r+80
+#+ room_cells not_rest !rest
+#+ room_cells rest_top row=0-3 !not_rest
+#+ room_mask rest_top blimp_strip b>r+150 g>r+80
 #+ room_mask rest sw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
 #+ room_mask rest swff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
 #+ room_mask rest sw492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
@@ -3544,7 +3557,9 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 #+ room_at tunnel_at tunnel -68 -100
 #+ room_fill cart backdrop
 #+ room_fill cart clouds
-#+ room_fill cart blimp_strip
+#+ room_cells not_cart !cart
+#+ room_cells cart_top row=0-3 !not_cart
+#+ room_fill cart_top blimp_strip
 #+ room_at blimp_top umbrella -186 30
 #+ room_at blimp_top cart -158 53
 #+ room_at blimp_top umbrella -218 126

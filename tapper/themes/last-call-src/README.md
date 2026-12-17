@@ -96,7 +96,7 @@ Three more pictures were asked for again later the same day, because at 4 from t
 
 That is 38 credits in four calls on gpt_image_2, each picture's first result. The owner has not judged them yet; to go back, set `THEME_SCALE = "4"` in the three records and take the lines that read the fine samples out of the scripts, or build from the commit before.
 
-Still short of 8 and why: the ballpark's turf and concrete, the punk walls and floor, the far stars, the space strips. `pieces/sports/blimp_strip.png` is 5376 by 3840, over what some phones draw; a `scale` step on the airship and a `pad` to 2688 by 1920 in the record sports-blimp would halve it.
+Still short of 8 and why: the ballpark's turf and concrete, the punk walls and floor, the far stars, the space strips. `pieces/sports/blimp_strip.png` is 5376 by 512 (issue 245): the rooms lay it only on the top four rows of cells, where the airship flies, so the strip holds those rows and no more.
 
 ## The bonus round by bar
 
