@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.7.0"
+version = "3.8.0"
 title = "Tapper"
-recipes = "b3:e7402b21fbf696f3c007d53c69a3c6d886e153075627bfa557436e6fd3d8ad1f"
+recipes = "b3:34fde88e819d5253b9c02ece9996b1d42a40ace492458a0afa4e6639596ac275"
 
 [target]
 game = "tapper"
@@ -1157,6 +1157,16 @@ frames = 912
 why = "a coin on the boot test's first frames: with a credit the boot goes straight to the demo screen ($22B8 to $4AAA) and the logo never comes, so the boot test's bars must go with the demo screen; then a start and the first room"
 level = "attract"
 
+[[clip]]
+id = "tapper.coin-during-boot.002"
+name = "A coin during the boot test, the clip from the boot's last frame, then a start"
+source = "played"
+start = "inputs/tapper.coin-during-boot.002.start.presses"
+presses = "inputs/tapper.coin-during-boot.002.presses"
+frames = 860
+why = "tapper.coin-during-boot.001's play with the model started from the original's frame 146, the boot's last: the original picks the demo screen there (state 6) but the attract's frame isn't in its RAM, so a model started there must still take the demo screen, not the logo, and with it IY (counter iy_set), or the first level draws colour $3F dark red (gameprinter issue 249)"
+level = "attract"
+
 [[changelog]]
 version = "2.1.0"
 date = "2026-11-25"
@@ -1250,3 +1260,8 @@ presses = "inputs/tapper.sh12a.001.presses"
 frames = 3843
 why = "one room of the Last Call video: thrown once, a tip fetched, the level cleared, the bonus round (the owner, 2026-12-11)"
 level = "13"
+
+[[changelog]]
+version = "3.8.0"
+date = "2026-12-17"
+added = ["tapper.coin-during-boot.002"]

@@ -1391,6 +1391,19 @@ impl Flow {
         let mode = cx.counter("mode").unwrap_or(0);
         let state = cx.me.ext[3] & 0xff;
         cx.me.ext[2] &= !STARTED;
+        // State 6 is the demo screen ($4AAA), which the model only sets with
+        // the attract's frame at attract_demo or later ($22B8 with credits,
+        // $22DC, the logo's end). The frame isn't in the original's RAM, so a
+        // start loaded there (a boot with a credit in, its frame 146) has it
+        // 0 and went back to the logo, which never set IY (counter iy_set)
+        // and drew the first level's colour $3F dark red (gameprinter issue
+        // 249). Such a start's frame is taken as the demo screen's first.
+        if mode == 1 && state == 6 && !in_demo(cx) {
+            let at = attract_at(cx, "attract_demo");
+            if (cx.me.ext[2] & ATTRACT_MASK) >> ATTRACT_SHIFT < at {
+                cx.me.ext[2] = (cx.me.ext[2] & !ATTRACT_MASK) | ((at << ATTRACT_SHIFT) & ATTRACT_MASK);
+            }
+        }
         // The main loop ($22A3) calls $584F before its dispatch, except
         // on a frame a routine goes on after a frame's wait of its own
         // ($60F6, not the main loop's $232B): the attract's logo after
