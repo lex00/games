@@ -15,7 +15,7 @@ in front of the guests drawn before him, the owner said '568 approved' (2026-12-
 What it writes, for each drinking body (BODY, `sprite-customer-CODE@BANK`, his drinking picture), where his
 lines stood:
 
-    #+ sprite guest-drink-CODE-bankB
+    #+ sprite guest-drink-CODE-bankB depth 1
     #+ sprite_anchor guest-drink-CODE-bankB BODY
     #+ sprite_input guest-drink-CODE-bankB glass claim sprite-customer-24 at 32 0..0 left -32
     #+ sprite_input guest-drink-CODE-bankB bands count sprite-bonus_object-15 at 12 -16..0 left -22
@@ -154,7 +154,7 @@ def arm_sprite(art):
 def block(body, name, arm, front=()):
     g = f'guest-drink-{stem(body)}'
     return [
-        f'#+ sprite {g}',
+        f'#+ sprite {g} depth 1',
         f'#+ sprite_anchor {g} {body}',
         f'#+ sprite_input {g} glass claim sprite-customer-24 at 32 0..0 left -32',
         f'#+ sprite_input {g} bands count sprite-bonus_object-15 at 12 -16..0 left -22',
