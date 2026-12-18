@@ -1,0 +1,50 @@
+# gp clip play's settings for Donkey Kong (gameprinter docs/corpus.md,
+# "Clips gp plays itself"): the mapping's lives, stage and score, and
+# Mario's moves.
+
+[player]
+lives = "counters.lives"
+level = "counters.stage"
+score = "counters.score"
+step = 8
+horizon = 120
+depth = 1
+back = 180
+tries = 3
+
+[[move]]
+name = "wait"
+press = ""
+
+[[move]]
+name = "walk left"
+press = "left"
+
+[[move]]
+name = "walk right"
+press = "right"
+
+[[move]]
+name = "climb"
+press = "up"
+frames = 16
+
+[[move]]
+name = "down"
+press = "down"
+frames = 16
+
+[[move]]
+name = "jump"
+press = "a"
+frames = 4
+
+[[move]]
+name = "jump left"
+press = "left+a"
+frames = 4
+
+[[move]]
+name = "jump right"
+press = "right+a"
+frames = 4

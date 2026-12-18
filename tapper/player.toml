@@ -1,0 +1,39 @@
+# gp clip play's settings for Tapper (gameprinter docs/corpus.md, "Clips gp
+# plays itself"): the counters it plays by and the bartender's moves. The
+# lives and levels bytes are the ones autoplay/src/main.rs reads (E4A7
+# spare lives, E4A8 levels cleared); the score is the mapping's.
+
+[player]
+lives = "ram[0xE4A7]"
+level = "ram[0xE4A8]"
+score = "counters.score"
+step = 8
+horizon = 150
+depth = 1
+back = 150
+tries = 3
+
+[[move]]
+name = "wait"
+press = ""
+
+[[move]]
+name = "pour"
+press = "tap"
+frames = 16
+
+[[move]]
+name = "up a bar"
+press = "up"
+
+[[move]]
+name = "down a bar"
+press = "down"
+
+[[move]]
+name = "walk left"
+press = "left"
+
+[[move]]
+name = "walk right"
+press = "right"
