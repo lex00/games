@@ -55,8 +55,11 @@ pic sprite-bar_end-7b pieces/card/none.png 32 32 0 0
 # The original's door masks: these two pictures draw nothing, and where the board draws one (at a bar's door end,
 # while a guest comes out of the doorway or the bartender or a mug is there) its mask pixels hide the sprites drawn
 # before it. The room is drawn again over the figures drawn before the mask, in the mask's own pixels, on those
-# frames only: a guest standing in the doorway shows whole when the original shows him whole.
-#+ mask_sprite sprite-bar_end-74 sprite-bar_end-7b
+# frames only: a guest standing in the doorway shows whole when the original shows him whole. With edge=art,
+# within a game pixel of a mask's edge only the room's top piece there (the bar ends laid over the finished room)
+# is drawn again, so its own clear pixels cut a guest at a bar's end at the art's scale, not in steps of a game pixel
+# (gameprinter issue 272).
+#+ mask_sprite sprite-bar_end-74 sprite-bar_end-7b edge=art
 pic counter-table_1_b-0 art/font/letter-0.png 16 16 0 0
 pic counter-table_2_b-0 art/font/letter-0.png 16 16 0 0
 pic letter-Z art/font/letter-Z.png 16 16 0 0
