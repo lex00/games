@@ -1,26 +1,1643 @@
 format = "gp-element 2"
 id = "drink-bands"
-note = "Replaces the adopted record drink-bands (why script, runway/drinkmug.py), which only pinned hashes. write_bands of runway/drinkmug.py: amber strips from constants, no input. The wrapper calls that function alone, since the script whole needs the board's pictures drawn from the ROM. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Ported from its script to gp's own drawing (gameprinter issue 178): write_bands of runway/drinkmug.py, amber strips from constants with no input, as rects. The function was run at THEME_SCALE 8 (scripts/runway-step/kept/drinkmug.py) and each row of its two pictures written as runs of one colour, rows alike merged down: band on the left half of a canvas of 512 by 256 and band-left on the right half, each cut back out. No number was read from the shipped pictures; built with gp theme element build, both outputs equal the shipped files. The script step (scripts/runway-step/drink-bands.py) is no longer run."
 class = "block"
 
 [source]
-kind = "derived"
+kind = "drawn"
+canvas = [512, 256]
+
+[[source.draw]]
+shape = "rect"
+at = [192, 120, 1, 4]
+color = "d48b1a"
+
+[[source.draw]]
+shape = "rect"
+at = [193, 120, 1, 4]
+color = "d38a1a"
+
+[[source.draw]]
+shape = "rect"
+at = [194, 120, 1, 4]
+color = "d28a1a"
+
+[[source.draw]]
+shape = "rect"
+at = [195, 120, 1, 4]
+color = "d2891a"
+
+[[source.draw]]
+shape = "rect"
+at = [196, 120, 1, 4]
+color = "d1891a"
+
+[[source.draw]]
+shape = "rect"
+at = [197, 120, 2, 4]
+color = "d0881a"
+
+[[source.draw]]
+shape = "rect"
+at = [199, 120, 1, 4]
+color = "cf881a"
+
+[[source.draw]]
+shape = "rect"
+at = [200, 120, 2, 4]
+color = "ffad21"
+
+[[source.draw]]
+shape = "rect"
+at = [202, 120, 2, 4]
+color = "ffac21"
+
+[[source.draw]]
+shape = "rect"
+at = [204, 120, 1, 4]
+color = "ffab20"
+
+[[source.draw]]
+shape = "rect"
+at = [205, 120, 2, 4]
+color = "ffaa20"
+
+[[source.draw]]
+shape = "rect"
+at = [207, 120, 2, 4]
+color = "ffa920"
+
+[[source.draw]]
+shape = "rect"
+at = [209, 120, 1, 4]
+color = "ffa820"
+
+[[source.draw]]
+shape = "rect"
+at = [210, 120, 2, 4]
+color = "ffa720"
+
+[[source.draw]]
+shape = "rect"
+at = [212, 120, 1, 4]
+color = "fea620"
+
+[[source.draw]]
+shape = "rect"
+at = [213, 120, 1, 4]
+color = "fda61f"
+
+[[source.draw]]
+shape = "rect"
+at = [214, 120, 1, 4]
+color = "fca51f"
+
+[[source.draw]]
+shape = "rect"
+at = [215, 120, 1, 4]
+color = "fba51f"
+
+[[source.draw]]
+shape = "rect"
+at = [216, 120, 1, 4]
+color = "faa41f"
+
+[[source.draw]]
+shape = "rect"
+at = [217, 120, 2, 4]
+color = "f9a31f"
+
+[[source.draw]]
+shape = "rect"
+at = [219, 120, 1, 4]
+color = "f8a21f"
+
+[[source.draw]]
+shape = "rect"
+at = [220, 120, 1, 4]
+color = "f7a21f"
+
+[[source.draw]]
+shape = "rect"
+at = [221, 120, 1, 4]
+color = "f6a11f"
+
+[[source.draw]]
+shape = "rect"
+at = [222, 120, 1, 4]
+color = "f5a01e"
+
+[[source.draw]]
+shape = "rect"
+at = [223, 120, 1, 4]
+color = "f4a01e"
+
+[[source.draw]]
+shape = "rect"
+at = [224, 120, 1, 4]
+color = "f39f1e"
+
+[[source.draw]]
+shape = "rect"
+at = [225, 120, 1, 4]
+color = "f29f1e"
+
+[[source.draw]]
+shape = "rect"
+at = [226, 120, 2, 4]
+color = "f19e1e"
+
+[[source.draw]]
+shape = "rect"
+at = [228, 120, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [229, 120, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [230, 120, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [231, 120, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [232, 120, 1, 4]
+color = "b87817"
+
+[[source.draw]]
+shape = "rect"
+at = [233, 120, 2, 4]
+color = "b77817"
+
+[[source.draw]]
+shape = "rect"
+at = [235, 120, 1, 4]
+color = "b67717"
+
+[[source.draw]]
+shape = "rect"
+at = [236, 120, 1, 4]
+color = "b57716"
+
+[[source.draw]]
+shape = "rect"
+at = [237, 120, 1, 4]
+color = "b57616"
+
+[[source.draw]]
+shape = "rect"
+at = [238, 120, 1, 4]
+color = "b47616"
+
+[[source.draw]]
+shape = "rect"
+at = [239, 120, 1, 4]
+color = "b37516"
+
+[[source.draw]]
+shape = "rect"
+at = [192, 124, 1, 4]
+color = "c17e18"
+
+[[source.draw]]
+shape = "rect"
+at = [193, 124, 1, 4]
+color = "c07e18"
+
+[[source.draw]]
+shape = "rect"
+at = [194, 124, 2, 4]
+color = "bf7d18"
+
+[[source.draw]]
+shape = "rect"
+at = [196, 124, 1, 4]
+color = "be7c18"
+
+[[source.draw]]
+shape = "rect"
+at = [197, 124, 2, 4]
+color = "bd7c17"
+
+[[source.draw]]
+shape = "rect"
+at = [199, 124, 1, 4]
+color = "bc7b17"
+
+[[source.draw]]
+shape = "rect"
+at = [200, 124, 1, 4]
+color = "f19d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [201, 124, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [202, 124, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [203, 124, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [204, 124, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [205, 124, 1, 4]
+color = "ec9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [206, 124, 1, 4]
+color = "ec9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [207, 124, 1, 4]
+color = "eb9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [208, 124, 1, 4]
+color = "ea991d"
+
+[[source.draw]]
+shape = "rect"
+at = [209, 124, 1, 4]
+color = "e9991d"
+
+[[source.draw]]
+shape = "rect"
+at = [210, 124, 2, 4]
+color = "e8981d"
+
+[[source.draw]]
+shape = "rect"
+at = [212, 124, 1, 4]
+color = "e7971d"
+
+[[source.draw]]
+shape = "rect"
+at = [213, 124, 1, 4]
+color = "e6971d"
+
+[[source.draw]]
+shape = "rect"
+at = [214, 124, 1, 4]
+color = "e5961c"
+
+[[source.draw]]
+shape = "rect"
+at = [215, 124, 1, 4]
+color = "e4961c"
+
+[[source.draw]]
+shape = "rect"
+at = [216, 124, 1, 4]
+color = "e4951c"
+
+[[source.draw]]
+shape = "rect"
+at = [217, 124, 1, 4]
+color = "e3941c"
+
+[[source.draw]]
+shape = "rect"
+at = [218, 124, 1, 4]
+color = "e2941c"
+
+[[source.draw]]
+shape = "rect"
+at = [219, 124, 1, 4]
+color = "e1931c"
+
+[[source.draw]]
+shape = "rect"
+at = [220, 124, 1, 4]
+color = "e0931c"
+
+[[source.draw]]
+shape = "rect"
+at = [221, 124, 1, 4]
+color = "e0921c"
+
+[[source.draw]]
+shape = "rect"
+at = [222, 124, 1, 4]
+color = "df921c"
+
+[[source.draw]]
+shape = "rect"
+at = [223, 124, 1, 4]
+color = "de911c"
+
+[[source.draw]]
+shape = "rect"
+at = [224, 124, 1, 4]
+color = "dd911b"
+
+[[source.draw]]
+shape = "rect"
+at = [225, 124, 1, 4]
+color = "dc901b"
+
+[[source.draw]]
+shape = "rect"
+at = [226, 124, 1, 4]
+color = "db901b"
+
+[[source.draw]]
+shape = "rect"
+at = [227, 124, 1, 4]
+color = "db8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [228, 124, 1, 4]
+color = "da8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [229, 124, 1, 4]
+color = "d98e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [230, 124, 1, 4]
+color = "d88e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [231, 124, 1, 4]
+color = "d78d1b"
+
+[[source.draw]]
+shape = "rect"
+at = [232, 124, 2, 4]
+color = "a76d15"
+
+[[source.draw]]
+shape = "rect"
+at = [234, 124, 1, 4]
+color = "a66d14"
+
+[[source.draw]]
+shape = "rect"
+at = [235, 124, 2, 4]
+color = "a56c14"
+
+[[source.draw]]
+shape = "rect"
+at = [237, 124, 1, 4]
+color = "a46b14"
+
+[[source.draw]]
+shape = "rect"
+at = [238, 124, 2, 4]
+color = "a36b14"
+
+[[source.draw]]
+shape = "rect"
+at = [192, 128, 1, 4]
+color = "c17e18"
+
+[[source.draw]]
+shape = "rect"
+at = [193, 128, 1, 4]
+color = "c07e18"
+
+[[source.draw]]
+shape = "rect"
+at = [194, 128, 2, 4]
+color = "bf7d18"
+
+[[source.draw]]
+shape = "rect"
+at = [196, 128, 1, 4]
+color = "be7c18"
+
+[[source.draw]]
+shape = "rect"
+at = [197, 128, 2, 4]
+color = "bd7c17"
+
+[[source.draw]]
+shape = "rect"
+at = [199, 128, 1, 4]
+color = "bc7b17"
+
+[[source.draw]]
+shape = "rect"
+at = [200, 128, 1, 4]
+color = "f19d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [201, 128, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [202, 128, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [203, 128, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [204, 128, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [205, 128, 1, 4]
+color = "ec9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [206, 128, 1, 4]
+color = "ec9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [207, 128, 1, 4]
+color = "eb9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [208, 128, 1, 4]
+color = "ea991d"
+
+[[source.draw]]
+shape = "rect"
+at = [209, 128, 1, 4]
+color = "e9991d"
+
+[[source.draw]]
+shape = "rect"
+at = [210, 128, 2, 4]
+color = "e8981d"
+
+[[source.draw]]
+shape = "rect"
+at = [212, 128, 4, 4]
+color = "ffd678"
+
+[[source.draw]]
+shape = "rect"
+at = [216, 128, 1, 4]
+color = "e4951c"
+
+[[source.draw]]
+shape = "rect"
+at = [217, 128, 1, 4]
+color = "e3941c"
+
+[[source.draw]]
+shape = "rect"
+at = [218, 128, 1, 4]
+color = "e2941c"
+
+[[source.draw]]
+shape = "rect"
+at = [219, 128, 1, 4]
+color = "e1931c"
+
+[[source.draw]]
+shape = "rect"
+at = [220, 128, 1, 4]
+color = "e0931c"
+
+[[source.draw]]
+shape = "rect"
+at = [221, 128, 1, 4]
+color = "e0921c"
+
+[[source.draw]]
+shape = "rect"
+at = [222, 128, 1, 4]
+color = "df921c"
+
+[[source.draw]]
+shape = "rect"
+at = [223, 128, 1, 4]
+color = "de911c"
+
+[[source.draw]]
+shape = "rect"
+at = [224, 128, 1, 4]
+color = "dd911b"
+
+[[source.draw]]
+shape = "rect"
+at = [225, 128, 1, 4]
+color = "dc901b"
+
+[[source.draw]]
+shape = "rect"
+at = [226, 128, 1, 4]
+color = "db901b"
+
+[[source.draw]]
+shape = "rect"
+at = [227, 128, 1, 4]
+color = "db8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [228, 128, 1, 4]
+color = "da8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [229, 128, 1, 4]
+color = "d98e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [230, 128, 1, 4]
+color = "d88e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [231, 128, 1, 4]
+color = "d78d1b"
+
+[[source.draw]]
+shape = "rect"
+at = [232, 128, 2, 4]
+color = "a76d15"
+
+[[source.draw]]
+shape = "rect"
+at = [234, 128, 1, 4]
+color = "a66d14"
+
+[[source.draw]]
+shape = "rect"
+at = [235, 128, 2, 4]
+color = "a56c14"
+
+[[source.draw]]
+shape = "rect"
+at = [237, 128, 1, 4]
+color = "a46b14"
+
+[[source.draw]]
+shape = "rect"
+at = [238, 128, 2, 4]
+color = "a36b14"
+
+[[source.draw]]
+shape = "rect"
+at = [192, 132, 1, 4]
+color = "c17e18"
+
+[[source.draw]]
+shape = "rect"
+at = [193, 132, 1, 4]
+color = "c07e18"
+
+[[source.draw]]
+shape = "rect"
+at = [194, 132, 2, 4]
+color = "bf7d18"
+
+[[source.draw]]
+shape = "rect"
+at = [196, 132, 1, 4]
+color = "be7c18"
+
+[[source.draw]]
+shape = "rect"
+at = [197, 132, 2, 4]
+color = "bd7c17"
+
+[[source.draw]]
+shape = "rect"
+at = [199, 132, 1, 4]
+color = "bc7b17"
+
+[[source.draw]]
+shape = "rect"
+at = [200, 132, 1, 4]
+color = "f19d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [201, 132, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [202, 132, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [203, 132, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [204, 132, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [205, 132, 1, 4]
+color = "ec9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [206, 132, 1, 4]
+color = "ec9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [207, 132, 1, 4]
+color = "eb9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [208, 132, 1, 4]
+color = "ea991d"
+
+[[source.draw]]
+shape = "rect"
+at = [209, 132, 1, 4]
+color = "e9991d"
+
+[[source.draw]]
+shape = "rect"
+at = [210, 132, 2, 4]
+color = "e8981d"
+
+[[source.draw]]
+shape = "rect"
+at = [212, 132, 1, 4]
+color = "e7971d"
+
+[[source.draw]]
+shape = "rect"
+at = [213, 132, 1, 4]
+color = "e6971d"
+
+[[source.draw]]
+shape = "rect"
+at = [214, 132, 1, 4]
+color = "e5961c"
+
+[[source.draw]]
+shape = "rect"
+at = [215, 132, 1, 4]
+color = "e4961c"
+
+[[source.draw]]
+shape = "rect"
+at = [216, 132, 1, 4]
+color = "e4951c"
+
+[[source.draw]]
+shape = "rect"
+at = [217, 132, 1, 4]
+color = "e3941c"
+
+[[source.draw]]
+shape = "rect"
+at = [218, 132, 1, 4]
+color = "e2941c"
+
+[[source.draw]]
+shape = "rect"
+at = [219, 132, 1, 4]
+color = "e1931c"
+
+[[source.draw]]
+shape = "rect"
+at = [220, 132, 1, 4]
+color = "e0931c"
+
+[[source.draw]]
+shape = "rect"
+at = [221, 132, 1, 4]
+color = "e0921c"
+
+[[source.draw]]
+shape = "rect"
+at = [222, 132, 1, 4]
+color = "df921c"
+
+[[source.draw]]
+shape = "rect"
+at = [223, 132, 1, 4]
+color = "de911c"
+
+[[source.draw]]
+shape = "rect"
+at = [224, 132, 1, 4]
+color = "dd911b"
+
+[[source.draw]]
+shape = "rect"
+at = [225, 132, 1, 4]
+color = "dc901b"
+
+[[source.draw]]
+shape = "rect"
+at = [226, 132, 1, 4]
+color = "db901b"
+
+[[source.draw]]
+shape = "rect"
+at = [227, 132, 1, 4]
+color = "db8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [228, 132, 1, 4]
+color = "da8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [229, 132, 1, 4]
+color = "d98e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [230, 132, 1, 4]
+color = "d88e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [231, 132, 1, 4]
+color = "d78d1b"
+
+[[source.draw]]
+shape = "rect"
+at = [232, 132, 2, 4]
+color = "a76d15"
+
+[[source.draw]]
+shape = "rect"
+at = [234, 132, 1, 4]
+color = "a66d14"
+
+[[source.draw]]
+shape = "rect"
+at = [235, 132, 2, 4]
+color = "a56c14"
+
+[[source.draw]]
+shape = "rect"
+at = [237, 132, 1, 4]
+color = "a46b14"
+
+[[source.draw]]
+shape = "rect"
+at = [238, 132, 2, 4]
+color = "a36b14"
+
+[[source.draw]]
+shape = "rect"
+at = [344, 120, 1, 4]
+color = "b37516"
+
+[[source.draw]]
+shape = "rect"
+at = [345, 120, 1, 4]
+color = "b47616"
+
+[[source.draw]]
+shape = "rect"
+at = [346, 120, 1, 4]
+color = "b57616"
+
+[[source.draw]]
+shape = "rect"
+at = [347, 120, 1, 4]
+color = "b57716"
+
+[[source.draw]]
+shape = "rect"
+at = [348, 120, 1, 4]
+color = "b67717"
+
+[[source.draw]]
+shape = "rect"
+at = [349, 120, 2, 4]
+color = "b77817"
+
+[[source.draw]]
+shape = "rect"
+at = [351, 120, 1, 4]
+color = "b87817"
+
+[[source.draw]]
+shape = "rect"
+at = [352, 120, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [353, 120, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [354, 120, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [355, 120, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [356, 120, 2, 4]
+color = "f19e1e"
+
+[[source.draw]]
+shape = "rect"
+at = [358, 120, 1, 4]
+color = "f29f1e"
+
+[[source.draw]]
+shape = "rect"
+at = [359, 120, 1, 4]
+color = "f39f1e"
+
+[[source.draw]]
+shape = "rect"
+at = [360, 120, 1, 4]
+color = "f4a01e"
+
+[[source.draw]]
+shape = "rect"
+at = [361, 120, 1, 4]
+color = "f5a01e"
+
+[[source.draw]]
+shape = "rect"
+at = [362, 120, 1, 4]
+color = "f6a11f"
+
+[[source.draw]]
+shape = "rect"
+at = [363, 120, 1, 4]
+color = "f7a21f"
+
+[[source.draw]]
+shape = "rect"
+at = [364, 120, 1, 4]
+color = "f8a21f"
+
+[[source.draw]]
+shape = "rect"
+at = [365, 120, 2, 4]
+color = "f9a31f"
+
+[[source.draw]]
+shape = "rect"
+at = [367, 120, 1, 4]
+color = "faa41f"
+
+[[source.draw]]
+shape = "rect"
+at = [368, 120, 1, 4]
+color = "fba51f"
+
+[[source.draw]]
+shape = "rect"
+at = [369, 120, 1, 4]
+color = "fca51f"
+
+[[source.draw]]
+shape = "rect"
+at = [370, 120, 1, 4]
+color = "fda61f"
+
+[[source.draw]]
+shape = "rect"
+at = [371, 120, 1, 4]
+color = "fea620"
+
+[[source.draw]]
+shape = "rect"
+at = [372, 120, 2, 4]
+color = "ffa720"
+
+[[source.draw]]
+shape = "rect"
+at = [374, 120, 1, 4]
+color = "ffa820"
+
+[[source.draw]]
+shape = "rect"
+at = [375, 120, 2, 4]
+color = "ffa920"
+
+[[source.draw]]
+shape = "rect"
+at = [377, 120, 2, 4]
+color = "ffaa20"
+
+[[source.draw]]
+shape = "rect"
+at = [379, 120, 1, 4]
+color = "ffab20"
+
+[[source.draw]]
+shape = "rect"
+at = [380, 120, 2, 4]
+color = "ffac21"
+
+[[source.draw]]
+shape = "rect"
+at = [382, 120, 2, 4]
+color = "ffad21"
+
+[[source.draw]]
+shape = "rect"
+at = [384, 120, 1, 4]
+color = "cf881a"
+
+[[source.draw]]
+shape = "rect"
+at = [385, 120, 2, 4]
+color = "d0881a"
+
+[[source.draw]]
+shape = "rect"
+at = [387, 120, 1, 4]
+color = "d1891a"
+
+[[source.draw]]
+shape = "rect"
+at = [388, 120, 1, 4]
+color = "d2891a"
+
+[[source.draw]]
+shape = "rect"
+at = [389, 120, 1, 4]
+color = "d28a1a"
+
+[[source.draw]]
+shape = "rect"
+at = [390, 120, 1, 4]
+color = "d38a1a"
+
+[[source.draw]]
+shape = "rect"
+at = [391, 120, 1, 4]
+color = "d48b1a"
+
+[[source.draw]]
+shape = "rect"
+at = [344, 124, 2, 4]
+color = "a36b14"
+
+[[source.draw]]
+shape = "rect"
+at = [346, 124, 1, 4]
+color = "a46b14"
+
+[[source.draw]]
+shape = "rect"
+at = [347, 124, 2, 4]
+color = "a56c14"
+
+[[source.draw]]
+shape = "rect"
+at = [349, 124, 1, 4]
+color = "a66d14"
+
+[[source.draw]]
+shape = "rect"
+at = [350, 124, 2, 4]
+color = "a76d15"
+
+[[source.draw]]
+shape = "rect"
+at = [352, 124, 1, 4]
+color = "d78d1b"
+
+[[source.draw]]
+shape = "rect"
+at = [353, 124, 1, 4]
+color = "d88e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [354, 124, 1, 4]
+color = "d98e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [355, 124, 1, 4]
+color = "da8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [356, 124, 1, 4]
+color = "db8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [357, 124, 1, 4]
+color = "db901b"
+
+[[source.draw]]
+shape = "rect"
+at = [358, 124, 1, 4]
+color = "dc901b"
+
+[[source.draw]]
+shape = "rect"
+at = [359, 124, 1, 4]
+color = "dd911b"
+
+[[source.draw]]
+shape = "rect"
+at = [360, 124, 1, 4]
+color = "de911c"
+
+[[source.draw]]
+shape = "rect"
+at = [361, 124, 1, 4]
+color = "df921c"
+
+[[source.draw]]
+shape = "rect"
+at = [362, 124, 1, 4]
+color = "e0921c"
+
+[[source.draw]]
+shape = "rect"
+at = [363, 124, 1, 4]
+color = "e0931c"
+
+[[source.draw]]
+shape = "rect"
+at = [364, 124, 1, 4]
+color = "e1931c"
+
+[[source.draw]]
+shape = "rect"
+at = [365, 124, 1, 4]
+color = "e2941c"
+
+[[source.draw]]
+shape = "rect"
+at = [366, 124, 1, 4]
+color = "e3941c"
+
+[[source.draw]]
+shape = "rect"
+at = [367, 124, 1, 4]
+color = "e4951c"
+
+[[source.draw]]
+shape = "rect"
+at = [368, 124, 1, 4]
+color = "e4961c"
+
+[[source.draw]]
+shape = "rect"
+at = [369, 124, 1, 4]
+color = "e5961c"
+
+[[source.draw]]
+shape = "rect"
+at = [370, 124, 1, 4]
+color = "e6971d"
+
+[[source.draw]]
+shape = "rect"
+at = [371, 124, 1, 4]
+color = "e7971d"
+
+[[source.draw]]
+shape = "rect"
+at = [372, 124, 2, 4]
+color = "e8981d"
+
+[[source.draw]]
+shape = "rect"
+at = [374, 124, 1, 4]
+color = "e9991d"
+
+[[source.draw]]
+shape = "rect"
+at = [375, 124, 1, 4]
+color = "ea991d"
+
+[[source.draw]]
+shape = "rect"
+at = [376, 124, 1, 4]
+color = "eb9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [377, 124, 1, 4]
+color = "ec9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [378, 124, 1, 4]
+color = "ec9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [379, 124, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [380, 124, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [381, 124, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [382, 124, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [383, 124, 1, 4]
+color = "f19d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [384, 124, 1, 4]
+color = "bc7b17"
+
+[[source.draw]]
+shape = "rect"
+at = [385, 124, 2, 4]
+color = "bd7c17"
+
+[[source.draw]]
+shape = "rect"
+at = [387, 124, 1, 4]
+color = "be7c18"
+
+[[source.draw]]
+shape = "rect"
+at = [388, 124, 2, 4]
+color = "bf7d18"
+
+[[source.draw]]
+shape = "rect"
+at = [390, 124, 1, 4]
+color = "c07e18"
+
+[[source.draw]]
+shape = "rect"
+at = [391, 124, 1, 4]
+color = "c17e18"
+
+[[source.draw]]
+shape = "rect"
+at = [344, 128, 2, 4]
+color = "a36b14"
+
+[[source.draw]]
+shape = "rect"
+at = [346, 128, 1, 4]
+color = "a46b14"
+
+[[source.draw]]
+shape = "rect"
+at = [347, 128, 2, 4]
+color = "a56c14"
+
+[[source.draw]]
+shape = "rect"
+at = [349, 128, 1, 4]
+color = "a66d14"
+
+[[source.draw]]
+shape = "rect"
+at = [350, 128, 2, 4]
+color = "a76d15"
+
+[[source.draw]]
+shape = "rect"
+at = [352, 128, 1, 4]
+color = "d78d1b"
+
+[[source.draw]]
+shape = "rect"
+at = [353, 128, 1, 4]
+color = "d88e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [354, 128, 1, 4]
+color = "d98e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [355, 128, 1, 4]
+color = "da8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [356, 128, 1, 4]
+color = "db8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [357, 128, 1, 4]
+color = "db901b"
+
+[[source.draw]]
+shape = "rect"
+at = [358, 128, 1, 4]
+color = "dc901b"
+
+[[source.draw]]
+shape = "rect"
+at = [359, 128, 1, 4]
+color = "dd911b"
+
+[[source.draw]]
+shape = "rect"
+at = [360, 128, 1, 4]
+color = "de911c"
+
+[[source.draw]]
+shape = "rect"
+at = [361, 128, 1, 4]
+color = "df921c"
+
+[[source.draw]]
+shape = "rect"
+at = [362, 128, 1, 4]
+color = "e0921c"
+
+[[source.draw]]
+shape = "rect"
+at = [363, 128, 1, 4]
+color = "e0931c"
+
+[[source.draw]]
+shape = "rect"
+at = [364, 128, 4, 4]
+color = "ffd678"
+
+[[source.draw]]
+shape = "rect"
+at = [368, 128, 1, 4]
+color = "e4961c"
+
+[[source.draw]]
+shape = "rect"
+at = [369, 128, 1, 4]
+color = "e5961c"
+
+[[source.draw]]
+shape = "rect"
+at = [370, 128, 1, 4]
+color = "e6971d"
+
+[[source.draw]]
+shape = "rect"
+at = [371, 128, 1, 4]
+color = "e7971d"
+
+[[source.draw]]
+shape = "rect"
+at = [372, 128, 2, 4]
+color = "e8981d"
+
+[[source.draw]]
+shape = "rect"
+at = [374, 128, 1, 4]
+color = "e9991d"
+
+[[source.draw]]
+shape = "rect"
+at = [375, 128, 1, 4]
+color = "ea991d"
+
+[[source.draw]]
+shape = "rect"
+at = [376, 128, 1, 4]
+color = "eb9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [377, 128, 1, 4]
+color = "ec9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [378, 128, 1, 4]
+color = "ec9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [379, 128, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [380, 128, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [381, 128, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [382, 128, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [383, 128, 1, 4]
+color = "f19d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [384, 128, 1, 4]
+color = "bc7b17"
+
+[[source.draw]]
+shape = "rect"
+at = [385, 128, 2, 4]
+color = "bd7c17"
+
+[[source.draw]]
+shape = "rect"
+at = [387, 128, 1, 4]
+color = "be7c18"
+
+[[source.draw]]
+shape = "rect"
+at = [388, 128, 2, 4]
+color = "bf7d18"
+
+[[source.draw]]
+shape = "rect"
+at = [390, 128, 1, 4]
+color = "c07e18"
+
+[[source.draw]]
+shape = "rect"
+at = [391, 128, 1, 4]
+color = "c17e18"
+
+[[source.draw]]
+shape = "rect"
+at = [344, 132, 2, 4]
+color = "a36b14"
+
+[[source.draw]]
+shape = "rect"
+at = [346, 132, 1, 4]
+color = "a46b14"
+
+[[source.draw]]
+shape = "rect"
+at = [347, 132, 2, 4]
+color = "a56c14"
+
+[[source.draw]]
+shape = "rect"
+at = [349, 132, 1, 4]
+color = "a66d14"
+
+[[source.draw]]
+shape = "rect"
+at = [350, 132, 2, 4]
+color = "a76d15"
+
+[[source.draw]]
+shape = "rect"
+at = [352, 132, 1, 4]
+color = "d78d1b"
+
+[[source.draw]]
+shape = "rect"
+at = [353, 132, 1, 4]
+color = "d88e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [354, 132, 1, 4]
+color = "d98e1b"
+
+[[source.draw]]
+shape = "rect"
+at = [355, 132, 1, 4]
+color = "da8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [356, 132, 1, 4]
+color = "db8f1b"
+
+[[source.draw]]
+shape = "rect"
+at = [357, 132, 1, 4]
+color = "db901b"
+
+[[source.draw]]
+shape = "rect"
+at = [358, 132, 1, 4]
+color = "dc901b"
+
+[[source.draw]]
+shape = "rect"
+at = [359, 132, 1, 4]
+color = "dd911b"
+
+[[source.draw]]
+shape = "rect"
+at = [360, 132, 1, 4]
+color = "de911c"
+
+[[source.draw]]
+shape = "rect"
+at = [361, 132, 1, 4]
+color = "df921c"
+
+[[source.draw]]
+shape = "rect"
+at = [362, 132, 1, 4]
+color = "e0921c"
+
+[[source.draw]]
+shape = "rect"
+at = [363, 132, 1, 4]
+color = "e0931c"
+
+[[source.draw]]
+shape = "rect"
+at = [364, 132, 1, 4]
+color = "e1931c"
+
+[[source.draw]]
+shape = "rect"
+at = [365, 132, 1, 4]
+color = "e2941c"
+
+[[source.draw]]
+shape = "rect"
+at = [366, 132, 1, 4]
+color = "e3941c"
+
+[[source.draw]]
+shape = "rect"
+at = [367, 132, 1, 4]
+color = "e4951c"
+
+[[source.draw]]
+shape = "rect"
+at = [368, 132, 1, 4]
+color = "e4961c"
+
+[[source.draw]]
+shape = "rect"
+at = [369, 132, 1, 4]
+color = "e5961c"
+
+[[source.draw]]
+shape = "rect"
+at = [370, 132, 1, 4]
+color = "e6971d"
+
+[[source.draw]]
+shape = "rect"
+at = [371, 132, 1, 4]
+color = "e7971d"
+
+[[source.draw]]
+shape = "rect"
+at = [372, 132, 2, 4]
+color = "e8981d"
+
+[[source.draw]]
+shape = "rect"
+at = [374, 132, 1, 4]
+color = "e9991d"
+
+[[source.draw]]
+shape = "rect"
+at = [375, 132, 1, 4]
+color = "ea991d"
+
+[[source.draw]]
+shape = "rect"
+at = [376, 132, 1, 4]
+color = "eb9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [377, 132, 1, 4]
+color = "ec9a1d"
+
+[[source.draw]]
+shape = "rect"
+at = [378, 132, 1, 4]
+color = "ec9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [379, 132, 1, 4]
+color = "ed9b1d"
+
+[[source.draw]]
+shape = "rect"
+at = [380, 132, 1, 4]
+color = "ee9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [381, 132, 1, 4]
+color = "ef9c1e"
+
+[[source.draw]]
+shape = "rect"
+at = [382, 132, 1, 4]
+color = "f09d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [383, 132, 1, 4]
+color = "f19d1e"
+
+[[source.draw]]
+shape = "rect"
+at = [384, 132, 1, 4]
+color = "bc7b17"
+
+[[source.draw]]
+shape = "rect"
+at = [385, 132, 2, 4]
+color = "bd7c17"
+
+[[source.draw]]
+shape = "rect"
+at = [387, 132, 1, 4]
+color = "be7c18"
+
+[[source.draw]]
+shape = "rect"
+at = [388, 132, 2, 4]
+color = "bf7d18"
+
+[[source.draw]]
+shape = "rect"
+at = [390, 132, 1, 4]
+color = "c07e18"
+
+[[source.draw]]
+shape = "rect"
+at = [391, 132, 1, 4]
+color = "c17e18"
 
 [[step]]
-op = "script"
-run = ["python3", "scripts/runway-step/drink-bands.py"]
-script_sha256 = "daeed9ad65c8ba16af12f1d331aa47b50f1c2ccee2f7e38a382fdc8a7de3266d"
+op = "cut"
+on = "source"
+as = "band"
+box = [0, 0, 256, 256]
 
-[step.env]
-THEME_SCALE = "8"
-
-[[step.outputs]]
-name = "band"
-file = "theme/art/drink/band.png"
-
-[[step.outputs]]
-name = "band-left"
-file = "theme/art/drink/band-left.png"
+[[step]]
+op = "cut"
+on = "source"
+as = "band-left"
+box = [256, 0, 256, 256]
 
 [[output]]
 file = "art/drink/band.png"
