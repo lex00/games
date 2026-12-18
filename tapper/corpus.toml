@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.9.0"
+version = "3.10.0"
 title = "Tapper"
-recipes = "b3:6b7364ac626872678cc13eaad537fb62898b7fa76436dcd0718252e6befa73e2"
+recipes = "b3:a138f02b5fc2791322a0aac8d4de8c2edc1defdbb3dba05b9661e3d9aac36788"
 
 [target]
 game = "tapper"
@@ -1301,6 +1301,26 @@ frames = 3843
 why = "one room of the Last Call video: thrown once, a tip fetched, the level cleared, the bonus round (the owner, 2026-12-11)"
 level = "13"
 
+[[clip]]
+id = "tapper.tap-mid-bob.001"
+name = "A tap pressed as a walk's bob has the bartender 2 above his row"
+source = "generated"
+start = "inputs/tapper.tap-mid-bob.001.start.presses"
+presses = "inputs/tapper.tap-mid-bob.001.presses"
+frames = 360
+why = "the longplay's level 13 (tapper.longplay.001 frames 26472 to 26832 from power-on): the pour's $1351 puts him back on his bar's row, y 96 from 98 on 26501, where the model kept the bob (gameprinter issue 254)"
+level = "13"
+
+[[clip]]
+id = "tapper.end-mid-bob.001"
+name = "A level ended as a walk's bob has the bartender 1 below his row"
+source = "generated"
+start = "inputs/tapper.end-mid-bob.001.start.presses"
+presses = "inputs/tapper.end-mid-bob.001.presses"
+frames = 200
+why = "the longplay's level 14 end (tapper.longplay.001 frames 31440 to 31640 from power-on): the end script's $1351 puts him back on his bar's row, y 96 from 95 on 31495, where the model kept the bob (gameprinter issue 254)"
+level = "14"
+
 [[changelog]]
 version = "3.8.0"
 date = "2026-12-17"
@@ -1310,3 +1330,8 @@ added = ["tapper.coin-during-boot.002"]
 version = "3.9.0"
 date = "2026-12-18"
 added = ["tapper.coin-during-boot.003", "tapper.coin-during-boot.004", "tapper.coin-during-boot.005", "tapper.coin-during-boot.006"]
+
+[[changelog]]
+version = "3.10.0"
+date = "2026-12-18"
+added = ["tapper.end-mid-bob.001", "tapper.tap-mid-bob.001"]

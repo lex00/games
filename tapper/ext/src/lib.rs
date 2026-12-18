@@ -218,6 +218,15 @@ fn imm(cx: &ExtCx<'_>, table: &str, start: i64, at: i64) -> i64 {
     usize::try_from(at - start).ok().and_then(|k| cx.table(table).get(k).copied()).unwrap_or(0)
 }
 
+/// $1351's y for him at bar `bar`'s tap: byte 0 of the bar's row of the
+/// table at $0977 ($13A5 to $13B6: 48 for the bottom bar, 48 more a bar
+/// up), which it writes to his object and the one at +4 whatever his walk's
+/// bob had left there.
+fn tap_row_y(cx: &ExtCx<'_>, bar: i64) -> i64 {
+    let row = usize::try_from(bar & 3).unwrap_or(0) * 4;
+    cx.table("bar_ends").get(row).copied().unwrap_or(48 + 48 * (bar & 3))
+}
+
 /// $1351: his pose at the tap, his arms and head on him.
 fn at_tap_pose(cx: &ExtCx<'_>, me: &mut Obj, parts: &mut [Obj; 5], tap_left: bool) {
     const P: i64 = 0x1351;
@@ -1143,6 +1152,16 @@ impl Bartender {
                     if let Some(x) = Self::stand(cx, bar) {
                         cx.me.x = Fx::from_int(x);
                     }
+                    // $1206 calls $1351 on every frame of a pour, and
+                    // $13A5 to $13B6 set his y from the bar's row of the
+                    // table at $0977 (its byte 0, 48 times the bar plus
+                    // 48), so a tap pressed while his walk's bob has him
+                    // 1 or 2 off his row puts him back on it; the bob's
+                    // count and step (E727, E729) are kept, so a walk after
+                    // goes on from there (tapper.longplay.001 frame 26501:
+                    // tapped 2 frames after a walk left him at 98 on bar 1,
+                    // the original at 96).
+                    cx.me.y = Fx::from_int(tap_row_y(cx, bar));
                     cx.me.ext[3] += 1;
                     // The pour's sounds ($1206): its first frame sets E715
                     // to 4; on each of the next three a stream picture
@@ -7449,11 +7468,17 @@ impl Ext for Bars {
                     };
                     let dx = x - pb.x.floor();
                     pb.x = Fx::from_int(x);
+                    // $1351 also sets his y from his bar's row of the
+                    // table at $0977 ($13A5 to $13B6), so a level ended as
+                    // his walk's bob had him off his row puts him back on
+                    // it (tapper.longplay.001 frame 31495: 96 from 95).
+                    let dy = if n == 56 { tap_row_y(cx, bar) - pb.y.floor() } else { 0 };
+                    pb.y = Fx::from_int(pb.y.floor() + dy);
                     cx.set_body(pid, pb);
                     // $1351 put his arms and head on him where he stands
                     // at the tap.
                     if n == 56 {
-                        place_parts(cx, &[0, 1, 4], false, |_, px, py| (px + dx, py));
+                        place_parts(cx, &[0, 1, 4], false, |_, px, py| (px + dx, py + dy));
                     }
                 }
             }
@@ -7467,8 +7492,12 @@ impl Ext for Bars {
                 let stand = |cx: &ExtCx<'_>, name: &str| {
                     cx.kind("player").and_then(|pk| cx.spec.kinds[pk].ext_params.get(name)).map_or(16, |v| v.floor())
                 };
+                let bar = player_k.and_then(|pk| cx.world.bodies.iter().find(|b| b.alive && b.kind == pk)).map_or(0, |b| b.ext[0]);
                 bartender_objects(cx, |cx, me, parts, tap_y, (tap_x, left)| {
                     me.x = if left { tap_x + stand(cx, "stand_left") } else { tap_x - stand(cx, "stand_right") };
+                    // The second run's $1351 sets his y from his bar's row
+                    // too ($13A5 to $13B6).
+                    me.y = tap_row_y(cx, bar);
                     end_script_pose(cx, me, parts, tap_y, (tap_x, left), (56, 0, false, 0, 0));
                 });
             }
