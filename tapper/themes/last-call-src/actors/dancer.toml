@@ -2,3 +2,33 @@ format = "gp-actor 1"
 name = "dancer"
 identity = "dancer"
 pictures = ["AP01", "AP02", "AP03", "AP04", "GD10", "GD11"]
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-fc@3 art/sprite-dancer-fc-bank3.png 32 32 0 0
+pic sprite-dancer-fd@3 art/sprite-dancer-fd-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-fe@3 art/sprite-dancer-fe-bank3.png 32 32 0 0
+pic sprite-dancer-ff@3 art/sprite-dancer-ff-bank3.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-dancers GD10 sprite-dancer-fc@3 sprite-dancer-fd@3
+fit model sprite-dancer-fc@3 sprite-dancer-fd@3
+cell sheet-dancers GD11 sprite-dancer-fe@3 sprite-dancer-ff@3
+fit model sprite-dancer-fe@3 sprite-dancer-ff@3"""
+
+[[frame_checks]]
+lines = "sprite-dancer-fc@3 GD10 7bb7a3fddf5e788f6863026db95c096c95042f693eedc4c6f011972756bafa39 ok"
+
+[[frame_checks]]
+lines = "sprite-dancer-fd@3 GD10 4aeb5629c1cf33b793e1296068ea4fe79921ef42b32c53a06aa865504c2f8e98 ok"
+
+[[frame_checks]]
+lines = "sprite-dancer-fe@3 GD11 a425547c294a00d1d1dcbebf976d3254e62e9b6d67f2c4e2c2ec491d0bb3bad0 ok"
+
+[[frame_checks]]
+lines = "sprite-dancer-ff@3 GD11 10b4ef6a15bf8cd3a42429620b641b0b566ee8c55364999db10ca7b0a71fe8dc outline: 80% of the original's outline as fitted, under 80%"

@@ -1,3 +1,12 @@
 format = "gp-actor 1"
 name = "mug-full"
 pictures = ["mug-full"]
+
+[[art]]
+lines = """
+# --- objects (runway/objects.py) ---
+pic sprite-mug-0e art/obj/mug-0e.png 32 32 0 0
+pic sprite-mug-16 art/obj/mug-16.png 32 32 0 0"""
+
+[[made_from]]
+lines = "placed sprite-mug-0e sprite-mug-16 sprite-mug-14 sprite-mug-17 sprite-mug-10 sprite-mug-11 sprite-mug-12 sprite-mug-13"

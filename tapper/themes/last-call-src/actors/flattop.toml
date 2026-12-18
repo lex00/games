@@ -54,3 +54,109 @@ name = "arm"
 child = "arm-sprite-customer-24-with-85-bank0"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+#+ recolor sprite-customer-85 box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-customer-85 box=23,13,27,16 2=- 10=-"""
+
+[[art]]
+lines = """
+# The round-eyed alien's legs half, held with each of his beer rules: while a `with ... also` rule holds the page draws no plain `also`, so the legs went missing whenever his beer showed. The page mirrors it with the body when he faces left.
+# The flat-top punk in red glasses, bank 0, drinking as customer-85@0: guest_beer.py flattop."""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-82@0 art/sprite-customer-82-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-86@0 art/sprite-customer-86-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-85@0 art/sprite-customer-85-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-84@0 art/sprite-customer-84-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-87@0 art/sprite-customer-87-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-80@0 art/sprite-customer-80-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-81@0 art/sprite-customer-81-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-83@0 art/sprite-customer-83-bank0.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-32 AF03 sprite-customer-82@0
+fit model sprite-customer-82@0
+cell sheet-32 AF05 sprite-customer-86@0
+fit model sprite-customer-86@0"""
+
+[[made_from]]
+lines = """
+cell sheet-13 M01 sprite-customer-85@0
+fit model sprite-customer-85@0"""
+
+[[made_from]]
+lines = """
+cell sheet-13 M02 sprite-customer-84@0
+fit model sprite-customer-84@0"""
+
+[[made_from]]
+lines = """
+cell sheet-175 FS15 sprite-customer-87@0
+fit model sprite-customer-87@0"""
+
+[[made_from]]
+lines = """
+cell sheet-32 AF01 sprite-customer-80@0
+fit model sprite-customer-80@0
+cell sheet-32 AF02 sprite-customer-81@0
+fit model sprite-customer-81@0
+cell sheet-32 AF04 sprite-customer-83@0
+fit model sprite-customer-83@0"""
+
+[[frame_checks]]
+lines = "sprite-customer-80@0 AF01 e0e196334439a0d73c268927879e9e16266ef78618d5267054ec6ea910bc8aa2 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-81@0 AF02 89eca07dde1b531c349ceaf9cd0fecf3b43a9f3a5b2d828819f5e074fbaa6255 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-82@0 AF03 2391afde5c8bbf379d777c6bdd0ccbab08c9d7f56f3907b92285e4b27e5b9794 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-83@0 AF04 980987b157f3677dc4564a9d923162bece7a9c5e5e86096656c26a4ee6d77477 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-84@0 M02 fd6eaa2605222faacb3d5601aa1cf38731b9ea07afe4fcc59b0cd2ad96d3c05f ok"
+
+[[frame_checks]]
+lines = "sprite-customer-85@0 M01 2e63a04c19e78672f47ffa287fe9800d42fda0491d1ca10c18eceb358279ccbe ok"
+
+[[frame_checks]]
+lines = "sprite-customer-86@0 AF05 5c0718d18be77588c29e8409763e5c8d10c5511ab337b32f0e7bb5bdb8415be6 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-87@0 FS15 65431e42ee5f3053dba05951d934c5c5fff528ce9a4bf3d0ee27fd9f7ddce41d ok"

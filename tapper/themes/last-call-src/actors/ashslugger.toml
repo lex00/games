@@ -84,3 +84,304 @@ name = "arm"
 child = "arm-sprite-customer-24-bank1"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+# A held mug keeps the board's hand on its handle (runway/heldmug.py).
+# In colour bank 3, 22 and 23 (the open hand and the hand round a glass) are shared by every guest, and in
+# the attract demo guests the theme has no pictures of (heads 30, 3c, b8, 84) catch glasses in bank 3. The
+# fitted bank-3 hands were cut from the long-nosed guest's cells (1e), so they are drawn only beside his head
+# (`#+ with sprite-customer-1e@3 ...`); other guests keep the board's hand until they are drawn too.
+#+ recolor sprite-customer-23 2=- 4=- 7=- 10=- 14=- 15=-
+#+ recolor sprite-customer-23 box=6,0,31,31 9=- 12=-
+#+ recolor sprite-customer-23 box=0,0,5,14 9=- 12=-
+#+ recolor sprite-customer-23 box=0,23,5,31 9=- 12=-
+also sprite-customer-23 art/obj/mug-held.png 32 32 0 0"""
+
+[[art]]
+lines = """
+#+ recolor sprite-scene_customer-23 2=- 4=- 7=- 10=- 14=- 15=-
+#+ recolor sprite-scene_customer-23 box=6,0,31,31 9=- 12=-
+#+ recolor sprite-scene_customer-23 box=0,0,5,14 9=- 12=-
+#+ recolor sprite-scene_customer-23 box=0,23,5,31 9=- 12=-
+also sprite-scene_customer-23 art/obj/mug-held.png 32 32 0 0
+#+ recolor sprite-bonus_object-23 2=- 4=- 7=- 10=- 14=- 15=-
+#+ recolor sprite-bonus_object-23 box=6,0,31,31 9=- 12=-
+#+ recolor sprite-bonus_object-23 box=0,0,5,14 9=- 12=-
+#+ recolor sprite-bonus_object-23 box=0,23,5,31 9=- 12=-
+also sprite-bonus_object-23 art/obj/mug-held.png 32 32 0 0"""
+
+[[art]]
+lines = """
+#+ recolor sprite-customer-b1 box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-customer-b1 box=23,13,27,16 2=- 10=-"""
+
+[[art]]
+lines = "also sprite-customer-24 art/drink/glass-24.png 48 32 -32 0"
+
+[[art]]
+lines = "#+ recolor sprite-customer-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-"
+
+[[art]]
+lines = "#+ recolor sprite-customer-24@2 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-"
+
+[[art]]
+lines = "#+ recolor sprite-bonus_object-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-"
+
+[[art]]
+lines = """
+
+# The bearded man in the big green hat (bank 0), poses E01, E02, Y01-Y05 as approved on 2026-12-04: fitted by `gp theme fit --large --bank 0`.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-customer-23@1 art/obj/mug-held.png 32 32 0 0
+also sprite-scene_customer-23@1 art/obj/mug-held.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Each second-room guest's own drinking fist (customer 24) and catching hand (customer 23), cut from his approved pose:
+# the board draws these codes beside every guest of the bank, and the plain lines below are the first room's.
+#+ with sprite-customer-b0@1 pic sprite-customer-23@1 art/sprite-customer-23-with-b0-bank1.png 32 32 0 0
+#+ with sprite-customer-c0@1 pic sprite-customer-23@1 art/sprite-customer-23-with-c0-bank1.png 32 32 0 0
+#+ with sprite-customer-c8@1 pic sprite-customer-23@1 art/sprite-customer-23-with-c8-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = """
+# The punk guests drinking: each draws the tip of his own fist past the seam (cut from his approved drinking pick by punk-drinks/cut.py) in place of the first-room guest's, before the shared lines further down.
+#+ with sprite-customer-85@1 pic sprite-customer-24@1 art/sprite-customer-24-with-85-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = """
+#+ with sprite-customer-8d@1 pic sprite-customer-24@1 art/sprite-customer-24-with-8d-bank1.png 32 32 0 0
+#+ with sprite-customer-95@1 pic sprite-customer-24@1 art/sprite-customer-24-with-95-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = "#+ with sprite-customer-9d@1 pic sprite-customer-24@1 art/sprite-customer-24-with-9d-bank1.png 32 32 0 0"
+
+[[art]]
+lines = "# The second room's ball player with a bat, bank 1, drinking as customer-b1@1: guest_beer.py batter-bank1."
+
+[[art]]
+lines = """
+# the attract mode, every drinker
+#+ with sprite-bonus_object-15*6-20 also sprite-scene_customer-24 art/drink/beer-guest-6.png 48 32 -32 0
+#+ with sprite-bonus_object-15*5-20 also sprite-scene_customer-24 art/drink/beer-guest-5.png 48 32 -32 0
+#+ with sprite-bonus_object-15*4-20 also sprite-scene_customer-24 art/drink/beer-guest-4.png 48 32 -32 0
+#+ with sprite-bonus_object-15*3-20 also sprite-scene_customer-24 art/drink/beer-guest-3.png 48 32 -32 0
+#+ with sprite-bonus_object-15*2-20 also sprite-scene_customer-24 art/drink/beer-guest-2.png 48 32 -32 0
+#+ with sprite-bonus_object-15*1-20 also sprite-scene_customer-24 art/drink/beer-guest-1.png 48 32 -32 0"""
+
+[[art]]
+lines = """
+#+ with sprite-bonus_object-15*6-20 also sprite-scene_customer-24@1 art/drink/beer-guest-6.png 48 32 -32 0
+#+ with sprite-bonus_object-15*5-20 also sprite-scene_customer-24@1 art/drink/beer-guest-5.png 48 32 -32 0
+#+ with sprite-bonus_object-15*4-20 also sprite-scene_customer-24@1 art/drink/beer-guest-4.png 48 32 -32 0
+#+ with sprite-bonus_object-15*3-20 also sprite-scene_customer-24@1 art/drink/beer-guest-3.png 48 32 -32 0
+#+ with sprite-bonus_object-15*2-20 also sprite-scene_customer-24@1 art/drink/beer-guest-2.png 48 32 -32 0
+#+ with sprite-bonus_object-15*1-20 also sprite-scene_customer-24@1 art/drink/beer-guest-1.png 48 32 -32 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b2@1 art/sprite-customer-b2-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-af@1 art/sprite-customer-af-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ae@1 art/sprite-customer-ae-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ad@1 art/sprite-customer-ad-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ac@1 art/sprite-customer-ac-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b1@1 art/sprite-customer-b1-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b0@1 art/sprite-customer-b0-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-scene_customer-24 art/sprite-scene_customer-24.png 32 32 0 0"
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-23@1 art/sprite-customer-23-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = """
+pic sprite-scene_customer-23@1 art/sprite-scene_customer-23-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-customer-24@1 art/sprite-customer-24-bank1.png 32 32 0 0
+#+ with sprite-customer-b1@0 sprite-customer-c1@0 sprite-customer-c9@0 also sprite-customer-24@1 art/drink/glass-24.png 48 32 -32 0"""
+
+[[art]]
+lines = "#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 sprite-scene_customer-1f@1 sprite-scene_customer-1f@1 sprite-scene_customer-1f@1 pic sprite-scene_customer-24@1 art/sprite-scene_customer-24-bank1.png 32 32 0 0"
+
+[[art]]
+lines = "pic sprite-customer-b3@1 art/sprite-customer-b3-bank1.png 32 32 0 0"
+
+[[made_from]]
+lines = "placed sprite-bonus_object-23 sprite-bonus_object-1f sprite-bonus_object-10 sprite-bonus_object-14 sprite-bonus_object-17"
+
+[[made_from]]
+lines = "placed sprite-scene_customer-23"
+
+[[made_from]]
+lines = "not placed sprite-scene_customer-24 (not sprite-bartender_part-24's figure)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DJ02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DE01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DE02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DF01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DF02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DJ01 shares it)"
+
+[[made_from]]
+lines = """
+cell sheet-147 EQ05 sprite-customer-b2@1
+fit model sprite-customer-b2@1
+cell sheet-147 EQ04 sprite-customer-af@1
+fit model sprite-customer-af@1
+cell sheet-147 EQ03 sprite-customer-ae@1
+fit model sprite-customer-ae@1
+cell sheet-147 EQ02 sprite-customer-ad@1
+fit model sprite-customer-ad@1
+cell sheet-147 EQ01 sprite-customer-ac@1
+fit model sprite-customer-ac@1
+kept sprite-customer-24@1 (D01's; DQ01 shares it)
+cell sheet-121 DQ01 sprite-customer-b1@1
+fit model sprite-customer-b1@1
+kept sprite-customer-23@1 (D02's; DQ02 shares it)
+cell sheet-121 DQ02 sprite-customer-b0@1
+fit model sprite-customer-b0@1"""
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DO02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DO01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DP01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DP02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DM01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DM02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; J01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; J02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; P01 shares it)"
+
+[[made_from]]
+lines = "placed sprite-scene_customer-24"
+
+[[made_from]]
+lines = """
+placed sprite-scene_customer-23@1
+fit model sprite-customer-23@1 sprite-customer-3c@1 sprite-scene_customer-23@1"""
+
+[[made_from]]
+lines = """
+placed sprite-scene_customer-24@1
+fit model sprite-customer-24@1 sprite-customer-3d@1 sprite-scene_customer-24@1"""
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; EA01 shares it)"
+
+[[made_from]]
+lines = """
+cell sheet-208 GZ12 sprite-customer-b3@1
+fit model sprite-customer-b3@1"""
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; EC01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; EG01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DX01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DX02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DV01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DV02 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-24@1 (D01's; DU01 shares it)"
+
+[[made_from]]
+lines = "kept sprite-customer-23@1 (D02's; DU02 shares it)"
+
+[[frame_checks]]
+lines = "sprite-customer-23@1 D02 9f8ce7676e9240bc39e00ad2253801d1623f8b838bff9a697983fb1107224679 outline: 8% of the original's outline as fitted, under 80%"
+
+[[frame_checks]]
+lines = "sprite-customer-24@1 D01 83ad06173db1ef7ed428f6e0f17b28052cee1fce557b717b71613dd400841d72 empty: nothing drawn"
+
+[[frame_checks]]
+lines = "sprite-customer-ac@1 EQ01 540e89611a4b96a4ae48d5f0e74c0c6903d8bb9d77ed67cc546c4887416053f7 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-ad@1 EQ02 733dd38268af04d9050fc506486a39bcd5a05435798b2d05b320c2c13c2da9b8 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-ae@1 EQ03 91d474d0ee788594591144cda4f9189baadca3e38897d7b523a9ea59f4d1a85e ok"
+
+[[frame_checks]]
+lines = "sprite-customer-af@1 EQ04 faf12fd1e9954d0fa74f120251f7dd3c443e0567806fbbbf91d6f792bc7a7189 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b0@1 DQ02 c3e19aff2f6f7def6a46f8f5ef5d20edbbb847dc53ddbd9d2c1e6e894ed6f9d6 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b1@1 DQ01 60748d39dc07fde3043ce9458252f6b27f1af565f88bb5e7f99396f5db7d8605 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b2@1 EQ05 e6bdcd19b6fcdb813ccaba55a09a38cd90bcc191df9de6b426c60ac51bfe21c0 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b3@1 GZ12 a62608b476fbca6eda44a9051aea40510291e716e9f26cccc42b23203ab240ef ok"

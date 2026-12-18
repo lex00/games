@@ -84,3 +84,88 @@ name = "arm"
 child = "arm-sprite-customer-24-bank0"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = "# The second room's helmeted player, bank 0, drinking as customer-b9@0: guest_beer.py helmet-bank0."
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b8@0 art/sprite-customer-b8-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b4@0 art/sprite-customer-b4-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b9@0 art/sprite-customer-b9-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b5@0 art/sprite-customer-b5-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b6@0 art/sprite-customer-b6-bank0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-b7@0 art/sprite-customer-b7-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-ba@0 art/sprite-customer-ba-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-bb@0 art/sprite-customer-bb-bank0.png 32 32 0 0"
+
+[[made_from]]
+lines = """
+cell sheet-118 DN02 sprite-customer-b8@0
+fit model sprite-customer-b8@0
+cell sheet-148 ER01 sprite-customer-b4@0
+fit model sprite-customer-b4@0"""
+
+[[made_from]]
+lines = """
+cell sheet-118 DN01 sprite-customer-b9@0
+fit model sprite-customer-b9@0
+cell sheet-148 ER02 sprite-customer-b5@0
+fit model sprite-customer-b5@0
+cell sheet-148 ER03 sprite-customer-b6@0
+fit model sprite-customer-b6@0
+cell sheet-148 ER04 sprite-customer-b7@0
+fit model sprite-customer-b7@0"""
+
+[[made_from]]
+lines = """
+cell sheet-148 ER05 sprite-customer-ba@0
+fit model sprite-customer-ba@0"""
+
+[[made_from]]
+lines = """
+cell sheet-209 HA11 sprite-customer-bb@0
+fit model sprite-customer-bb@0"""
+
+[[frame_checks]]
+lines = "sprite-customer-b4@0 ER01 bea7f72cdfc45f1f722bccebee3f25d3f669cb9bd64f2e0b60697ff27aadba10 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b5@0 ER02 d5663ad650dd22dc3fb8282ecad0609cdb5f25ded3d2bfe24e225c650b2e746b ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b6@0 ER03 a64ab092450c1f36fbdc0121ae0beff6ef3c850e19ae6953587b867c33389a75 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b7@0 ER04 d45540bbed2e5a0053b580520f491402630dfd0c59a75118805ad202acdfa96e ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b8@0 DN02 239d0f5c9aacced81392237536aa9497d0ac3e5c660ee4748a053f5012742585 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b9@0 DN01 2d71fc71a48e65cf4407415d0ecbb8046cacfbd2505bdec705d398036a686d3c ok"
+
+[[frame_checks]]
+lines = "sprite-customer-ba@0 ER05 0d4c0322f2b97f24b98661a1d37a98879e13730ee10064fdb3557a2aafff612a ok"
+
+[[frame_checks]]
+lines = "sprite-customer-bb@0 HA11 dc1c5cc2b6eee4cbf5241b53c703eb461f9d9f9e29f58e0a6c30e446ae6c4d6f ok"

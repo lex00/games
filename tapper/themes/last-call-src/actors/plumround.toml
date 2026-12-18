@@ -60,3 +60,71 @@ on_slot = "mug"
 name = "front"
 child = "front-drink-front-bank0"
 at = [0, 0]
+
+[[art]]
+lines = """
+# redfin in bank 0, recoloured from his bank 3 pictures.
+# The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug').
+also sprite-customer-e7@0 art/obj/mug-23.png 22 22 11 9
+also sprite-customer-e7@0 art/drink/catch-front-bank0.png 32 32 0 0
+#+ with sprite-customer-e6@0 pic sprite-customer-e2@0 art/sprite-customer-e2-bank0-with-customer-e6-bank0.png 32 32 0 0
+# The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
+# The catch's halves: the game draws e7 level with e2, and the sheet's cell (Q02, EF02, EG02) put it 8 lower, so the fit cut his picture for halves 8 out of step and his head showed a seam (2026-12-09). His left half is drawn 8 higher, which joins them with his feet on the bar.
+pic sprite-customer-e2@0 art/sprite-customer-e2-bank0.png 32 36 0 -8
+pic sprite-customer-e7@0 art/sprite-customer-e7-bank0.png 32 32 0 0
+pic sprite-customer-e6@0 art/sprite-customer-e6-bank0.png 32 32 0 0
+pic sprite-customer-de@0 art/sprite-customer-de-bank0.png 32 32 0 0
+pic sprite-customer-df@0 art/sprite-customer-df-bank0.png 32 32 0 0
+pic sprite-customer-e0@0 art/sprite-customer-e0-bank0.png 32 32 0 0
+pic sprite-customer-e1@0 art/sprite-customer-e1-bank0.png 32 32 0 0
+pic sprite-customer-e4@0 art/sprite-customer-e4-bank0.png 32 32 0 0
+pic sprite-customer-e3@0 art/sprite-customer-e3-bank0.png 32 32 0 0
+pic sprite-customer-e5@0 art/sprite-customer-e5-bank0.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-163 FG04 sprite-customer-e1@0
+fit model sprite-customer-e1@0
+cell sheet-163 FG01 sprite-customer-de@0
+fit model sprite-customer-de@0
+cell sheet-163 FG02 sprite-customer-df@0
+fit model sprite-customer-df@0
+cell sheet-163 FG03 sprite-customer-e0@0
+fit model sprite-customer-e0@0
+cell sheet-163 FG05 sprite-customer-e4@0
+fit model sprite-customer-e4@0"""
+
+[[made_from]]
+lines = """
+cell sheet-136 EF01 sprite-customer-e3@0
+fit model sprite-customer-e3@0
+cell sheet-136 EF02 sprite-customer-e2@0 sprite-customer-e7@0
+fit model sprite-customer-e2@0 sprite-customer-e7@0
+cell sheet-136 EF03 sprite-customer-e6@0
+fit model sprite-customer-e6@0
+cell sheet-217 HI10 sprite-customer-e5@0
+fit model sprite-customer-e5@0"""
+
+[[made_from]]
+lines = "placed sprite-customer-e2@0 with sprite-customer-e6@0"
+
+[[frame_checks]]
+lines = "sprite-customer-e1@0 FG04 b7ef3ee9344ae01dc3d424370d69bcc44ccf9df30b9563ec1099ffb8025c97c9 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-e2@0 EF02 28473feb5d57b5a738354f933e7b04e183ec920e0b4446f70a1dd08c7461cef5 outline: 63% of the original's outline as fitted, under 80% | rim: a light rim: 16% of the edge much lighter than just inside it, in game pixels 20,1-31,31"
+
+[[frame_checks]]
+lines = "sprite-customer-e3@0 EF01 9e2f3615c16462aabcdd8cbf8e460e66e5d647fc07de207efec2bbab3b41f8c4 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-e4@0 FG05 52376b5affd313c22404e0196abfd8b324b4e25dc1e083e4e4ddd84067904090 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-e5@0 HI10 a99006a5a680c73a08fde4fa16f2d2502a169d4a5c20fb05f811f16be0dcb38f ok"
+
+[[frame_checks]]
+lines = "sprite-customer-e6@0 EF03 bed1035d8331f04a711d15a3fc3a8437c488a8cc541d9a5ba3ca01742637c0c3 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-e7@0 EF02 4de850cd496e582caa40dedda26921bfbbca33ac18cd571e881e403401e17c39 outline: 53% of the original's outline as fitted, under 80%"

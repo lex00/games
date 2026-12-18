@@ -6,11 +6,14 @@
 # another picture). A card landed between them, so neither patch applied as made.
 # This checks that every one of those approvals is in the repo: the pose's record
 # approved with the picture the person picked, that picture kept, and art.txt
-# drawing each fitted picture, the file being the one frame-checks.txt checked.
+# drawing each fitted picture, the file being the one the fit's frame checks checked
+# (once frame-checks.txt, on the records since gameprinter#208: each actor's, room's and
+# theme.toml's [[frame_checks]] lines).
 #
 # Run: python3 -I -B -m unittest discover -s tapper/themes/last-call-src -p 'test_*.py'
 import os
 import re
+import tomllib
 import unittest
 
 from test_character_art import RUN, THEME, art_lines, content_sha
@@ -41,12 +44,23 @@ DRAWN = [
 
 
 def frame_checks():
+    """PICTURE -> SHA256 of the fit's frame checks, read from the records that hold
+    their lines (gp theme build makes frame-checks.txt from them)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    files = [os.path.join(here, 'theme.toml')]
+    for folder in ('actors', 'rooms'):
+        d = os.path.join(here, folder)
+        files += [os.path.join(d, n) for n in sorted(os.listdir(d)) if n.endswith('.toml')]
     checks = {}
-    with open(os.path.join(THEME, 'frame-checks.txt')) as f:
-        for line in f:
-            words = line.split()
-            if len(words) >= 3:
-                checks[words[0]] = words[2]
+    for path in files:
+        with open(path, 'rb') as f:
+            record = tomllib.load(f)
+        chunks = record.get('build', record).get('frame_checks', [])
+        for chunk in chunks:
+            for line in chunk['lines'].split('\n'):
+                words = line.split()
+                if len(words) >= 3 and not line.startswith('#'):
+                    checks[words[0]] = words[2]
     return checks
 
 
@@ -77,7 +91,7 @@ class RefusedApprovals(unittest.TestCase):
             path = os.path.join(THEME, files[pic])
             self.assertTrue(os.path.exists(path), f'{pic}: {files[pic]} is not in the repo')
             if pic in checks:
-                self.assertEqual(content_sha(path), checks[pic], f'{pic}: not the picture frame-checks.txt checked')
+                self.assertEqual(content_sha(path), checks[pic], f'{pic}: not the picture the frame checks checked')
 
 
 if __name__ == '__main__':

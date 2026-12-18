@@ -2,3 +2,24 @@ format = "gp-actor 1"
 name = "duck"
 identity = "duck"
 pictures = ["AS10", "AS11"]
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-mug-73 art/sprite-mug-73.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-mug-75 art/sprite-mug-75.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-45 AS10 sprite-mug-73
+fit model sprite-mug-73
+cell sheet-45 AS11 sprite-mug-75
+fit model sprite-mug-75"""
+
+[[frame_checks]]
+lines = """
+sprite-mug-73 AS10 63d0baa353799c0bd98adb08b36229d8d4212d802ccd876d2ff5408dbcf7f9de pens: 74 of the original's game pixels left clear (a part gone), in 0,1-31,31; 72 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,4-28,22
+sprite-mug-75 AS11 ad363e967273c9f25e54890261190fa79f522c94f02c77c173f414c71c3ade3e pens: 62 of the original's game pixels left clear (a part gone), in 0,0-31,31; 105 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,3-29,29"""

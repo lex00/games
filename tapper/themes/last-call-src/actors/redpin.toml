@@ -54,3 +54,74 @@ name = "arm"
 child = "arm-sprite-customer-24-with-8d-bank1"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+# safetypin in bank 1, recoloured from his bank 3 pictures.
+pic sprite-customer-88@1 art/sprite-customer-88-bank1.png 32 32 0 0
+pic sprite-customer-89@1 art/sprite-customer-89-bank1.png 32 32 0 0
+pic sprite-customer-8a@1 art/sprite-customer-8a-bank1.png 32 32 0 0
+pic sprite-customer-8e@1 art/sprite-customer-8e-bank1.png 32 32 0 0
+pic sprite-customer-8d@1 art/sprite-customer-8d-bank1.png 32 32 0 0
+pic sprite-customer-8c@1 art/sprite-customer-8c-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-8f@1 art/sprite-customer-8f-bank1.png 32 32 0 0"
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8b@1 art/sprite-customer-8b-bank1.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-156 EZ01 sprite-customer-88@1
+fit model sprite-customer-88@1
+cell sheet-156 EZ02 sprite-customer-89@1"""
+
+[[made_from]]
+lines = """
+fit model sprite-customer-89@1 sprite-legend-89@1
+cell sheet-156 EZ03 sprite-customer-8a@1
+fit model sprite-customer-8a@1
+cell sheet-156 EZ05 sprite-customer-8e@1
+fit model sprite-customer-8e@1
+cell sheet-203 GU16 sprite-customer-8f@1
+fit model sprite-customer-8f@1"""
+
+[[made_from]]
+lines = """
+cell sheet-125 DU01 sprite-customer-8d@1
+fit model sprite-customer-8d@1
+cell sheet-156 EZ04 sprite-customer-8b@1
+fit model sprite-customer-8b@1"""
+
+[[made_from]]
+lines = """
+cell sheet-125 DU02 sprite-customer-8c@1
+fit model sprite-customer-8c@1"""
+
+[[frame_checks]]
+lines = "sprite-customer-88@1 EZ01 64530125f6b9c259c283296df5d5145927118dbcc380e126ea37f64a3bec6202 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-89@1 EZ02 b292a0309ddb8c1bd5a60fbc2e0531e151ff49ce334c35042bc035d8fd33d926 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8a@1 EZ03 33ed52652d40a123253d2dece7f4e22c6170f126769b333c0944c8dc4594fbe6 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8b@1 EZ04 72d04dd8b7f2ae35458c1a43e95309f8e04bdc0532d208e79de79e833fce1678 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8c@1 DU02 da502c2109e5e77bf5b15ec662edee1a2f64da250faf5e583e5579c27ce3d933 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8d@1 DU01 9ab973d1222ad57c4a5b06cdbbe6fd654c1ba10448b86eff0ecf9b0d0dcb9e16 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8e@1 EZ05 7df38191b532c06236c3569410a3891712ba3591c864e0d38b933580baca94d5 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8f@1 GU16 2148f19340c5cc70958760ce6c1e14485bc1c4721625884ad1281ba97fc2ead3 ok"

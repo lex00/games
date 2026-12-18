@@ -2,3 +2,18 @@ format = "gp-actor 1"
 name = "tap"
 identity = "tap"
 pictures = ["AV02"]
+
+[[art]]
+lines = """
+pic sprite-tap-09 art/obj/tap-09.png 32 32 0 0
+# On the instruction screen the game keeps the tap at rest (09) drawn 6 below his reaching or pulling arm (06, 03), and each of those is drawn with a whole tap of ours (tap-06, tap-03), so two taps showed, the pulled one with the upright handle behind it (the owner, 2026-12-09). The tap at rest draws nothing while his arm is at it.
+#+ with sprite-bartender_part-03*1+0 pic sprite-tap-09 art/obj/blank.png 32 32 0 0
+#+ with sprite-bartender_part-06*1+0 pic sprite-tap-09 art/obj/blank.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-48 AV02 sprite-tap-09
+fit model sprite-tap-09"""
+
+[[frame_checks]]
+lines = "sprite-tap-09 AV02 326928623f8ba7b8e062a4749da52c1587260b5db7e1d30a9a1f595852e0d726 pens: 27 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 11,6-27,31"

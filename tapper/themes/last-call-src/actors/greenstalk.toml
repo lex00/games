@@ -45,3 +45,66 @@ name = "arm"
 child = "arm-sprite-customer-24-bank1"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+#+ recolor sprite-customer-dd 2=- 4=- 7=- 10=- 14=- 15=-
+#+ recolor sprite-customer-dd box=6,0,31,31 9=- 12=-
+#+ recolor sprite-customer-dd box=0,0,5,14 9=- 12=-
+#+ recolor sprite-customer-dd box=0,23,5,31 9=- 12=-
+also sprite-customer-dd art/obj/mug-held.png 32 32 0 0"""
+
+[[art]]
+lines = """
+#+ recolor sprite-customer-d9 box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-customer-d9 box=23,13,27,16 2=- 10=-"""
+
+[[art]]
+lines = """
+# stalkeye in bank 1, recoloured from his bank 3 pictures.
+also sprite-customer-dd@1 art/obj/mug-held.png 32 32 0 0
+pic sprite-customer-d4@1 art/sprite-customer-d4-bank1.png 32 32 0 0
+pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
+pic sprite-customer-d6@1 art/sprite-customer-d6-bank1.png 32 32 0 0
+pic sprite-customer-d7@1 art/sprite-customer-d7-bank1.png 32 32 0 0
+pic sprite-customer-da@1 art/sprite-customer-da-bank1.png 32 32 0 0
+pic sprite-customer-d9@1 art/sprite-customer-d9-bank1.png 32 32 0 0
+pic sprite-customer-d8@1 art/sprite-customer-d8-bank1.png 32 32 0 0
+pic sprite-customer-dd@1 art/sprite-customer-dd-bank1.png 32 32 0 0
+pic sprite-customer-dc@1 art/sprite-customer-dc-bank1.png 32 32 0 0
+pic sprite-customer-db@1 art/sprite-customer-db-bank1.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+kept sprite-customer-d8@1 (EA02's; EA03 shares it)
+cell sheet-162 FF01 sprite-customer-d4@1
+fit model sprite-customer-d4@1
+cell sheet-162 FF03 sprite-customer-d6@1
+fit model sprite-customer-d6@1
+cell sheet-162 FF04 sprite-customer-d7@1
+fit model sprite-customer-d7@1
+cell sheet-162 FF05 sprite-customer-da@1
+fit model sprite-customer-da@1
+cell sheet-216 HH09 sprite-customer-db@1
+fit model sprite-customer-db@1
+placed sprite-customer-d8@1 sprite-customer-dd@1 sprite-customer-dc@1
+cell sheet-162 FF02 sprite-customer-d5@1
+fit model sprite-customer-d5@1"""
+
+[[frame_checks]]
+lines = "sprite-customer-d4@1 FF01 fa7d0b533478421647b5747c7337827b9c9f5e4e9fa5850b618de83946134ae8 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-d5@1 FF02 65676b6050bd2b71e58109c8dca2326d2c2c14f713031a75a9688df6eba87a72 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-d6@1 FF03 39fc094bd6f4779774f5c7fb984edd8691c89359a0a2e8ee667d92f16b9acf69 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-d7@1 FF04 edcd81774cbffbefea35726f5e5159e23bc41f0357f95e329a8c1f8fc44e712b ok"
+
+[[frame_checks]]
+lines = "sprite-customer-da@1 FF05 ab313443b91dfbf28477e93e1eba8e2f768d8245d631283885822fb3eb63d2e6 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-db@1 HH09 573d4677c4116edb2314e735b8fd0aaab0f6dd4f5d8e20f9c8c0c0c19bffffe8 ok"

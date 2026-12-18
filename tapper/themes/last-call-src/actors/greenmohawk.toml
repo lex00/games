@@ -54,3 +54,64 @@ name = "arm"
 child = "arm-sprite-customer-24-with-85-bank1"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+# other-banks: begin (runway/other_banks.py writes this block; do not edit by hand)
+# flattop in bank 1, recoloured from his bank 0 pictures.
+pic sprite-customer-82@1 art/sprite-customer-82-bank1.png 32 32 0 0
+pic sprite-customer-86@1 art/sprite-customer-86-bank1.png 32 32 0 0
+pic sprite-customer-85@1 art/sprite-customer-85-bank1.png 32 32 0 0
+pic sprite-customer-84@1 art/sprite-customer-84-bank1.png 32 32 0 0
+pic sprite-customer-80@1 art/sprite-customer-80-bank1.png 32 32 0 0
+pic sprite-customer-81@1 art/sprite-customer-81-bank1.png 32 32 0 0
+pic sprite-customer-83@1 art/sprite-customer-83-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-87@1 art/sprite-customer-87-bank1.png 32 32 0 0"
+
+[[made_from]]
+lines = """
+cell sheet-128 DX01 sprite-customer-85@1
+fit model sprite-customer-85@1"""
+
+[[made_from]]
+lines = """
+cell sheet-128 DX02 sprite-customer-84@1
+fit model sprite-customer-84@1
+cell sheet-153 EW01 sprite-customer-80@1
+fit model sprite-customer-80@1
+cell sheet-153 EW02 sprite-customer-81@1
+fit model sprite-customer-81@1
+cell sheet-153 EW03 sprite-customer-82@1
+fit model sprite-customer-82@1
+cell sheet-153 EW04 sprite-customer-83@1
+fit model sprite-customer-83@1
+cell sheet-153 EW05 sprite-customer-86@1
+fit model sprite-customer-86@1
+cell sheet-175 FS16 sprite-customer-87@1
+fit model sprite-customer-87@1"""
+
+[[frame_checks]]
+lines = "sprite-customer-80@1 EW01 c3bb8d245ada0602b8042acbe87f28887d413b74dbea92b7efa298d1d9dcf3dc ok"
+
+[[frame_checks]]
+lines = "sprite-customer-81@1 EW02 316b845f6b700386c71c5bb5d8f4d37ea8b5a097f922963928c1b4c58eb29e70 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-82@1 EW03 3fa93faa29934bc3ce4d0df5e088742f58aea97bc82fffce18ebca0fed928cc7 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-83@1 EW04 b251b818957356134203333eaf81df78e1cf48568eae35dd83df9a490a582631 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-84@1 DX02 46025d5572ddcf10b7b9f30a906df41427c0ed4ce290d33dbb1a42e94d258a19 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-85@1 DX01 ef9343d665954b0b8fce5da4dd39a56b705c1091a7940b7e79ef46b91e2c7f07 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-86@1 EW05 5240056d366b685154349e103c243ea8e9a8e385a9cffb6c7cb6c89002e3fb01 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-87@1 FS16 4a01a6e0409b991fb7a74b88c4df6e811b55f2d48b3e5a7ee0762b0b6afa322b ok"

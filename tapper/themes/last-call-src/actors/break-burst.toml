@@ -1,3 +1,19 @@
 format = "gp-actor 1"
 name = "break-burst"
 pictures = ["break-burst"]
+
+[[art]]
+lines = "pic sprite-mug-12 art/obj/break-burst.png 56 56 -12 -24"
+
+[[art]]
+lines = """
+# The fall's 12 and 13 are the rise's drawn flipped top to bottom, and the page flips our picture and its offset
+# across the box with them: the fall is break-fall.png stored turned over (runway/break_fall_flip.py) at DY 0, so
+# the flip stands it the right way up on the box's bottom row.
+timed sprite-mug-12 0 99 art/obj/break-fall-flipped.png 80 56 -24 0 after=sprite-mug-12"""
+
+[[art]]
+lines = "pic sprite-bonus_object-12 art/obj/break-burst.png 56 56 -12 -24"
+
+[[art]]
+lines = "timed sprite-bonus_object-12 0 99 art/obj/break-fall-flipped.png 80 56 -24 0 after=sprite-bonus_object-12"

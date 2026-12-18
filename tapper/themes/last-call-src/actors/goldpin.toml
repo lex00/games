@@ -54,3 +54,125 @@ name = "arm"
 child = "arm-sprite-customer-24-with-8d-bank0"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+#+ recolor sprite-customer-8d box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-customer-8d box=23,13,27,16 2=- 10=-"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-8f art/sprite-customer-8f.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-89 art/sprite-customer-89.png 32 32 0 0"""
+
+[[art]]
+lines = """
+# safetypin in bank 0, recoloured from his bank 3 pictures.
+pic sprite-customer-88@0 art/sprite-customer-88-bank0.png 32 32 0 0
+pic sprite-customer-89@0 art/sprite-customer-89-bank0.png 32 32 0 0
+pic sprite-customer-8a@0 art/sprite-customer-8a-bank0.png 32 32 0 0
+pic sprite-customer-8b@0 art/sprite-customer-8b-bank0.png 32 32 0 0
+pic sprite-customer-8e@0 art/sprite-customer-8e-bank0.png 32 32 0 0
+pic sprite-customer-8d@0 art/sprite-customer-8d-bank0.png 32 32 0 0
+pic sprite-customer-8c@0 art/sprite-customer-8c-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-8f@0 art/sprite-customer-8f-bank0.png 32 32 0 0"
+
+[[made_from]]
+lines = """
+placed sprite-customer-89
+fit model sprite-customer-89 sprite-legend-89"""
+
+[[made_from]]
+lines = "cell sheet-155 EY02 sprite-customer-89@0"
+
+[[made_from]]
+lines = "fit model sprite-customer-89@0 sprite-legend-89@0"
+
+[[made_from]]
+lines = """
+cell sheet-124 DT02 sprite-customer-8c@0
+fit model sprite-customer-8c@0
+cell sheet-202 GT16 sprite-customer-8f@0
+fit model sprite-customer-8f@0
+cell sheet-155 EY05 sprite-customer-8e@0
+fit model sprite-customer-8e@0
+cell sheet-155 EY01 sprite-customer-88@0
+fit model sprite-customer-88@0
+cell sheet-155 EY04 sprite-customer-8b@0
+fit model sprite-customer-8b@0
+cell sheet-155 EY03 sprite-customer-8a@0
+fit model sprite-customer-8a@0"""
+
+[[made_from]]
+lines = """
+cell sheet-124 DT01 sprite-customer-8d@0
+fit model sprite-customer-8d@0"""
+
+[[made_from]]
+lines = "placed sprite-customer-8f"
+
+[[frame_checks]]
+lines = "sprite-customer-88@0 EY01 762dc9078e27b7aa852834868b78b72047ffc15b961a7d6999eef93cb484863c ok"
+
+[[frame_checks]]
+lines = "sprite-customer-89@0 EY02 296de5ee2acca9d55625e31446648296e584839856df047dac804f368fa09c31 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8a@0 EY03 e64f39c89ebb38d16b289a1a814e095669125b7097a1a023f5e5ece8bc9a91b9 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8b@0 EY04 0cd2aa5e92ff625db79e32e2fe80e7f007331e8914f483ead1339a5d8e88f929 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8c@0 DT02 3cc020d4be67c42fee364a7402b445a056b5154988f7a191570f024c7174d8cb ok"
+
+[[frame_checks]]
+lines = "sprite-customer-8d@0 DT01 7e4d5afa005e73bc76062c87cf7f8ff111321684618da1288c90a3837fd68e8c outline: 78% of the original's outline as fitted, under 80%"
+
+[[frame_checks]]
+lines = "sprite-customer-8e@0 EY05 5ffab8ff898807050cc6fb131a55a856a4f9e9d9a7331e92e138deb7793c6969 ok"
+
+[[frame_checks]]
+lines = """
+sprite-customer-8f FT16 c2847874852abf8f8c2939d47066bde7776f769b88baa133f601677ab4c56b63 pens: 28 of the original's game pixels left clear (a part gone), in 0,0-24,30; 129 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,31
+sprite-customer-8f@0 GT16 ca263966498be6183114807c038d23f2ed259bc4a7442a0ef74f5d293faa974f ok"""

@@ -2,3 +2,46 @@ format = "gp-actor 1"
 name = "cheerleader"
 identity = "cheerleader"
 pictures = ["GD01", "GD02", "GD03"]
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-bonus_object-cc art/sprite-bonus_object-cc.png 32 32 0 0
+pic sprite-bonus_object-cd art/sprite-bonus_object-cd.png 32 34 0 0
+pic sprite-bonus_object-ce art/sprite-bonus_object-ce.png 32 32 0 0
+pic sprite-dancer-cc art/sprite-dancer-cc.png 32 32 0 0
+pic sprite-dancer-cd art/sprite-dancer-cd.png 32 34 0 0
+pic sprite-dancer-ce art/sprite-dancer-ce.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-cf art/sprite-dancer-cf.png 32 32 0 0
+pic sprite-dancer-d0 art/sprite-dancer-d0.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-dancer-d1 art/sprite-dancer-d1.png 32 32 0 0
+pic sprite-dancer-d2 art/sprite-dancer-d2.png 32 33 0 0
+pic sprite-dancer-d3 art/sprite-dancer-d3.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-dancers GD01 sprite-dancer-cc sprite-dancer-cd sprite-dancer-ce
+placed sprite-bonus_object-cc
+placed sprite-bonus_object-cd
+placed sprite-bonus_object-ce
+fit model sprite-bonus_object-cc sprite-bonus_object-cd sprite-bonus_object-ce sprite-dancer-cc sprite-dancer-cd sprite-dancer-ce
+cell sheet-dancers GD02 sprite-dancer-cf sprite-dancer-d0
+fit model sprite-dancer-cf sprite-dancer-d0
+cell sheet-dancers GD03 sprite-dancer-d1 sprite-dancer-d2 sprite-dancer-d3
+fit model sprite-dancer-d1 sprite-dancer-d2 sprite-dancer-d3"""
+
+[[frame_checks]]
+lines = """
+sprite-dancer-cc GD01 f0ea98e12fc471f0132e314e65b16e74396c34b838864a714d136955bddaa329 pens: 52 of the original's game pixels left clear (a part gone), in 1,0-31,31; 75 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,4-31,31
+sprite-dancer-cd GD01 4e4e3c4f3f57248c6aacd00327bd9bcca55fddd570b2fe08ca520c9039a015ff pens: 40 of the original's game pixels left clear (a part gone), in 0,0-29,31; 52 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,2-22,25
+sprite-dancer-ce GD01 efc85fd698c3bbf05e1df6d140b3221dca3111e27c0245a484154594bcc00ca1 pens: 52 of the original's game pixels left clear (a part gone), in 1,0-30,30; 49 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 7,0-30,30
+sprite-dancer-cf GD02 a0034393ab476df8f0079068c2b1929ee1263da3ce66aa4a5d5bee541ddd5a3b pens: 40 of the original's game pixels left clear (a part gone), in 6,1-27,30; 113 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,2-29,31
+sprite-dancer-d0 GD02 2dee7ae2902f0f140d8a71e03a41129751b60de4109b462959066baf49276273 pens: 43 of the original's game pixels left clear (a part gone), in 4,9-29,31; 122 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,0-31,31
+sprite-dancer-d1 GD03 d83b77c18ef5bc2b8c48d13b0242537d23857c6be1ce5df0b19f0f4bdc063bcb pens: 39 of the original's game pixels left clear (a part gone), in 6,3-30,31; 93 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 8,6-30,31
+sprite-dancer-d2 GD03 381f9f2c52d78d8d169de6c3f920a9f0749b9273d6155458e526c56fca66438a pens: 5 of the original's game pixels left clear (a part gone), in 0,13-4,29
+sprite-dancer-d3 GD03 56a8fb15da32e54f62ba6ab224fb29d0f8fd3ac8b9b02edb37d82de136cf9bff pens: 61 of the original's game pixels left clear (a part gone), in 0,0-29,22; 75 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-30,22"""

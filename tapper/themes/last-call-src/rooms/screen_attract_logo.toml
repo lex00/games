@@ -1,0 +1,56 @@
+format = "gp-room 1"
+name = "screen_attract_logo"
+
+[[art]]
+lines = """
+#+ room screen_attract_logo sets=tapper,tapperg,tappera
+#+ room_cells lnight tile=0x000-0x3ff
+#+ room_cells logo_at tile=0x18f
+#+ room_fill lnight logoblack
+#+ room_react logo_at -16 -16 logo14:1
+#+ room_react_when logo01 attract_frames < 17
+#+ room_react_when logo02 attract_frames < 23
+#+ room_react_when logo03 attract_frames < 29
+#+ room_react_when logo04 attract_frames < 35
+#+ room_react_when logo05 attract_frames < 41
+#+ room_react_when logo06 attract_frames < 47
+#+ room_react_when logo07 attract_frames < 53
+#+ room_react_when logo08 attract_frames < 59
+#+ room_react_when logo09 attract_frames < 65
+#+ room_react_when logo10 attract_frames < 71
+#+ room_react_when logo11 attract_frames < 77
+#+ room_react_when logo12 attract_frames < 83
+#+ room_react_when logo13 attract_frames < 89
+# rootbeer rooms begin: written by last-call-src/scripts/rootbeer-rooms/rootbeer_rooms.py, do not edit by hand
+# The rooms on rbtapper, its own background tile codes for the same cells as tapper's.
+# One-cell pieces mirrored, for the cells the two sets mirror otherwise.
+stage_piece br187__mx pieces/rootbeer/br187-mx.png 128 128
+stage_piece e013__mx pieces/rootbeer/e013-mx.png 128 128
+stage_piece t001__mx pieces/rootbeer/t001-mx.png 128 128
+stage_piece t004__mx pieces/rootbeer/t004-mx.png 128 128
+stage_piece t008__mx pieces/rootbeer/t008-mx.png 128 128
+stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128"""
+
+[[art]]
+lines = """
+#+ room screen_attract_logo sets=rbtapper
+#+ room_cells lnight tile=0-1023
+#+ room_cells logo_at tile=358
+#+ room_fill lnight logoblack
+#+ room_react logo_at -16 -16 logo14:1
+#+ room_react_when logo01 attract_frames < 17
+#+ room_react_when logo02 attract_frames < 23
+#+ room_react_when logo03 attract_frames < 29
+#+ room_react_when logo04 attract_frames < 35
+#+ room_react_when logo05 attract_frames < 41
+#+ room_react_when logo06 attract_frames < 47
+#+ room_react_when logo07 attract_frames < 53
+#+ room_react_when logo08 attract_frames < 59
+#+ room_react_when logo09 attract_frames < 65
+#+ room_react_when logo10 attract_frames < 71
+#+ room_react_when logo11 attract_frames < 77
+#+ room_react_when logo12 attract_frames < 83
+#+ room_react_when logo13 attract_frames < 89"""
+
+[[made_from]]
+lines = "placed screen_attract_logo screen_attract_logo-1 screen_attract_logo-2 screen_attract_logo-3 screen_attract_logo-4 screen_attract_logo-5 screen_attract_logo-6 screen_attract_logo-7"

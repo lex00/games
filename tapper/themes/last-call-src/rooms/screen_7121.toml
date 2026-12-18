@@ -1,0 +1,551 @@
+format = "gp-room 1"
+name = "screen_7121"
+
+[[art]]
+lines = """
+# The punk bar (levels 6 to 9; its second room is the first turned round), back to front. So far the walls and the
+# floor: corrugated steel on the side walls, painted blocks on the back wall, worn concrete underfoot. What is not
+# redrawn yet keeps the board's own colours on its own pixels, with the walls and floor carried on round it; the
+# barrels keep their flat greys for now.
+#+ room screen_7121 sets=tapper,tapperg,tappera
+#+ room_cells pside tile=0x200
+#+ room_cells pback tile=0x008
+#+ room_cells pfl tile=0x004
+#+ room_cells pkeg tile=0x20d tile=0x215 tile=0x21c tile=0x221 tile=0x222 tile=0x229 tile=0x22a tile=0x231 tile=0x232 tile=0x233 tile=0x237 tile=0x238 tile=0x239
+#+ room_cells pkegat tile=0x222
+#+ room_cells pbar tile=0x368 tile=0x228 tile=0x230
+#+ room_cells pbarfoot tile=0x369
+#+ room_cells pdoor_at tile=0x21e
+#+ room_cells pdoorup_at tile=0x218
+#+ room_cells psign tile=0x296 tile=0x297 tile=0x298 tile=0x299 tile=0x29a tile=0x29b tile=0x29c tile=0x29d tile=0x29e tile=0x29f tile=0x2a0 tile=0x2a1 tile=0x2a2 tile=0x2a3 tile=0x2a4 tile=0x2a5 tile=0x2a6 tile=0x2a7 tile=0x2a8 tile=0x2a9 tile=0x2aa tile=0x2ab tile=0x2ac tile=0x2ad tile=0x2ae tile=0x2af tile=0x2b0 tile=0x2b1 tile=0x2b2 tile=0x2b3 tile=0x2b4 tile=0x2b5 tile=0x2b6 tile=0x2b7 tile=0x2b8 tile=0x2b9 tile=0x2ba tile=0x2bb tile=0x2bc tile=0x2bd tile=0x2be tile=0x2bf tile=0x2c0 tile=0x2c1 tile=0x2c2 tile=0x2c3 tile=0x2c4 tile=0x2c5
+#+ room_cells psign_at tile=0x2b8
+#+ room_cells ppuke tile=0x248 tile=0x270 tile=0x271
+#+ room_cells plampcell tile=0x241 tile=0x242
+#+ room_cells plamp tile=0x241
+#+ room_cells pra tile=0x205 tile=0x209 tile=0x20e tile=0x216 tile=0x217 tile=0x218 tile=0x21d tile=0x21e tile=0x21f tile=0x223 tile=0x224 tile=0x225 tile=0x226 tile=0x22b tile=0x22d tile=0x22e tile=0x23a tile=0x23c tile=0x23e tile=0x23f tile=0x246 tile=0x24b tile=0x24d tile=0x24e tile=0x262 tile=0x263 tile=0x264 tile=0x265 tile=0x267 tile=0x268 tile=0x269 tile=0x26a tile=0x26b tile=0x26d tile=0x26e tile=0x272 tile=0x273 tile=0x274 tile=0x276 tile=0x278 tile=0x213 tile=0x243 tile=0x244 tile=0x247 tile=0x248 tile=0x24c tile=0x24f tile=0x250 tile=0x266 tile=0x275 tile=0x277 tile=0x279
+#+ room_cells prb tile=0x203 tile=0x207 tile=0x208 tile=0x20c tile=0x20f tile=0x210 tile=0x214 tile=0x219 tile=0x220 tile=0x227 tile=0x22c tile=0x22f tile=0x234 tile=0x235 tile=0x236
+#+ room_fill pside steel
+#+ room_fill pback blocks
+#+ room_fill pfl pfloor
+# What is not redrawn yet, sorted by what stands behind it, so each grey takes the right surface: the side wall alone
+# (its dark grey is an object's shadow on the steel), the side wall where it meets the floor, the back wall alone, and
+# the back wall at the floor.
+#+ room_fill pra dk
+#+ room_mask pra steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill prb dk
+#+ room_mask prb steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask prb steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask prb pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask prb pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask prb dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask prb pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask prb pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask prb dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+# The board draws a corner of the loudspeaker box (tile 0x273) in this one cell right of the window's top, two of
+# its pixels the light blue the room paints flat: wall steel over it (scripts/punk_window_blue.py, owner 2026-12-11).
+#+ room_cells pstray tile=0x273 col=4 row=2
+#+ room_fill pstray steel
+# The bars: glossy red plastic. One painting with a bar's rows at each bar's height, laid on the bar's own cells and,
+# in the cells at its ends, on the bar's own colours, so the bar keeps the board's edges.
+#+ room_fill pbar pbartex
+#+ room_fill pbarfoot pfloor
+#+ room_mask pbarfoot pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_fill pkeg dk
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pkeg steel r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pkeg pfloor r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+# The sign on the back wall is the Last Call sign, as in the first room: the wall behind it, then the sign whole.
+#+ room_fill psign blocks
+#+ room_at psign_at psignpic 21 16
+# The two splats on the back wall, painted: the wall behind them, then each splat whole where the board has its own.
+#+ room_fill ppuke blocks
+#+ room_at psign_at puke0 -20 32
+#+ room_at psign_at puke1 170 48
+# The left wall's long window is two gig posters: the wall's steel over all of the window, then the posters, each
+# column upright and sliding down toward the viewer as the wall does.
+#+ room_at psign_at pposters -160 24
+# The two boxes on the right wall are big horn loudspeakers: the wall's steel over each of the board's boxes and its
+# shadow, then the cabinet, larger, on the same spot.
+#+ room_at psign_at pspeaker0 260 32
+#+ room_at psign_at pspeaker1 308 144
+# The wall lamps: the wall's steel over the board's lamp, then a bare bulb in a red socket that lights as the board's
+# does. The board steps one of the lamp's colours through four steps of 9 frames (the model's counter cycle_step: 1 dim,
+# 2 mid, 3 bright, 4 mid; 0 before the first step), so the picture is chosen by that counter and keeps the board's time.
+#+ room_fill plampcell steel
+#+ room_react plamp -3 -5 lamp_mid:9
+#+ room_react_when lamp_dim cycle_step == 1
+#+ room_react_when lamp_bright cycle_step == 3
+# The kegs: the wall and the floor over the board's keg, pipe and beer, then a steel keg with a copper pipe up to the
+# tap's fitting, and its leak, a loop of four pictures that never stops: a trickle down its side into the pool at its
+# foot. Drawn as the right wall has it; the board mirrors the left wall's and the pieces go with it.
+#+ room_at pkegat pkegpic -32 -38
+#+ room_react pkegat -32 -38 leak0:6 leak1:6 leak2:6 leak3:6
+# Each bar's doorway and swing doors, on the board's own shapes: the leaf behind the bar (cut at the bar's top), then
+# the dark doorway with its painted frame and post, and the leaf in front of the bar's end. The board's own door
+# colours in the cells round them take the wall, so nothing of the old doors shows at their edges.
+#+ room_at pdoorup_at pdoorupper -4 -20
+#+ room_at pdoor_at pdoormain -16 -52
+# A door stands in front of the keg behind it, and the keg's beer is drawn each frame over the finished room, so the
+# doors are drawn each frame too, after the beer: the pool goes behind the next bar's door as the board's does.
+#+ room_react pdoorup_at -4 -20 pdoorupper:60
+#+ room_react pdoor_at -16 -52 pdoormain:60
+# The space bar (levels 10 to 13, four rooms), back to front. So far the void behind everything: far stars that stand
+# still with faint wisps of colour, and nearer stars drifting slowly across. What is not redrawn yet keeps the board's
+# own colours on its own pixels.
+# A small round hover craft carries the bartender on the space screens: drawn under him wherever he stands, pours or
+# walks, its deck at his feet, its jets flickering all the time.
+#+ on screen_8021 screen_87a1 screen_8f21 screen_96a1 under player 0 26 craft0:4 craft1:4 craft2:4 craft1:4
+# This screen's bars with smooth ends (runway/bar_ends.py), over the finished room.
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_7121"""
+
+[[art]]
+lines = """
+#+ room screen_7121 sets=rbtapper
+#+ room_cells pside__x1 tile=617 col=4 row=2
+#+ room_cells pside__x2 tile=617 col=27 row=2
+#+ room_cells pside__x3 tile=617 col=23 row=3
+#+ room_cells pside__x4 tile=617 col=27 row=3
+#+ room_cells pside__x5 tile=617 col=27 row=4
+#+ room_cells pside__x6 tile=617 col=27 row=5
+#+ room_cells pside__x7 tile=631 col=24 row=6
+#+ room_cells pside__x8 tile=617 col=27 row=6
+#+ room_cells pside__x9 tile=617 col=29 row=9
+#+ room_cells pside__x10 tile=617 col=30 row=9
+#+ room_cells pside__x11 tile=700 col=29 row=10
+#+ room_cells pside__x12 tile=699 col=30 row=10
+#+ room_cells pside__x13 tile=702 col=29 row=11
+#+ room_cells pside__x14 tile=704 col=29 row=12
+#+ room_cells pside tile=617 tile=622 tile=631 tile=665 tile=669 tile=699-700 tile=702 tile=704 tile=706 !pside__x1 !pside__x2 !pside__x3 !pside__x4 !pside__x5 !pside__x6 !pside__x7 !pside__x8 !pside__x9 !pside__x10 !pside__x11 !pside__x12 !pside__x13 !pside__x14
+#+ room_cells pside__1 tile=682 col=30 row=14 !pside__x1 !pside__x2 !pside__x3 !pside__x4 !pside__x5 !pside__x6 !pside__x7 !pside__x8 !pside__x9 !pside__x10 !pside__x11 !pside__x12 !pside__x13 !pside__x14
+#+ room_cells pback__x1 tile=8 col=10 row=0
+#+ room_cells pback__x2 tile=8 col=11 row=0
+#+ room_cells pback__x3 tile=8 col=10 row=1
+#+ room_cells pback__x4 tile=8 col=11 row=1
+#+ room_cells pback__x5 tile=8 col=9 row=2
+#+ room_cells pback__x6 tile=8 col=10 row=2
+#+ room_cells pback__x7 tile=8 col=11 row=2
+#+ room_cells pback__x8 tile=8 col=9 row=3
+#+ room_cells pback__x9 tile=8 col=10 row=3
+#+ room_cells pback__x10 tile=8 col=11 row=3
+#+ room_cells pback__x11 tile=8 col=21 row=3
+#+ room_cells pback__x12 tile=8 col=10 row=4
+#+ room_cells pback__x13 tile=8 col=11 row=4
+#+ room_cells pback__x14 tile=8 col=21 row=4
+#+ room_cells pback__x15 tile=8 col=10 row=5
+#+ room_cells pback__x16 tile=8 col=11 row=5
+#+ room_cells pback__x17 tile=8 col=10 row=6
+#+ room_cells pback__x18 tile=8 col=11 row=6
+#+ room_cells pback__x19 tile=8 col=17 row=6
+#+ room_cells pback__x20 tile=8 col=18 row=6
+#+ room_cells pback tile=8 tile=697-698 tile=722-727 tile=731 tile=742 !pback__x1 !pback__x2 !pback__x3 !pback__x4 !pback__x5 !pback__x6 !pback__x7 !pback__x8 !pback__x9 !pback__x10 !pback__x11 !pback__x12 !pback__x13 !pback__x14 !pback__x15 !pback__x16 !pback__x17 !pback__x18 !pback__x19 !pback__x20
+#+ room_cells pfl tile=4
+#+ room_cells pkeg tile=647-655 tile=657-660
+#+ room_cells pkegat tile=651
+#+ room_cells pbar tile=2 tile=646 tile=950
+#+ room_cells pbarfoot tile=664
+#+ room_cells pdoor_at tile=637
+#+ room_cells pdoorup_at tile=629
+#+ room_cells psign tile=158-170 tile=728-730 tile=732-741 tile=743-761
+#+ room_cells psign__1 tile=8 col=10 row=0
+#+ room_cells psign__2 tile=8 col=11 row=0
+#+ room_cells psign__3 tile=8 col=10 row=1
+#+ room_cells psign__4 tile=8 col=11 row=1
+#+ room_cells psign__5 tile=8 col=10 row=2
+#+ room_cells psign__6 tile=8 col=11 row=2
+#+ room_cells psign__7 tile=8 col=10 row=3
+#+ room_cells psign__8 tile=8 col=11 row=3
+#+ room_cells psign__9 tile=8 col=10 row=4
+#+ room_cells psign__10 tile=8 col=11 row=4
+#+ room_cells psign__11 tile=8 col=10 row=5
+#+ room_cells psign__12 tile=8 col=11 row=5
+#+ room_cells psign__13 tile=8 col=10 row=6
+#+ room_cells psign__14 tile=8 col=11 row=6
+#+ room_cells psign__15 tile=8 col=17 row=6
+#+ room_cells psign__16 tile=8 col=18 row=6
+#+ room_cells psign_at tile=8 col=10 row=0
+#+ room_cells ppuke__x1 tile=672 col=3 row=8
+#+ room_cells ppuke__x2 tile=672 col=2 row=11
+#+ room_cells ppuke tile=672 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__1 tile=8 col=9 row=2 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__2 tile=8 col=9 row=3 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__3 tile=8 col=21 row=3 !ppuke__x1 !ppuke__x2
+#+ room_cells ppuke__4 tile=8 col=21 row=4 !ppuke__x1 !ppuke__x2
+#+ room_cells plampcell tile=680-681
+#+ room_cells plamp tile=681
+#+ room_cells pra__x1 tile=700 col=25 row=1
+#+ room_cells pra__x2 tile=699 col=26 row=1
+#+ room_cells pra__x3 tile=702 col=25 row=2
+#+ room_cells pra__x4 tile=704 col=25 row=3
+#+ room_cells pra__x5 tile=682 col=30 row=14
+#+ room_cells pra tile=623 tile=625 tile=629-630 tile=632-634 tile=636-642 tile=656 tile=666-668 tile=670-679 tile=682-696 tile=699-705 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__1 tile=617 col=4 row=2 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__2 tile=617 col=27 row=2 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__3 tile=617 col=23 row=3 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__4 tile=617 col=27 row=3 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__5 tile=617 col=27 row=4 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__6 tile=617 col=27 row=5 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__7 tile=631 col=24 row=6 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__8 tile=617 col=27 row=6 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__9 tile=617 col=29 row=9 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells pra__10 tile=617 col=30 row=9 !pra__x1 !pra__x2 !pra__x3 !pra__x4 !pra__x5
+#+ room_cells prb tile=619-621 tile=624 tile=626-628 tile=635 tile=643-645 tile=661-663
+#+ room_fill pside steel
+#+ room_fill pside__1 steel
+#+ room_fill pback blocks
+#+ room_fill pfl pfloor
+#+ room_fill pra dk
+#+ room_fill pra__1 dk
+#+ room_fill pra__2 dk
+#+ room_fill pra__3 dk
+#+ room_fill pra__4 dk
+#+ room_fill pra__5 dk
+#+ room_fill pra__6 dk
+#+ room_fill pra__7 dk
+#+ room_fill pra__8 dk
+#+ room_fill pra__9 dk
+#+ room_fill pra__10 dk
+#+ room_mask pra steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__1 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__2 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__3 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__4 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__5 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__6 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__7 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__8 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__9 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra__10 steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pra steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__1 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__2 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__3 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__4 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__5 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__6 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__7 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__8 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__9 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra__10 steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pra steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__1 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__2 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__3 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__4 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__5 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__6 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__7 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__8 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__9 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra__10 steel_shade r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pra pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__10 pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__1 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__2 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__3 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__4 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__5 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__6 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__7 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__8 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__9 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra__10 dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pra dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__1 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__2 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__3 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__4 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__5 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__6 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__7 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__8 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__9 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra__10 dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pra pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__1 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__2 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__3 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__4 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__5 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__6 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__7 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__8 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__9 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__10 pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__10 pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__1 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__2 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__3 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__4 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__5 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__6 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__7 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__8 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__9 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra__10 pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pra pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__10 pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__10 pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra__10 pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pra pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__10 pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__1 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__2 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__3 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__4 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__5 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__6 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__7 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__8 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__9 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra__10 pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pra dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__10 dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__1 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__2 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__3 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__4 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__5 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__6 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__7 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__8 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__9 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra__10 pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pra dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__1 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__2 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__3 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__4 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__5 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__6 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__7 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__8 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__9 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra__10 dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pra pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__1 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__2 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__3 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__4 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__5 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__6 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__7 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__8 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__9 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra__10 pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pra pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__1 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__2 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__3 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__4 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__5 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__6 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__7 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__8 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__9 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask pra__10 pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill prb dk
+#+ room_mask prb steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask prb steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask prb pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask prb pw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask prb dk r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask prb pw006d00 r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pw009200 r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pw2492ff r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask prb pbartex r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask prb pwdb0000 r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb pwdb4924 r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask prb dk r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask prb dk r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask prb pwff9200 r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask prb pwffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill pbar pbartex
+#+ room_fill pbarfoot pfloor
+#+ room_mask pbarfoot pbartex r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_fill pkeg dk
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0-1 0>r-1 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+35 0>r-37 g>0+145 0>g-147 b>0+254 0>b-256
+#+ room_mask pkeg steel r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+145 0>r-147 g>0+145 0>g-147 b>0+145 0>b-147
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+218 0>r-220 g>0+72 0>g-74 b>0+35 0>b-37
+#+ room_mask pkeg pfloor r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask pkeg steel r>0+254 0>r-256 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask pkeg pfloor r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_fill psign blocks
+#+ room_fill psign__1 blocks
+#+ room_fill psign__2 blocks
+#+ room_fill psign__3 blocks
+#+ room_fill psign__4 blocks
+#+ room_fill psign__5 blocks
+#+ room_fill psign__6 blocks
+#+ room_fill psign__7 blocks
+#+ room_fill psign__8 blocks
+#+ room_fill psign__9 blocks
+#+ room_fill psign__10 blocks
+#+ room_fill psign__11 blocks
+#+ room_fill psign__12 blocks
+#+ room_fill psign__13 blocks
+#+ room_fill psign__14 blocks
+#+ room_fill psign__15 blocks
+#+ room_fill psign__16 blocks
+#+ room_cells psign_at__at1_psignpic tile=8 col=11 row=0
+#+ room_at psign_at__at1_psignpic psignpic 5 16
+#+ room_fill ppuke blocks
+#+ room_fill ppuke__1 blocks
+#+ room_fill ppuke__2 blocks
+#+ room_fill ppuke__3 blocks
+#+ room_fill ppuke__4 blocks
+#+ room_cells psign_at__at1_puke0 tile=8 col=11 row=0
+#+ room_at psign_at__at1_puke0 puke0 -36 32
+#+ room_cells psign_at__at1_puke1 tile=8 col=11 row=0
+#+ room_at psign_at__at1_puke1 puke1 154 48
+#+ room_cells psign_at__at1_pposters tile=8 col=11 row=0
+#+ room_at psign_at__at1_pposters pposters -176 24
+#+ room_cells psign_at__at1_pspeaker0 tile=8 col=11 row=0
+#+ room_at psign_at__at1_pspeaker0 pspeaker0 244 32
+#+ room_cells psign_at__at1_pspeaker1 tile=8 col=11 row=0
+#+ room_at psign_at__at1_pspeaker1 pspeaker1 292 144
+#+ room_fill plampcell steel
+#+ room_react plamp -3 -5 lamp_mid:9
+#+ room_react_when lamp_dim cycle_step == 1
+#+ room_react_when lamp_bright cycle_step == 3
+#+ room_at pkegat pkegpic -32 -38
+#+ room_react pkegat -32 -38 leak0:6 leak1:6 leak2:6 leak3:6
+#+ room_at pdoorup_at pdoorupper -4 -20
+#+ room_at pdoor_at pdoormain -16 -52
+#+ room_react pdoorup_at -4 -20 pdoorupper:60
+#+ room_react pdoor_at -16 -52 pdoormain:60
+#+ on screen_8021 screen_87a1 screen_8f21 screen_96a1 under player 0 26 craft0:4 craft1:4 craft2:4 craft1:4
+#+ room_cells bar_ends_cells
+#+ room_fill bar_ends_cells bar_ends_7121"""

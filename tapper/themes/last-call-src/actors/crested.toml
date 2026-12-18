@@ -45,3 +45,111 @@ name = "arm"
 child = "arm-sprite-customer-24-bank1"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = "# The crested long-beaked space alien, bank 1, drinking as customer-f7@1: guest_beer.py crested."
+
+[[art]]
+lines = """
+also sprite-customer-fb@1 art/obj/mug-held.png 32 32 0 0
+pic sprite-customer-f9 art/sprite-customer-f9.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f3@1 art/sprite-customer-f3-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f2@1 art/sprite-customer-f2-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f4@1 art/sprite-customer-f4-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f5@1 art/sprite-customer-f5-bank1.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f8@1 art/sprite-customer-f8-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-fa@1 art/sprite-customer-fa-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f9@1 art/sprite-customer-f9-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f6@1 art/sprite-customer-f6-bank1.png 32 32 0 0
+pic sprite-customer-fb@1 art/sprite-customer-fb-bank1.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f7@1 art/sprite-customer-f7-bank1.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+placed sprite-customer-f9
+fit model sprite-customer-f9"""
+
+[[made_from]]
+lines = """
+cell sheet-39 AM02 sprite-customer-f3@1
+fit model sprite-customer-f3@1
+cell sheet-39 AM01 sprite-customer-f2@1
+fit model sprite-customer-f2@1
+cell sheet-39 AM03 sprite-customer-f4@1
+fit model sprite-customer-f4@1
+cell sheet-39 AM04 sprite-customer-f5@1"""
+
+[[made_from]]
+lines = """
+fit model sprite-customer-f5@1 sprite-legend-f5@1
+cell sheet-39 AM05 sprite-customer-f8@1
+fit model sprite-customer-f8@1
+kept sprite-customer-f6@1 (P02's; P03 shares it)
+cell sheet-16 P03 sprite-customer-fa@1
+fit model sprite-customer-fa@1
+cell sheet-195 GM06 sprite-customer-f9@1
+fit model sprite-customer-f9@1
+cell sheet-16 P02 sprite-customer-f6@1 sprite-customer-fb@1
+fit model sprite-customer-f6@1 sprite-customer-fb@1"""
+
+[[made_from]]
+lines = """
+cell sheet-16 P01 sprite-customer-f7@1
+fit model sprite-customer-f7@1"""
+
+[[frame_checks]]
+lines = "sprite-customer-f2@1 AM01 669af8d2335a289bd4957aa0d6123113a04892d4d798c84b865aa050a6cc69a0 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f3@1 AM02 fd20e3a3091b07defdd7d2056d2034851c322314ed1930171effcbdd590e0183 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f4@1 AM03 1aa482f16f23a37856def23d82ef7b46c5fdf8cfff0bebb3e1c0e8672be04b8c ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f5@1 AM04 e2501d8c26d998a24e3f431819d26f57b1284989bc7d1cbf91e64d5ced20eadb ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f6@1 P02 d24d37b33f9d68c1301637dcd855e36182159df19f90afd58815f6db1bb32d22 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f7@1 P01 0eb83cc5f74a101009820e15e13db724afd53844f892d505845ba6638a05151b ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f8@1 AM05 042870161892886554bb8cb7799e05fdb07cd86a15aa917a9a24e9d53b05f2ee ok"
+
+[[frame_checks]]
+lines = "sprite-customer-f9 AM06 984817cf5ae3958affb399779b9cbeed78f93d2e8eb1a612df28d0ffe2d91855 rim: a light rim: 15% of the edge much lighter than just inside it, in game pixels 7,1-23,31 | pens: 42 of the original's game pixels left clear (a part gone), in 7,0-25,30; 108 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 7,0-25,31"
+
+[[frame_checks]]
+lines = "sprite-customer-f9@1 GM06 5507eb80fd4ccfc5c9a3c0559e97eee9f17998230eddb81aec79818c9ac8cdd8 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-fa@1 P03 ed5a9df02f0ab5dcd7d1559cac31b0db3cf1a6a77c7c44cc4ee92b678a2b53f0 outline: 79% of the original's outline as fitted, under 80%"
+
+[[frame_checks]]
+lines = "sprite-customer-fb@1 P02 1cbdb239551d42b4e3d2ae8f7f50b11f8087d040ccaa3d4de33ab71857de0bc2 outline: 6% of the original's outline as fitted, under 80%"

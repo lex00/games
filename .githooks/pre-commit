@@ -153,3 +153,43 @@ if [ -n "$packages" ]; then
     echo "pre-commit: not scanned, this commit doesn't change them: $skipped" >&2
   fi
 fi
+
+# A theme built from its records (gameprinter#208): its art.txt and look.txt
+# must be what `gp theme build GAME THEME` makes from them, and no
+# made-from.txt or frame-checks.txt is back. Each theme this commit touches
+# (GAME/themes/THEME or GAME/themes/THEME-src) is checked as staged. A theme
+# with no build plan passes. A gp without the command (the published one,
+# until it has it) skips the check and says so.
+themes="$(git diff --cached --name-only --no-renames | sed -n 's#^\([^/]*\)/themes/\([^/]*\)/.*#\1 \2#p' | sed 's#-src$##' | sort -u)"
+if [ -n "$themes" ]; then
+  bgp="${GP:-}"
+  if [ -z "$bgp" ]; then
+    published="${GP_HOME:-$HOME/.gameprinter}/bin/gp"
+    if [ -x "$published" ]; then
+      bgp="$published"
+    else
+      for candidate in "$root/target/debug/gp" "$root/../gameprinter/target/debug/gp"; do
+        if [ -x "$candidate" ] && { [ -z "$bgp" ] || [ "$candidate" -nt "$bgp" ]; }; then
+          bgp="$candidate"
+        fi
+      done
+    fi
+  fi
+  if [ -z "$bgp" ] || ! "$bgp" theme build --help >/dev/null 2>&1; then
+    echo "pre-commit: no gp with \`gp theme build\` (${bgp:-none found}): the themes' built files are not checked" >&2
+  else
+    built="$(mktemp -d)"
+    while read -r game theme; do
+      [ -d "$game/themes/$theme/theme" ] || [ -n "$(git ls-files -- "$game/themes/$theme/theme")" ] || continue
+      git ls-files -z -- "$game/roms.toml" "$game/themes/$theme" "$game/themes/$theme-src" \
+        | git checkout-index -f -z --stdin --prefix="$built/"
+      if ! out="$("$bgp" theme build "$game" "$theme" --check --games "$built" 2>&1)"; then
+        printf '%s\n' "$out" >&2
+        echo "pre-commit: refusing $game/themes/$theme: its built files are not what its records make (gp theme build $game $theme --take --write takes an edit onto them; --write builds them again)" >&2
+        rm -rf "$built"
+        exit 1
+      fi
+    done <<< "$themes"
+    rm -rf "$built"
+  fi
+fi

@@ -2,3 +2,45 @@ format = "gp-actor 1"
 name = "bonus-spray"
 shares = ["sprite-bonus_object-5c", "sprite-bonus_object-5e", "sprite-bonus_object-5f", "sprite-bonus_object-61", "sprite-bonus_object-62", "sprite-bonus_object-64", "sprite-bonus_object-65", "sprite-bonus_object-67"]
 pictures = ["bonus-spray"]
+
+[[art]]
+lines = """
+# The spray is one painted fountain hung on the drop at the can's mouth, the one sprite the board shows once for the
+# whole spray; it rises and falls back by the drop's age, as the board's stack of pieces does. The pieces themselves
+# are drawn as nothing.
+pic sprite-bonus_object-68 art/obj/blank.png 32 32 0 0
+pic sprite-bonus_object-69 art/obj/spray-69.png 32 32 0 0
+timed sprite-bonus_object-69 3 6 art/obj/fountain-1.png 17 34 6 -24
+timed sprite-bonus_object-69 6 9 art/obj/fountain-2.png 30 60 0 -50
+timed sprite-bonus_object-69 9 12 art/obj/fountain-3.png 41 84 -6 -74
+timed sprite-bonus_object-69 12 15 art/obj/fountain-4.png 53 108 -12 -98
+timed sprite-bonus_object-69 15 18 art/obj/fountain-5.png 65 132 -18 -122
+timed sprite-bonus_object-69 18 21 art/obj/fountain-6.png 78 158 -24 -148
+timed sprite-bonus_object-69 21 41 art/obj/fountain-7.png 90 182 -30 -172
+timed sprite-bonus_object-69 41 44 art/obj/fountain-6.png 78 158 -24 -148
+timed sprite-bonus_object-69 44 47 art/obj/fountain-5.png 65 132 -18 -122
+timed sprite-bonus_object-69 47 50 art/obj/fountain-4.png 53 108 -12 -98
+timed sprite-bonus_object-69 50 53 art/obj/fountain-3.png 41 84 -6 -74
+timed sprite-bonus_object-69 53 56 art/obj/fountain-2.png 30 60 0 -50"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+# Picture 00 is the game's empty sprite, which it shows where a body has nothing to draw: nothing here too.
+pic sprite-bartender_part-00 art/obj/blank.png 32 32 0 0
+pic sprite-dancer-00 art/obj/blank.png 32 32 0 0
+pic sprite-mug-00 art/obj/blank.png 32 32 0 0
+pic sprite-player-00 art/obj/blank.png 32 32 0 0
+pic sprite-tap-00 art/obj/blank.png 32 32 0 0"""
+
+[[made_from]]
+lines = "placed sprite-bartender_part-00 sprite-dancer-00 sprite-mug-00 sprite-player-00 sprite-tap-00"
+
+[[made_from]]
+lines = "placed sprite-bonus_object-68"
+
+[[made_from]]
+lines = "fit model sprite-bonus_object-68 sprite-player-68"

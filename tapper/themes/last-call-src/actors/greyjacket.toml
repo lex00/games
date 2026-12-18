@@ -54,3 +54,63 @@ name = "arm"
 child = "arm-sprite-customer-24-with-95-bank1"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+# spikes in bank 1, recoloured from his bank 0 pictures.
+pic sprite-customer-90@1 art/sprite-customer-90-bank1.png 32 32 0 0
+pic sprite-customer-91@1 art/sprite-customer-91-bank1.png 32 32 0 0
+pic sprite-customer-92@1 art/sprite-customer-92-bank1.png 32 32 0 0
+pic sprite-customer-93@1 art/sprite-customer-93-bank1.png 32 32 0 0
+pic sprite-customer-96@1 art/sprite-customer-96-bank1.png 32 32 0 0
+pic sprite-customer-95@1 art/sprite-customer-95-bank1.png 32 32 0 0
+pic sprite-customer-94@1 art/sprite-customer-94-bank1.png 32 33 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-97@1 art/sprite-customer-97-bank1.png 32 32 0 0"
+
+[[made_from]]
+lines = """
+cell sheet-126 DV01 sprite-customer-95@1
+fit model sprite-customer-95@1"""
+
+[[made_from]]
+lines = """
+cell sheet-126 DV02 sprite-customer-94@1
+fit model sprite-customer-94@1
+cell sheet-157 FA01 sprite-customer-90@1
+fit model sprite-customer-90@1
+cell sheet-157 FA02 sprite-customer-91@1
+fit model sprite-customer-91@1
+cell sheet-157 FA03 sprite-customer-92@1
+fit model sprite-customer-92@1
+cell sheet-157 FA04 sprite-customer-93@1
+fit model sprite-customer-93@1
+cell sheet-157 FA05 sprite-customer-96@1
+fit model sprite-customer-96@1
+cell sheet-177 FU16 sprite-customer-97@1
+fit model sprite-customer-97@1"""
+
+[[frame_checks]]
+lines = "sprite-customer-90@1 FA01 5b7f71743d42d8d9cb16dab4442ec4196141c3b559e59cb08c8b104724fcb850 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-91@1 FA02 22e04a37eabb04d152e0a37406a80c06ce1d1f7f9d8ece504e07f558c58f736d ok"
+
+[[frame_checks]]
+lines = "sprite-customer-92@1 FA03 e87eec37b2f194dcf77f72947e6b40c9e8e5cc57f0b808c37c1114f57f13d8eb ok"
+
+[[frame_checks]]
+lines = "sprite-customer-93@1 FA04 bcc27efe44ab4bafc0453f85dd805429fa190b1a83256685ab7c4017385240a3 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-94@1 DV02 a135fea76cbfa83edf879c8a078a66db2d7690b345e83c486936af7e416c8e7e ok"
+
+[[frame_checks]]
+lines = "sprite-customer-95@1 DV01 c0a1de775556465210dad07d4af12daac962c83df0db8aa3dd927a18ab1b3c96 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-96@1 FA05 47c07bee6ca53bbe5570eea521ada9308ff7f015f4cecbb611648b16564cd345 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-97@1 FU16 7c90c974f3638c11f8958eaf49a2f0bb6630b6d9c5621c27ed0bdedc980866b8 ok"

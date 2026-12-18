@@ -1,0 +1,204 @@
+format = "gp-room 1"
+name = "screen_69a1"
+
+[[art]]
+lines = """
+# The ballpark bar (levels 3 to 5), built back to front. So far: the sky with its clouds as one painting across the
+# top, the mown field as one painting, and the airship. Everything else is still the board's own.
+#+ room screen_69a1 sets=tapper,tapperg,tappera
+#+ room_cells sky tile=0x006 tile=0x349 tile=0x34e tile=0x2c8 tile=0x2c9 tile=0x36d-0x36f tile=0x371-0x373 tile=0x376 tile=0x378-0x37a tile=0x37c-0x383 tile=0x385-0x386
+#+ room_cells turf tile=0x00a
+#+ room_cells blimp_top tile=0x37a
+#+ room_fill sky sky
+#+ room_fill sky clouds
+# The airship's strip is only the top four rows of cells tall (the airship flies there), so each layer of it
+# is laid on just those rows of its class: the cells not in the class, then rows 0 to 3 that are not those.
+#+ room_cells not_sky !sky
+#+ room_cells sky_top row=0-3 !not_sky
+#+ room_fill sky_top blimp_strip
+#+ room_fill turf turf
+# The sky moves: the clouds drift right and the airship crosses to the left, each behind the stand, the hoods and the
+# umbrellas, and wraps round (the airship's strip is wider than the screen, so it leaves wholly first).
+#+ room_scroll clouds 1 2
+#+ room_scroll blimp_strip -4 3
+# The stands on the right: one painting of a grandstand laid over the stand's own shape (every pixel of its cells
+# that is not field or sky), the field and the sky carried on under its edge, and a tunnel with its striped awning
+# at each bar's end, placed whole.
+#+ room_cells stand tile=0x00b tile=0x00c tile=0x2ca tile=0x2d0 tile=0x2d7-0x2da tile=0x2e1-0x2e6 tile=0x2ed-0x2ee tile=0x2f0-0x2f3 tile=0x2f8-0x2fe tile=0x302-0x309 tile=0x30e-0x310 tile=0x319-0x31c tile=0x325-0x326 tile=0x330-0x332 tile=0x336-0x339 tile=0x34a tile=0x34c tile=0x34f tile=0x360-0x365 tile=0x2d1 tile=0x2db
+#+ room_cells tunnel_at tile=0x327
+# Under the stand, the sky and the field; over them the stand's painting on everything that is not sky, clear left
+# of the stand's own edge so the field runs up to the first step.
+#+ room_fill stand backdrop
+#+ room_mask stand sky b>r+150
+#+ room_mask stand clouds b>r+150
+#+ room_cells not_stand !stand
+#+ room_cells stand_top row=0-3 !not_stand
+#+ room_mask stand_top blimp_strip b>r+150
+#+ room_mask stand bleachers r>b-150
+# What is not redrawn yet (the bars, the taps' crates and umbrellas) keeps the board's own colours for now: each of
+# its colours laid as a flat swatch on the pixels the player's own romset draws in it, with the field and the sky
+# under them. These lines go as each thing gets its own picture.
+#+ room_cells bar tile=0x311 tile=0x312 tile=0x313 tile=0x314 tile=0x31d tile=0x31e tile=0x31f tile=0x327 tile=0x328 tile=0x329 tile=0x32a tile=0x346 tile=0x347 tile=0x348
+#+ room_cells cart tile=0x2cc tile=0x2cd tile=0x2ce tile=0x2cf tile=0x2d3 tile=0x2d4 tile=0x2d5 tile=0x2d6 tile=0x2de tile=0x2df tile=0x2e0 tile=0x2e7 tile=0x2ea tile=0x2eb tile=0x2ec tile=0x2ef tile=0x2f5 tile=0x2f6 tile=0x2f7 tile=0x2ff tile=0x301 tile=0x30a tile=0x30b tile=0x30c tile=0x30d tile=0x315 tile=0x316 tile=0x317 tile=0x318 tile=0x321 tile=0x322 tile=0x323 tile=0x32b tile=0x32c tile=0x32d tile=0x32e tile=0x334 tile=0x355 tile=0x35b tile=0x366 tile=0x367
+#+ room_cells rest !sky !turf !stand !bar !cart
+#+ room_cells barend tile=0x311 tile=0x31d tile=0x327 tile=0x328 tile=0x34b
+#+ room_fill rest dk
+#+ room_mask rest turf g>r+60 g>b+60
+#+ room_mask rest sky b>r+150 g>r+80
+#+ room_mask rest clouds b>r+150 g>r+80
+#+ room_mask rest sw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask rest swff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask rest sw492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw922400 r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw00006d r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask rest sw6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask rest swffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask rest swdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask rest sw0024b6 r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask rest sw494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask rest swff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+# The stand shows through a bar's last cells where the board draws its grey there.
+#+ room_mask barend turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask barend bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+# The bars: one painting of a bar's rows (runway/bar.py) laid on every pixel the board draws its bar in, so the bar
+# keeps the board's exact shape: red painted planks on top, a frame, a shelf, a footrest. The legs are their own
+# wood. The field and the stand show where the board draws them in a bar's cells.
+#+ room_fill bar bar_all
+#+ room_mask bar turf g>r+60 g>b+60
+#+ room_mask bar turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask bar bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask bar bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+# A bar's last pixels lie in cells of the stand: the bar's colours there are the bar too.
+#+ room_mask stand bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all 0>max-20
+#+ room_mask barend bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+# The bars' ends made smooth: one picture the screen's size, clear but for a few pixels at each bar's end, where
+# the board's staircase of steps becomes a slope and its square corners round ones (runway/bar_ends.py makes it
+# from the built room; the owner, 2026-12-05: 'all the bars should have smooth corners and edges at the ends').
+#+ room_fill bar bar_ends
+#+ room_fill barend bar_ends
+#+ room_fill stand bar_ends
+#+ room_fill turf bar_ends
+#+ room_fill rest bar_ends
+# The tunnels' anchor cells are ones the board mirrors: the picture is stored turned round and its offset given from
+# the cell's other side, so each comes out facing the field at its bar's end.
+#+ room_at tunnel_at tunnel -68 -100
+# The carts on the left: under each, the sky and the field; then its umbrella and the cart itself, with its barrel
+# in ice and its wheel, placed whole, one at each bar's end.
+#+ room_fill cart backdrop
+#+ room_fill cart clouds
+#+ room_cells not_cart !cart
+#+ room_cells cart_top row=0-3 !not_cart
+#+ room_fill cart_top blimp_strip
+#+ room_at blimp_top umbrella -186 30
+#+ room_at blimp_top cart -158 53
+#+ room_at blimp_top umbrella -218 126
+#+ room_at blimp_top cart -190 149
+#+ room_at blimp_top umbrella -250 222
+#+ room_at blimp_top cart -222 245
+#+ room_at blimp_top umbrella -282 318
+#+ room_at blimp_top cart -254 341
+# Things the crowd left on the steps, in the stand's open spaces clear of the hoods.
+#+ room_at blimp_top prop_towel 226 30
+#+ room_at blimp_top prop_cooler 240 1
+#+ room_at blimp_top prop_hand 244 56
+#+ room_at blimp_top prop_mugtrio 221 216
+#+ room_at blimp_top prop_keys 267 148
+#+ room_at blimp_top prop_mugs 191 126
+#+ room_at blimp_top prop_dog 256 112"""
+
+[[art]]
+lines = """
+#+ room screen_69a1 sets=rbtapper
+#+ room_cells sky tile=6 tile=762-765 tile=772 tile=905-924
+#+ room_cells turf tile=10 tile=816 tile=883
+#+ room_cells blimp_top tile=906
+#+ room_fill sky sky
+#+ room_fill sky clouds
+#+ room_cells not_sky !sky
+#+ room_cells sky_top row=0-3 !not_sky
+#+ room_fill sky_top blimp_strip
+#+ room_fill turf turf
+#+ room_scroll clouds 1 2
+#+ room_scroll blimp_strip -4 3
+#+ room_cells stand tile=11-617 tile=766-771 tile=773-807 tile=860-864 tile=866 tile=870-882 tile=884-897
+#+ room_cells tunnel_at tile=869
+#+ room_fill stand backdrop
+#+ room_mask stand sky b>r+150
+#+ room_mask stand clouds b>r+150
+#+ room_cells not_stand !stand
+#+ room_cells stand_top row=0-3 !not_stand
+#+ room_mask stand_top blimp_strip b>r+150
+#+ room_mask stand bleachers r>b-150
+#+ room_cells bar tile=853-859 tile=865 tile=867-869
+#+ room_cells cart tile=808-815 tile=817-852
+#+ room_cells rest !sky !turf !stand !bar !cart
+#+ room_cells barend tile=865 tile=867-869 tile=898
+#+ room_fill rest dk
+#+ room_mask rest turf g>r+60 g>b+60
+#+ room_mask rest sky b>r+150 g>r+80
+#+ room_mask rest clouds b>r+150 g>r+80
+#+ room_cells not_rest !rest
+#+ room_cells rest_top row=0-3 !not_rest
+#+ room_mask rest_top blimp_strip b>r+150 g>r+80
+#+ room_mask rest sw000000 r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask rest swff0000 r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask rest sw492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw922400 r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw6d2400 r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask rest sw00006d r>0-1 0>r-1 g>0-1 0>g-1 b>0+108 0>b-110
+#+ room_mask rest sw6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
+#+ room_mask rest swffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
+#+ room_mask rest swdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
+#+ room_mask rest sw0024b6 r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
+#+ room_mask rest sw494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
+#+ room_mask rest swff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+#+ room_mask barend turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask barend bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_fill bar bar_all
+#+ room_mask bar turf g>r+60 g>b+60
+#+ room_mask bar turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask bar bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+#+ room_mask bar bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask stand bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_mask barend bar_all 0>max-20
+#+ room_mask barend bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+#+ room_fill bar bar_ends
+#+ room_fill barend bar_ends
+#+ room_fill stand bar_ends
+#+ room_fill turf bar_ends
+#+ room_fill rest bar_ends
+#+ room_at tunnel_at tunnel -68 -100
+#+ room_fill cart backdrop
+#+ room_fill cart clouds
+#+ room_cells not_cart !cart
+#+ room_cells cart_top row=0-3 !not_cart
+#+ room_fill cart_top blimp_strip
+#+ room_at blimp_top umbrella -186 30
+#+ room_at blimp_top cart -158 53
+#+ room_at blimp_top umbrella -218 126
+#+ room_at blimp_top cart -190 149
+#+ room_at blimp_top umbrella -250 222
+#+ room_at blimp_top cart -222 245
+#+ room_at blimp_top umbrella -282 318
+#+ room_at blimp_top cart -254 341
+#+ room_at blimp_top prop_towel 226 30
+#+ room_at blimp_top prop_cooler 240 1
+#+ room_at blimp_top prop_hand 244 56
+#+ room_at blimp_top prop_mugtrio 221 216
+#+ room_at blimp_top prop_keys 267 148
+#+ room_at blimp_top prop_mugs 191 126
+#+ room_at blimp_top prop_dog 256 112"""

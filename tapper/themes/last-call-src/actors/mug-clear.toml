@@ -1,3 +1,82 @@
 format = "gp-actor 1"
 name = "mug-clear"
 pictures = ["mug-clear"]
+
+[[art]]
+lines = """
+pic sprite-mug-14 art/obj/mug-14.png 32 32 0 0
+pic sprite-mug-17 art/obj/mug-17.png 32 32 0 0
+pic sprite-mug-10 art/obj/mug-10.png 32 32 0 0"""
+
+[[art]]
+lines = """
+pic sprite-bonus_object-10 art/obj/mug-10.png 32 32 0 0
+pic sprite-bonus_object-14 art/obj/mug-14.png 32 32 0 0
+pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
+# The empty mug the round-eyed alien throws back, behind his arm and legs while it passes them (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'): a picture for each place it stands right of his throwing half. In play the mug is the mug entity's (sprite-mug-17).
+#+ with sprite-customer-e6@0*1-0 pic sprite-mug-17 art/drink/mug-17-behind-bank0-0.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-2 pic sprite-mug-17 art/drink/mug-17-behind-bank0-2.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-4 pic sprite-mug-17 art/drink/mug-17-behind-bank0-4.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-6 pic sprite-mug-17 art/drink/mug-17-behind-bank0-6.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-8 pic sprite-mug-17 art/drink/mug-17-behind-bank0-8.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-10 pic sprite-mug-17 art/drink/mug-17-behind-bank0-10.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-12 pic sprite-mug-17 art/drink/mug-17-behind-bank0-12.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-14 pic sprite-mug-17 art/drink/mug-17-behind-bank0-14.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-16 pic sprite-mug-17 art/drink/mug-17-behind-bank0-16.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-18 pic sprite-mug-17 art/drink/mug-17-behind-bank0-18.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-20 pic sprite-mug-17 art/drink/mug-17-behind-bank0-20.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-22 pic sprite-mug-17 art/drink/mug-17-behind-bank0-22.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-24 pic sprite-mug-17 art/drink/mug-17-behind-bank0-24.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-26 pic sprite-mug-17 art/drink/mug-17-behind-bank0-26.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-28 pic sprite-mug-17 art/drink/mug-17-behind-bank0-28.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-30 pic sprite-mug-17 art/drink/mug-17-behind-bank0-30.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-32 pic sprite-mug-17 art/drink/mug-17-behind-bank0-32.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-34 pic sprite-mug-17 art/drink/mug-17-behind-bank0-34.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-36 pic sprite-mug-17 art/drink/mug-17-behind-bank0-36.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-0 pic sprite-mug-17 art/drink/mug-17-behind-bank1-0.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-2 pic sprite-mug-17 art/drink/mug-17-behind-bank1-2.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-4 pic sprite-mug-17 art/drink/mug-17-behind-bank1-4.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-6 pic sprite-mug-17 art/drink/mug-17-behind-bank1-6.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-8 pic sprite-mug-17 art/drink/mug-17-behind-bank1-8.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-10 pic sprite-mug-17 art/drink/mug-17-behind-bank1-10.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-12 pic sprite-mug-17 art/drink/mug-17-behind-bank1-12.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-14 pic sprite-mug-17 art/drink/mug-17-behind-bank1-14.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-16 pic sprite-mug-17 art/drink/mug-17-behind-bank1-16.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-18 pic sprite-mug-17 art/drink/mug-17-behind-bank1-18.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-20 pic sprite-mug-17 art/drink/mug-17-behind-bank1-20.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-22 pic sprite-mug-17 art/drink/mug-17-behind-bank1-22.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-24 pic sprite-mug-17 art/drink/mug-17-behind-bank1-24.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-26 pic sprite-mug-17 art/drink/mug-17-behind-bank1-26.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-28 pic sprite-mug-17 art/drink/mug-17-behind-bank1-28.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-30 pic sprite-mug-17 art/drink/mug-17-behind-bank1-30.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-32 pic sprite-mug-17 art/drink/mug-17-behind-bank1-32.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-34 pic sprite-mug-17 art/drink/mug-17-behind-bank1-34.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-36 pic sprite-mug-17 art/drink/mug-17-behind-bank1-36.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-0 pic sprite-mug-17 art/drink/mug-17-behind-bank3-0.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-2 pic sprite-mug-17 art/drink/mug-17-behind-bank3-2.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-4 pic sprite-mug-17 art/drink/mug-17-behind-bank3-4.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-6 pic sprite-mug-17 art/drink/mug-17-behind-bank3-6.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-8 pic sprite-mug-17 art/drink/mug-17-behind-bank3-8.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-10 pic sprite-mug-17 art/drink/mug-17-behind-bank3-10.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-12 pic sprite-mug-17 art/drink/mug-17-behind-bank3-12.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-14 pic sprite-mug-17 art/drink/mug-17-behind-bank3-14.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-16 pic sprite-mug-17 art/drink/mug-17-behind-bank3-16.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-18 pic sprite-mug-17 art/drink/mug-17-behind-bank3-18.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-20 pic sprite-mug-17 art/drink/mug-17-behind-bank3-20.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-22 pic sprite-mug-17 art/drink/mug-17-behind-bank3-22.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-24 pic sprite-mug-17 art/drink/mug-17-behind-bank3-24.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-26 pic sprite-mug-17 art/drink/mug-17-behind-bank3-26.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-28 pic sprite-mug-17 art/drink/mug-17-behind-bank3-28.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-30 pic sprite-mug-17 art/drink/mug-17-behind-bank3-30.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-32 pic sprite-mug-17 art/drink/mug-17-behind-bank3-32.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-34 pic sprite-mug-17 art/drink/mug-17-behind-bank3-34.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-36 pic sprite-mug-17 art/drink/mug-17-behind-bank3-36.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-legend-17 art/obj/mug-17.png 32 32 0 0"
+
+[[art]]
+lines = "#+ on screen_69a1 pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0"
+
+[[made_from]]
+lines = "placed sprite-legend-17 sprite-bonus_object-7f sprite-bonus_object-21 sprite-bonus_object-0b sprite-bonus_object-0c"

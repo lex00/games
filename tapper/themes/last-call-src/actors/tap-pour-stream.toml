@@ -2,3 +2,12 @@ format = "gp-actor 1"
 name = "tap-pour-stream"
 shares = ["sprite-bartender_part-0a"]
 pictures = ["tap-pour-stream"]
+
+[[art]]
+lines = """
+# The pour (runway/samples/pour16.png): a twisted rope of beer into ornate foam curls, the curls at the beer's level
+# as the mug fills, counted from the board's beer pieces stacked on the stream's own place.
+#+ with sprite-bonus_object-21*2+0 pic sprite-bartender_part-0a art/obj/pour-3.png 32 32 0 0
+#+ with sprite-bonus_object-21*1+0 pic sprite-bartender_part-0a art/obj/pour-2.png 32 32 0 0
+#+ with sprite-bonus_object-7f*1+0 pic sprite-bartender_part-0a art/obj/pour-1.png 32 32 0 0
+pic sprite-bartender_part-0a art/obj/pour-0.png 32 32 0 0"""

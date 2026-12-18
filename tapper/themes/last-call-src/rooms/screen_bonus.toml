@@ -1,0 +1,332 @@
+format = "gp-room 1"
+name = "screen_bonus"
+
+[[art]]
+lines = """
+#+ room screen_bonus sets=tapper,tapperg,tappera
+#+ room_cells w7 tile=0x007
+#+ room_cells w8 tile=0x008
+#+ room_cells logo tile=0x135-0x17a tile=0x00e
+#+ room_cells logo_top tile=0x179
+#+ room_cells btop tile=0x001 tile=0x17b
+#+ room_cells bend tile=0x17b
+#+ room_cells bfront tile=0x180-0x183 tile=0x17c-0x17f
+#+ room_cells bfloor tile=0x000
+#+ room_cells bside tile=0x17d-0x17f
+#+ room_cells bside_lip tile=0x17c
+#+ room_cells bgap tile=0x184
+#+ room_cells brail tile=0x185-0x18c
+#+ room_cells br185 tile=0x185
+#+ room_cells br186 tile=0x186
+#+ room_cells br187 tile=0x187
+#+ room_cells br188 tile=0x188
+#+ room_cells br189 tile=0x189
+#+ room_cells br18a tile=0x18a
+#+ room_cells br18b tile=0x18b
+#+ room_cells br18c tile=0x18c
+#+ room_fill w7 wall64
+#+ room_fill w8 t008
+#+ room_fill logo t008
+#+ room_fill bgap wall64
+#+ room_fill brail wall64
+#+ room_at logo_top wide00|wide01|wide02|wide03|wide04|wide05|wide06|wide07|wide08|wide09|wide10|wide11|wide12 -5 -10
+#+ room_at logo_top sign_left -120 8
+# On the right wall a mounted buck, and a brass lamp each side of the painting.
+#+ room_at logo_top buck 290 10
+#+ room_at logo_top lamp_l -28 32
+#+ room_at logo_top lamp_r 248 32
+#+ room_fill bfloor t004
+# The floor's ends behind the counter and the two near rails, on straight lines.
+#+ room_fill bgap bgap
+#+ room_fill br185 br185
+#+ room_fill br186 br186
+#+ room_fill br187 br187
+#+ room_fill br188 br188
+#+ room_fill br189 br189
+#+ room_fill br18a br18a
+#+ room_fill br18b br18b
+#+ room_fill br18c br18c
+#+ room_at logo_top brr21_31 368 304
+#+ room_at logo_top brr22_31 368 320
+#+ room_at logo_top brr23_31 368 336
+#+ room_fill btop btop2
+#+ room_fill bend bwedge
+#+ room_fill bfront bfront
+#+ room_fill bside bside
+#+ room_fill bside_lip bside_lip
+# The right side's wall pieces again, unmirrored, so the wall's seams run true there too.
+#+ room_at logo_top bwedge_r 320 192
+#+ room_at logo_top bwedge_r 336 208
+#+ room_at logo_top bside_lip_r 336 224
+#+ room_at logo_top bside_r 336 240
+#+ room_at logo_top bside_r 336 256
+#+ room_at logo_top bside_r 336 272
+#+ room_at logo_top bside_r 336 288
+#+ room_at logo_top bside_r 336 304
+# After the punk bar (the bar shown is 2) the round is in the punk club: one picture of its walls, sign, floor and
+# red bar over the whole room (last-call-src/scripts/bonus-scenes/punk-bonus-room.py).
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_punk shown == 2
+# After the ballpark (the bar shown is 1) the round is outside at one of its bars, in three layers over the whole
+# room: the sky, the airship drifting left high up (a game pixel every 6 frames, round again once it has left),
+# then the outfield fence, the grass and the red plank bar (last-call-src/scripts/bonus-scenes/sports-bonus.py).
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_sky shown == 1
+#+ room_react logo_top 72 -16 snone:1
+#+ room_react_when blimp shown == 1
+#+ room_react_drift -1 0 6
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_front shown == 1
+# After the space port (the bar shown is 3) the round is at one of its bars, in three layers over the whole room:
+# the stars, a planet and a pale band of nebula, the starship drifting left behind the counter (a game pixel
+# every 2 frames, round again once it has left), then the deck and the port's metal bar, with nothing behind
+# the counter (last-call-src/scripts/bonus-scenes/space-bonus.py).
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_back shown == 3
+#+ room_react logo_top 32 24 snone:1
+#+ room_react_when bonus_space_ship shown == 3
+#+ room_react_drift -1 0 2
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_front shown == 3"""
+
+[[art]]
+lines = """
+#+ room screen_bonus sets=rbtapper
+#+ room_cells w7__x1 tile=7 col=31 row=21
+#+ room_cells w7 tile=7 !w7__x1
+#+ room_cells w8__x1 tile=8 col=8 row=2
+#+ room_cells w8__x2 tile=8 col=9 row=2
+#+ room_cells w8__x3 tile=8 col=10 row=2
+#+ room_cells w8__x4 tile=8 col=19 row=2
+#+ room_cells w8__x5 tile=8 col=20 row=2
+#+ room_cells w8__x6 tile=8 col=8 row=3
+#+ room_cells w8__x7 tile=8 col=9 row=3
+#+ room_cells w8__x8 tile=8 col=10 row=3
+#+ room_cells w8__x9 tile=8 col=20 row=3
+#+ room_cells w8__x10 tile=8 col=8 row=4
+#+ room_cells w8__x11 tile=8 col=9 row=4
+#+ room_cells w8__x12 tile=8 col=10 row=4
+#+ room_cells w8__x13 tile=8 col=20 row=4
+#+ room_cells w8__x14 tile=8 col=8 row=5
+#+ room_cells w8__x15 tile=8 col=9 row=5
+#+ room_cells w8__x16 tile=8 col=20 row=5
+#+ room_cells w8__x17 tile=8 col=8 row=6
+#+ room_cells w8__x18 tile=8 col=9 row=6
+#+ room_cells w8__x19 tile=8 col=20 row=6
+#+ room_cells w8__x20 tile=8 col=8 row=7
+#+ room_cells w8__x21 tile=8 col=9 row=7
+#+ room_cells w8__x22 tile=8 col=10 row=7
+#+ room_cells w8__x23 tile=8 col=20 row=7
+#+ room_cells w8__x24 tile=8 col=8 row=8
+#+ room_cells w8__x25 tile=8 col=9 row=8
+#+ room_cells w8__x26 tile=8 col=10 row=8
+#+ room_cells w8__x27 tile=8 col=20 row=8
+#+ room_cells w8__x28 tile=8 col=8 row=9
+#+ room_cells w8__x29 tile=8 col=9 row=9
+#+ room_cells w8__x30 tile=8 col=10 row=9
+#+ room_cells w8__x31 tile=8 col=19 row=9
+#+ room_cells w8__x32 tile=8 col=20 row=9
+#+ room_cells w8__x33 tile=8 col=8 row=10
+#+ room_cells w8__x34 tile=8 col=9 row=10
+#+ room_cells w8__x35 tile=8 col=10 row=10
+#+ room_cells w8__x36 tile=8 col=11 row=10
+#+ room_cells w8__x37 tile=8 col=19 row=10
+#+ room_cells w8__x38 tile=8 col=20 row=10
+#+ room_cells w8__x39 tile=8 col=8 row=11
+#+ room_cells w8__x40 tile=8 col=9 row=11
+#+ room_cells w8__x41 tile=8 col=10 row=11
+#+ room_cells w8__x42 tile=8 col=11 row=11
+#+ room_cells w8__x43 tile=8 col=12 row=11
+#+ room_cells w8__x44 tile=8 col=13 row=11
+#+ room_cells w8__x45 tile=8 col=17 row=11
+#+ room_cells w8__x46 tile=8 col=18 row=11
+#+ room_cells w8__x47 tile=8 col=19 row=11
+#+ room_cells w8__x48 tile=8 col=20 row=11
+#+ room_cells w8 tile=8-255 !w8__x1 !w8__x2 !w8__x3 !w8__x4 !w8__x5 !w8__x6 !w8__x7 !w8__x8 !w8__x9 !w8__x10 !w8__x11 !w8__x12 !w8__x13 !w8__x14 !w8__x15 !w8__x16 !w8__x17 !w8__x18 !w8__x19 !w8__x20 !w8__x21 !w8__x22 !w8__x23 !w8__x24 !w8__x25 !w8__x26 !w8__x27 !w8__x28 !w8__x29 !w8__x30 !w8__x31 !w8__x32 !w8__x33 !w8__x34 !w8__x35 !w8__x36 !w8__x37 !w8__x38 !w8__x39 !w8__x40 !w8__x41 !w8__x42 !w8__x43 !w8__x44 !w8__x45 !w8__x46 !w8__x47 !w8__x48
+#+ room_cells logo tile=256-334
+#+ room_cells logo__1 tile=8 col=8 row=2
+#+ room_cells logo__2 tile=8 col=9 row=2
+#+ room_cells logo__3 tile=8 col=10 row=2
+#+ room_cells logo__4 tile=0 col=14 row=2
+#+ room_cells logo__5 tile=0 col=15 row=2
+#+ room_cells logo__6 tile=0 col=16 row=2
+#+ room_cells logo__7 tile=8 col=19 row=2
+#+ room_cells logo__8 tile=8 col=20 row=2
+#+ room_cells logo__9 tile=8 col=8 row=3
+#+ room_cells logo__10 tile=8 col=9 row=3
+#+ room_cells logo__11 tile=8 col=10 row=3
+#+ room_cells logo__12 tile=8 col=20 row=3
+#+ room_cells logo__13 tile=8 col=8 row=4
+#+ room_cells logo__14 tile=8 col=9 row=4
+#+ room_cells logo__15 tile=8 col=10 row=4
+#+ room_cells logo__16 tile=8 col=20 row=4
+#+ room_cells logo__17 tile=8 col=8 row=5
+#+ room_cells logo__18 tile=8 col=9 row=5
+#+ room_cells logo__19 tile=8 col=20 row=5
+#+ room_cells logo__20 tile=8 col=8 row=6
+#+ room_cells logo__21 tile=8 col=9 row=6
+#+ room_cells logo__22 tile=8 col=20 row=6
+#+ room_cells logo__23 tile=8 col=8 row=7
+#+ room_cells logo__24 tile=8 col=9 row=7
+#+ room_cells logo__25 tile=8 col=10 row=7
+#+ room_cells logo__26 tile=8 col=20 row=7
+#+ room_cells logo__27 tile=8 col=8 row=8
+#+ room_cells logo__28 tile=8 col=9 row=8
+#+ room_cells logo__29 tile=8 col=10 row=8
+#+ room_cells logo__30 tile=8 col=20 row=8
+#+ room_cells logo__31 tile=8 col=8 row=9
+#+ room_cells logo__32 tile=8 col=9 row=9
+#+ room_cells logo__33 tile=8 col=10 row=9
+#+ room_cells logo__34 tile=0 col=16 row=9
+#+ room_cells logo__35 tile=8 col=19 row=9
+#+ room_cells logo__36 tile=8 col=20 row=9
+#+ room_cells logo__37 tile=8 col=8 row=10
+#+ room_cells logo__38 tile=8 col=9 row=10
+#+ room_cells logo__39 tile=8 col=10 row=10
+#+ room_cells logo__40 tile=8 col=11 row=10
+#+ room_cells logo__41 tile=8 col=19 row=10
+#+ room_cells logo__42 tile=8 col=20 row=10
+#+ room_cells logo__43 tile=8 col=8 row=11
+#+ room_cells logo__44 tile=8 col=9 row=11
+#+ room_cells logo__45 tile=8 col=10 row=11
+#+ room_cells logo__46 tile=8 col=11 row=11
+#+ room_cells logo__47 tile=8 col=12 row=11
+#+ room_cells logo__48 tile=8 col=13 row=11
+#+ room_cells logo__49 tile=8 col=17 row=11
+#+ room_cells logo__50 tile=8 col=18 row=11
+#+ room_cells logo__51 tile=8 col=19 row=11
+#+ room_cells logo__52 tile=8 col=20 row=11
+#+ room_cells logo_top tile=8 col=8 row=2
+#+ room_cells btop tile=1 tile=335
+#+ room_cells bend tile=335
+#+ room_cells bfront tile=336-343
+#+ room_cells bfloor__x1 tile=0 col=14 row=2
+#+ room_cells bfloor__x2 tile=0 col=15 row=2
+#+ room_cells bfloor__x3 tile=0 col=16 row=2
+#+ room_cells bfloor__x4 tile=0 col=16 row=9
+#+ room_cells bfloor tile=0 !bfloor__x1 !bfloor__x2 !bfloor__x3 !bfloor__x4
+#+ room_cells bside tile=338 tile=340 tile=342
+#+ room_cells bside_lip tile=336
+#+ room_cells bgap tile=344
+#+ room_cells brail tile=345-353
+#+ room_cells brail__1 tile=7 col=31 row=21
+#+ room_cells br185 tile=345
+#+ room_cells br186 tile=346
+#+ room_cells br187 tile=347
+#+ room_cells br187__1 tile=7 col=31 row=21
+#+ room_cells br188 tile=348
+#+ room_cells br189 tile=349
+#+ room_cells br18a tile=353
+#+ room_cells br18b tile=352
+#+ room_cells br18c tile=350
+#+ room_fill w7 wall64
+#+ room_fill w8 t008
+#+ room_fill logo t008
+#+ room_fill logo__1 t008
+#+ room_fill logo__2 t008
+#+ room_fill logo__3 t008
+#+ room_fill logo__4 t008
+#+ room_fill logo__5 t008
+#+ room_fill logo__6 t008
+#+ room_fill logo__7 t008
+#+ room_fill logo__8 t008
+#+ room_fill logo__9 t008
+#+ room_fill logo__10 t008
+#+ room_fill logo__11 t008
+#+ room_fill logo__12 t008
+#+ room_fill logo__13 t008
+#+ room_fill logo__14 t008
+#+ room_fill logo__15 t008
+#+ room_fill logo__16 t008
+#+ room_fill logo__17 t008
+#+ room_fill logo__18 t008
+#+ room_fill logo__19 t008
+#+ room_fill logo__20 t008
+#+ room_fill logo__21 t008
+#+ room_fill logo__22 t008
+#+ room_fill logo__23 t008
+#+ room_fill logo__24 t008
+#+ room_fill logo__25 t008
+#+ room_fill logo__26 t008
+#+ room_fill logo__27 t008
+#+ room_fill logo__28 t008
+#+ room_fill logo__29 t008
+#+ room_fill logo__30 t008
+#+ room_fill logo__31 t008
+#+ room_fill logo__32 t008
+#+ room_fill logo__33 t008
+#+ room_fill logo__34 t008
+#+ room_fill logo__35 t008
+#+ room_fill logo__36 t008
+#+ room_fill logo__37 t008
+#+ room_fill logo__38 t008
+#+ room_fill logo__39 t008
+#+ room_fill logo__40 t008
+#+ room_fill logo__41 t008
+#+ room_fill logo__42 t008
+#+ room_fill logo__43 t008
+#+ room_fill logo__44 t008
+#+ room_fill logo__45 t008
+#+ room_fill logo__46 t008
+#+ room_fill logo__47 t008
+#+ room_fill logo__48 t008
+#+ room_fill logo__49 t008
+#+ room_fill logo__50 t008
+#+ room_fill logo__51 t008
+#+ room_fill logo__52 t008
+#+ room_fill bgap wall64
+#+ room_fill brail wall64
+#+ room_fill brail__1 wall64
+#+ room_at logo_top wide00|wide01|wide02|wide03|wide04|wide05|wide06|wide07|wide08|wide09|wide10|wide11|wide12 -5 -10
+#+ room_at logo_top sign_left -120 8
+#+ room_at logo_top buck 290 10
+#+ room_at logo_top lamp_l -28 32
+#+ room_at logo_top lamp_r 248 32
+#+ room_fill bfloor t004
+#+ room_fill bgap bgap
+#+ room_fill br185 br185
+#+ room_fill br186 br186
+#+ room_fill br187 br187
+#+ room_cells br187__1__n !br187__1
+#+ room_cells br187__1__m1 tile=7 col=31 row=21
+#+ room_cells br187__1__s !br187__1__n !br187__1__m1
+#+ room_cells br187__1__d !br187__1__n !br187__1__s
+#+ room_fill br187__1__s br187
+#+ room_fill br187__1__d br187__mx
+#+ room_fill br188 br188
+#+ room_fill br189 br189
+#+ room_fill br18a br18a
+#+ room_fill br18b br18b
+#+ room_fill br18c br18c
+#+ room_at logo_top brr21_31 368 304
+#+ room_at logo_top brr22_31 368 320
+#+ room_at logo_top brr23_31 368 336
+#+ room_fill btop btop2
+#+ room_fill bend bwedge
+#+ room_fill bfront bfront
+#+ room_fill bside bside
+#+ room_fill bside_lip bside_lip
+#+ room_at logo_top bwedge_r 320 192
+#+ room_at logo_top bwedge_r 336 208
+#+ room_at logo_top bside_lip_r 336 224
+#+ room_at logo_top bside_r 336 240
+#+ room_at logo_top bside_r 336 256
+#+ room_at logo_top bside_r 336 272
+#+ room_at logo_top bside_r 336 288
+#+ room_at logo_top bside_r 336 304
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_punk shown == 2
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_sky shown == 1
+#+ room_react logo_top 72 -16 snone:1
+#+ room_react_when blimp shown == 1
+#+ room_react_drift -1 0 6
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_sports_front shown == 1
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_back shown == 3
+#+ room_react logo_top 32 24 snone:1
+#+ room_react_when bonus_space_ship shown == 3
+#+ room_react_drift -1 0 2
+#+ room_react logo_top -128 -32 snone:1
+#+ room_react_when bonus_space_front shown == 3"""

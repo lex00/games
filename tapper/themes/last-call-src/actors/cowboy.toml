@@ -84,3 +84,209 @@ name = "arm"
 child = "arm-sprite-customer-24-bank3"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = """
+# fit-cut recolor sprite-scene_customer-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+# A drinking guest holds our empty glass where the board's mug was (runway/drinkmug.py).
+#+ recolor sprite-customer-1f box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-customer-1f box=23,13,27,16 2=- 10=-"""
+
+[[art]]
+lines = """
+#+ recolor sprite-scene_customer-1f box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-scene_customer-1f box=23,13,27,16 2=- 10=-
+also sprite-scene_customer-1f art/drink/glass-1f.png 48 32 0 0
+#+ recolor sprite-bonus_object-1f box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+#+ recolor sprite-bonus_object-1f box=23,13,27,16 2=- 10=-
+also sprite-bonus_object-1f art/drink/glass-1f.png 48 32 0 0"""
+
+[[art]]
+lines = "#+ recolor sprite-scene_customer-24@2 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-"
+
+[[art]]
+lines = "also sprite-scene_customer-1f@3 art/drink/glass-1f.png 48 32 0 0"
+
+[[art]]
+lines = "# the cowboy (bank 3)"
+
+[[art]]
+lines = """
+#+ with sprite-bonus_object-15*6-20 also sprite-scene_customer-24@2 art/drink/beer-guest-6.png 48 32 -32 0
+#+ with sprite-bonus_object-15*5-20 also sprite-scene_customer-24@2 art/drink/beer-guest-5.png 48 32 -32 0
+#+ with sprite-bonus_object-15*4-20 also sprite-scene_customer-24@2 art/drink/beer-guest-4.png 48 32 -32 0
+#+ with sprite-bonus_object-15*3-20 also sprite-scene_customer-24@2 art/drink/beer-guest-3.png 48 32 -32 0
+#+ with sprite-bonus_object-15*2-20 also sprite-scene_customer-24@2 art/drink/beer-guest-2.png 48 32 -32 0
+#+ with sprite-bonus_object-15*1-20 also sprite-scene_customer-24@2 art/drink/beer-guest-1.png 48 32 -32 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1f@3 art/sprite-customer-1f-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-scene_customer-1f@3 art/sprite-scene_customer-1f-bank3.png 32 32 0 0"
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1e@3 art/sprite-customer-1e-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-scene_customer-1e@3 art/sprite-scene_customer-1e-bank3.png 32 32 0 0"
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = "#+ with sprite-customer-1e@3*1-32 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-1e@3*1+32 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-scene_customer-1e@3*1-32 pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-3c@3 pic sprite-customer-22@3 art/sprite-customer-22-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-30@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-30-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-7a@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-7a-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-84@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-84-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-8c@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-8c-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-94@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-94-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-9c@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-9c-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-b0@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-b0-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-b8@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-b8-bank3.png 32 32 0 0"
+
+[[art]]
+lines = "#+ with sprite-customer-c0@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-c0-bank3.png 32 32 0 0"
+
+[[art]]
+lines = """
+#+ with sprite-customer-c8@3 pic sprite-customer-22@3 art/hands/sprite-customer-22-with-c8-bank3.png 32 32 0 0
+# thumbs-up hands: end
+#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 sprite-scene_customer-1e@3 pic sprite-scene_customer-22@3 art/sprite-scene_customer-22-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1a@3 art/sprite-customer-1a-bank3.png 32 32 0 0
+pic sprite-scene_customer-1a@3 art/sprite-scene_customer-1a-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1b@3 art/sprite-customer-1b-bank3.png 32 32 0 0
+pic sprite-scene_customer-1b@3 art/sprite-scene_customer-1b-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1c@3 art/sprite-customer-1c-bank3.png 32 32 0 0
+pic sprite-scene_customer-1c@3 art/sprite-scene_customer-1c-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-1d@3 art/sprite-customer-1d-bank3.png 32 32 0 0
+pic sprite-scene_customer-1d@3 art/sprite-scene_customer-1d-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-20@3 art/sprite-customer-20-bank3.png 32 32 0 0
+pic sprite-scene_customer-20@3 art/sprite-scene_customer-20-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-6e@3 art/sprite-customer-6e-bank3.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-02 B01 sprite-customer-1f sprite-customer-24
+placed sprite-scene_customer-1f
+fit model sprite-customer-1f sprite-customer-24 sprite-scene_customer-1f
+cell sheet-02 B03 sprite-customer-22
+placed sprite-scene_customer-1e
+placed sprite-scene_customer-22
+fit model sprite-customer-22 sprite-scene_customer-1e sprite-scene_customer-22
+cell sheet-02 B02 sprite-customer-1e sprite-customer-23"""
+
+[[made_from]]
+lines = "fit model sprite-customer-1e sprite-customer-23 sprite-scene_customer-23"
+
+[[made_from]]
+lines = """
+cell sheet-02 B01 sprite-customer-1f@3 sprite-customer-24@3
+placed sprite-scene_customer-1f@3"""
+
+[[made_from]]
+lines = """
+fit model sprite-customer-1f@3 sprite-customer-24@3 sprite-scene_customer-1f@3 sprite-scene_customer-24@3
+cell sheet-02 B02 sprite-customer-1e@3 sprite-customer-23@3
+placed sprite-scene_customer-1e@3"""
+
+[[made_from]]
+lines = """
+fit model sprite-customer-1e@3 sprite-customer-23@3 sprite-scene_customer-1e@3 sprite-scene_customer-23@3
+kept sprite-customer-1e@3 (B02's; B03 shares it)
+cell sheet-02 B03 sprite-customer-22@3
+placed sprite-scene_customer-22@3
+fit model sprite-customer-22@3 sprite-scene_customer-22@3
+cell sheet-24 X01 sprite-customer-1a@3
+placed sprite-scene_customer-1a@3
+fit model sprite-customer-1a@3 sprite-scene_customer-1a@3
+cell sheet-24 X02 sprite-customer-1b@3
+placed sprite-scene_customer-1b@3
+fit model sprite-customer-1b@3 sprite-scene_customer-1b@3
+cell sheet-24 X03 sprite-customer-1c@3
+placed sprite-scene_customer-1c@3
+fit model sprite-customer-1c@3 sprite-scene_customer-1c@3
+cell sheet-24 X04 sprite-customer-1d@3
+placed sprite-scene_customer-1d@3
+fit model sprite-customer-1d@3 sprite-scene_customer-1d@3
+cell sheet-24 X05 sprite-customer-20@3
+placed sprite-scene_customer-20@3
+fit model sprite-customer-20@3 sprite-scene_customer-20@3
+cell sheet-198 GP01 sprite-customer-6e@3
+fit model sprite-customer-6e@3"""
+
+[[frame_checks]]
+lines = "sprite-customer-1a@3 X01 78d3db3ba76ace937fdd88a5aa2d79122e89cae08a047b4d16ef0c38f170c6f5 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-1b@3 X02 216f62fe2d631025bc04c71140d74f0bf097bd4cd587124280bd3ca74cf1a4c5 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-1c@3 X03 460d589fcae5839cf734ca2a0fa9a3cd5cbade1d76442e9c701f36b66bb6c252 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-1d@3 X04 4a24b3e86669af0f2824f53163fbaa082d7ae1acb96a9c51930f069e173ed140 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-1e@3 B02 8dc264107ff48b3915d0457c558d149c0ce8941c4e2963f77717c93410d46a61 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-1f@3 B01 3176a2a0152c38b8074902e1536b07145d0fac95dc6185d334e48d546278b609 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-20@3 X05 c07a109991f46de7785a09e63484ab6aadff771aa9b0f0118ab308cb10f5f6a0 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-22@3 B03 bf54c3422911b2ae923045362ba51a5622d85a44b6103bebfec507abc262f4f2 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-6e@3 GP01 baef2662bc9c56ff6610bc9ffb9993acb20dae2da61a68638a35a712b428f676 ok"

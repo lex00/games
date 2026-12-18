@@ -84,3 +84,99 @@ name = "arm"
 child = "arm-sprite-customer-24-bank3"
 under = true
 at = [0, 0]
+
+[[art]]
+lines = "# The curly-haired woman with the scarlet hat (colour bank 3, cells DG/EP), drinking as customer 7e@3: guest_beer.py scarlethat."
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-78@3 art/sprite-customer-78-bank3.png 32 32 0 0
+pic sprite-legend-78@3 art/sprite-legend-78-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7e@3 art/sprite-customer-7e-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7a@3 art/sprite-customer-7a-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-76@3 art/sprite-customer-76-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-77@3 art/sprite-customer-77-bank3.png 32 32 0 0
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-7c@3 art/sprite-customer-7c-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-79@3 art/sprite-customer-79-bank3.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-7d@3 art/sprite-customer-7d-bank3.png 32 32 0 0"
+
+[[made_from]]
+lines = """
+cell sheet-146 EP03 sprite-customer-78@3
+placed sprite-legend-78@3
+fit model sprite-customer-78@3 sprite-legend-78@3"""
+
+[[made_from]]
+lines = """
+cell sheet-111 DG01 sprite-customer-7e@3
+fit model sprite-customer-7e@3"""
+
+[[made_from]]
+lines = """
+cell sheet-111 DG02 sprite-customer-7a@3
+fit model sprite-customer-7a@3"""
+
+[[made_from]]
+lines = """
+cell sheet-146 EP01 sprite-customer-76@3
+fit model sprite-customer-76@3
+cell sheet-146 EP02 sprite-customer-77@3
+fit model sprite-customer-77@3
+cell sheet-146 EP05 sprite-customer-7c@3
+fit model sprite-customer-7c@3"""
+
+[[made_from]]
+lines = """
+cell sheet-146 EP04 sprite-customer-79@3
+fit model sprite-customer-79@3"""
+
+[[made_from]]
+lines = """
+cell sheet-215 HG08 sprite-customer-7d@3
+fit model sprite-customer-7d@3"""
+
+[[frame_checks]]
+lines = "sprite-customer-76@3 EP01 566593e4c117b24e0680245183fff03281e8a13e4023735e2daf3d56c24ed02a key: 180 key-colour pixels left, in game pixels 8,27-11,31"
+
+[[frame_checks]]
+lines = "sprite-customer-77@3 EP02 c5cf36cf6694598612d7a9de1659dfd5386bc6d9abc5611bdb21e72e2c7ba4ff ok"
+
+[[frame_checks]]
+lines = "sprite-customer-78@3 EP03 f81188068c5ca8500bbbb49cc09cb1f4113960ea8d615a7c8525bc831ad9b1d8 key: 85 key-colour pixels left, in game pixels 8,26-11,30"
+
+[[frame_checks]]
+lines = "sprite-customer-79@3 EP04 1aef447e4ab66caa61aadbd565f50d2779e8257e97c230c42045cb71f852da7b key: 112 key-colour pixels left, in game pixels 4,17-6,21"
+
+[[frame_checks]]
+lines = "sprite-customer-7a@3 DG02 f52b8b97b9d44d0787b793683bb1e148a387b4668f243fe25930807b200ddcba ok"
+
+[[frame_checks]]
+lines = "sprite-customer-7c@3 EP05 1b5b573e6fd02cc4255cd94ecb19141a64716e3964bf0d6d8ad232877afb077f key: 92 key-colour pixels left, in game pixels 6,23-9,28"
+
+[[frame_checks]]
+lines = "sprite-customer-7d@3 HG08 01674d57e5f29f9c13df370a8491ee2796e764beb422fd75001d4aa14e6e7beb key: 129 key-colour pixels left, in game pixels 5,16-26,31"
+
+[[frame_checks]]
+lines = "sprite-customer-7e@3 DG01 4f8c20c63004d38fe2cc9adb80ed435fed5acc5f440c9d9b64ab948b85100eff key: 67 key-colour pixels left, in game pixels 6,0-28,18"

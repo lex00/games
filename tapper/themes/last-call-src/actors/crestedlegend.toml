@@ -2,3 +2,29 @@ format = "gp-actor 1"
 name = "crestedlegend"
 identity = "crestedlegend"
 pictures = ["AR06"]
+
+[[art]]
+lines = "pic sprite-legend-f5@1 art/sprite-legend-f5-bank1.png 32 32 0 0"
+
+[[art]]
+lines = "pic sprite-legend-f5 art/sprite-legend-f5.png 32 32 0 0"
+
+[[art]]
+lines = """
+pic sprite-legend-f5@0 art/sprite-legend-f5-bank0.png 32 32 0 0
+pic sprite-legend-f5@3 art/sprite-legend-f5-bank3.png 32 32 0 0"""
+
+[[made_from]]
+lines = "placed sprite-legend-f5@1"
+
+[[made_from]]
+lines = "cell sheet-44 AR06 sprite-legend-f5"
+
+[[made_from]]
+lines = "placed sprite-legend-f5@0"
+
+[[made_from]]
+lines = "placed sprite-legend-f5@3"
+
+[[frame_checks]]
+lines = "sprite-legend-f5 AR06 0b9b7ec5601efd38e5a2ef3d87bffcf34df8b054382f86075cd02a88fbb53f9c pens: 37 of the original's game pixels left clear (a part gone), in 0,0-31,29; 131 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,0-31,31"

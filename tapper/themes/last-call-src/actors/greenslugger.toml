@@ -3,3 +3,76 @@ name = "greenslugger"
 identity = "greenslugger"
 shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
 pictures = ["GC01", "GC02", "GE01", "GE02", "GE03", "GE04", "GE05", "GY12"]
+
+[[art]]
+lines = """
+pic sprite-customer-b1@0 art/sprite-customer-b1-bank0.png 32 32 0 0
+pic sprite-customer-b0@0 art/sprite-customer-b0-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-b3@0 art/sprite-customer-b3-bank0.png 32 32 0 0"
+
+[[art]]
+lines = """
+pic sprite-customer-ac@0 art/sprite-customer-ac-bank0.png 32 32 0 0
+pic sprite-customer-ad@0 art/sprite-customer-ad-bank0.png 32 32 0 0
+pic sprite-customer-ae@0 art/sprite-customer-ae-bank0.png 32 32 0 0
+pic sprite-customer-af@0 art/sprite-customer-af-bank0.png 32 32 0 0"""
+
+[[art]]
+lines = "pic sprite-customer-b2@0 art/sprite-customer-b2-bank0.png 32 32 0 0"
+
+[[made_from]]
+lines = """
+cell sheet-185 GC01 sprite-customer-b1@0
+fit model sprite-customer-b1@0"""
+
+[[made_from]]
+lines = """
+cell sheet-185 GC02 sprite-customer-b0@0
+fit model sprite-customer-b0@0"""
+
+[[made_from]]
+lines = """
+cell sheet-207 GY12 sprite-customer-b3@0
+fit model sprite-customer-b3@0"""
+
+[[made_from]]
+lines = """
+cell sheet-187 GE01 sprite-customer-ac@0
+fit model sprite-customer-ac@0
+cell sheet-187 GE02 sprite-customer-ad@0
+fit model sprite-customer-ad@0
+cell sheet-187 GE03 sprite-customer-ae@0
+fit model sprite-customer-ae@0
+cell sheet-187 GE04 sprite-customer-af@0
+fit model sprite-customer-af@0"""
+
+[[made_from]]
+lines = """
+cell sheet-187 GE05 sprite-customer-b2@0
+fit model sprite-customer-b2@0"""
+
+[[frame_checks]]
+lines = "sprite-customer-ac@0 GE01 cdb7f2df3b0902de46a56908edc3a6261749282c33a42628a1dddb19cf9f66fa ok"
+
+[[frame_checks]]
+lines = "sprite-customer-ad@0 GE02 94ad4705b7ea0ae1bbfe69ba03ab65a5a4273a54056e1c0ea54046e66a62fc7e ok"
+
+[[frame_checks]]
+lines = "sprite-customer-ae@0 GE03 6d9af83baa754ba7e5cd754293d46542cbc7079ddfcb7d5fbe6fd3407efce4f3 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-af@0 GE04 10d2e832652c90770287e7f9a72b970c948262a1274b9516ac57a304f3bdd08e ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b0@0 GC02 1df753e41e77bf33f36336bf2ea7b23351eeb4509c8d5b42eb4ae4713afc28ed ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b1@0 GC01 111479f0f52928b088b8c62277b56fce05e4b3519890dd73d6d747bfe136819a ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b2@0 GE05 4a9bab17f873506c6781d7b71dcbc9f652eb4312c191a668e34f016868a2b986 ok"
+
+[[frame_checks]]
+lines = "sprite-customer-b3@0 GY12 6c0e35c5149faa391a61ea9b4b1f60670408483f7d86d88543fb920f1b7f376c ok"

@@ -2,3 +2,17 @@ format = "gp-actor 1"
 name = "crestedback"
 identity = "crestedback"
 pictures = ["AM06"]
+
+[[art]]
+lines = """
+
+# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+pic sprite-customer-f9@3 art/sprite-customer-f9-bank3.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-39 AM06 sprite-customer-f9@3
+fit model sprite-customer-f9@3"""
+
+[[frame_checks]]
+lines = "sprite-customer-f9@3 AM06 547689f5d7818e06250864884c0875c1023049188b438905720e73ee8c1e6131 ok"

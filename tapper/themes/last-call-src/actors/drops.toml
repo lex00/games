@@ -2,3 +2,18 @@ format = "gp-actor 1"
 name = "drops"
 identity = "drops"
 pictures = ["W06"]
+
+[[art]]
+lines = """
+# The drops that fall on him after the spray draw nothing too: his sprayed picture (A07) is painted wet. The owner,
+# 2026-12-09, of the approved drops W06 drawn over him: 'the 2nd phase still shows the old sprite dripping on him ...
+# we could replace it or remove it'.
+pic sprite-bonus_object-6d art/obj/blank.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-23 W06 sprite-bonus_object-6d
+fit model sprite-bonus_object-6d"""
+
+[[frame_checks]]
+lines = "sprite-bonus_object-6d W06 293453eb51731b8abc0018b82ba6c48969e642c65fc011dcd1dbd439b908bfed outline: 67% of the original's outline as fitted, under 80% | pens: 9 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 10,7-29,27; 4 drawn where the original is clear (a part added), in 6,12-17,26"

@@ -2,3 +2,16 @@ format = "gp-actor 1"
 name = "spray"
 identity = "spray"
 pictures = ["AT06"]
+
+[[art]]
+lines = """
+# The spray's pieces under the player's name draw nothing, as sprite-bonus_object-68 does: the spray is the one painted
+# fountain on sprite-bonus_object-69. On 2026-12-09 the approved burst AT06 (art/sprite-player-68.png) was drawn on each
+# piece of the stack, over the fountain (the owner: 'the old spray is back and rendering on top of the new spray').
+pic sprite-player-68 art/obj/blank.png 32 32 0 0"""
+
+[[made_from]]
+lines = "cell sheet-46 AT06 sprite-player-68"
+
+[[frame_checks]]
+lines = "sprite-player-68 AT06 63710687219b1c9d72fa788f966c27baece7900c66feff4a0866b4270f9dc429 pens: 30 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,2-27,28; 73 drawn where the original is clear (a part added), in 1,1-31,31 | pocket: 587 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 1,1-25,30"

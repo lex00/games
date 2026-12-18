@@ -2,3 +2,28 @@ format = "gp-actor 1"
 name = "swoosh"
 identity = "swoosh"
 pictures = ["AT02", "AT03", "AT04", "AT05"]
+
+[[art]]
+lines = """
+pic sprite-player-28 art/sprite-player-28.png 32 32 0 0
+pic sprite-player-29 art/sprite-player-29.png 32 32 0 0
+pic sprite-player-2a art/sprite-player-2a.png 32 32 0 0
+pic sprite-player-2b art/sprite-player-2b.png 32 32 0 0"""
+
+[[made_from]]
+lines = """
+cell sheet-46 AT02 sprite-player-28
+fit model sprite-player-28
+cell sheet-46 AT03 sprite-player-29
+fit model sprite-player-29
+cell sheet-46 AT04 sprite-player-2a
+fit model sprite-player-2a
+cell sheet-46 AT05 sprite-player-2b
+fit model sprite-player-2b"""
+
+[[frame_checks]]
+lines = """
+sprite-player-28 AT02 a83427ff86c79370b2377685e96c8cac3cd8fd13d0020d9eea12254fb22e496d outline: 45% of the original's outline as fitted, under 80% | pens: 14 of the original's game pixels left clear (a part gone), in 0,7-17,27; 47 drawn where the original is clear (a part added), in 5,5-17,31
+sprite-player-29 AT03 3db5223af650bf074e62d74073b81aae0a185d491b662a0e5be6c0347cbc8484 outline: 37% of the original's outline as fitted, under 80% | pens: 7 of the original's game pixels left clear (a part gone), in 1,13-6,26; 139 drawn where the original is clear (a part added), in 5,5-31,31
+sprite-player-2a AT04 25e13396335e6c111ec78d5288f44f712bda1b7e9cd17f69271f3e13792fbdc2 outline: 66% of the original's outline as fitted, under 80% | pens: 4 of the original's game pixels left clear (a part gone), in 6,8-11,22; 5 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,16-16,22; 11 drawn where the original is clear (a part added), in 1,8-11,23
+sprite-player-2b AT05 8eb778e5ca4063f6212bd0548b65420cdfd4e6b3d1b2cc99770e020f86ba674d outline: 5% of the original's outline as fitted, under 80% | pens: 21 of the original's game pixels left clear (a part gone), in 10,12-31,22; 74 drawn where the original is clear (a part added), in 10,12-22,21"""
