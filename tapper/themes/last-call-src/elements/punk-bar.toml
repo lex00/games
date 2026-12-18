@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "punk-bar"
 note = "Replaces the adopted record punk-bar (why script, runway/pbar.py), which only pinned hashes. runway/pbar.py draws the bars' painting, 1024 by 960 at scale 2 and 4096 by 3840 here at 8 (THEME_SCALE), from its own measures and a seeded random draw (numpy's default_rng(11)); it reads nothing. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"

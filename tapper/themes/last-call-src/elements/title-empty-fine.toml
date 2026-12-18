@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "title-empty-fine"
 note = "The Last Call title sign with its letters empty, again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228): the picture the title card's fill stages start from over scale 2. The model draws it from the fine full sign (runway/samples/title-fine.png, the record title-fine) so the two line up, as the record title-empty did from title.png; what is sent is runway/samples/title-fine-half.png, that picture at half its size (1920 by 824, Pillow LANCZOS), since the API takes no reference over 5 MB. The result is kept as runway/samples/title-empty-fine.png, which runway/title2.py reads over scale 2 (the record title-sign); it is not a picture of the theme by itself."
 class = "item"

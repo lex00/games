@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "sports-bleachers"
 note = "Replaces the adopted record sports-bleachers (why script, runway/bleachers.py), which only pinned hashes. runway/bleachers.py draws the stand's tiers over samples/concrete16.png, with the tier width the script has when none is given (48). Since 2026-12-07 the script takes the scale and the record gives it 4 (2048 by 1920): the tiers' lines and the stand's edge are drawn at the picture's pixels; the concrete is 1365 of the sample across the screen, 2.7 pixels a game pixel, and is enlarged, so a scale of 8 would add nothing. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"

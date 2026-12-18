@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "sports-bar"
 note = "Replaces the adopted record sports-bar (why script, runway/bar.py), which only pinned hashes. runway/bar.py draws the bars' painting and the legs', 1024 by 960 each at scale 2, from its own measures and a seeded random draw (numpy's default_rng(11)); it reads nothing. Since 2026-12-07 the script takes the scale and the record gives it 8, so each is 4096 by 3840: the rows and marks as squares of the pixels of scale 2, the boards' shading smooth, the grain the same draw enlarged smoothly. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"

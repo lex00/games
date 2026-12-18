@@ -39,10 +39,37 @@ END = '# other-banks: end'
 SUBJECT = re.compile(r'(?:^|\s)(pic|also) (sprite-[a-z_]+-[0-9a-f]{2})@([0-3]) (art/\S+)')
 
 
+
+def load_sheets(run):
+    """The run's sheets plan, each sheet with its cells: from sheets.json, or, where a sheet has none, from the pose
+    pictures' [draws] in the order of their ids (the picture record, gameprinter issue 206)."""
+    import glob
+    import json
+    import tomllib
+    plan = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
+    if all('cells' in s for s in plan['sheets']):
+        return plan
+    by_sheet = {}
+    for f in sorted(glob.glob(os.path.join(run, 'poses', '*.toml'))):
+        t = tomllib.load(open(f, 'rb'))
+        d = dict(t.get('draws') or {})
+        if d:
+            sheet = d.pop('sheet')
+            d['cell'] = t['id']
+            by_sheet.setdefault(sheet, []).append(d)
+    for s in plan['sheets']:
+        s.setdefault('cells', sorted(by_sheet.get(s['id'], []), key=lambda c: c['cell']))
+    return plan
+
+
+def picked_of(record):
+    """A pose record's picked picture: the approval's in a picture record (gp-pose 2), else its own field."""
+    return (record.get('approved') or {}).get('picture') or (record.get('next') or {}).get('picked') or record.get('picked', '')
+
 def guides(run):
     """(picture name, bank) -> (cell, the original's 32x32 pens there), from the run's sheets and each cell's original."""
     import json
-    sheets = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
+    sheets = load_sheets(run)
     where = {}
     for sheet in sheets['sheets']:
         for c in sheet['cells']:

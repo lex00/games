@@ -34,7 +34,9 @@ def main():
         if len(p) == 4 and p[0] == 'cell':
             names[p[2]] = p[3]
     for cell in cells:
-        picked = tomllib.load(open(os.path.join(run, 'poses', cell + '.toml'), 'rb'))['picked']
+        rec = tomllib.load(open(os.path.join(run, 'poses', cell + '.toml'), 'rb'))
+        # The picture record (gameprinter issue 206) keeps the approved picture in [approved].
+        picked = (rec.get('approved') or {}).get('picture') or (rec.get('next') or {}).get('picked') or rec.get('picked', '')
         pose = Image.open(os.path.join(run, 'poses', cell, picked + '.png')).convert('RGB')
         path = os.path.join(theme, files[names[cell]])
         fit = np.asarray(Image.open(path).convert('RGBA')).copy()

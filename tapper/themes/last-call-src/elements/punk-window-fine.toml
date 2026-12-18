@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "punk-window-fine"
 note = "The punk club's long broken window again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228). runway/samples/window16.png was asked for as 16-bit pixel art with large pixels and holds the window 426 by 1763, 6.2 to 6.7 pixels a game pixel. This call sends that sample, a model's picture of ours, as the shape to keep, and asks for the same window taller in the picture and smoothly painted. The result is kept as runway/samples/window-fine.png, which scripts/adopted-items/punk-posters.py reads over scale 2; it is not a picture of the theme by itself."
 class = "item"

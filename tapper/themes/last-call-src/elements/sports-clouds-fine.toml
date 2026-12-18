@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "sports-clouds-fine"
 note = "The ballpark's sky strip and its clouds again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228). runway/samples/sky16.png was asked for as 16-bit pixel art and its strip holds 3.75 pixels a game pixel. This call sends runway/samples/sky-strip-ref.png, which runway/sky_strip_ref.py makes from our own samples (the strip as the theme has it, with its clouds, as a band of a wider sky), and asks for the same sky with every cloud at its place, smoothly painted. In the result the strip is rows 525 to 1125, 3840 by 600 for 512 by 80 game pixels, 7.5 a game pixel. It is kept as runway/samples/sky-fine.png, which scripts/lost-code/sports-sky.py reads over scale 2 for clouds.png; it is not a picture of the theme by itself."
 class = "block"

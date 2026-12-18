@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "sports-tunnel"
 note = "Replaces the adopted record sports-tunnel (why script, runway/hood.py), which only pinned hashes. runway/hood.py draws the hood over two rows of the bars' painting; the shipped piece is its picture mirrored left to right, which is gp's own flip here (the mirroring was an inline line, not in the script). Since 2026-12-07 the script takes the scale and the record gives it 8 (688 by 784); it reads the bars' painting at the scale that has, so sports-bar is built first. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept). Since 2026-12-17 a last script step, scripts/sports-tunnel-slope.py, repaints the dark opening's edge where the bar's top ends as a straight slope in place of hood.py's steps of whole game rows (gameprinter issue 246; the owner's choice: by script, no image call)."
 class = "item"

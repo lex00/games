@@ -1,5 +1,21 @@
-format = "gp-pose 1"
-cell = "EV05"
+format = "gp-pose 2"
+id = "EV05"
+
+[draws]
+sheet = "sheet-152"
+pictures = [["sprite-customer-ca@1"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 942
+body = [458, 558, 384, 384]
+frame_names = ["ca"]
+frames = [88]
+label = "guest"
+pose = "second room's fourth guest, the woman with a racket, bank 1: after throwing the glass back, hair tossed"
+rect = [446, 534, 408, 432]
+size = [32, 32]
+slot = "entity.customer"
+
+[next]
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 @outline is @orig's exact silhouette: the figure fills that shape exactly, where @orig has it, its head and every limb where @outline has them.
@@ -8,24 +24,18 @@ Pose and expression, as in @orig: after throwing the glass back, her curly hair 
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "82376619b95e1f9c41762dcc206f49cef38aaf4ee0d97aebf7214aae10316dde"
-approved = true
-approved_ms = 1796703372073
-approved_prompt = """
-@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
-Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-@look shows this character already finished, in another pose, over swatches of his colours. Match its rendering, shading and lighting exactly and use exactly these colours: take only his look from it (his face, colours and markings, and the way he is drawn and lit). Take no pose and no expression from @look: those come from @orig.
-She belches behind her hand: her long black hair tossed out wide in spikes around her head, both eyes wide open and round, each a large white eye with a black pupil at its right. One dark brown hand comes up from the bottom edge in the middle of the picture and is held flat over her mouth with the fingers pointing up, so her mouth is hidden behind her open hand, just like @orig. Only the top edge of her racket shows at the lower right corner.
-Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline", "look"]
 
-[recipe]
+[next.recipe]
 placement = "height"
 edge = "model"
 
-[approved_recipe]
-candidate = "82376619b95e1f9c41762dcc206f49cef38aaf4ee0d97aebf7214aae10316dde"
+[next.layers]
+scene = "room"
+character = "curlracket"
+pose = "She belches behind her hand: her long black hair tossed out wide in spikes around her head, both eyes wide open and round, each a large white eye with a black pupil at its right. One dark brown hand comes up from the bottom edge in the middle of the picture and is held flat over her mouth with the fingers pointing up, so her mouth is hidden behind her open hand, just like @orig. Only the top edge of her racket shows at the lower right corner."
+
+[source]
+kind = "enhance"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -38,65 +48,58 @@ call = "enhance:EV05@c2b69e36680ac4d6"
 task = "81350743-6d9a-4425-9ced-7bd83b477b99"
 gp = "0.1.0"
 made_ms = 1796703049228
-approved_ms = 1796703372073
 outline = 0.9178288729739917
 figure_box = "none"
 
-[approved_recipe.settings]
+[source.settings]
 ratio = "auto_1k"
 size = "1024x1024"
 
-[approved_recipe.paste]
+[source.paste]
 rect = [458, 558, 384, 384]
 fit_to = [482, 594, 360, 348]
 placement = "height"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "orig"
 sha256 = "8236ba95cc38aa3eac4ab508dfe3bd68da7fd42b5333ee11b2cb55262e98e873"
 from = "orig"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "outline"
 sha256 = "19b253f10afe73d9a7a0c173ef8f7ccb2c312c75dd29d1cfd8b5199bd5b52702"
 from = "outline"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "look"
 sha256 = "5a85681106194384f2cb7fc5caf36ff5f00a0720e4e030fe7e159e81bc388ed1"
 from = "file"
 file = "hints/48fb7c2a1513-ff00ff.png"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "ref:outline"
 sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "ref:look"
 sha256 = "5cb53cff661ba028a6dfce9e8ef960955b810f9a4420fd450111c16228808fb4"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "character:curlracket:look_features"
 sha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "scene:room:only"
 sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
-[approved_recipe.own]
-scene = "room"
-character = "curlracket"
-pose = "She belches behind her hand: her long black hair tossed out wide in spikes around her head, both eyes wide open and round, each a large white eye with a black pupil at its right. One dark brown hand comes up from the bottom edge in the middle of the picture and is held flat over her mouth with the fingers pointing up, so her mouth is hidden behind her open hand, just like @orig. Only the top edge of her racket shows at the lower right corner."
-
-[layers]
-scene = "room"
-character = "curlracket"
-pose = "She belches behind her hand: her long black hair tossed out wide in spikes around her head, both eyes wide open and round, each a large white eye with a black pupil at its right. One dark brown hand comes up from the bottom edge in the middle of the picture and is held flat over her mouth with the fingers pointing up, so her mouth is hidden behind her open hand, just like @orig. Only the top edge of her racket shows at the lower right corner."
+[approved]
+at_ms = 1796703372073
+picture = "82376619b95e1f9c41762dcc206f49cef38aaf4ee0d97aebf7214aae10316dde"

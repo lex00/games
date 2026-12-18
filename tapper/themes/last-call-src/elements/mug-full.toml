@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "mug-full"
 note = "Replaces the adopted record mug-full (why script, runway/objects.py), which only pinned hashes. The two full mugs, cut from samples/objects.png (cells 2 and 3 of the sheet, mirrored) by runway/objects.py's own lines, each fitted into the box of the original sprite it stands in for, the window in the handle made clear. objects.py measured that box from the lifted sprites at run time; here the two boxes are numbers in scripts/adopted/_mugs.py (BOX), measured once on 2026-12-02 from the lifted sprites with objects.py's own box(), not from the shipped pictures. From the original: measure (the box of sprites 0e and 16, as x0, x1, y0, y1). The script step runs a wrapper in scripts/adopted that lays the step's folder out as the script expects and runs the kept script's own code from a byte copy (scripts/adopted/kept)."
 class = "item"

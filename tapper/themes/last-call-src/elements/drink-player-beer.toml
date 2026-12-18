@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "drink-player-beer"
 note = "Replaces the adopted record drink-player-beer (why script, runway/player_beer.py), which only pinned hashes. runway/player_beer.py: the beer in the half of the bartender's glass at his face, a picture for each count of bands, in the clear inside of glass-player-41.png where neither of pose R14's fitted pictures (sprite-player-41 at 0,0 and sprite-bartender_part-24 at 32,-2) has a pixel. The outputs' hashes are the shipped files', which were built from R14's pictures of 2026-12-01 (games commit d15f108); R14 was approved again since, so run now the script gives other pixels, and gp theme element build --write --run-scripts takes them. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
 class = "block"

@@ -51,6 +51,33 @@ GLASS = re.compile(r'art/(obj/mug-held[^/]*|drink/glass-[^/]*)\.png$')
 BEER = re.compile(r'art/drink/beer-[^/]*\.png$')
 
 
+
+def load_sheets(run):
+    """The run's sheets plan, each sheet with its cells: from sheets.json, or, where a sheet has none, from the pose
+    pictures' [draws] in the order of their ids (the picture record, gameprinter issue 206)."""
+    import glob
+    import json
+    import tomllib
+    plan = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
+    if all('cells' in s for s in plan['sheets']):
+        return plan
+    by_sheet = {}
+    for f in sorted(glob.glob(os.path.join(run, 'poses', '*.toml'))):
+        t = tomllib.load(open(f, 'rb'))
+        d = dict(t.get('draws') or {})
+        if d:
+            sheet = d.pop('sheet')
+            d['cell'] = t['id']
+            by_sheet.setdefault(sheet, []).append(d)
+    for s in plan['sheets']:
+        s.setdefault('cells', sorted(by_sheet.get(s['id'], []), key=lambda c: c['cell']))
+    return plan
+
+
+def picked_of(record):
+    """A pose record's picked picture: the approval's in a picture record (gp-pose 2), else its own field."""
+    return (record.get('approved') or {}).get('picture') or (record.get('next') or {}).get('picked') or record.get('picked', '')
+
 def plain(name):
     return name.split('@')[0]
 
@@ -221,7 +248,7 @@ class Theme:
 
 def poses():
     """Each glass-holding pose of the sheets: cell, body picture, hand picture, catch or drink."""
-    sheets = json.load(open(os.path.join(SRC, 'pose-run', 'sheets', 'sheets.json')))
+    sheets = load_sheets(os.path.join(SRC, 'pose-run'))
     out = []
     for s in sheets['sheets']:
         for c in s['cells']:

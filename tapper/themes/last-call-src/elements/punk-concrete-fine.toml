@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "punk-concrete-fine"
 note = "Poured concrete again with fine detail, for the rooms at 8 pixels a game pixel (gameprinter issue 228): the punk club's floor and the ballpark stand's steps. runway/samples/concrete16.png was asked for with large pixels and holds about one and a half of its own pixels a game pixel. The result is kept as runway/samples/concrete-fine.png, which scripts/lost-code/punk-walls.py and runway/bleachers.py read over scale 2; it is not a picture of the theme by itself."
 class = "block"

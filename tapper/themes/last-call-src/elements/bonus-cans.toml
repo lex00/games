@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "bonus-cans"
 note = "Replaces the adopted record bonus-cans, which only pinned hashes. The three cans of the bonus round, drawn with Pillow from constants by scripts/adopted-items/bonus-cans.py: the inline command of 2026-11-24T05:27:15Z in session 76824d30 (games commit b46dec4), with its paths changed and its mask replaced. The session kept each pixel only where a picture of the original's can sprite had one; no picture of the original is read now. In its place the script has nine boxes (BOXES_UP, BOXES_SIDE), on the game's two-pixel grid, whose numbers were read from the shipped pictures: the rows and columns where the shipped outline is inside the drawing's own. From the original: those steps of its outline (the lid in three steps and the foot of the standing can, the ring end in three steps and the right end of the lying can), which the shipped pictures already held. With no mask at all 36, 36 and 164 pixels differ. No input."
 class = "item"

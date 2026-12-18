@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "space-tunnel"
 note = "Replaces the adopted record space-tunnel (why script, runway/tunnel_lamps.py), which only pinned hashes. Three kept scripts in the order they were run: runway/refit_bay.py cuts samples/bay16b.png, runway/port.py opens the port and widens the piece to 540 (at scale 2; the record asks for scale 8, THEME_SCALE, and every piece but the clear none.png is four times that), runway/tunnel_lamps.py dims the lamps and writes the five lamp pieces and the clear none.png. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"

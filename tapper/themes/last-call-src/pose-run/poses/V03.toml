@@ -1,0 +1,16 @@
+format = "gp-pose 2"
+id = "V03"
+
+[draws]
+sheet = "sheet-22"
+pictures = [["sprite-bonus_object-10"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 356
+body = [679, 68, 288, 288]
+frame_names = ["10"]
+frames = [2]
+label = "between-rounds game pieces"
+pose = "a glass kicked into the air at a level's end, tumbling on its side"
+rect = [670, 50, 306, 324]
+size = [32, 32]
+slot = "entity.bonus_object"

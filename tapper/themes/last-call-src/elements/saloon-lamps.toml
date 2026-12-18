@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "saloon-lamps"
 note = "Replaces the adopted record saloon-lamps (why script, runway/object16.py), which only pinned hashes. runway/object16.py lamp16 OUT 40 128: samples/lamp16.png cut out and brought down for the left lamp; the right one is it mirrored, gp's own flip here (the script's `flip` gives the same pixels). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"

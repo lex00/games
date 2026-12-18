@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "space-sky"
 note = "Replaces the adopted record space-sky (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/space-sky.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the record asks for scale 4 (THEME_SCALE): stars_far is 2048 by 1920 with the galaxy smooth where scale 2 has a checker, and the other five, which hold only square stars, stay at scale 2."
 class = "block"

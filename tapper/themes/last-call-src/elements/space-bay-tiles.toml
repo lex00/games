@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "space-bay-tiles"
 note = "Replaces the adopted record space-bay-tiles (why script, runway/bays.py), which only pinned hashes. Eleven 32 by 32 tiles of the space room's bays, each slanted bar a ribbed tube in five flat greys (e2e2d6, a8aaac, 70727c, 464652, 1e1e28, light to dark) on clear. Drawn as rects: one canvas 352 by 32 holds the tiles side by side in this order, each tile's rects written top to bottom and left to right, every rect one colour and none over another colour's; then each tile is cut out. The rects were found from the shipped tiles themselves by a greedy cover (the rectangle of one colour with the most pixels not yet covered, again and again). No script, no input. From the original: the shape of each tile, as the old note says (where the bars lie); no colour and no pixel of it."
 class = "block"

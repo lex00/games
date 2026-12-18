@@ -1,5 +1,21 @@
-format = "gp-pose 1"
-cell = "W03"
+format = "gp-pose 2"
+id = "W03"
+
+[draws]
+sheet = "sheet-23"
+pictures = [["sprite-bonus_object-5b"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 356
+body = [679, 68, 288, 288]
+frame_names = ["5b"]
+frames = [16]
+label = "between-rounds game pieces"
+pose = "the close-up server's middle, his arm at his side, as the round starts"
+rect = [670, 50, 306, 324]
+size = [32, 32]
+slot = "entity.bonus_object"
+
+[next]
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Preserve the original anatomical structure and outlines. Keep the figure the same size, filling the picture exactly as @orig does. Take the face's expression from @orig. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a bartender seen close up, from the waist up: big eyes, black hair thin on top, a thick black moustache, a red bow tie, a blue vest with small gold buttons over a white shirt, and a red armband on his upper arm only where @orig shows one.
@@ -10,24 +26,21 @@ Pose and expression, as in @orig: standing turned partly away, one arm at his si
 Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
 model = "seedream5.5"
 refs = ["orig", "outline", "look"]
-picked = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
-approved = true
-approved_ms = 1796780543737
-approved_prompt = """
-@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
-Keep @orig's proportions exactly: his head, body and arms the same sizes as @orig's, every part at the same angle and place as in @orig.
-Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig.
-@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig.
-Only him in the picture: no counter, can, spray or furniture. Where @orig shows none of him, keep the flat magenta background."""
-approved_refs = ["orig", "outline", "look"]
 
-[recipe]
+[next.recipe]
 placement = "height"
 edge = "model"
 
-[approved_recipe]
-candidate = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
+[next.layers]
+scene = "close-up"
+character = "bartender"
+pose = "@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
+
+[next.layers.replace]
+"ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
+
+[source]
+kind = "enhance"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -40,66 +53,53 @@ call = "enhance:W03@f893f6cc261da89d"
 task = "4f2956ab-92ec-4a06-bcd8-53fe98ef9222"
 gp = "0.1.0"
 made_ms = 1796696053042
-approved_ms = 1796780543737
 outline = 0.9580152671755725
 figure_box = "none"
 
-[approved_recipe.settings]
+[source.settings]
 ratio = "auto_1k"
 size = "1024x1024"
 
-[approved_recipe.paste]
+[source.paste]
 rect = [679, 68, 288, 288]
 fit_to = [679, 68, 288, 288]
 placement = "height"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "orig"
 sha256 = "c1665b2ea38abedf51d2813986bf2e1f0319c92967151a9ef71c88b1dc436931"
 from = "orig"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "outline"
 sha256 = "2df19421ed79b8c5978ac239e9450aaceddfc01a0eeac701e77444c013337114"
 from = "outline"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "look"
 sha256 = "9a7a709dd873f668457269e8039ab5273f4f669b9ee6de0f5c78ea5c78b1c4ad"
 from = "file"
 file = "hints/8e412bf46835-ff00ff.png"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "ref:outline"
 sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "scene:close-up:proportions"
 sha256 = "f17550f199298527e03de6e7e1671a10c71785584c4ac7b19f71c86f1bfff274"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "scene:close-up:only"
 sha256 = "267c8428c48d9f4270fffaba8e42337ab7ed5a24c85c71fce458e292a66efb16"
 
-[approved_recipe.own]
-scene = "close-up"
-character = "bartender"
-pose = "@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
-
-[approved_recipe.own.replace]
-"ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
-
-[layers]
-scene = "close-up"
-character = "bartender"
-pose = "@look is the upper half of this same drawing: the same man's head and shoulders, which sit directly above this picture and touch its top edge. This picture carries his body straight down from the bottom edge of @look: his blue vest's shoulder and collar and his white shirt sleeve start at the top edge of this picture at the very places where they end at the bottom edge of @look, the same widths, the same blue, the same white and the same dark outline, so the two pictures join into one figure with no step. This picture is only his middle, from the chest to the waist, with no head and no chin: it is cut off flat at the top and bottom edges. The red bow tie is at the top right. One arm shows, at the left of the picture: a white sleeve with one red band on the upper arm, hanging at his side with the hand closed and empty. The blue vest has two gold buttons, just like @orig."
-
-[layers.replace]
-"ref.look" = "Match @look's rendering, shading, lighting and colours exactly: take only his look from it (his face, hair, moustache, vest and shirt, and the way he is drawn and lit); the pose, the size and the expression come from @orig."
+[approved]
+at_ms = 1796780543737
+picture = "7419ec6288d288165f9dae7d3a74045843f192c49d18c4278ecc39f295cd4a1b"
 
 [kept]
 by = "owner"

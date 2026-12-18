@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "saloon-floor-edges"
 note = "Replaces the adopted record saloon-floor-edges (why lost). The code that made these pictures was found again in an old session transcript and is kept as scripts/lost-code/saloon-floor-edges.py; its first lines say which session and when, and what was changed to make it read its inputs from one folder and write to another. Run in a folder laid out as gp lays a script step out, it gave every one of these files byte for byte on 2026-12-02 (Python 3.14, Pillow 12.1.0, numpy 2.4.4). Since 2026-12-07 the step passes THEME_SCALE 8 and the pictures are 128 by 128: the rules are asked of each pixel of the larger picture, so the slants step by one of its pixels, and the floor and wall come from the theme's t004 and t007 at their own size. With no THEME_SCALE the twelve pictures of scale 2 come out byte for byte. Build it after saloon-tiles."
 class = "block"

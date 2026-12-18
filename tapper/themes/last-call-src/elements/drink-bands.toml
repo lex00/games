@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "drink-bands"
 note = "Replaces the adopted record drink-bands (why script, runway/drinkmug.py), which only pinned hashes. write_bands of runway/drinkmug.py: amber strips from constants, no input. The wrapper calls that function alone, since the script whole needs the board's pictures drawn from the ROM. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"

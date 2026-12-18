@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "space-bar"
 note = "Replaces the adopted record space-bar (why script, runway/spacebar.py), which only pinned hashes. runway/spacebar.py lays samples/spacebar16.png in rows, 1024 by 960 at scale 2 and four times that at the scale 8 this record asks for (THEME_SCALE). The README says the call that made the sample sent a crop of the original bar as a reference. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "block"

@@ -22,6 +22,33 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 
+
+def load_sheets(run):
+    """The run's sheets plan, each sheet with its cells: from sheets.json, or, where a sheet has none, from the pose
+    pictures' [draws] in the order of their ids (the picture record, gameprinter issue 206)."""
+    import glob
+    import json
+    import tomllib
+    plan = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
+    if all('cells' in s for s in plan['sheets']):
+        return plan
+    by_sheet = {}
+    for f in sorted(glob.glob(os.path.join(run, 'poses', '*.toml'))):
+        t = tomllib.load(open(f, 'rb'))
+        d = dict(t.get('draws') or {})
+        if d:
+            sheet = d.pop('sheet')
+            d['cell'] = t['id']
+            by_sheet.setdefault(sheet, []).append(d)
+    for s in plan['sheets']:
+        s.setdefault('cells', sorted(by_sheet.get(s['id'], []), key=lambda c: c['cell']))
+    return plan
+
+
+def picked_of(record):
+    """A pose record's picked picture: the approval's in a picture record (gp-pose 2), else its own field."""
+    return (record.get('approved') or {}).get('picture') or (record.get('next') or {}).get('picked') or record.get('picked', '')
+
 def box(mask):
     ys, xs = np.nonzero(mask)
     return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
@@ -36,7 +63,7 @@ def main():
         m = re.match(r'pic (\S+) (art/\S+) (\d+) (\d+) (-?\d+) (-?\d+)', l)
         if m:
             pics[m.group(1)] = (m.group(2), int(m.group(3)), int(m.group(4)), int(m.group(5)), int(m.group(6)))
-    sheets = json.load(open(os.path.join(run, 'sheets', 'sheets.json')))
+    sheets = load_sheets(run)
     parts_of = {c['cell']: c['parts'] for s in sheets['sheets'] for c in s['cells'] if c.get('parts')}
     for l in open(os.path.join(theme, 'made-from.txt')):
         w = l.split()
@@ -44,7 +71,7 @@ def main():
             # a cell of one picture: the one part, at the figure's corner
             parts_of.setdefault(w[2], [{'picture': w[3], 'at': [0, 0]}])
     for cell in cells:
-        picked = tomllib.load(open(os.path.join(run, 'poses', cell + '.toml'), 'rb'))['picked']
+        picked = picked_of(tomllib.load(open(os.path.join(run, 'poses', cell + '.toml'), 'rb')))
         pose = Image.open(os.path.join(run, 'poses', cell, picked + '.png')).convert('RGB')
         laid = []
         for p in parts_of[cell]:

@@ -1,0 +1,16 @@
+format = "gp-pose 2"
+id = "AS02"
+
+[draws]
+sheet = "sheet-45"
+pictures = [["sprite-mug-0e"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 356
+body = [353, 68, 288, 288]
+frame_names = ["0e"]
+frames = [1]
+label = "glass"
+pose = "a full glass, upright, foam over the rim"
+rect = [344, 50, 306, 324]
+size = [32, 32]
+slot = "entity.mug"

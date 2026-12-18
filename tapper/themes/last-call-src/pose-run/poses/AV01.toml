@@ -1,0 +1,16 @@
+format = "gp-pose 2"
+id = "AV01"
+
+[draws]
+sheet = "sheet-48"
+pictures = [["sprite-tap-00"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 594
+body = [34, 82, 512, 512]
+frame_names = ["00"]
+frames = [0]
+label = "drink dispenser handle"
+pose = "nothing shown: the handle at rest, drawn with the room"
+rect = [18, 50, 544, 576]
+size = [32, 32]
+slot = "entity.tap"

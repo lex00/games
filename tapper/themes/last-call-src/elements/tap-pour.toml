@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "tap-pour"
 note = "The mug under the tap in the two pour sprites, runway/tap16.py: the pour glass (art/obj/glass-pour.png, which art.txt draws nowhere and no record makes) with a hole wherever his approved picture draws (sprite-bartender_part-02 of pose R07, sprite-bartender_part-05 of pose R08) and nothing left of his fist, and the spout's end above it. The outputs' hashes are the shipped files', built on 2026-11-30 (games commit e568466); R07 and R08 were approved again since, so run now the script gives other pixels, and gp theme element build --write --run-scripts takes them. The script step runs a wrapper in scripts/leftovers that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/leftovers/kept)."
 class = "item"

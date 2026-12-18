@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "trophies-fright"
 note = "Replaces the adopted record trophies-fright (why script, runway/ohno.py), which only pinned hashes. runway/ohno.py cuts samples/jackalope16-ohno.png and moose16-ohno.png and sets each in a canvas of its plain trophy's size, at the scale the plain one was cut from its own sample. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"

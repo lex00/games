@@ -1,0 +1,16 @@
+format = "gp-pose 2"
+id = "AT01"
+
+[draws]
+sheet = "sheet-46"
+pictures = [["sprite-player-00"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 458
+body = [30, 74, 384, 384]
+frame_names = ["00"]
+frames = [0]
+label = "server"
+pose = "nothing shown: the server's place left empty"
+rect = [18, 50, 408, 432]
+size = [32, 32]
+slot = "entity.player"

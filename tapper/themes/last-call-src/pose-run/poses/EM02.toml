@@ -1,5 +1,21 @@
-format = "gp-pose 1"
-cell = "EM02"
+format = "gp-pose 2"
+id = "EM02"
+
+[draws]
+sheet = "sheet-143"
+pictures = [["sprite-customer-39@0"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 458
+body = [458, 74, 384, 384]
+frame_names = ["39"]
+frames = [18]
+label = "guest"
+pose = "first room's third guest, the thin scowling man, bank 0: walking toward the server, step 2"
+rect = [446, 50, 408, 432]
+size = [32, 32]
+slot = "entity.customer"
+
+[next]
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
 He is a thin, scowling cowhand in a big hat: a wide red cowboy hat with a green band, pulled low, light skin, big round eyes with heavy black outlines (white eyes with black pupils, in the dark shadow under his hat's brim), a long nose, a thick golden-orange moustache over a narrow jaw, rosy red rouge cheeks and a red tint on his lower lip, a red bandana with a purple knot, a rust-orange shirt.
@@ -9,24 +25,21 @@ Pose and expression, as in @orig: walking in, a step on, looking ahead with wide
 Only the figure in the picture: no counter, machine or furniture."""
 model = "seedream5.5"
 refs = ["orig", "outline"]
-picked = "7dc08c664a599ce4d1ceb2ae864d1fa8bc1d2265a9148dde96e0f8ead871c0a0"
-approved = true
-approved_ms = 1796710677230
-approved_prompt = """
-@orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
-He is a cartoon cowhand with peach skin: a red cowboy hat with a green band around its dented crown, big white eyes with black pupils, a long nose, a thick golden-orange moustache that hides his mouth, a narrow jaw, a rosy red cheek, a red bandana around his neck with a purple knot, and a rust-orange shirt.
-@outline is a guide to place only: its grey shape is @orig's exact silhouette, and the black lines in it are @orig's own dark lines. The figure fills the grey shape exactly, where @orig has it, its head and every limb where @outline has them, and its eyes, mouth and fingers are where the lines put them. Do not copy @outline's grey, its black or its flat look.
-Keep @orig's proportions exactly: the figure's head, body, arms and legs the same sizes as @orig's, every limb at the same angle and place as in @orig.
-Pose and expression, as in @orig: calm, his eyes wide open with the black pupils looking to the right, his mouth hidden under his moustache, just like @orig.
-Only the figure in the picture: no counter, machine or furniture."""
-approved_refs = ["orig", "outline"]
 
-[recipe]
+[next.recipe]
 placement = "height"
 edge = "model"
 
-[approved_recipe]
-candidate = "7dc08c664a599ce4d1ceb2ae864d1fa8bc1d2265a9148dde96e0f8ead871c0a0"
+[next.layers]
+scene = "room"
+character = "redhat"
+pose = "Pose and expression, as in @orig: calm, his eyes wide open with the black pupils looking to the right, his mouth hidden under his moustache, just like @orig."
+
+[next.layers.replace]
+character = "He is a cartoon cowhand with peach skin: a red cowboy hat with a green band around its dented crown, big white eyes with black pupils, a long nose, a thick golden-orange moustache that hides his mouth, a narrow jaw, a rosy red cheek, a red bandana around his neck with a purple knot, and a rust-orange shirt."
+
+[source]
+kind = "enhance"
 model = "seedream5.5"
 prompt = """
 @orig is 8-bit art. Enhance it into 64-bit art, in the style of popular artwork on the SNES with smoother lines and shading. Light every frame the same way: a soft warm key light from the upper left, highlights inside the shapes, soft shadows falling to the lower right. Keep @orig's flat magenta background exactly as it is: the figure's edge against it is a hard, dark outline, with no anti-aliasing, no background color blended into the figure, and no glow, halo or light rim along the outline.
@@ -39,57 +52,44 @@ call = "enhance:EM02@a8463369443b4807"
 task = "0af4df30-a2f1-4d45-a3d6-8e5eeb056469"
 gp = "0.1.0"
 made_ms = 1796704491481
-approved_ms = 1796710677230
 outline = 0.9162689804772234
 figure_box = "none"
 
-[approved_recipe.settings]
+[source.settings]
 ratio = "auto_1k"
 size = "1024x1024"
 
-[approved_recipe.paste]
+[source.paste]
 rect = [458, 74, 384, 384]
 fit_to = [506, 86, 300, 372]
 placement = "height"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "orig"
 sha256 = "a4f463430499c9b12e8818cd0a6e0953407f9b379f9d3d15ce7284724b84ea58"
 from = "orig"
 
-[[approved_recipe.references]]
+[[source.references]]
 tag = "outline"
 sha256 = "d9749bb8dc4e09f1d19d57716ed90f8fb6cf51b470eab0731c64e5929a55329a"
 from = "outline"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "global"
 sha256 = "dde92698a2558d4536dae35ad89cbcc8e4021bf773bccca9e29e13a9f45a976a"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "ref:outline"
 sha256 = "70d5d8b39b20ebd632139bd8a7648092acbd6e8a527e090ab583e2d92f6c56bc"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "scene:room:proportions"
 sha256 = "583337f97b093861afc86db9a81300a303a6c1dd58c2ce3b8d088e0f09676fcc"
 
-[[approved_recipe.layers]]
+[[source.layers]]
 layer = "scene:room:only"
 sha256 = "ec390b2ced0c4af02c6553cb3d84b7cce767bb919a37350124f2d6021de91389"
 
-[approved_recipe.own]
-scene = "room"
-character = "redhat"
-pose = "Pose and expression, as in @orig: calm, his eyes wide open with the black pupils looking to the right, his mouth hidden under his moustache, just like @orig."
-
-[approved_recipe.own.replace]
-character = "He is a cartoon cowhand with peach skin: a red cowboy hat with a green band around its dented crown, big white eyes with black pupils, a long nose, a thick golden-orange moustache that hides his mouth, a narrow jaw, a rosy red cheek, a red bandana around his neck with a purple knot, and a rust-orange shirt."
-
-[layers]
-scene = "room"
-character = "redhat"
-pose = "Pose and expression, as in @orig: calm, his eyes wide open with the black pupils looking to the right, his mouth hidden under his moustache, just like @orig."
-
-[layers.replace]
-character = "He is a cartoon cowhand with peach skin: a red cowboy hat with a green band around its dented crown, big white eyes with black pupils, a long nose, a thick golden-orange moustache that hides his mouth, a narrow jaw, a rosy red cheek, a red bandana around his neck with a purple knot, and a rust-orange shirt."
+[approved]
+at_ms = 1796710677230
+picture = "7dc08c664a599ce4d1ceb2ae864d1fa8bc1d2265a9148dde96e0f8ead871c0a0"

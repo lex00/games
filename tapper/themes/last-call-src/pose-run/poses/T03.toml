@@ -1,0 +1,16 @@
+format = "gp-pose 2"
+id = "T03"
+
+[draws]
+sheet = "sheet-20"
+pictures = [["sprite-bar_end-7b"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 526
+body = [1024, 78, 448, 448]
+frame_names = ["7b"]
+frames = [2]
+label = "counter end"
+pose = "nothing shown, left as the room draws it"
+rect = [1010, 50, 476, 504]
+size = [32, 32]
+slot = "entity.bar_end"

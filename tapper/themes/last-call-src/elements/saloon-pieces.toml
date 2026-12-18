@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "saloon-pieces"
 note = "Replaces the adopted record saloon-pieces (why script, runway/build.py), which only pinned hashes. runway/build.py cuts door and figure from samples/pieces.png (hole is mostly drawn) and sign from samples/sign.png. The script reads its other sheets too (materials, cask2, paintings) and writes more pictures, which are not this record's. saloon-tiles runs the same wrapper. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept). Since 2026-12-07 the step passes THEME_SCALE 8: door and hole are 384 by 1152, figure 512 by 640, sign 1152 by 896. The sheets hold 7 to 12 of their pixels to a game pixel for these, but for the near door leaf across, 6.8, which is drawn 1.17 times what the sheet holds. With no THEME_SCALE the four pictures of scale 2 come out byte for byte."
 class = "item"

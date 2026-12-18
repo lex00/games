@@ -1,0 +1,16 @@
+format = "gp-pose 2"
+id = "AW01"
+
+[draws]
+sheet = "sheet-49"
+pictures = [["sprite-tip-4d"]]
+anchor = "the top left of the 32 by 32 picture the board draws for its entry, flipped as the board flips it"
+baseline = 594
+body = [34, 82, 512, 512]
+frame_names = ["4d"]
+frames = [0]
+label = "coin"
+pose = "a small stack of coins on a folded note, lying on the counter"
+rect = [18, 50, 544, 576]
+size = [32, 32]
+slot = "entity.tip"

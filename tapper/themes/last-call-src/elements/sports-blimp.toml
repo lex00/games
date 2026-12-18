@@ -1,4 +1,4 @@
-format = "gp-element 1"
+format = "gp-element 2"
 id = "sports-blimp"
 note = "Replaces the adopted record sports-blimp (why script, runway/object16.py), which only pinned hashes. runway/object16.py blimp16 OUT 224 104: samples/blimp16.png cut out and brought down. The strip is that picture at (388, 8) of a clear 1344 by 128 canvas (only the top four rows of cells the rooms lay it on, issue 245), which is gp's own pad here (it was inline code, not kept). The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
 class = "item"
