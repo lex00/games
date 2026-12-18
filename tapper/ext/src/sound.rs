@@ -224,15 +224,11 @@ pub(crate) fn ask_setup_next(cx: &mut ExtCx<'_>) {
     cx.set_body(id, b);
 }
 
-/// The bartender's walk's step ($19EF left, $1C02 right): as E727 runs
-/// out with E729 at 3, $0F with E728's bit 0 clear, then $10, the bit
-/// turned each time (E728 in the body's `ext[0]` from bit 24, loaded).
-pub(crate) fn footstep(cx: &mut ExtCx<'_>, left: bool) {
-    let Some(k) = cx.kind("sound") else { return };
-    let Some(id) = cx.world.bodies.iter().position(|b| b.kind == k && b.alive) else {
-        return;
-    };
-    let mut b = cx
+/// The sound body's place and its words as this step has them so far.
+fn latest(cx: &ExtCx<'_>) -> Option<(usize, gp_sim::world::Body)> {
+    let k = cx.kind("sound")?;
+    let id = cx.world.bodies.iter().position(|b| b.kind == k && b.alive)?;
+    let b = cx
         .requests()
         .iter()
         .rev()
@@ -241,6 +237,30 @@ pub(crate) fn footstep(cx: &mut ExtCx<'_>, left: bool) {
             _ => None,
         })
         .unwrap_or(cx.world.bodies[id]);
+    Some((id, b))
+}
+
+/// A level's setup: $4B65 clears E6F2 to E733 ($5DB8 with 66 bytes), and
+/// E728 with them, so the walk's first step after it asks for $0F again
+/// (gp code listing --writes E728: the steps' four writes, the boot's
+/// clear and $4B6B's). Called on the frame after that clear, before he
+/// can walk. A model that kept the foot across a setup with it at 1 asked
+/// for every step the other way round ($10 for $0F) until a setup found
+/// it at 0 (tapper.sh08a.001: 42 frames from the original's 10772;
+/// tapper.step-after-setup.001: the clear on 5252, the step on 5486).
+pub(crate) fn foot_reset(cx: &mut ExtCx<'_>) {
+    let Some((id, mut b)) = latest(cx) else { return };
+    if (b.ext[0] >> 24) & 0xff != 0 {
+        b.ext[0] &= !(0xff << 24);
+        cx.set_body(id, b);
+    }
+}
+
+/// The bartender's walk's step ($19EF left, $1C02 right): as E727 runs
+/// out with E729 at 3, $0F with E728's bit 0 clear, then $10, the bit
+/// turned each time (E728 in the body's `ext[0]` from bit 24, loaded).
+pub(crate) fn footstep(cx: &mut ExtCx<'_>, left: bool) {
+    let Some((id, mut b)) = latest(cx) else { return };
     let foot = (b.ext[0] >> 24) & 1;
     // The `sound_walk` rows are the program from $1A0C: $0F at $1A0C and
     // $1C1F, $10 at $1A18 and $1C2B.

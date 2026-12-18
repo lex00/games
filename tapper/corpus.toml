@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.10.0"
+version = "3.11.0"
 title = "Tapper"
-recipes = "b3:a138f02b5fc2791322a0aac8d4de8c2edc1defdbb3dba05b9661e3d9aac36788"
+recipes = "b3:1f783b5f7492183a465699248afd97112c66c24afd73d078e745b437e5878e30"
 
 [target]
 game = "tapper"
@@ -1321,6 +1321,16 @@ frames = 200
 why = "the longplay's level 14 end (tapper.longplay.001 frames 31440 to 31640 from power-on): the end script's $1351 puts him back on his bar's row, y 96 from 95 on 31495, where the model kept the bob (gameprinter issue 254)"
 level = "14"
 
+[[clip]]
+id = "tapper.step-after-setup.001"
+name = "The bartender's first step of a level set up after his last step was on his second foot"
+source = "generated"
+start = "inputs/tapper.step-after-setup.001.start.presses"
+presses = "inputs/tapper.step-after-setup.001.presses"
+frames = 270
+why = "the play of tapper.sh08a.001 from power-on, frames 5230 to 5500: the setup's $4B65 clears E728 on 5252 with his last step's foot 1 in it, so his first step left, on 5486, asks for $0F ($1A0C), where the model kept the foot and asked for $10 (row sound-request-frame-apart)"
+level = "06"
+
 [[changelog]]
 version = "3.8.0"
 date = "2026-12-17"
@@ -1335,3 +1345,8 @@ added = ["tapper.coin-during-boot.003", "tapper.coin-during-boot.004", "tapper.c
 version = "3.10.0"
 date = "2026-12-18"
 added = ["tapper.end-mid-bob.001", "tapper.tap-mid-bob.001"]
+
+[[changelog]]
+version = "3.11.0"
+date = "2026-12-18"
+added = ["tapper.step-after-setup.001"]

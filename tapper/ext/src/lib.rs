@@ -6028,8 +6028,10 @@ impl Ext for Bars {
             walk = 1;
             empty_speed = 1;
             cx.me.ext[1] = 1;
-            // $4B65 clears E6F2 to E733, the show's bytes among them.
+            // $4B65 clears E6F2 to E733, the show's bytes among them, and
+            // the walk's next foot, E728.
             show = Show { on: false, left: 0, tick: 0, picture: 0 };
+            sound::foot_reset(cx);
             // $4BD6: the first tip comes with the second throw.
             tip_count = 2;
             if whole {
