@@ -87,11 +87,11 @@ GP_ROM_DIR="${GP_ROM_DIR:-${GP_HOME:-$HOME/.gameprinter}/roms}" \
 # With no ROM here it says nothing was compared; with one it compares and
 # refuses a needs-rewrite item. A repo with no package folder has nothing to
 # scan. Before, every package was scanned on every commit: about two and a
-# half minutes of each model gate for a change to one theme.
+# half minutes of each commit that changed one theme.
 packages="$(git ls-files -- 'package.toml' '*/package.toml')"
 if [ -n "$packages" ]; then
   # Which gp scans: $GP when set; else the published one (`just publish` in
-  # gameprinter puts it at $GP_HOME/bin/gp), which is what the gate runs;
+  # gameprinter puts it at $GP_HOME/bin/gp), which is what gp serve runs;
   # else the newest of the debug builds next to this repo. A debug build
   # left from an older checkout can be stale (it refused Tapper's arcade
   # asset map), so it is the last resort, and the hook says which it used.

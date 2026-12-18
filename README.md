@@ -8,7 +8,7 @@ A game's folder holds how the game plays, not how it looks. The original art and
 
 ## Working here
 
-Agents work in a worktree of this repo and land through the gate. Nothing else goes on `main`. Full steps are in the tool repo: `gameprinter/docs/workers.md` and `gameprinter/docs/gate.md`.
+Agents work in a worktree of this repo and land a change as a commit. Full steps are in the tool repo: `gameprinter/docs/workers.md` and `gameprinter/docs/landing.md`.
 
 ```text
 git worktree add ../wt-game -b task/my-fix
@@ -16,8 +16,8 @@ cd ../wt-game
 eval "$($GP_HOME/bin/gp worker env NAME --shell)"
 # change the game, then
 just check
-git diff > "$GP_WORKER_OUT/fix.patch"
-gp model gate donkey-kong --patch "$GP_WORKER_OUT/fix.patch" --onto main -m "Donkey Kong: ..."
+git commit -am "Donkey Kong: ..."
+cd donkey-kong && just screens main
 ```
 
-The gate scores the game's corpus before and after the patch, and lands it only if no clip got worse. Never push, never use `--no-verify`, and keep ROMs and anything made from them out of this repo.
+`just screens` is the play check after a commit (`gp clip check`): it measures the clips the change can move against the game's scoreboard, plays the looks the owner approved again, and fails when a clip's screen fell or a locked look moved. Never push, never use `--no-verify`, and keep ROMs and anything made from them out of this repo.
