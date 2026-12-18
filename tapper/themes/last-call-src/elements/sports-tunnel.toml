@@ -1,6 +1,6 @@
 format = "gp-element 1"
 id = "sports-tunnel"
-note = "Replaces the adopted record sports-tunnel (why script, runway/hood.py), which only pinned hashes. runway/hood.py draws the hood over two rows of the bars' painting; the shipped piece is its picture mirrored left to right, which is gp's own flip here (the mirroring was an inline line, not in the script). Since 2026-12-07 the script takes the scale and the record gives it 8 (688 by 784); it reads the bars' painting at the scale that has, so sports-bar is built first. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept)."
+note = "Replaces the adopted record sports-tunnel (why script, runway/hood.py), which only pinned hashes. runway/hood.py draws the hood over two rows of the bars' painting; the shipped piece is its picture mirrored left to right, which is gp's own flip here (the mirroring was an inline line, not in the script). Since 2026-12-07 the script takes the scale and the record gives it 8 (688 by 784); it reads the bars' painting at the scale that has, so sports-bar is built first. The script step runs a wrapper in scripts/runway-step that lays the step's folder out as the script expects and runs a byte copy of the kept script (scripts/runway-step/kept). Since 2026-12-17 a last script step, scripts/sports-tunnel-slope.py, repaints the dark opening's edge where the bar's top ends as a straight slope in place of hood.py's steps of whole game rows (gameprinter issue 246; the owner's choice: by script, no image call)."
 class = "item"
 
 [source]
@@ -29,9 +29,23 @@ on = "hood"
 as = "tunnel"
 across = "x"
 
+[[step]]
+op = "script"
+run = ["python3", "scripts/sports-tunnel-slope.py"]
+script_sha256 = "4807bb679e38e905745814cf44329316759b3fd95cc9333becb276ef1c4c538b"
+
+[[step.inputs]]
+name = "tunnel.png"
+from = "picture:tunnel"
+sha256 = "unknown"
+
+[[step.outputs]]
+name = "sloped"
+file = "tunnel.png"
+
 [[output]]
 file = "pieces/sports/tunnel.png"
-from = "tunnel"
+from = "sloped"
 size = [688, 784]
-sha256 = "a876619e5b89ae31d2805c2ea62da89a7fd4f02b779d0f20c896e3552f65465c"
+sha256 = "846e30ad0e017f29744cd51edce709a7a3d46765486aedbb70144cb8ba091521"
 feeds = ["stage_piece tunnel"]
