@@ -49,6 +49,14 @@
 # --list stops after step 3 with `versions upload --dry-run`, which uploads
 # nothing.
 #
+# Step 3 also says whether the page records visits: a page built with
+# GP_PAGE_POSTHOG_KEY set holds posthog-init.js (the tools'
+# scripts/web/build-page.sh), and one built without it records nothing. On
+# the worker of page/worker/wrangler.toml at its default address a page
+# that records nothing is not uploaded: build it with the key exported, or
+# pass --no-visits to say that is meant. Another worker's page goes up
+# either way.
+#
 # --first is for a worker that doesn't exist yet: `versions upload` refuses
 # one ("You cannot upload a new version of a Worker that does not yet
 # exist"). It puts a one-file placeholder page live with `wrangler deploy`,
@@ -78,10 +86,13 @@ toml_name="$(sed -n 's/^name = "\(.*\)"$/\1/p' "$config/wrangler.toml")"
 [ -n "$toml_name" ] || { echo "deploy: page/worker/wrangler.toml names no worker" >&2; exit 2; }
 home="${GP_HOME:-$HOME/.gameprinter}"
 passed="$home/work/page-release/passed"
-usage="usage: page/deploy.sh [PAGE_DIR] [--list] [--no-roms] [--worker NAME] [--subdomain SUB | --address URL] | --first [--worker NAME] [--subdomain SUB | --address URL]"
+usage="usage: page/deploy.sh [PAGE_DIR] [--list] [--no-roms] [--no-visits] [--worker NAME] [--subdomain SUB | --address URL] | --first [--worker NAME] [--subdomain SUB | --address URL]"
 
 list=0
 first=0
+no_visits=0
+own_address=1
+[ -z "${GP_PAGE_ADDRESS:-}" ] || own_address=0
 no_roms="${GP_PAGE_NO_ROMS:-0}"
 page=""
 project="${GP_PAGE_WORKER:-$toml_name}"
@@ -93,12 +104,13 @@ while [ $# -gt 0 ]; do
     --list) list=1; shift ;;
     --first) first=1; shift ;;
     --no-roms) no_roms=1; shift ;;
+    --no-visits) no_visits=1; shift ;;
     --worker|--subdomain|--address)
       [ -n "${2:-}" ] || { echo "deploy: $1 needs a value" >&2; echo "$usage" >&2; exit 2; }
       case "$1" in
         --worker) project="$2" ;;
         --subdomain) subdomain="$2" ;;
-        --address) address="$2" ;;
+        --address) address="$2"; own_address=0 ;;
       esac
       shift 2 ;;
     -*) echo "$usage" >&2; exit 2 ;;
@@ -202,6 +214,13 @@ echo "  folder    $page"
 echo "  files     $files, about $((size / 1024)) MiB (the list and hashes: $page.manifest.txt)"
 echo "  passed    the release check on $record_id at $record_when (digest $digest)$roms_note"
 echo "  commit    $commit"
+if [ -f "$page/posthog-init.js" ]; then
+  visits=1
+  echo "  visits    recorded (the page was built with GP_PAGE_POSTHOG_KEY)"
+else
+  visits=0
+  echo "  visits    not recorded (the page was built with no GP_PAGE_POSTHOG_KEY)"
+fi
 echo "  upload    ${wrangler[*]} versions upload ${named[*]} --assets $page --message \"$message\""
 echo "  check     check-page.mjs --live PREVIEW_URL, on the version's own address"
 echo "  go live   ${wrangler[*]} versions deploy ${named[*]} VERSION_ID@100% --message \"$message\" --yes, after the typed name"
@@ -210,6 +229,10 @@ if [ $list = 1 ]; then
   (cd "$config" && "${wrangler[@]}" versions upload "${named[@]}" --assets "$page" --dry-run) || exit 2
   echo "(--list: nothing uploaded)"
   exit 0
+fi
+if [ $visits = 0 ] && [ $no_visits = 0 ] && [ "$project" = "$toml_name" ] && [ "$subdomain" = intentius ] && [ $own_address = 1 ]; then
+  echo "deploy: this page records no visits, and the page on $address does. Export GP_PAGE_POSTHOG_KEY and build it again, or pass --no-visits to put it up as it is; nothing uploaded." >&2
+  exit 1
 fi
 
 # The folder could have changed since its digest was taken (a release check

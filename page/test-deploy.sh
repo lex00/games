@@ -57,6 +57,14 @@ GP_PAGE_WORKER=harbor run "$page" --list --worker acme-page || fail "a flag over
 grep -q 'worker    acme-page (https://acme-page.intentius.workers.dev)' "$work/out" || fail "the flag didn't win over the variable: $(cat "$work/out")"
 
 run "$page" --list || fail "--list with the defaults failed: $(cat "$work/out")"
+grep -q 'visits    not recorded' "$work/out" || fail "--list doesn't say the page records no visits: $(cat "$work/out")"
+
+# The owner's worker never gets a page that records no visits unless that
+# is said; another worker's page is not held to it.
+: > "$log"
+run "$page" && fail "a page that records no visits went up to the owner's worker"
+grep -q 'records no visits' "$work/out" || fail "the refusal doesn't say why: $(cat "$work/out")"
+grep -q 'versions upload' "$log" && fail "wrangler was called for a page that records no visits: $(cat "$log")"
 grep -q 'worker    gameprinter (https://gameprinter.intentius.workers.dev)' "$work/out" || fail "the defaults aren't the owner's worker and address: $(cat "$work/out")"
 
 run "$page" --list --worker acme-page --address https://games.acme.example/ || fail "--address failed: $(cat "$work/out")"
