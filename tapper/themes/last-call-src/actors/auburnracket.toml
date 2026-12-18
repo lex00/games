@@ -222,10 +222,12 @@ lines = """
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 # Every bank-3 guest's caught glass, as in banks 0 and 1: the fitted hand 23@3 has a pic line of its own, so the plain
-# name's glass above no longer holds in bank 3, and until 2026-12-07 this line held only beside the long-nosed guest (1e@3)."""
+# name's glass above no longer holds in bank 3, and until 2026-12-07 this line held only beside the long-nosed guest (1e@3).
+also sprite-customer-23@3 art/obj/mug-held.png 32 32 0 0"""
 
 [[art]]
 lines = """
+also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
 pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
 pic sprite-customer-24@3 art/sprite-customer-24-bank3.png 32 32 0 0"""
 

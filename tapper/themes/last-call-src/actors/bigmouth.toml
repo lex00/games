@@ -51,7 +51,8 @@ lines = """
 #+ recolor sprite-customer-f1 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-f1 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-f1 box=0,0,5,14 9=- 12=-
-#+ recolor sprite-customer-f1 box=0,23,5,31 9=- 12=-"""
+#+ recolor sprite-customer-f1 box=0,23,5,31 9=- 12=-
+also sprite-customer-f1 art/obj/mug-held.png 32 32 0 0"""
 
 [[art]]
 lines = """
@@ -77,6 +78,7 @@ lines = """
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+also sprite-customer-f1@3 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
