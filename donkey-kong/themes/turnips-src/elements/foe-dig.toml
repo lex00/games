@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "foe-dig"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/foe-dig.png"
+from = "shipped"
+size = [384, 304]
+sha256 = "75ba54b22f02e986b8f07726fabf214b82f0b9160880e4c15f09c33be0d7697f"
+feeds = ["timed frame-42-0.png 0 24", "timed frame-42-1.png 0 24", "timed frame-42-2.png 0 24", "timed frame-42-3.png 0 24"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

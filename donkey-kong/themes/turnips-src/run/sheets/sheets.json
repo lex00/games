@@ -1,0 +1,5564 @@
+{
+ "format": "gp-sheets 1",
+ "game": "donkey-kong-oe",
+ "style": {
+  "name": "claymation-garden",
+  "card": "/Users/alex/.game-printer/themes/styles/claymation-garden.toml"
+ },
+ "key": "#FF00FF",
+ "refs": [
+  {
+   "id": "style-board",
+   "kind": "style-board",
+   "slots": [],
+   "model": "gen4_image",
+   "ratio": "1920:1080",
+   "prompt_file": "refs/style-board.gen4_image.txt",
+   "out": "refs/style-board.png",
+   "refs": [],
+   "image": "/Users/alex/.game-printer/work/clay/run/sheets/refs/style-board.png"
+  },
+  {
+   "id": "turn-ally",
+   "kind": "turnaround",
+   "subject": "belt ends",
+   "slots": [
+    "entity.npc_324"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally.gen4_image.txt",
+   "out": "refs/turn-ally.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally2",
+   "kind": "turnaround",
+   "subject": "lift platform",
+   "slots": [
+    "entity.npc_222"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally2.gen4_image.txt",
+   "out": "refs/turn-ally2.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally3",
+   "kind": "turnaround",
+   "subject": "platform piece",
+   "slots": [
+    "entity.npc_430"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally3.gen4_image.txt",
+   "out": "refs/turn-ally3.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally4",
+   "kind": "turnaround",
+   "subject": "hero",
+   "slots": [
+    "entity.npc_484",
+    "entity.player"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally4.gen4_image.txt",
+   "out": "refs/turn-ally4.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally5",
+   "kind": "turnaround",
+   "subject": "heart",
+   "slots": [
+    "entity.heart"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally5.gen4_image.txt",
+   "out": "refs/turn-ally5.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-foe",
+   "kind": "turnaround",
+   "subject": "big foe",
+   "slots": [
+    "entity.enemy_821",
+    "entity.enemy_278",
+    "entity.enemy_552",
+    "entity.enemy_629"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-foe.gen4_image.txt",
+   "out": "refs/turn-foe.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally6",
+   "kind": "turnaround",
+   "subject": "big foe strip",
+   "slots": [
+    "entity.npc_281"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally6.gen4_image.txt",
+   "out": "refs/turn-ally6.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally7",
+   "kind": "turnaround",
+   "subject": "big foe falling",
+   "slots": [
+    "entity.npc_149"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally7.gen4_image.txt",
+   "out": "refs/turn-ally7.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally8",
+   "kind": "turnaround",
+   "subject": "big foe fallen",
+   "slots": [
+    "entity.npc_558"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally8.gen4_image.txt",
+   "out": "refs/turn-ally8.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally9",
+   "kind": "turnaround",
+   "subject": "sliding ladder",
+   "slots": [
+    "entity.npc_711"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally9.gen4_image.txt",
+   "out": "refs/turn-ally9.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally10",
+   "kind": "turnaround",
+   "subject": "moving ladder piece",
+   "slots": [
+    "entity.npc_869"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally10.gen4_image.txt",
+   "out": "refs/turn-ally10.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally11",
+   "kind": "turnaround",
+   "subject": "the one to rescue",
+   "slots": [
+    "entity.npc_912"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally11.gen4_image.txt",
+   "out": "refs/turn-ally11.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "turn-ally12",
+   "kind": "turnaround",
+   "subject": "carried figure",
+   "slots": [
+    "entity.npc_244"
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "refs/turn-ally12.gen4_image.txt",
+   "out": "refs/turn-ally12.png",
+   "refs": [
+    "style-board"
+   ]
+  }
+ ],
+ "sheets": [
+  {
+   "id": "sheet-01",
+   "image": "sheet-01.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-01.gen4_image.txt",
+    "gpt_image_2": "sheet-01.gpt_image_2.txt"
+   },
+   "out": "sheet-01.out.png",
+   "refs": [
+    "style-board"
+   ],
+   "cells": [
+    {
+     "cell": "A01",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      0,
+      14
+     ],
+     "frame_names": [
+      "base",
+      "clip13.0"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "rolling, seen from the side, a stripe from lower left to upper right",
+     "keep": [
+      66,
+      130,
+      192,
+      160
+     ]
+    },
+    {
+     "cell": "A02",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      326,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "breaking apart: a large hollow ring",
+     "keep": [
+      358,
+      114,
+      224,
+      192
+     ]
+    },
+    {
+     "cell": "A03",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      634,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "breaking apart: a small hollow ring",
+     "keep": [
+      698,
+      146,
+      160,
+      128
+     ]
+    },
+    {
+     "cell": "A04",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      3
+     ],
+     "frame_names": [
+      "clip2.0"
+     ],
+     "rect": [
+      18,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "breaking apart: a tiny spark",
+     "keep": [
+      130,
+      566,
+      48,
+      48
+     ]
+    },
+    {
+     "cell": "A05",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      4
+     ],
+     "frame_names": [
+      "clip3.0"
+     ],
+     "rect": [
+      326,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "breaking apart: a burst of short rays",
+     "keep": [
+      342,
+      470,
+      240,
+      240
+     ]
+    },
+    {
+     "cell": "A06",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      18
+     ],
+     "frame_names": [
+      "clip4.0",
+      "clip6.0",
+      "clip7.0",
+      "clip8.0",
+      "clip9.0",
+      "clip10.0",
+      "clip12.0",
+      "clip17.0"
+     ],
+     "rect": [
+      634,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "tumbling down a ladder, seen front on, dark band across the middle",
+     "keep": [
+      666,
+      502,
+      240,
+      160
+     ]
+    },
+    {
+     "cell": "A07",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      6,
+      19
+     ],
+     "frame_names": [
+      "clip5.0",
+      "clip18.0"
+     ],
+     "rect": [
+      18,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1082,
+     "pose": "tumbling down a ladder, seen front on, light band across the middle",
+     "keep": [
+      50,
+      874,
+      240,
+      160
+     ]
+    },
+    {
+     "cell": "A08",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      12,
+      15
+     ],
+     "frame_names": [
+      "clip11.0",
+      "clip14.0"
+     ],
+     "rect": [
+      326,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1082,
+     "pose": "rolling, seen from the side, a stripe from upper left to lower right",
+     "keep": [
+      374,
+      874,
+      192,
+      160
+     ]
+    },
+    {
+     "cell": "A09",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      16
+     ],
+     "frame_names": [
+      "clip15.0"
+     ],
+     "rect": [
+      634,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1082,
+     "pose": "rolling, seen from the side, a short stripe pointing up right",
+     "keep": [
+      682,
+      874,
+      192,
+      160
+     ]
+    },
+    {
+     "cell": "A10",
+     "slot": "entity.barrel",
+     "label": "rolling hazard",
+     "frames": [
+      17
+     ],
+     "frame_names": [
+      "clip16.0"
+     ],
+     "rect": [
+      18,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1454,
+     "pose": "rolling, seen from the side, a short stripe pointing down right",
+     "keep": [
+      66,
+      1246,
+      192,
+      160
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-02",
+   "image": "sheet-02.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 2,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-02.gen4_image.txt",
+    "gpt_image_2": "sheet-02.gpt_image_2.txt"
+   },
+   "out": "sheet-02.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally"
+   ],
+   "cells": [
+    {
+     "cell": "B01",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      484,
+      184
+     ],
+     "body": [
+      20,
+      54,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 230,
+     "pose": "the belt ends at rest",
+     "keep": [
+      20,
+      54,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B02",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      522,
+      50,
+      484,
+      184
+     ],
+     "body": [
+      524,
+      54,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 230,
+     "pose": "the lowest belt's ends turning one way",
+     "keep": [
+      524,
+      54,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B03",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      1026,
+      50,
+      484,
+      184
+     ],
+     "body": [
+      1028,
+      54,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 230,
+     "pose": "the lowest belt's ends turning the other way",
+     "keep": [
+      1028,
+      54,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B04",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      3,
+      4
+     ],
+     "frame_names": [
+      "clip2.0",
+      "clip3.0"
+     ],
+     "rect": [
+      18,
+      286,
+      484,
+      184
+     ],
+     "body": [
+      20,
+      290,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 466,
+     "pose": "the ends turning, first step",
+     "keep": [
+      20,
+      290,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B05",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      5,
+      6
+     ],
+     "frame_names": [
+      "clip4.0",
+      "clip5.0"
+     ],
+     "rect": [
+      522,
+      286,
+      484,
+      184
+     ],
+     "body": [
+      524,
+      290,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 466,
+     "pose": "the ends turning, second step",
+     "keep": [
+      524,
+      290,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B06",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      7
+     ],
+     "frame_names": [
+      "clip6.0"
+     ],
+     "rect": [
+      1026,
+      286,
+      484,
+      184
+     ],
+     "body": [
+      1028,
+      290,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 466,
+     "pose": "the ends turning, third step",
+     "keep": [
+      1028,
+      290,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B07",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      8
+     ],
+     "frame_names": [
+      "clip7.0"
+     ],
+     "rect": [
+      18,
+      522,
+      484,
+      184
+     ],
+     "body": [
+      20,
+      526,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 702,
+     "pose": "the ends turning, fourth step",
+     "keep": [
+      20,
+      526,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B08",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      9
+     ],
+     "frame_names": [
+      "clip8.0"
+     ],
+     "rect": [
+      522,
+      522,
+      484,
+      184
+     ],
+     "body": [
+      524,
+      526,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 702,
+     "pose": "the ends turning, fifth step",
+     "keep": [
+      524,
+      526,
+      480,
+      176
+     ]
+    },
+    {
+     "cell": "B09",
+     "slot": "entity.npc_324",
+     "label": "belt ends",
+     "frames": [
+      10
+     ],
+     "frame_names": [
+      "clip9.0"
+     ],
+     "rect": [
+      1026,
+      522,
+      484,
+      184
+     ],
+     "body": [
+      1028,
+      526,
+      480,
+      176
+     ],
+     "size": [
+      240,
+      88
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 702,
+     "pose": "the ends turning, sixth step",
+     "keep": [
+      1028,
+      526,
+      480,
+      176
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-03",
+   "image": "sheet-03.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-03.gen4_image.txt",
+    "gpt_image_2": "sheet-03.gpt_image_2.txt"
+   },
+   "out": "sheet-03.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally2"
+   ],
+   "cells": [
+    {
+     "cell": "C01",
+     "slot": "entity.npc_222",
+     "label": "lift platform",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      192
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      128
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 210,
+     "pose": "a flat platform, seen from the side",
+     "keep": [
+      34,
+      82,
+      256,
+      128
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-04",
+   "image": "sheet-04.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-04.gen4_image.txt",
+    "gpt_image_2": "sheet-04.gpt_image_2.txt"
+   },
+   "out": "sheet-04.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally3"
+   ],
+   "cells": [
+    {
+     "cell": "D01",
+     "slot": "entity.npc_430",
+     "label": "platform piece",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      192
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      128
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 210,
+     "pose": "a short truss platform piece",
+     "keep": [
+      34,
+      82,
+      256,
+      128
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-05",
+   "image": "sheet-05.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-05.gen4_image.txt",
+    "gpt_image_2": "sheet-05.gpt_image_2.txt"
+   },
+   "out": "sheet-05.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally4"
+   ],
+   "cells": [
+    {
+     "cell": "E01",
+     "slot": "entity.npc_484",
+     "label": "hero",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -15, 1 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 338,
+     "pose": "standing, facing left, arms at its sides",
+     "keep": [
+      66,
+      82,
+      192,
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-06",
+   "image": "sheet-06.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-06.gen4_image.txt",
+    "gpt_image_2": "sheet-06.gpt_image_2.txt"
+   },
+   "out": "sheet-06.out.png",
+   "refs": [
+    "style-board"
+   ],
+   "cells": [
+    {
+     "cell": "F01",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "flickering, two eyes, tall tips with sparks above",
+     "keep": [
+      50,
+      98,
+      208,
+      240
+     ]
+    },
+    {
+     "cell": "F02",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      1,
+      5,
+      9,
+      13,
+      61,
+      65,
+      69,
+      73
+     ],
+     "frame_names": [
+      "clip0.0",
+      "clip4.0",
+      "clip8.0",
+      "clip12.0",
+      "clip60.0",
+      "clip64.0",
+      "clip68.0",
+      "clip72.0"
+     ],
+     "rect": [
+      326,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "breaking apart: a large hollow ring",
+     "keep": [
+      358,
+      114,
+      224,
+      192
+     ]
+    },
+    {
+     "cell": "F03",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      2,
+      6,
+      10,
+      14,
+      62,
+      66,
+      70,
+      74
+     ],
+     "frame_names": [
+      "clip1.0",
+      "clip5.0",
+      "clip9.0",
+      "clip13.0",
+      "clip61.0",
+      "clip65.0",
+      "clip69.0",
+      "clip73.0"
+     ],
+     "rect": [
+      634,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "breaking apart: a small hollow ring",
+     "keep": [
+      698,
+      146,
+      160,
+      128
+     ]
+    },
+    {
+     "cell": "F04",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      3,
+      7,
+      11,
+      15,
+      63,
+      67,
+      71,
+      75
+     ],
+     "frame_names": [
+      "clip2.0",
+      "clip6.0",
+      "clip10.0",
+      "clip14.0",
+      "clip62.0",
+      "clip66.0",
+      "clip70.0",
+      "clip74.0"
+     ],
+     "rect": [
+      18,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "breaking apart: a tiny spark",
+     "keep": [
+      130,
+      566,
+      48,
+      48
+     ]
+    },
+    {
+     "cell": "F05",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      4,
+      8,
+      12,
+      16,
+      64,
+      68,
+      72,
+      76
+     ],
+     "frame_names": [
+      "clip3.0",
+      "clip7.0",
+      "clip11.0",
+      "clip15.0",
+      "clip63.0",
+      "clip67.0",
+      "clip71.0",
+      "clip75.0"
+     ],
+     "rect": [
+      326,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "breaking apart: a burst of short rays",
+     "keep": [
+      342,
+      470,
+      240,
+      240
+     ]
+    },
+    {
+     "cell": "F06",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      17,
+      20,
+      39,
+      42
+     ],
+     "frame_names": [
+      "clip16.0",
+      "clip19.0",
+      "clip38.0",
+      "clip41.0"
+     ],
+     "rect": [
+      634,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "flickering, two eyes, low tips",
+     "keep": [
+      682,
+      470,
+      208,
+      240
+     ]
+    },
+    {
+     "cell": "F07",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      18,
+      21,
+      40,
+      43
+     ],
+     "frame_names": [
+      "clip17.0",
+      "clip20.0",
+      "clip39.0",
+      "clip42.0"
+     ],
+     "rect": [
+      18,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1082,
+     "pose": "flickering, two eyes, tips spread wide",
+     "keep": [
+      34,
+      826,
+      240,
+      256
+     ]
+    },
+    {
+     "cell": "F08",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      19,
+      22,
+      41,
+      44
+     ],
+     "frame_names": [
+      "clip18.0",
+      "clip21.0",
+      "clip40.0",
+      "clip43.0"
+     ],
+     "rect": [
+      326,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1082,
+     "pose": "flickering, two eyes, tips leaning right",
+     "keep": [
+      358,
+      826,
+      240,
+      256
+     ]
+    },
+    {
+     "cell": "F09",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      23,
+      27,
+      31,
+      35,
+      45,
+      49,
+      53,
+      57,
+      77,
+      78
+     ],
+     "frame_names": [
+      "clip22.0",
+      "clip26.0",
+      "clip30.0",
+      "clip34.0",
+      "clip44.0",
+      "clip48.0",
+      "clip52.0",
+      "clip56.0",
+      "clip76.0",
+      "clip77.0"
+     ],
+     "rect": [
+      634,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1082,
+     "pose": "a round flickering body with two eyes, small arms curling down",
+     "keep": [
+      650,
+      890,
+      240,
+      192
+     ]
+    },
+    {
+     "cell": "F10",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      24,
+      28,
+      32,
+      36,
+      46,
+      50,
+      54,
+      58
+     ],
+     "frame_names": [
+      "clip23.0",
+      "clip27.0",
+      "clip31.0",
+      "clip35.0",
+      "clip45.0",
+      "clip49.0",
+      "clip53.0",
+      "clip57.0"
+     ],
+     "rect": [
+      18,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1454,
+     "pose": "a round flickering body with two eyes, small arms curling out",
+     "keep": [
+      50,
+      1262,
+      240,
+      192
+     ]
+    },
+    {
+     "cell": "F11",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      25,
+      29,
+      33,
+      37,
+      47,
+      51,
+      55,
+      59
+     ],
+     "frame_names": [
+      "clip24.0",
+      "clip28.0",
+      "clip32.0",
+      "clip36.0",
+      "clip46.0",
+      "clip50.0",
+      "clip54.0",
+      "clip58.0"
+     ],
+     "rect": [
+      326,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1454,
+     "pose": "a round flickering body with two eyes, small arms curling up",
+     "keep": [
+      342,
+      1262,
+      256,
+      192
+     ]
+    },
+    {
+     "cell": "F12",
+     "slot": "entity.fire",
+     "label": "wandering flame",
+     "frames": [
+      26,
+      30,
+      34,
+      38,
+      48,
+      52,
+      56,
+      60
+     ],
+     "frame_names": [
+      "clip25.0",
+      "clip29.0",
+      "clip33.0",
+      "clip37.0",
+      "clip47.0",
+      "clip51.0",
+      "clip55.0",
+      "clip59.0"
+     ],
+     "rect": [
+      634,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 1454,
+     "pose": "a round flickering body with two eyes, small arms spread wide",
+     "keep": [
+      650,
+      1262,
+      256,
+      192
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-07",
+   "image": "sheet-07.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-07.gen4_image.txt",
+    "gpt_image_2": "sheet-07.gpt_image_2.txt"
+   },
+   "out": "sheet-07.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally5"
+   ],
+   "cells": [
+    {
+     "cell": "G01",
+     "slot": "entity.heart",
+     "label": "heart",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "a plain heart",
+     "keep": [
+      66,
+      130,
+      208,
+      176
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-08",
+   "image": "sheet-08.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 9,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-08.gen4_image.txt",
+    "gpt_image_2": "sheet-08.gpt_image_2.txt"
+   },
+   "out": "sheet-08.out.png",
+   "refs": [
+    "style-board",
+    "turn-foe"
+   ],
+   "cells": [
+    {
+     "cell": "H01",
+     "slot": "entity.enemy_821",
+     "label": "big foe",
+     "frames": [
+      0,
+      1
+     ],
+     "frame_names": [
+      "base",
+      "clip0.0"
+     ],
+     "rect": [
+      18,
+      50,
+      450,
+      324
+     ],
+     "body": [
+      27,
+      68,
+      432,
+      288
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 356,
+     "pose": "standing, facing the viewer, arms bent at its sides",
+     "keep": [
+      63,
+      68,
+      360,
+      288
+     ]
+    },
+    {
+     "cell": "H02",
+     "slot": "entity.enemy_821",
+     "label": "big foe",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      488,
+      50,
+      450,
+      324
+     ],
+     "body": [
+      497,
+      68,
+      432,
+      288
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 356,
+     "pose": "turned to its left, bending to pick something up",
+     "keep": [
+      497,
+      68,
+      387,
+      288
+     ]
+    },
+    {
+     "cell": "H03",
+     "slot": "entity.enemy_821",
+     "label": "big foe",
+     "frames": [
+      3
+     ],
+     "frame_names": [
+      "clip2.0"
+     ],
+     "rect": [
+      958,
+      50,
+      450,
+      324
+     ],
+     "body": [
+      967,
+      68,
+      432,
+      288
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 356,
+     "pose": "facing the viewer, holding something low in front with both hands",
+     "keep": [
+      1003,
+      68,
+      360,
+      288
+     ]
+    },
+    {
+     "cell": "H04",
+     "slot": "entity.enemy_821",
+     "label": "big foe",
+     "frames": [
+      4
+     ],
+     "frame_names": [
+      "clip3.0"
+     ],
+     "rect": [
+      18,
+      426,
+      450,
+      324
+     ],
+     "body": [
+      27,
+      444,
+      432,
+      288
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 732,
+     "pose": "turned to its right, bending to set something down",
+     "keep": [
+      72,
+      444,
+      387,
+      288
+     ]
+    },
+    {
+     "cell": "H05",
+     "slot": "entity.enemy_821",
+     "label": "big foe",
+     "frames": [
+      5
+     ],
+     "frame_names": [
+      "clip4.0"
+     ],
+     "rect": [
+      488,
+      426,
+      450,
+      324
+     ],
+     "body": [
+      497,
+      444,
+      432,
+      288
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 732,
+     "pose": "facing the viewer, mouth open, its right fist raised",
+     "keep": [
+      497,
+      444,
+      414,
+      288
+     ]
+    },
+    {
+     "cell": "H06",
+     "slot": "entity.enemy_821",
+     "label": "big foe",
+     "frames": [
+      6
+     ],
+     "frame_names": [
+      "clip5.0"
+     ],
+     "rect": [
+      958,
+      426,
+      450,
+      324
+     ],
+     "body": [
+      967,
+      444,
+      432,
+      288
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 732,
+     "pose": "facing the viewer, mouth open, its left fist raised",
+     "keep": [
+      985,
+      444,
+      414,
+      288
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-09",
+   "image": "sheet-09.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 12,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-09.gen4_image.txt",
+    "gpt_image_2": "sheet-09.gpt_image_2.txt"
+   },
+   "out": "sheet-09.out.png",
+   "refs": [
+    "style-board",
+    "turn-foe"
+   ],
+   "cells": [
+    {
+     "cell": "I01",
+     "slot": "entity.enemy_278",
+     "label": "big foe",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      600,
+      432
+     ],
+     "body": [
+      30,
+      74,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "top left at 72, 0 px from the body's place",
+     "baseline": 458,
+     "pose": "standing, facing the viewer, arms bent at its sides",
+     "keep": [
+      78,
+      74,
+      480,
+      384
+     ]
+    },
+    {
+     "cell": "I02",
+     "slot": "entity.enemy_278",
+     "label": "big foe",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      638,
+      50,
+      600,
+      432
+     ],
+     "body": [
+      650,
+      74,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "top left at 72, 0 px from the body's place",
+     "baseline": 458,
+     "pose": "facing the viewer, mouth open, its right fist raised",
+     "keep": [
+      650,
+      74,
+      552,
+      384
+     ]
+    },
+    {
+     "cell": "I03",
+     "slot": "entity.enemy_278",
+     "label": "big foe",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      18,
+      534,
+      600,
+      432
+     ],
+     "body": [
+      30,
+      558,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "top left at 72, 0 px from the body's place",
+     "baseline": 942,
+     "pose": "facing the viewer, mouth open, its left fist raised",
+     "keep": [
+      54,
+      558,
+      552,
+      384
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-10",
+   "image": "sheet-10.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 12,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-10.gen4_image.txt",
+    "gpt_image_2": "sheet-10.gpt_image_2.txt"
+   },
+   "out": "sheet-10.out.png",
+   "refs": [
+    "style-board",
+    "turn-foe"
+   ],
+   "cells": [
+    {
+     "cell": "J01",
+     "slot": "entity.enemy_552",
+     "label": "big foe",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      600,
+      432
+     ],
+     "body": [
+      30,
+      74,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 458,
+     "pose": "standing, facing the viewer, arms bent at its sides",
+     "keep": [
+      78,
+      74,
+      480,
+      384
+     ]
+    },
+    {
+     "cell": "J02",
+     "slot": "entity.enemy_552",
+     "label": "big foe",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      638,
+      50,
+      600,
+      432
+     ],
+     "body": [
+      650,
+      74,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 458,
+     "pose": "seen from the side, hunched over, walking to the right",
+     "keep": [
+      650,
+      74,
+      552,
+      384
+     ]
+    },
+    {
+     "cell": "J03",
+     "slot": "entity.enemy_552",
+     "label": "big foe",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      18,
+      534,
+      600,
+      432
+     ],
+     "body": [
+      30,
+      558,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 942,
+     "pose": "facing the viewer, mouth open, its right fist raised",
+     "keep": [
+      54,
+      558,
+      552,
+      384
+     ]
+    },
+    {
+     "cell": "J04",
+     "slot": "entity.enemy_552",
+     "label": "big foe",
+     "frames": [
+      3
+     ],
+     "frame_names": [
+      "clip2.0"
+     ],
+     "rect": [
+      638,
+      534,
+      600,
+      432
+     ],
+     "body": [
+      650,
+      558,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 942,
+     "pose": "facing the viewer, mouth open, its left fist raised",
+     "keep": [
+      710,
+      558,
+      516,
+      384
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-11",
+   "image": "sheet-11.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 12,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-11.gen4_image.txt",
+    "gpt_image_2": "sheet-11.gpt_image_2.txt"
+   },
+   "out": "sheet-11.out.png",
+   "refs": [
+    "style-board",
+    "turn-foe"
+   ],
+   "cells": [
+    {
+     "cell": "K01",
+     "slot": "entity.enemy_629",
+     "label": "big foe",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      600,
+      432
+     ],
+     "body": [
+      30,
+      74,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 458,
+     "pose": "standing, facing the viewer, arms bent at its sides",
+     "keep": [
+      78,
+      74,
+      480,
+      384
+     ]
+    },
+    {
+     "cell": "K02",
+     "slot": "entity.enemy_629",
+     "label": "big foe",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      638,
+      50,
+      600,
+      432
+     ],
+     "body": [
+      650,
+      74,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 458,
+     "pose": "seen from the side, hunched over, walking to the right",
+     "keep": [
+      710,
+      74,
+      516,
+      384
+     ]
+    },
+    {
+     "cell": "K03",
+     "slot": "entity.enemy_629",
+     "label": "big foe",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      18,
+      534,
+      600,
+      432
+     ],
+     "body": [
+      30,
+      558,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 942,
+     "pose": "facing the viewer, mouth open, its right fist raised",
+     "keep": [
+      30,
+      558,
+      552,
+      384
+     ]
+    },
+    {
+     "cell": "K04",
+     "slot": "entity.enemy_629",
+     "label": "big foe",
+     "frames": [
+      3
+     ],
+     "frame_names": [
+      "clip2.0"
+     ],
+     "rect": [
+      638,
+      534,
+      600,
+      432
+     ],
+     "body": [
+      650,
+      558,
+      576,
+      384
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 942,
+     "pose": "facing the viewer, mouth open, its left fist raised",
+     "keep": [
+      674,
+      558,
+      552,
+      384
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-12",
+   "image": "sheet-12.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 9,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-12.gen4_image.txt",
+    "gpt_image_2": "sheet-12.gpt_image_2.txt"
+   },
+   "out": "sheet-12.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally6"
+   ],
+   "cells": [
+    {
+     "cell": "L01",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      450,
+      108
+     ],
+     "body": [
+      27,
+      68,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 140,
+     "pose": "empty: draw nothing"
+    },
+    {
+     "cell": "L02",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      488,
+      50,
+      450,
+      108
+     ],
+     "body": [
+      497,
+      68,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 140,
+     "pose": "a thin horizontal strip: the very top of a large body just showing",
+     "keep": [
+      560,
+      122,
+      180,
+      18
+     ]
+    },
+    {
+     "cell": "L03",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      18,
+      210,
+      450,
+      108
+     ],
+     "body": [
+      27,
+      228,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 300,
+     "pose": "a thin horizontal strip across a large body, shoulders and arms",
+     "keep": [
+      54,
+      228,
+      378,
+      72
+     ]
+    },
+    {
+     "cell": "L04",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      3
+     ],
+     "frame_names": [
+      "clip2.0"
+     ],
+     "rect": [
+      488,
+      210,
+      450,
+      108
+     ],
+     "body": [
+      497,
+      228,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 300,
+     "pose": "a thin horizontal strip across a large body, chest",
+     "keep": [
+      551,
+      228,
+      360,
+      72
+     ]
+    },
+    {
+     "cell": "L05",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      4
+     ],
+     "frame_names": [
+      "clip3.0"
+     ],
+     "rect": [
+      18,
+      370,
+      450,
+      108
+     ],
+     "body": [
+      27,
+      388,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 460,
+     "pose": "a thin horizontal strip across a large body, waist",
+     "keep": [
+      90,
+      388,
+      261,
+      72
+     ]
+    },
+    {
+     "cell": "L06",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      5
+     ],
+     "frame_names": [
+      "clip4.0"
+     ],
+     "rect": [
+      488,
+      370,
+      450,
+      108
+     ],
+     "body": [
+      497,
+      388,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 460,
+     "pose": "a thin horizontal strip: the bottom edge of a large body",
+     "keep": [
+      569,
+      388,
+      234,
+      54
+     ]
+    },
+    {
+     "cell": "L07",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      6
+     ],
+     "frame_names": [
+      "clip5.0"
+     ],
+     "rect": [
+      18,
+      530,
+      450,
+      108
+     ],
+     "body": [
+      27,
+      548,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 620,
+     "pose": "a thin horizontal strip: the very top of a large body just showing (second)",
+     "keep": [
+      108,
+      566,
+      162,
+      54
+     ]
+    },
+    {
+     "cell": "L08",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      7
+     ],
+     "frame_names": [
+      "clip6.0"
+     ],
+     "rect": [
+      488,
+      530,
+      450,
+      108
+     ],
+     "body": [
+      497,
+      548,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 620,
+     "pose": "a thin horizontal strip across a large body, shoulders and arms (second)",
+     "keep": [
+      569,
+      548,
+      333,
+      72
+     ]
+    },
+    {
+     "cell": "L09",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      8
+     ],
+     "frame_names": [
+      "clip7.0"
+     ],
+     "rect": [
+      18,
+      690,
+      450,
+      108
+     ],
+     "body": [
+      27,
+      708,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 780,
+     "pose": "a thin horizontal strip across a large body, chest (second)",
+     "keep": [
+      117,
+      708,
+      324,
+      72
+     ]
+    },
+    {
+     "cell": "L10",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      9
+     ],
+     "frame_names": [
+      "clip8.0"
+     ],
+     "rect": [
+      488,
+      690,
+      450,
+      108
+     ],
+     "body": [
+      497,
+      708,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 780,
+     "pose": "a thin horizontal strip across a large body, waist (second)",
+     "keep": [
+      569,
+      708,
+      261,
+      72
+     ]
+    },
+    {
+     "cell": "L11",
+     "slot": "entity.npc_281",
+     "label": "big foe strip",
+     "frames": [
+      10
+     ],
+     "frame_names": [
+      "clip9.0"
+     ],
+     "rect": [
+      18,
+      850,
+      450,
+      108
+     ],
+     "body": [
+      27,
+      868,
+      432,
+      72
+     ],
+     "size": [
+      48,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 940,
+     "pose": "a thin horizontal strip: the bottom edge of a large body (second)",
+     "keep": [
+      117,
+      868,
+      234,
+      54
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-13",
+   "image": "sheet-13.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-13.gen4_image.txt",
+    "gpt_image_2": "sheet-13.gpt_image_2.txt"
+   },
+   "out": "sheet-13.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally7"
+   ],
+   "cells": [
+    {
+     "cell": "M01",
+     "slot": "entity.npc_149",
+     "label": "big foe falling",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      800,
+      576
+     ],
+     "body": [
+      34,
+      82,
+      768,
+      512
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 594,
+     "pose": "falling, upside down, arms flung up",
+     "keep": [
+      98,
+      82,
+      640,
+      512
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-14",
+   "image": "sheet-14.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-14.gen4_image.txt",
+    "gpt_image_2": "sheet-14.gpt_image_2.txt"
+   },
+   "out": "sheet-14.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally8"
+   ],
+   "cells": [
+    {
+     "cell": "N01",
+     "slot": "entity.npc_558",
+     "label": "big foe fallen",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      800,
+      576
+     ],
+     "body": [
+      34,
+      82,
+      768,
+      512
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "top left at 0, 0 px from the body's place",
+     "baseline": 594,
+     "pose": "fallen on its head, face toward the viewer, feet in the air, arms out",
+     "keep": [
+      50,
+      130,
+      736,
+      464
+     ]
+    },
+    {
+     "cell": "N02",
+     "slot": "entity.npc_558",
+     "label": "big foe fallen",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      18,
+      678,
+      800,
+      576
+     ],
+     "body": [
+      34,
+      710,
+      768,
+      512
+     ],
+     "size": [
+      48,
+      32
+     ],
+     "anchor": "top left at 0, 0 px from the body's place",
+     "baseline": 1222,
+     "pose": "fallen on its head, face toward the viewer, feet in the air, arms flung wider",
+     "keep": [
+      34,
+      790,
+      752,
+      432
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-15",
+   "image": "sheet-15.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-15.gen4_image.txt",
+    "gpt_image_2": "sheet-15.gpt_image_2.txt"
+   },
+   "out": "sheet-15.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally9"
+   ],
+   "cells": [
+    {
+     "cell": "O01",
+     "slot": "entity.npc_711",
+     "label": "sliding ladder",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "a short ladder, seen front on",
+     "keep": [
+      82,
+      82,
+      160,
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-16",
+   "image": "sheet-16.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-16.gen4_image.txt",
+    "gpt_image_2": "sheet-16.gpt_image_2.txt"
+   },
+   "out": "sheet-16.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally10"
+   ],
+   "cells": [
+    {
+     "cell": "P01",
+     "slot": "entity.npc_869",
+     "label": "moving ladder piece",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "a short section of ladder",
+     "keep": [
+      82,
+      82,
+      160,
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-17",
+   "image": "sheet-17.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-17.gen4_image.txt",
+    "gpt_image_2": "sheet-17.gpt_image_2.txt"
+   },
+   "out": "sheet-17.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally11"
+   ],
+   "cells": [
+    {
+     "cell": "Q01",
+     "slot": "entity.npc_912",
+     "label": "the one to rescue",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      448
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      384
+     ],
+     "size": [
+      16,
+      24
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 466,
+     "pose": "standing, one arm waving, calling out",
+     "keep": [
+      34,
+      114,
+      240,
+      352
+     ]
+    },
+    {
+     "cell": "Q02",
+     "slot": "entity.npc_912",
+     "label": "the one to rescue",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      18,
+      550,
+      288,
+      448
+     ],
+     "body": [
+      34,
+      582,
+      256,
+      384
+     ],
+     "size": [
+      16,
+      24
+     ],
+     "anchor": "stands on the body's bottom edge",
+     "baseline": 966,
+     "pose": "standing, the other step, clothes swaying",
+     "keep": [
+      50,
+      614,
+      240,
+      352
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-18",
+   "image": "sheet-18.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-18.gen4_image.txt",
+    "gpt_image_2": "sheet-18.gpt_image_2.txt"
+   },
+   "out": "sheet-18.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally12"
+   ],
+   "cells": [
+    {
+     "cell": "R01",
+     "slot": "entity.npc_244",
+     "label": "carried figure",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "empty: draw nothing"
+    },
+    {
+     "cell": "R02",
+     "slot": "entity.npc_244",
+     "label": "carried figure",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      326,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 338,
+     "pose": "a small figure being carried away, arms out to the sides",
+     "keep": [
+      342,
+      114,
+      256,
+      208
+     ]
+    },
+    {
+     "cell": "R03",
+     "slot": "entity.npc_244",
+     "label": "carried figure",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      18,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 710,
+     "pose": "a small figure being carried away, arms lower",
+     "keep": [
+      34,
+      486,
+      256,
+      208
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-19",
+   "image": "sheet-19.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 14,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-19.gen4_image.txt",
+    "gpt_image_2": "sheet-19.gpt_image_2.txt"
+   },
+   "out": "sheet-19.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally4"
+   ],
+   "cells": [
+    {
+     "cell": "S01",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      0,
+      33
+     ],
+     "frame_names": [
+      "base",
+      "clip32.0"
+     ],
+     "rect": [
+      18,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "standing, facing right, arms at its sides",
+     "keep": [
+      60,
+      78,
+      168,
+      224
+     ]
+    },
+    {
+     "cell": "S02",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      290,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "standing, facing right, arms at its sides (mid turn)",
+     "keep": [
+      304,
+      78,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S03",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      562,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "walking, facing right, legs apart",
+     "keep": [
+      576,
+      78,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S04",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      3
+     ],
+     "frame_names": [
+      "clip2.0"
+     ],
+     "rect": [
+      834,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "spinning: facing the viewer, arms and legs spread",
+     "keep": [
+      848,
+      78,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S05",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      4
+     ],
+     "frame_names": [
+      "clip3.0"
+     ],
+     "rect": [
+      1106,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "spinning: lying on its side, head to the left",
+     "keep": [
+      1120,
+      78,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S06",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      5
+     ],
+     "frame_names": [
+      "clip4.0"
+     ],
+     "rect": [
+      18,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "spinning: upside down, arms and legs spread",
+     "keep": [
+      32,
+      410,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S07",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      6
+     ],
+     "frame_names": [
+      "clip5.0"
+     ],
+     "rect": [
+      290,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "spinning: lying on its side, head to the right",
+     "keep": [
+      304,
+      410,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S08",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      7
+     ],
+     "frame_names": [
+      "clip6.0"
+     ],
+     "rect": [
+      562,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "spinning: facing the viewer, arms and legs spread (second turn)",
+     "keep": [
+      576,
+      410,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S09",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      8
+     ],
+     "frame_names": [
+      "clip7.0"
+     ],
+     "rect": [
+      834,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "spinning: lying on its side, head to the left (second turn)",
+     "keep": [
+      848,
+      410,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S10",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      9
+     ],
+     "frame_names": [
+      "clip8.0"
+     ],
+     "rect": [
+      1106,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "spinning: upside down (second turn)",
+     "keep": [
+      1120,
+      410,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S11",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      10
+     ],
+     "frame_names": [
+      "clip9.0"
+     ],
+     "rect": [
+      18,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "spinning: lying on its side, head to the right (second turn)",
+     "keep": [
+      32,
+      742,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "S12",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      11
+     ],
+     "frame_names": [
+      "clip10.0"
+     ],
+     "rect": [
+      290,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "standing, turned to face left",
+     "keep": [
+      332,
+      742,
+      168,
+      224
+     ]
+    },
+    {
+     "cell": "S13",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      12,
+      18
+     ],
+     "frame_names": [
+      "clip11.0",
+      "clip17.0"
+     ],
+     "rect": [
+      562,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "climbing, seen from behind, left hand up",
+     "keep": [
+      604,
+      742,
+      182,
+      224
+     ]
+    },
+    {
+     "cell": "S14",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      13,
+      17
+     ],
+     "frame_names": [
+      "clip12.0",
+      "clip16.0"
+     ],
+     "rect": [
+      834,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "climbing, seen from behind, right hand up",
+     "keep": [
+      862,
+      742,
+      182,
+      224
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-20",
+   "image": "sheet-20.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 14,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-20.gen4_image.txt",
+    "gpt_image_2": "sheet-20.gpt_image_2.txt"
+   },
+   "out": "sheet-20.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally4"
+   ],
+   "cells": [
+    {
+     "cell": "T01",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      14
+     ],
+     "frame_names": [
+      "clip13.0"
+     ],
+     "rect": [
+      18,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "climbing over a ledge, seen from behind, body bent forward",
+     "keep": [
+      46,
+      92,
+      196,
+      210
+     ]
+    },
+    {
+     "cell": "T02",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      15
+     ],
+     "frame_names": [
+      "clip14.0"
+     ],
+     "rect": [
+      290,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "pulling itself up over a ledge, lying forward",
+     "keep": [
+      304,
+      92,
+      224,
+      168
+     ]
+    },
+    {
+     "cell": "T03",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      16
+     ],
+     "frame_names": [
+      "clip15.0"
+     ],
+     "rect": [
+      562,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "standing at the top of a ladder, seen from behind, arms out",
+     "keep": [
+      576,
+      92,
+      224,
+      210
+     ]
+    },
+    {
+     "cell": "T04",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      19
+     ],
+     "frame_names": [
+      "clip18.0"
+     ],
+     "rect": [
+      834,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "climbing over a ledge, seen from behind, body bent forward (second)",
+     "keep": [
+      862,
+      92,
+      196,
+      210
+     ]
+    },
+    {
+     "cell": "T05",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      20
+     ],
+     "frame_names": [
+      "clip19.0"
+     ],
+     "rect": [
+      1106,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      78,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "pulling itself up over a ledge, lying forward (second)",
+     "keep": [
+      1120,
+      92,
+      224,
+      168
+     ]
+    },
+    {
+     "cell": "T06",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      21
+     ],
+     "frame_names": [
+      "clip20.0"
+     ],
+     "rect": [
+      18,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "standing at the top of a ladder, seen from behind, arms out (second)",
+     "keep": [
+      32,
+      424,
+      224,
+      210
+     ]
+    },
+    {
+     "cell": "T07",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      22
+     ],
+     "frame_names": [
+      "clip21.0"
+     ],
+     "rect": [
+      290,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "walking, legs apart",
+     "keep": [
+      318,
+      424,
+      210,
+      210
+     ]
+    },
+    {
+     "cell": "T08",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      23
+     ],
+     "frame_names": [
+      "clip22.0"
+     ],
+     "rect": [
+      562,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "standing still, mid step, arms out",
+     "keep": [
+      590,
+      410,
+      210,
+      224
+     ]
+    },
+    {
+     "cell": "T09",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      24
+     ],
+     "frame_names": [
+      "clip23.0"
+     ],
+     "rect": [
+      834,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "walking, long stride, legs wide",
+     "keep": [
+      848,
+      424,
+      224,
+      210
+     ]
+    },
+    {
+     "cell": "T10",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      25
+     ],
+     "frame_names": [
+      "clip24.0"
+     ],
+     "rect": [
+      1106,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 634,
+     "pose": "jumping, knees tucked, one arm forward",
+     "keep": [
+      1120,
+      410,
+      224,
+      224
+     ]
+    },
+    {
+     "cell": "T11",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      26
+     ],
+     "frame_names": [
+      "clip25.0"
+     ],
+     "rect": [
+      18,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "stepping, legs apart, both arms raised overhead gripping a tool",
+     "keep": [
+      46,
+      742,
+      210,
+      224
+     ]
+    },
+    {
+     "cell": "T12",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      27
+     ],
+     "frame_names": [
+      "clip26.0"
+     ],
+     "rect": [
+      290,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "standing, both arms raised overhead gripping a tool",
+     "keep": [
+      332,
+      742,
+      168,
+      224
+     ]
+    },
+    {
+     "cell": "T13",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      28
+     ],
+     "frame_names": [
+      "clip27.0"
+     ],
+     "rect": [
+      562,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "long stride, both arms raised overhead gripping a tool",
+     "keep": [
+      604,
+      742,
+      182,
+      224
+     ]
+    },
+    {
+     "cell": "T14",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      29
+     ],
+     "frame_names": [
+      "clip28.0"
+     ],
+     "rect": [
+      834,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 966,
+     "pose": "stepping, legs apart, arms thrust forward and low gripping a tool",
+     "keep": [
+      848,
+      756,
+      224,
+      210
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-21",
+   "image": "sheet-21.png",
+   "size": [
+    1024,
+    1536
+   ],
+   "scale": 16,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-21.gen4_image.txt",
+    "gpt_image_2": "sheet-21.gpt_image_2.txt"
+   },
+   "out": "sheet-21.out.png",
+   "refs": [
+    "style-board",
+    "turn-ally4"
+   ],
+   "cells": [
+    {
+     "cell": "U01",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      30
+     ],
+     "frame_names": [
+      "clip29.0"
+     ],
+     "rect": [
+      18,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 338,
+     "pose": "standing, arms thrust forward and low gripping a tool",
+     "keep": [
+      34,
+      82,
+      224,
+      256
+     ]
+    },
+    {
+     "cell": "U02",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      31
+     ],
+     "frame_names": [
+      "clip30.0"
+     ],
+     "rect": [
+      326,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 338,
+     "pose": "long stride, arms thrust forward and low gripping a tool",
+     "keep": [
+      342,
+      82,
+      240,
+      256
+     ]
+    },
+    {
+     "cell": "U03",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      32
+     ],
+     "frame_names": [
+      "clip31.0"
+     ],
+     "rect": [
+      634,
+      50,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      82,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 338,
+     "pose": "landing, crouched low",
+     "keep": [
+      650,
+      98,
+      240,
+      240
+     ]
+    },
+    {
+     "cell": "U04",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      34
+     ],
+     "frame_names": [
+      "clip33.0"
+     ],
+     "rect": [
+      18,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 710,
+     "pose": "standing still, mid step, arms out (second)",
+     "keep": [
+      34,
+      454,
+      240,
+      256
+     ]
+    },
+    {
+     "cell": "U05",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      35
+     ],
+     "frame_names": [
+      "clip34.0"
+     ],
+     "rect": [
+      326,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 710,
+     "pose": "walking, long stride, legs wide (second)",
+     "keep": [
+      342,
+      470,
+      256,
+      240
+     ]
+    },
+    {
+     "cell": "U06",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      36
+     ],
+     "frame_names": [
+      "clip35.0"
+     ],
+     "rect": [
+      634,
+      422,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      454,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 710,
+     "pose": "jumping, knees tucked, one arm forward (second)",
+     "keep": [
+      650,
+      454,
+      256,
+      256
+     ]
+    },
+    {
+     "cell": "U07",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      37
+     ],
+     "frame_names": [
+      "clip36.0"
+     ],
+     "rect": [
+      18,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 1082,
+     "pose": "stepping, legs apart, both arms raised overhead gripping a tool (second)",
+     "keep": [
+      34,
+      826,
+      240,
+      256
+     ]
+    },
+    {
+     "cell": "U08",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      38
+     ],
+     "frame_names": [
+      "clip37.0"
+     ],
+     "rect": [
+      326,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 1082,
+     "pose": "standing, both arms raised overhead gripping a tool (second)",
+     "keep": [
+      374,
+      826,
+      192,
+      256
+     ]
+    },
+    {
+     "cell": "U09",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      39
+     ],
+     "frame_names": [
+      "clip38.0"
+     ],
+     "rect": [
+      634,
+      794,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      826,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 1082,
+     "pose": "long stride, both arms raised overhead gripping a tool (second)",
+     "keep": [
+      666,
+      826,
+      208,
+      256
+     ]
+    },
+    {
+     "cell": "U10",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      40
+     ],
+     "frame_names": [
+      "clip39.0"
+     ],
+     "rect": [
+      18,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      34,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 1454,
+     "pose": "stepping, legs apart, arms thrust forward and low gripping a tool (second)",
+     "keep": [
+      34,
+      1214,
+      256,
+      240
+     ]
+    },
+    {
+     "cell": "U11",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      41
+     ],
+     "frame_names": [
+      "clip40.0"
+     ],
+     "rect": [
+      326,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      342,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 1454,
+     "pose": "standing, arms thrust forward and low gripping a tool (second)",
+     "keep": [
+      374,
+      1198,
+      224,
+      256
+     ]
+    },
+    {
+     "cell": "U12",
+     "slot": "entity.player",
+     "label": "hero",
+     "frames": [
+      42
+     ],
+     "frame_names": [
+      "clip41.0"
+     ],
+     "rect": [
+      634,
+      1166,
+      288,
+      320
+     ],
+     "body": [
+      650,
+      1198,
+      256,
+      256
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at -5, -4 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 1454,
+     "pose": "long stride, arms thrust forward and low gripping a tool (second)",
+     "keep": [
+      666,
+      1198,
+      240,
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet-22",
+   "image": "sheet-22.png",
+   "size": [
+    1536,
+    1024
+   ],
+   "scale": 14,
+   "model": "gpt_image_2",
+   "prompts": {
+    "gen4_image": "sheet-22.gen4_image.txt",
+    "gpt_image_2": "sheet-22.gpt_image_2.txt"
+   },
+   "out": "sheet-22.out.png",
+   "refs": [
+    "style-board"
+   ],
+   "cells": [
+    {
+     "cell": "V01",
+     "slot": "entity.hammer",
+     "label": "smashing tool",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      88,
+      78,
+      112,
+      224
+     ],
+     "size": [
+      8,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "upright, the heavy end at the top",
+     "keep": [
+      88,
+      92,
+      98,
+      210
+     ]
+    },
+    {
+     "cell": "V02",
+     "slot": "entity.hammer",
+     "label": "smashing tool",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      290,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      360,
+      78,
+      112,
+      224
+     ],
+     "size": [
+      8,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place; drawn facing right, mirrored to face left",
+     "baseline": 302,
+     "pose": "swung forward, the heavy end pointing right",
+     "keep": [
+      360,
+      78,
+      182,
+      112
+     ]
+    },
+    {
+     "cell": "V03",
+     "slot": "entity.oil_drum",
+     "label": "fire source flames",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      562,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      190,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 302,
+     "pose": "unlit: draw nothing"
+    },
+    {
+     "cell": "V04",
+     "slot": "entity.oil_drum",
+     "label": "fire source flames",
+     "frames": [
+      1
+     ],
+     "frame_names": [
+      "clip0.0"
+     ],
+     "rect": [
+      834,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      190,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 302,
+     "pose": "low flames",
+     "keep": [
+      862,
+      190,
+      196,
+      112
+     ]
+    },
+    {
+     "cell": "V05",
+     "slot": "entity.oil_drum",
+     "label": "fire source flames",
+     "frames": [
+      2
+     ],
+     "frame_names": [
+      "clip1.0"
+     ],
+     "rect": [
+      1106,
+      50,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      190,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 302,
+     "pose": "high flames",
+     "keep": [
+      1134,
+      190,
+      196,
+      112
+     ]
+    },
+    {
+     "cell": "V06",
+     "slot": "entity.enemy_988",
+     "label": "sliding hazard",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 634,
+     "pose": "lying flat on the belt",
+     "keep": [
+      32,
+      522,
+      224,
+      112
+     ]
+    },
+    {
+     "cell": "V07",
+     "slot": "entity.enemy_988",
+     "label": "sliding hazard",
+     "frames": [
+      1,
+      3,
+      5
+     ],
+     "frame_names": [
+      "clip0.0",
+      "clip2.0",
+      "clip4.0"
+     ],
+     "rect": [
+      290,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 634,
+     "pose": "breaking apart: a large hollow ring",
+     "keep": [
+      318,
+      438,
+      196,
+      168
+     ]
+    },
+    {
+     "cell": "V08",
+     "slot": "entity.enemy_988",
+     "label": "sliding hazard",
+     "frames": [
+      2,
+      4,
+      6
+     ],
+     "frame_names": [
+      "clip1.0",
+      "clip3.0",
+      "clip5.0"
+     ],
+     "rect": [
+      562,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 634,
+     "pose": "breaking apart: a small hollow ring",
+     "keep": [
+      618,
+      466,
+      140,
+      112
+     ]
+    },
+    {
+     "cell": "V09",
+     "slot": "entity.enemy_988",
+     "label": "sliding hazard",
+     "frames": [
+      7
+     ],
+     "frame_names": [
+      "clip6.0"
+     ],
+     "rect": [
+      834,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 634,
+     "pose": "breaking apart: the last spark",
+     "keep": [
+      932,
+      508,
+      42,
+      42
+     ]
+    },
+    {
+     "cell": "V10",
+     "slot": "entity.enemy_988",
+     "label": "sliding hazard",
+     "frames": [
+      8
+     ],
+     "frame_names": [
+      "clip7.0"
+     ],
+     "rect": [
+      1106,
+      382,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      410,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 634,
+     "pose": "empty: draw nothing",
+     "keep": [
+      1120,
+      424,
+      210,
+      210
+     ]
+    },
+    {
+     "cell": "V11",
+     "slot": "entity.spring",
+     "label": "bouncing hazard",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "base"
+     ],
+     "rect": [
+      18,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      32,
+      742,
+      224,
+      224
+     ],
+     "size": [
+      16,
+      16
+     ],
+     "anchor": "top left at 0, 1 px from the body's place",
+     "baseline": 966,
+     "pose": "pressed flat, coils close together",
+     "keep": [
+      32,
+      812,
+      224,
+      154
+     ]
+    },
+    {
+     "cell": "V12",
+     "slot": "effect.0",
+     "label": "points",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "0"
+     ],
+     "rect": [
+      290,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      304,
+      854,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "at the event's entity",
+     "baseline": 966,
+     "pose": "a small number: the points won",
+     "keep": [
+      346,
+      854,
+      182,
+      98
+     ]
+    },
+    {
+     "cell": "V13",
+     "slot": "effect.1",
+     "label": "points",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "0"
+     ],
+     "rect": [
+      562,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      576,
+      854,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "at the event's entity",
+     "baseline": 966,
+     "pose": "a small number: the points won",
+     "keep": [
+      604,
+      854,
+      196,
+      98
+     ]
+    },
+    {
+     "cell": "V14",
+     "slot": "effect.2",
+     "label": "points",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "0"
+     ],
+     "rect": [
+      834,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      848,
+      854,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "at the event's entity",
+     "baseline": 966,
+     "pose": "a small number: the points won",
+     "keep": [
+      890,
+      854,
+      182,
+      98
+     ]
+    },
+    {
+     "cell": "V15",
+     "slot": "effect.3",
+     "label": "points",
+     "frames": [
+      0
+     ],
+     "frame_names": [
+      "0"
+     ],
+     "rect": [
+      1106,
+      714,
+      252,
+      280
+     ],
+     "body": [
+      1120,
+      854,
+      224,
+      112
+     ],
+     "size": [
+      16,
+      8
+     ],
+     "anchor": "at the event's entity",
+     "baseline": 966,
+     "pose": "a small number: the points won",
+     "keep": [
+      1148,
+      854,
+      196,
+      98
+     ]
+    }
+   ]
+  }
+ ],
+ "pictures": [
+  {
+   "id": "picture-stage_screens-screen_100m",
+   "slot": "picture.stage_screens.screen_100m",
+   "size": [
+    256,
+    240
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "pictures/picture-stage_screens-screen_100m.gen4_image.txt",
+   "out": "pictures/picture-stage_screens-screen_100m.out.png",
+   "guide": "pictures/picture-stage_screens-screen_100m.guide.png",
+   "rom_derived": true,
+   "refs": [
+    "style-board",
+    "guide"
+   ]
+  },
+  {
+   "id": "picture-stage_screens_50m-screen_50m",
+   "slot": "picture.stage_screens_50m.screen_50m",
+   "size": [
+    256,
+    240
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "pictures/picture-stage_screens_50m-screen_50m.gen4_image.txt",
+   "out": "pictures/picture-stage_screens_50m-screen_50m.out.png",
+   "guide": "pictures/picture-stage_screens_50m-screen_50m.guide.png",
+   "rom_derived": true,
+   "refs": [
+    "style-board",
+    "guide"
+   ]
+  },
+  {
+   "id": "picture-stage_screens-screen_75m",
+   "slot": "picture.stage_screens.screen_75m",
+   "size": [
+    256,
+    240
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "pictures/picture-stage_screens-screen_75m.gen4_image.txt",
+   "out": "pictures/picture-stage_screens-screen_75m.out.png",
+   "guide": "pictures/picture-stage_screens-screen_75m.guide.png",
+   "rom_derived": true,
+   "refs": [
+    "style-board",
+    "guide"
+   ]
+  },
+  {
+   "id": "picture-stage_screens-screen_25m",
+   "slot": "picture.stage_screens.screen_25m",
+   "size": [
+    256,
+    240
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "pictures/picture-stage_screens-screen_25m.gen4_image.txt",
+   "out": "pictures/picture-stage_screens-screen_25m.out.png",
+   "guide": "pictures/picture-stage_screens-screen_25m.guide.png",
+   "rom_derived": true,
+   "refs": [
+    "style-board",
+    "guide"
+   ]
+  },
+  {
+   "id": "picture-status-screen_25m_more",
+   "slot": "picture.status.screen_25m_more",
+   "size": [
+    256,
+    48
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "pictures/picture-status-screen_25m_more.gen4_image.txt",
+   "out": "pictures/picture-status-screen_25m_more.out.png",
+   "refs": [
+    "style-board"
+   ]
+  },
+  {
+   "id": "picture-title-screen_title",
+   "slot": "picture.title.screen_title",
+   "size": [
+    256,
+    240
+   ],
+   "model": "gen4_image",
+   "ratio": "1440:1080",
+   "prompt_file": "pictures/picture-title-screen_title.gen4_image.txt",
+   "out": "pictures/picture-title-screen_title.out.png",
+   "refs": [
+    "style-board"
+   ]
+  }
+ ],
+ "code": [
+  {
+   "slot": "screen-sprite.11.0",
+   "why": "8 by 8: a model's picture downscaled this far is mush; draw it in code"
+  },
+  {
+   "slot": "screen-sprite.16.0",
+   "why": "8 by 8: a model's picture downscaled this far is mush; draw it in code"
+  },
+  {
+   "slot": "font",
+   "why": "8 by 8: a model's picture downscaled this far is mush; draw it in code"
+  }
+ ]
+}

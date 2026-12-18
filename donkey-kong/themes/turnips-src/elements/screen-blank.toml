@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "screen-blank"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/lettering/screen-blank.png"
+from = "shipped"
+size = [256, 240]
+sha256 = "d555ada7201de6cdca17b417d5939e710d538f23459a0f6c0f5d1267f6e01cff"
+feeds = ["pic screen-4.png", "pic screen-5.png", "pic screen-6.png", "pic screen-7.png", "pic screen-8.png", "pic screen-9.png", "pic screen-10.png", "pic screen-12.png", "pic screen-13.png", "pic screen-14.png", "pic screen-15.png"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

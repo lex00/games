@@ -1,0 +1,155 @@
+format = "0.1.3"
+id = "theme"
+title = "My theme"
+license = "CC0-1.0"
+for = ["donkey_kong_oe"]
+
+[[palette]]
+target = "*"
+replace = [["#5b5b5b", "#c28b5b"], ["#aaaaaa", "#d2a370"], ["#ffffff", "#e3bb8b"]]
+
+[[palette]]
+target = "enemy"
+replace = [["#5b5b5b", "#5a391e"], ["#5e0901", "#5a391e"], ["#aaaaaa", "#976c36"], ["#ffccc4", "#976c36"], ["#ffffff", "#bf8d4f"]]
+ramp = ["#5a391e", "#976c36", "#bf8d4f"]
+
+[[palette]]
+target = "hazard"
+replace = [["#5b5b5b", "#c85c1c"], ["#aaaaaa", "#d96c25"], ["#ffffff", "#ee8637"]]
+ramp = ["#c85c1c", "#d96c25", "#ee8637"]
+
+[[palette]]
+target = "hud"
+replace = [["#41cce0", "#6a5a4a"], ["#f762ff", "#2a221c"], ["#ffffff", "#c8b898"]]
+ramp = ["#2a221c", "#6a5a4a", "#c8b898"]
+
+[[palette]]
+target = "menu"
+replace = [["#12119d", "#2a221c"], ["#ae2b1c", "#6a5a4a"], ["#ffccc4", "#c8b898"]]
+ramp = ["#2a221c", "#6a5a4a", "#c8b898"]
+
+[[palette]]
+target = "npc"
+replace = [["#12119d", "#483413"], ["#3a38ff", "#5a391e"], ["#41cce0", "#bf8d4f"], ["#5b5b5b", "#483413"], ["#5e0901", "#5a391e"], ["#904400", "#735c26"], ["#aaaaaa", "#735c26"], ["#b21b71", "#976c36"], ["#ed981f", "#ad793d"], ["#ffccc4", "#976c36"], ["#ffffff", "#bf8d4f"]]
+ramp = ["#483413", "#735c26", "#ad793d"]
+
+[[palette]]
+target = "player"
+replace = [["#5b5b5b", "#523927"], ["#aaaaaa", "#7d533b"], ["#ffffff", "#c83e9d"]]
+ramp = ["#523927", "#7d533b", "#c83e9d"]
+
+[[palette]]
+target = "power-up"
+replace = [["#5b5b5b", "#814d25"], ["#aaaaaa", "#a16335"], ["#ffffff", "#ad6b3c"]]
+ramp = ["#814d25", "#a16335", "#ad6b3c"]
+
+[[palette]]
+target = "terrain"
+ramp = ["#6e4a2a", "#b7834f", "#d9ab78"]
+
+[[palette]]
+target = "sky"
+tint = "#efe6cf"
+tint_amount = 1.0
+
+[[restyle]]
+slot = "stage_screens"
+entry = "screen_100m"
+file = "picture-stage_screens-screen_100m.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "e2e82cdf2adb27d95ec8066ab4585ee3d822e2062180b15eda7d85dcf55b3589"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "stage_screens_50m"
+entry = "screen_50m"
+file = "picture-stage_screens_50m-screen_50m.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "43e6070b576de756e8efc083fbfd70ef1c363ce7eb0dcdb5c9e7dd1aef503501"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "stage_screens"
+entry = "screen_75m"
+file = "picture-stage_screens-screen_75m.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "6da30dfb02805c22fea3c080a76751ac84ded47604b871b802d05e39e07bc1c5"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "stage_screens"
+entry = "screen_25m"
+file = "picture-stage_screens-screen_25m.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "9102daa208465ec59c5227bcba1518248128fcd36c9d2424fc8924a45cf1b07d"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "status"
+entry = "screen_25m_more"
+file = "picture-status-screen_25m_more.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "caaeaee0e9266548ea1f29a9e959a10e0ff79d9306123d01a5639fd2c79d5136"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "title"
+entry = "screen_title"
+file = "picture-title-screen_title.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "e3856e6356f32282bdb9c692f5276577688caff409d07b11fee68531ddac0dce"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "scene_sprite_tiles"
+file = "scene_sprite_tiles.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "ad9e06412741be13813e82ac965963d8c2db1fc3c072602708d4d9b654b9f6ab"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "sprite_tiles"
+file = "sprite_tiles.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "1c1c8c7d7f6730c42e54ad246ae20f183289c204af7e43e4ac6c5b495e2923bb"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "sprite_tiles_50m"
+file = "sprite_tiles_50m.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "1686b2f1e47c6f0a1e25f2b16e9f71f92d22e0b39972641b3bcbf9a4dd96de54"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "tiles"
+file = "tiles.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "526f4e6bc588175a0b377fcff3854e368ad5475fe2de7f404dc2decc3f52033e"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "tiles_50m"
+file = "tiles_50m.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "403dc08a4feede7cbf41aa8560bd9f20229e687adb60173bcce4d1da21999863"
+generator = "gp theme fit"
+
+[[restyle]]
+slot = "title_tiles"
+file = "title_tiles.pix"
+origin = "uploaded"
+license = "CC0-1.0"
+sha256 = "e9f9479c864efefc063366890b91cdce0244895be7c111a10bd2e6234868ad65"
+generator = "gp theme fit"

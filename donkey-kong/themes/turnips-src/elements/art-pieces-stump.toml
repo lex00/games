@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "art-pieces-stump"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/pieces/stump.png"
+from = "shipped"
+size = [732, 533]
+sha256 = "15f915c7680fd7d2d6487ac060587fb6b0b6214665a16d0086ed4ae9ceb46211"
+feeds = ["stage_piece stump"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

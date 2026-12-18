@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "turnip-peek"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/turnip-peek.png"
+from = "shipped"
+size = [224, 192]
+sha256 = "59e56cf7159c3624ff6c3d1fba346061e91e2ab4b057fd4cb23261dbc618ca46"
+feeds = ["timed frame-73-0.png 168 192", "timed frame-74-0.png 168 192", "timed frame-73-1.png 168 192", "timed frame-73-2.png 168 192", "timed frame-73-3.png 168 192", "timed frame-74-1.png 168 192", "timed frame-74-2.png 168 192", "timed frame-74-3.png 168 192"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

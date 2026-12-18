@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "lump"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/pieces/lump.png"
+from = "shipped"
+size = [48, 48]
+sha256 = "d34805dca2e944da4a0e1c57c9458bde9e649c521e7fdc0e7bcdd4c0b4dd3cc9"
+feeds = ["stage_piece lump"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

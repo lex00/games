@@ -1,0 +1,92 @@
+{
+  "calls": [
+    {
+      "background": null,
+      "credits": 2,
+      "id": "cell:V01",
+      "in_ledger": false,
+      "kind": "cell",
+      "model": "gen4_image_turbo",
+      "out": "/Users/alex/.game-printer/work/clay/run/sheets/cells/V01.r0.png",
+      "prompt_chars": 270,
+      "prompt_sha256": "d95aecd0542c7a2fa6e84bca195846469029e6da559461adeed7c1daf66661a1",
+      "quality": null,
+      "ratio": "1024:1024",
+      "references": [
+        {
+          "from": {
+            "file": "/Users/alex/.game-printer/work/clay/run/sheets/refs/style-board.png"
+          },
+          "tag": "style_board"
+        }
+      ]
+    },
+    {
+      "background": null,
+      "credits": 2,
+      "id": "cell:V02",
+      "in_ledger": false,
+      "kind": "cell",
+      "model": "gen4_image_turbo",
+      "out": "/Users/alex/.game-printer/work/clay/run/sheets/cells/V02.r0.png",
+      "prompt_chars": 280,
+      "prompt_sha256": "f22d1b8078ac4c6224b9e73c50a36211573e5653879d4225c394e8a58d055412",
+      "quality": null,
+      "ratio": "1024:1024",
+      "references": [
+        {
+          "from": {
+            "file": "/Users/alex/.game-printer/work/clay/run/sheets/refs/style-board.png"
+          },
+          "tag": "style_board"
+        }
+      ]
+    },
+    {
+      "background": null,
+      "credits": 2,
+      "id": "cell:V10",
+      "in_ledger": false,
+      "kind": "cell",
+      "model": "gen4_image_turbo",
+      "out": "/Users/alex/.game-printer/work/clay/run/sheets/cells/V10.r0.png",
+      "prompt_chars": 257,
+      "prompt_sha256": "84efcb5d355f61383c5c6a4a22ce83f747ace32c0d14dc1876808ec6dd896791",
+      "quality": null,
+      "ratio": "1024:1024",
+      "references": [
+        {
+          "from": {
+            "file": "/Users/alex/.game-printer/work/clay/run/sheets/refs/style-board.png"
+          },
+          "tag": "style_board"
+        }
+      ]
+    }
+  ],
+  "cap": 1900,
+  "code": [
+    {
+      "slot": "screen-sprite.11.0",
+      "why": "8 by 8: a model's picture downscaled this far is mush; draw it in code"
+    },
+    {
+      "slot": "screen-sprite.16.0",
+      "why": "8 by 8: a model's picture downscaled this far is mush; draw it in code"
+    },
+    {
+      "slot": "font",
+      "why": "8 by 8: a model's picture downscaled this far is mush; draw it in code"
+    }
+  ],
+  "credits": 6,
+  "dollars": 0.06,
+  "game": "donkey-kong-oe",
+  "ledger_credits": 632,
+  "problems": [],
+  "retries": 2,
+  "run": "/Users/alex/.game-printer/work/clay/run",
+  "sheets": "/Users/alex/.game-printer/work/clay/run/sheets",
+  "style": "claymation-garden",
+  "to_make": 3
+}

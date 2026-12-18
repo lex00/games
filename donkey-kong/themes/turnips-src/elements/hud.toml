@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "hud"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/lettering/hud.png"
+from = "shipped"
+size = [2048, 384]
+sha256 = "a61ae1e44b288a8633f8df56dc2769113675f5d05be3555c4b2f20407c8fafa9"
+feeds = ["pic hud-0.png", "pic hud-1.png", "pic hud-2.png", "pic hud-3.png"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

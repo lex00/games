@@ -1,0 +1,18 @@
+format = "gp-element 2"
+id = "foe-yell"
+
+[source]
+kind = "adopted"
+why = "lost"
+
+[[output]]
+file = "art/foe-yell.png"
+from = "shipped"
+size = [384, 304]
+sha256 = "df26ea30004b618c69c3c176b95f00e27238239918a6273a02acf12a9df9a9b2"
+feeds = ["timed frame-41-0.png 0 0", "timed frame-41-1.png 0 0", "timed frame-41-2.png 0 0", "timed frame-41-3.png 0 0", "timed frame-50-0.png 0 0", "timed frame-50-1.png 0 0", "timed frame-50-2.png 0 0", "timed frame-50-3.png 0 0", "timed frame-47-0.png 0 0", "timed frame-47-1.png 0 0", "timed frame-47-2.png 0 0", "timed frame-47-3.png 0 0", "near"]
+
+[kept]
+by = "owner"
+at = "2026-12-05"
+why = "Turnips is adopted as shipped with one keep verdict (decision 16 of gameprinter issue 170, the owner 2026-12-05): its pictures stay as they ship and are counted; a character is made again only when it is next touched."

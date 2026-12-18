@@ -1,0 +1,8 @@
+call                                         model             ratio      quality references                               credits
+cell:V01                                     gen4_image_turbo  1024:1024  -       style_board                                    2
+cell:V02                                     gen4_image_turbo  1024:1024  -       style_board                                    2
+cell:V10                                     gen4_image_turbo  1024:1024  -       style_board                                    2
+
+3 calls to make, 6 credits ($0.06). In this run's ledger already: 632 credits ($6.32).
+Cap: 1900 credits ($19.00) with what the ledger holds. Retries: up to 2 rounds of single-cell calls on gen4_image_turbo at 2 credits a refused cell, and up to 2 more tries of a failed task (refunded unless refused for safety), all within the cap.
+Drawn in code, no call: screen-sprite.11.0, screen-sprite.16.0, font.
