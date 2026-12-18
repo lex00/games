@@ -1404,6 +1404,14 @@ impl Flow {
                 cx.me.ext[2] = (cx.me.ext[2] & !ATTRACT_MASK) | ((at << ATTRACT_SHIFT) & ATTRACT_MASK);
             }
         }
+        // A start loaded further on in the demo screen goes on where its
+        // scene is (demo_resumed), before this frame's place is read.
+        if mode == 1
+            && !in_demo(cx)
+            && let Some(t) = Self::demo_resumed(cx)
+        {
+            cx.me.ext[2] = (cx.me.ext[2] & !ATTRACT_MASK) | ((t << ATTRACT_SHIFT) & ATTRACT_MASK);
+        }
         // The main loop ($22A3) calls $584F before its dispatch, except
         // on a frame a routine goes on after a frame's wait of its own
         // ($60F6, not the main loop's $232B): the attract's logo after
@@ -1586,13 +1594,18 @@ impl Flow {
     /// E3A8; it goes on at $3DC0, E3A9, and sets state 5): the attract
     /// mode's frame, from the frames left of the timer for $2346, the last
     /// frame before state 5 being attract_demo less 2 (tapper.rb.l8.001
-    /// starts there, 2 frames left). The place is read once.
+    /// starts there, 2 frames left). The place is read once. In state 6
+    /// the logo is over ($4AAA's frame, E3A9 still the logo's): no resume,
+    /// out_of_game's floor takes it (tapper.attract.001's play, frame 362).
     fn logo_resumed(cx: &mut ExtCx<'_>) -> Option<i64> {
         let place = (cx.me.ext[1] >> 16) & 0xffff;
         if place == 0 || (cx.me.ext[1] >> 8) & 0xff != 1 {
             return None;
         }
         cx.me.ext[1] &= !(0xffff << 16);
+        if cx.me.ext[3] & 0xff == 6 {
+            return None;
+        }
         let code = cx.table("logo_code");
         let start = cx.table("logo_start");
         let base = start.first().copied()? | (start.get(1).copied()? << 8);
@@ -1611,6 +1624,54 @@ impl Flow {
             .and_then(|k| cx.world.bodies.iter().find(|b| b.alive && b.kind == k && b.ext[1] == 0x2346))
             .map_or(0, |b| b.ext[0]);
         Some(attract_at(cx, "attract_demo") - 2 - left)
+    }
+
+    /// A start in the demo screen's instruction scene ($2EE0, which $3CD8
+    /// calls in state 6, E3A8): the attract mode's frame, which isn't in
+    /// the original's RAM, from where its wait goes on. In one of $232B's
+    /// waits (state 15, or 16 on its last frame) that is E3A9, found as the
+    /// n-th call of $232B in the scene's lifted code (demo_code, from
+    /// demo_start, $3CD8's call), with B as $5FE6 kept it (E39F) for a wait
+    /// in a loop, and the frames left of the timer for $2346; in a frame's
+    /// wait of its own ($60F6, state 6) E3A9 is the last $232B wait's place
+    /// and the frame is taken as the first of the waits after it ($3324's;
+    /// $3342's, the frame after, has the same RAM but for the texts, and
+    /// goes on a frame behind). The scene frame of the original's state is
+    /// the attract mode's less attract_demo less 1 (scene_ram_frame; the
+    /// boot with a credit in: frame 147 is $2F45's wait, the scene's frame
+    /// 0, and on 148 the wait of 60 at $2F4B has 59 left). The place is
+    /// read once.
+    fn demo_resumed(cx: &mut ExtCx<'_>) -> Option<i64> {
+        let w1 = cx.me.ext[1];
+        let place = (w1 >> 16) & 0xffff;
+        let state = cx.me.ext[3] & 0xff;
+        let call = if place != 0 && (w1 >> 8) & 0xff == 6 {
+            (1..).map_while(|n| wait_return(cx, "demo_code", "demo_start", n).map(|r| (n, r))).find(|&(_, r)| r == place).map(|(n, _)| n)
+        } else {
+            None
+        };
+        // The scene's first frame, its wait at $2F45: state 6 still, E3A9
+        // what it was (0 after a boot), but $2EE0 has put the bartender
+        // up (E2E6 $60 at $2F17), which the frame before ($4AAA's, which
+        // out_of_game takes as attract_demo's) hasn't: frame 147 after a
+        // boot with a credit in. Only for a start: a frame of the attract
+        // mode's own is past attract_demo by then.
+        let loaded = (cx.me.ext[2] & ATTRACT_MASK) >> ATTRACT_SHIFT <= attract_at(cx, "attract_demo");
+        let up = loaded
+            && cx.kind("player").and_then(|k| cx.world.bodies.iter().find(|b| b.alive && b.kind == k)).is_some_and(|b| b.y.floor() != 0);
+        if call.is_none() && state == 6 && up {
+            let first = demo_scene_waits(cx).first().filter(|w| w.call == 0)?.at;
+            cx.me.ext[1] &= !(0xffff << 16);
+            return Some(attract_at(cx, "attract_demo") + 1 + first);
+        }
+        let call = call?;
+        let left = cx
+            .kind("timer")
+            .and_then(|k| cx.world.bodies.iter().find(|b| b.alive && b.kind == k && b.ext[1] == 0x2346))
+            .map_or(0, |b| b.ext[0]);
+        let n = scene_resume(&demo_scene_waits(cx), state, call, (w1 >> 32) & 0xff, left)?;
+        cx.me.ext[1] &= !(0xffff << 16);
+        Some(attract_at(cx, "attract_demo") + 1 + n)
     }
 
     /// A start in the high scores' wait after a demo ($232B at $4A50,
@@ -3010,7 +3071,31 @@ fn place_cast(cx: &mut ExtCx<'_>, scene: Option<Vec<BonusObj>>, drawn: Vec<Bonus
             cast.push((ck, slot, b));
         }
     }
+    // In the scene every mug and customer is the cast's. A start loaded in
+    // it brings the scene's objects in as play's bodies (the mug the
+    // bartender slides and the customer sends back is at E2FE, mug slot
+    // 0's place), which nothing here moves (a start in $3077's or $32FD's
+    // loop, original frames 342 to 359 and 628 to 710 after a boot with a
+    // credit in): each becomes the next of the cast of its kind that no
+    // body is yet, and any left over goes.
     let key = |b: &Body| if b.kind == mk { b.ext[2] } else { (b.ext[3] >> 16) & 0xf };
+    let mut adopted: Vec<(usize, i64)> = Vec::new();
+    if on {
+        let bodies: Vec<(usize, Body)> =
+            cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && (b.kind == mk || b.kind == ck)).map(|(i, b)| (i, *b)).collect();
+        for (id, b) in bodies.iter().filter(|(_, b)| b.ext[3] & SCENE_CAST == 0) {
+            let free = cast.iter().find(|(k, n, _)| {
+                *k == b.kind && !adopted.contains(&(*k, *n)) && !bodies.iter().any(|(_, h)| h.ext[3] & SCENE_CAST != 0 && h.kind == *k && key(h) == *n)
+            });
+            match free {
+                Some((k, n, w)) => {
+                    adopted.push((*k, *n));
+                    cx.set_body(*id, *w);
+                }
+                None => cx.remove(*id),
+            }
+        }
+    }
     let have: Vec<(usize, Body)> = cx
         .world
         .bodies
@@ -3034,7 +3119,7 @@ fn place_cast(cx: &mut ExtCx<'_>, scene: Option<Vec<BonusObj>>, drawn: Vec<Bonus
     }
     let spawned = |cx: &ExtCx<'_>| cx.requests().iter().filter(|r| matches!(r, gp_sim::ext::Request::Spawn { .. })).count();
     for (k, n, b) in &cast {
-        if have.iter().any(|(_, h)| h.kind == *k && key(h) == *n) {
+        if have.iter().any(|(_, h)| h.kind == *k && key(h) == *n) || adopted.contains(&(*k, *n)) {
             continue;
         }
         let id = cx.world.bodies.len() + spawned(cx);
@@ -3162,6 +3247,32 @@ fn scene_frame_at(cx: &ExtCx<'_>, back: i64) -> Option<i64> {
 /// (scene_a, E39D: gp element inputs on tapper.demo.001 frames 414, 522
 /// and 656).
 fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
+    demo_scene_walk(cx, n, None)
+}
+
+/// One wait of the instruction scene (demo_scene): `call`, the n-th call
+/// of $232B (from 1) in the scene's code, or 0 for a frame's wait of its
+/// own ($60F6, frame_wait_call, which leaves state 6 and E3A9 as they
+/// were); `b`, B as $232B's $5FE6 keeps it (E39F) for a wait in a loop of
+/// B; `at`, the scene frame it is called on; `frames`, its DE.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct SceneWait {
+    call: usize,
+    b: Option<i64>,
+    at: i64,
+    frames: i64,
+}
+
+/// The instruction scene's waits in order, from its code as demo_scene
+/// walks it.
+fn demo_scene_waits(cx: &ExtCx<'_>) -> Vec<SceneWait> {
+    let mut waits = Vec::new();
+    demo_scene_walk(cx, i64::MAX, Some(&mut waits));
+    waits
+}
+
+/// demo_scene, and with `waits` each wait it passes.
+fn demo_scene_walk(cx: &ExtCx<'_>, n: i64, mut waits: Option<&mut Vec<SceneWait>>) -> Vec<BonusObj> {
     const BASE: i64 = 0xE18E;
     let d = |at: i64| {
         if at < 0x2F37 { imm(cx, "demo_screen_a", 0x2EE0, at) } else { imm(cx, "demo_screen", 0x2F37, at) }
@@ -3174,7 +3285,9 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
     let wait_pose = |at: i64| imm(cx, "bartender_wait", 0x2085, at);
     let step = |k: i64| imm(cx, "bartender_walk_left", 0x19EF, 0x1AD5 + k);
     let taps = |k: i64| imm(cx, "bar_objects", 0x4DCC, 0x4DCC + k);
-    let after_wait = p(cx, "scene_a");
+    // A's value is the bars' param, and only the pictures read it: the
+    // waits' walk (the flow's) leaves it 0.
+    let after_wait = if waits.is_some() { 0 } else { p(cx, "scene_a") };
     let mut m = [0i64; 0x200];
     let (mut e727, mut e729) = (0i64, 0i64);
     let mut f = 0i64;
@@ -3185,9 +3298,44 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
             .map(|k| BonusObj { at: BASE + 4 * k as i64, y: m[4 * k] & 0xff, flags: m[4 * k + 1] & 0xff, pic: m[4 * k + 2] & 0xff, x: m[4 * k + 3] & 0xff })
             .collect()
     };
+    // The calls are asked for only by demo_scene_waits (the flow's hook
+    // lists them; the bars' draws of the scene never ask).
+    let (wait_call, frame_wait_call): (&[i64], &[i64]) =
+        if waits.is_some() { (cx.table("wait_call"), cx.table("frame_wait_call")) } else { (&[], &[]) };
+    let calls_at = |at: i64, call: &[i64]| call.len() == 3 && (0..3).all(|j| d(at + j) == call[j as usize]);
+    // The wait whose ld de,NN has its NN at `at`: the n-th call of $232B
+    // from the scene's start, the call that follows it ($2F48 ld de,$003C,
+    // $2F4B call $232B).
+    let call_n = |at: i64| -> usize {
+        if !calls_at(at + 2, wait_call) {
+            return 0;
+        }
+        (0x2EE0..=at + 2).filter(|&a| calls_at(a, wait_call)).count()
+    };
+    // `wait!(frame at A)`: the frame's wait ($60F6) called at A; `wait!(A)`
+    // and `wait!(A, b)`: $232B's wait of the ld de,NN whose NN is at A, in
+    // a loop with B at b.
     macro_rules! wait {
-        ($k:expr) => {
-            f += $k;
+        (frame at $at:expr) => {
+            if let Some(ws) = waits.as_deref_mut()
+                && calls_at($at, frame_wait_call)
+            {
+                ws.push(SceneWait { call: 0, b: None, at: f, frames: 1 });
+            }
+            f += 1;
+            if f > n {
+                return shown(&m);
+            }
+        };
+        ($at:expr) => {
+            wait!($at, None)
+        };
+        ($at:expr, $b:expr) => {
+            let k = w($at);
+            if let Some(ws) = waits.as_deref_mut() {
+                ws.push(SceneWait { call: call_n($at), b: $b, at: f, frames: k });
+            }
+            f += k;
             if f > n {
                 return shown(&m);
             }
@@ -3240,8 +3388,8 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
         m[cust + k as usize] = d(0x33A3 + k);
     }
     // $60F6's wait of a frame, then $232B's.
-    wait!(1);
-    wait!(w(0x2F49));
+    wait!(frame at 0x2F45);
+    wait!(0x2F49);
     // The handle down ($1BD4) and the pour: he stands at the tap ($1351),
     // his arm on the handle (+$10 to +$13), and every other frame of six
     // the arm turns and the first free object of six from E18E takes a
@@ -3253,7 +3401,7 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
     m[o + 0x12] = d(0x2F66);
     m[o + 0x11] = d(0x2F6A);
     m[o + 0x10] = m[o + 4];
-    wait!(w(0x2F72));
+    wait!(0x2F72);
     for _ in 0..d(0x2F78) {
         m[o + 0x11] ^= d(0x2F7E);
         m[o + 0x10] = m[o + 4];
@@ -3264,7 +3412,8 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
         m[b + 1] = d(0x2FA5);
         m[b + 2] = if k == 0 { d(0x2FB2) } else { d(0x2FAD) };
         m[b + 3] = (stand(bar) + d(0x2FC2)) & 0xff;
-        wait!(w(0x2FC5));
+        // B is the search's ($2F8D), the loop's own pushed.
+        wait!(0x2FC5, Some(d(0x2F8E) - k));
     }
     // The full mug in his hand ($2085's pose at the tap) and the handle up.
     m[o + 0xF] = (stand(bar) + d(0x2FD8)) & 0xff;
@@ -3291,8 +3440,8 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
     m[o + 8] = (m[o] + wait_pose(0x20D5)) & 0xff;
     m[o + 0x10] = 0;
     handle_back(&mut m, bar);
-    wait!(w(0x2FF2));
-    wait!(w(0x300A));
+    wait!(0x2FF2);
+    wait!(0x300A);
     // The send: his parts as A left them, the throw's pose, the beer gone
     // and the mug from his hand to the left, 3 a frame.
     m[o + 8] = after_wait;
@@ -3313,24 +3462,24 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
     m[mug + 1] = d(0x3060);
     m[mug + 2] = d(0x3062);
     m[mug + 3] = (stand(bar) + d(0x3071)) & 0xff;
-    for _ in 0..d(0x3076) {
+    for i in 0..d(0x3076) {
         // Three dec (ix+$03) a frame ($3077).
         m[mug + 3] = (m[mug + 3] - 3) & 0xff;
-        wait!(w(0x3081));
+        wait!(0x3081, Some(d(0x3076) - i));
     }
     // The catch: the customer's arm and the mug gone, and both slide back
     // 2 a frame.
     m[cust + 6] = d(0x308F);
     m[cust + 4] = d(0x3093);
     m[mug] = d(0x3097);
-    for _ in 0..d(0x3099) {
+    for i in 0..d(0x3099) {
         // Two dec a frame each ($309A, $30A0).
         m[cust + 7] = (m[cust + 7] - 2) & 0xff;
         m[cust + 3] = (m[cust + 3] - 2) & 0xff;
-        wait!(w(0x30A7));
+        wait!(0x30A7, Some(d(0x3099) - i));
     }
-    wait!(w(0x30AF));
-    wait!(w(0x30C9));
+    wait!(0x30AF);
+    wait!(0x30C9);
     // To bar 2 for the tip: his switch's pictures, then he stands at its
     // far end ($0977's +2).
     let switch = |m: &mut [i64; 0x200], a: i64, p2: i64, p16: i64| {
@@ -3342,14 +3491,14 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
         m[o + 0x16] = p16;
     };
     switch(&mut m, after_wait, d(0x30E1), d(0x30ED));
-    wait!(w(0x30EF));
+    wait!(0x30EF);
     let bar2 = d(0x30F5);
     let mut h = d(0x30FF);
     m[o + 0x14] = 0;
-    for _ in 0..d(0x3105) {
+    for i in 0..d(0x3105) {
         m[o + 2] = h;
         h += 1;
-        wait!(w(0x310B));
+        wait!(0x310B, Some(d(0x3105) - i));
     }
     let stand_far = |m: &mut [i64; 0x200], bar: i64, p2: i64, p16: i64, f1: i64, f15: i64, below: i64, add: i64| {
         m[o + 2] = p2;
@@ -3363,18 +3512,18 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
         m[o + 0x17] = m[o + 3];
     };
     stand_far(&mut m, bar2, d(0x3115), d(0x3119), d(0x311D), d(0x3121), d(0x3134), d(0x313C));
-    wait!(w(0x3144));
+    wait!(0x3144);
     // The tip on bar 2.
     let tip = at(d(0x315C) | (d(0x315D) << 8));
     m[tip] = d(0x315F);
     m[tip + 1] = 0;
     m[tip + 2] = d(0x3165);
     m[tip + 3] = d(0x3169);
-    wait!(w(0x316B));
+    wait!(0x316B);
     // He walks left to it, 2 a frame, his step's pictures from $1AD5
     // every third frame (E727, E729).
-    for _ in 0..d(0x3171) {
-        wait!(w(0x3173));
+    for i in 0..d(0x3171) {
+        wait!(0x3173, Some(d(0x3171) - i));
         if e727 != 0 {
             e727 -= 1;
         } else {
@@ -3399,8 +3548,8 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
         }
     }
     m[tip] = d(0x3208);
-    wait!(w(0x320A));
-    wait!(w(0x3222));
+    wait!(0x320A);
+    wait!(0x3222);
     // Back to bar 1.
     for k in [4, 8, 0xC, 0x10] {
         m[o + k] = after_wait;
@@ -3409,14 +3558,14 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
     m[o + 1] = d(0x323A);
     m[o + 0x16] = d(0x323E);
     m[o + 0x15] = d(0x3242);
-    wait!(w(0x3244));
+    wait!(0x3244);
     let bar1 = d(0x324A);
     let mut h = d(0x3254);
     m[o + 0x14] = 0;
-    for _ in 0..d(0x325A) {
+    for i in 0..d(0x325A) {
         m[o + 2] = h;
         h += 1;
-        wait!(w(0x3260));
+        wait!(0x3260, Some(d(0x325A) - i));
     }
     stand_far(&mut m, bar1, d(0x326A), d(0x326E), d(0x3272), d(0x3276), d(0x3289), d(0x3291));
     // The customer drinks: his pictures, and six bubbles from E18E above
@@ -3434,8 +3583,8 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
         y += 1;
     }
     let mut hl = bub + 4 * d(0x32AC) as usize;
-    for _ in 0..d(0x32C4) {
-        wait!(w(0x32C6));
+    for i in 0..d(0x32C4) {
+        wait!(0x32C6, Some(d(0x32C4) - i));
         if hl < 0x200 {
             m[hl] = 0;
         }
@@ -3448,17 +3597,41 @@ fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
     m[mug + 3] = m[cust + 7];
     m[mug + 2] = d(0x32F6);
     m[mug + 1] = d(0x32FA);
-    for _ in 0..d(0x32FC) {
+    for i in 0..d(0x32FC) {
         m[mug + 3] = (m[mug + 3] + 1) & 0xff;
-        wait!(w(0x3301));
+        wait!(0x3301, Some(d(0x32FC) - i));
     }
     m[mug] = d(0x330B);
-    wait!(w(0x330D));
+    wait!(0x330D);
     // The last lines, the high scores' line and its wait, then state 2.
-    wait!(1);
-    wait!(1);
-    wait!(w(0x3391));
+    wait!(frame at 0x3324);
+    wait!(frame at 0x3342);
+    wait!(0x3391);
     shown(&m)
+}
+
+/// The instruction scene's frame (demo_scene's n) of a state loaded in
+/// it: in state 15 or 16 a wait of $232B, its `call`-th in the code, with
+/// B at `b` if it is in a loop, called on its `at` with `frames` and
+/// `left` of them to go after this one (59 on the call's frame of a wait
+/// of 60, 0 on its last, when $2346 has set state 16); in state 6 the
+/// frame's wait ($60F6) that first follows that wait. None for anything
+/// else.
+fn scene_resume(waits: &[SceneWait], state: i64, call: usize, b: i64, left: i64) -> Option<i64> {
+    if call == 0 {
+        return None;
+    }
+    match state {
+        15 | 16 => {
+            let w = waits.iter().find(|w| w.call == call && w.b.is_none_or(|x| x == b))?;
+            (0..w.frames).contains(&left).then(|| w.at + w.frames - 1 - left)
+        }
+        6 => {
+            let i = waits.iter().rposition(|w| w.call == call)?;
+            waits.get(i + 1).filter(|w| w.call == 0).map(|w| w.at)
+        }
+        _ => None,
+    }
 }
 
 /// The beer in the mug at the tap ($129D to $1308): each frame of the
@@ -9108,5 +9281,66 @@ mod bonus_resume_frames {
         }
         assert_eq!(after_shuffle_return(15, 7), None);
         assert_eq!(after_shuffle_return(9, 1), None);
+    }
+}
+
+/// The row demo-screen-loaded-start: a start loaded in the instruction
+/// scene goes on at the scene frame its wait stands at (scene_resume),
+/// on made-up waits shaped as the scene's first: $2F45's frame, $2F4B's
+/// 60, $2F74's 2, then the pour's three waits of 2 with B the search's.
+#[cfg(test)]
+mod demo_screen_resume {
+    use super::{SceneWait, scene_resume};
+
+    fn waits() -> Vec<SceneWait> {
+        let mut v = vec![
+            SceneWait { call: 0, b: None, at: 0, frames: 1 },
+            SceneWait { call: 1, b: None, at: 1, frames: 60 },
+            SceneWait { call: 2, b: None, at: 61, frames: 2 },
+        ];
+        for k in 0..3 {
+            v.push(SceneWait { call: 3, b: Some(6 - k), at: 63 + 2 * k, frames: 2 });
+        }
+        v.push(SceneWait { call: 4, b: None, at: 69, frames: 1 });
+        v.push(SceneWait { call: 0, b: None, at: 70, frames: 1 });
+        v.push(SceneWait { call: 0, b: None, at: 71, frames: 1 });
+        v
+    }
+
+    /// Each frame of each wait, from its frames left, as the original's
+    /// timer counts them (DE less 1 on the call's frame, 0 on the last).
+    #[test]
+    fn every_frame_of_a_wait_is_its_own() {
+        let w = waits();
+        for state in [15, 16] {
+            assert_eq!(scene_resume(&w, state, 1, 0, 59), Some(1));
+            assert_eq!(scene_resume(&w, state, 1, 0, 0), Some(60));
+            assert_eq!(scene_resume(&w, state, 2, 0, 1), Some(61));
+            assert_eq!(scene_resume(&w, state, 3, 6, 1), Some(63));
+            assert_eq!(scene_resume(&w, state, 3, 5, 0), Some(66));
+            assert_eq!(scene_resume(&w, state, 3, 4, 1), Some(67));
+            assert_eq!(scene_resume(&w, state, 4, 9, 0), Some(69));
+        }
+    }
+
+    /// No frame for what no wait has: a B the loop never holds, frames
+    /// left past the wait's, a call the scene hasn't, or another state.
+    #[test]
+    fn a_start_no_wait_holds_is_left() {
+        let w = waits();
+        assert_eq!(scene_resume(&w, 15, 3, 7, 0), None);
+        assert_eq!(scene_resume(&w, 15, 1, 0, 60), None);
+        assert_eq!(scene_resume(&w, 15, 9, 0, 0), None);
+        assert_eq!(scene_resume(&w, 15, 0, 0, 0), None);
+        assert_eq!(scene_resume(&w, 4, 1, 0, 0), None);
+    }
+
+    /// In a frame's wait of its own (state 6) the place is the last wait
+    /// of $232B's: the first frame's wait after it.
+    #[test]
+    fn a_frame_wait_follows_the_last_wait() {
+        let w = waits();
+        assert_eq!(scene_resume(&w, 6, 4, 0, 0), Some(70));
+        assert_eq!(scene_resume(&w, 6, 2, 0, 0), None);
     }
 }

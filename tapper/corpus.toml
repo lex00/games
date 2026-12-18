@@ -7,9 +7,9 @@
 [corpus]
 format = "1.0.0"
 name = "tapper"
-version = "3.8.0"
+version = "3.9.0"
 title = "Tapper"
-recipes = "b3:34fde88e819d5253b9c02ece9996b1d42a40ace492458a0afa4e6639596ac275"
+recipes = "b3:6b7364ac626872678cc13eaad537fb62898b7fa76436dcd0718252e6befa73e2"
 
 [target]
 game = "tapper"
@@ -1167,6 +1167,46 @@ frames = 860
 why = "tapper.coin-during-boot.001's play with the model started from the original's frame 146, the boot's last: the original picks the demo screen there (state 6) but the attract's frame isn't in its RAM, so a model started there must still take the demo screen, not the logo, and with it IY (counter iy_set), or the first level draws colour $3F dark red (gameprinter issue 249)"
 level = "attract"
 
+[[clip]]
+id = "tapper.coin-during-boot.003"
+name = "A coin during the boot test, the clip from the demo screen, then a start"
+source = "played"
+start = "inputs/tapper.coin-during-boot.003.start.presses"
+presses = "inputs/tapper.coin-during-boot.003.presses"
+frames = 806
+why = "tapper.coin-during-boot.001's play with the model started from the original's frame 200, on the demo screen the boot goes to with a credit in: a start loaded there must show that screen, and the start after it the first level (row demo-screen-loaded-start)"
+level = "attract"
+
+[[clip]]
+id = "tapper.coin-during-boot.004"
+name = "A coin during the boot test, the clip from the bartender's walk to the tip, then the demo game"
+source = "played"
+start = "inputs/tapper.coin-during-boot.004.start.presses"
+presses = "inputs/tapper.coin-during-boot.004.presses"
+frames = 500
+why = "tapper.coin-during-boot.001's coin with the model started from the original's frame 500, in the demo screen's walk to the tip ($3172's loop of $25 waits of 1, B at E39F 33): the scene must go on from that wait and its loop's count (row demo-screen-loaded-start), then the demo game"
+level = "attract"
+
+[[clip]]
+id = "tapper.coin-during-boot.005"
+name = "A coin during the boot test, the clip from the empty mug's slide back, then the demo game"
+source = "played"
+start = "inputs/tapper.coin-during-boot.005.start.presses"
+presses = "inputs/tapper.coin-during-boot.005.presses"
+frames = 300
+why = "tapper.coin-during-boot.001's coin with the model started from the original's frame 650, in the demo screen's $32FD loop ($53 waits of 1) as the empty mug slides back: the mug at E2FE loads as a play body, which must become the scene's (row demo-screen-loaded-start)"
+level = "attract"
+
+[[clip]]
+id = "tapper.coin-during-boot.006"
+name = "A coin during the boot test, the clip from the demo screen's last wait, then a start"
+source = "played"
+start = "inputs/tapper.coin-during-boot.006.start.presses"
+presses = "inputs/tapper.coin-during-boot.006.presses"
+frames = 400
+why = "tapper.coin-during-boot.001's coin with the model started from the original's frame 800, in the demo screen's last wait ($3390, 120 frames, the high scores' line up): the scene must go on from that wait, and the start in it begin the first level (row demo-screen-loaded-start)"
+level = "attract"
+
 [[changelog]]
 version = "2.1.0"
 date = "2026-11-25"
@@ -1265,3 +1305,8 @@ level = "13"
 version = "3.8.0"
 date = "2026-12-17"
 added = ["tapper.coin-during-boot.002"]
+
+[[changelog]]
+version = "3.9.0"
+date = "2026-12-18"
+added = ["tapper.coin-during-boot.003", "tapper.coin-during-boot.004", "tapper.coin-during-boot.005", "tapper.coin-during-boot.006"]

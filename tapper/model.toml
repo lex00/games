@@ -653,6 +653,15 @@ description = "The board's settings at power-on with no battery-backed RAM, 94 b
 source = "tapper"
 asset = "defaults"
 
+[assets.demo_code]
+kind = "rows"
+role = "behavior"
+description = "The program from $2EE0 to $33A2, the attract mode's instruction scene (state 6) as one row: a start in one of its waits ($232B) goes on from the n-th call of the wait in it, its return place in E3A9 (the program's code, lifted from the player's romset)"
+
+[assets.demo_code.from]
+source = "tapper"
+asset = "demo_code"
+
 [assets.demo_color_1]
 kind = "rows"
 role = "graphics"
@@ -733,6 +742,15 @@ description = "The program from $5A64 to $5A80, state 2: the demo's start, its r
 [assets.demo_setup.from]
 source = "tapper"
 asset = "demo_setup"
+
+[assets.demo_start]
+kind = "rows"
+role = "behavior"
+description = "Where the instruction scene's routine starts, the operand of state 6's call at $3CD8 (the program's code, lifted from the player's romset)"
+
+[assets.demo_start.from]
+source = "tapper"
+asset = "demo_start"
 
 [assets.end_drop]
 kind = "rows"
@@ -3682,16 +3700,25 @@ tap_right = 225
 tap_step = 16
 
 [entities.flow.ext_rows]
+bar_ends = "bar_ends"
 bar_objects = "bar_objects"
+bartender_pour = "bartender_pour"
 bartender_setup = "bartender_setup"
+bartender_wait = "bartender_wait"
+bartender_walk_left = "bartender_walk_left"
 bonus_pairs = "bonus_pairs"
 defaults = "defaults"
+demo_code = "demo_code"
+demo_screen = "demo_screen"
+demo_screen_a = "demo_screen_a"
+demo_start = "demo_start"
 frame_wait_call = "frame_wait_call"
 high_scores = "high_scores"
 high_scores_start = "high_scores_start"
 layouts = "layouts"
 logo_code = "logo_code"
 logo_start = "logo_start"
+stand_x = "stand_x"
 wait_call = "wait_call"
 
 [entities.flow.hitbox]
@@ -40032,6 +40059,14 @@ note = "gp code listing on tapper.start.001 from power-on: $048A checks the batt
 [[evidence."assets.defaults".refs]]
 at = "clip:tapper.start.001"
 
+[evidence."assets.demo_code"]
+source = "observed"
+confidence = 80
+note = "gp code listing of $2EE0 on tapper.demo.001 and of $2EF4 on tapper.rb.attract.001: the scene's routine to its ret at $33A2 (rbtapper's $33B9, a call more at its $2F4B), its 22 calls of $232B; gp interp compare from frame 140 of a boot with a coin on frames 98 to 101: E3A9 is each wait's return place, E39F its loop's B (the pour's is its search's, $2F8D)"
+
+[[evidence."assets.demo_code".refs]]
+at = "clip:tapper.coin-during-boot.003"
+
 [evidence."assets.demo_color_1"]
 source = "observed"
 confidence = 70
@@ -40106,6 +40141,14 @@ note = "gp code listing on tapper.poweron.001: state 2 ($22CF) calls $5A64 and t
 
 [[evidence."assets.demo_setup".refs]]
 at = "clip:tapper.poweron.001"
+
+[evidence."assets.demo_start"]
+source = "observed"
+confidence = 70
+note = "gp code listing: state 6's $3CD8 calls the scene's routine ($2EE0; rbtapper's $3CEE calls $2EF4); its operand is the routine's address in each set"
+
+[[evidence."assets.demo_start".refs]]
+at = "clip:tapper.coin-during-boot.003"
 
 [evidence."assets.end_drop"]
 source = "observed"

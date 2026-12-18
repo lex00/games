@@ -3385,6 +3385,37 @@ rbtapper = 0x2F4E
 sutapper = 0x2F37
 tappera = 0x2F37
 
+# The instruction scene's whole routine ($2EE0 to $33A2, rbtapper's
+# $2EF4 to $33B9, 3 bytes longer, so tapper's row ends 3 past its ret):
+# a start in one of its waits goes on at the n-th call of $232B in it.
+[[asset]]
+name = "demo_code"
+format = "byte-rows"
+region = "maincpu"
+offset = 0x2EE0
+count = 1
+width = 1222
+
+[asset.at]
+rbtapper = 0x2EF4
+sutapper = 0x2EE0
+tappera = 0x2EE0
+
+# Where $2EE0 starts, the operand of state 6's call at $3CD8 (rbtapper's
+# at $3CEE).
+[[asset]]
+name = "demo_start"
+format = "byte-rows"
+region = "maincpu"
+offset = 0x3CD9
+count = 1
+width = 2
+
+[asset.at]
+rbtapper = 0x3CEF
+sutapper = 0x3CD9
+tappera = 0x3CD9
+
 # Where the bartender stands at each bar's tap, $1351's table at $C4A1 (by
 # bar, then by bar plus 4 when $0FFB's bit is set), 8 bytes.
 [[asset]]
