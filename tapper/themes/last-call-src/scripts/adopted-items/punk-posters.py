@@ -7,7 +7,7 @@ after the banner the same session (76824d30, claude1, project -Users-alex-Docume
 put a window there instead, by two inline commands, and that is the picture that landed (games commit 2958633):
 
 - 2026-11-24T20:09:53Z: samples/window16.png (gpt_image_2, 1280:1920, medium, 5 credits, task aa9adddc, the
-  words of prompts/window16.txt, made by gen.py at 20:09:12Z) cut from its backdrop, brought to 128 by 572 with
+  words of prompts/window16.txt, made by gen.py at 20:09:12Z, a script taken out on 2026-12-17) cut from its backdrop, brought to 128 by 572 with
   Pillow's BOX resize and laid at 0,16 on the piece: posters.py's own steel mask under it.
 - 2026-11-24T21:56:34Z: the piece made 648 high, and steel painted on 64 more pixels of it.
 
