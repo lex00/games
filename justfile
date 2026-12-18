@@ -127,7 +127,7 @@ check-game: _gp _in-game
     name="$(basename {{quote(game)}})"
     failed=()
     # A recipe runs in the justfile's folder: each is started from the game's.
-    for r in model score mame board play-web-arcade web-parity-arcade; do
+    for r in model score screens mame board play-web-arcade web-parity-arcade; do
         (cd {{quote(game)}} && just "$r") || failed+=("$r")
     done
     [ "${#failed[@]}" -eq 0 ] || { echo "check-game: $name failed ${failed[*]}" >&2; exit 1; }
@@ -193,6 +193,41 @@ score: _gp _in-game
     # Exit 1 with every clip exact: the corpus has problems its check listed.
     if [ "$status" -ne 0 ]; then echo "$out"; echo "score: gp corpus score exited $status with every clip exact: $line" >&2; exit 1; fi
     echo "score: $name: $line"
+
+# Every clip's screen held to the game's scoreboard (gameprinter
+# docs/loop.md, "The screen check after a commit"): gp clip check on the
+# clips the game's files changed since BASE (default HEAD~1, the last
+# commit; `all` for every clip) can move, failing when a clip's background
+# or sprites fell from the board's kept measure. Needs the ROM its corpus is
+# for, as score does.
+screens BASE="": _gp _in-game
+    #!/usr/bin/env bash
+    set -uo pipefail
+    g={{quote(game)}} name="$(basename {{quote(game)}})" roms={{quote(roms)}} base={{quote(BASE)}}
+    if [ ! -f "$g/corpus.toml" ]; then echo "screens: skipped, $name has no corpus.toml"; exit 0; fi
+    rom=$({{facts}} "$g" rom || true)
+    if [ "$({{facts}} "$g" platform || true)" = arcade ]; then
+        zip="$roms/arcade/$({{facts}} "$g" system || true).zip"
+        [ -f "$zip" ] || { echo "screens: skipped, no romset at $zip, the one $name's corpus is for (sha256 $rom)"; exit 0; }
+    else
+        scan=$(GP_ROM_DIR="$roms" {{quote(gp)}} --json roms scan 2>/dev/null || true)
+        if [ -z "$rom" ] || ! grep -q "\"sha256\": \"$rom\"" <<<"$scan"; then
+            echo "screens: skipped, no ROM with sha256 $rom (the one $name's corpus is for) in $roms"
+            exit 0
+        fi
+    fi
+    since=()
+    case "$base" in
+        all) ;;
+        "") git rev-parse -q --verify HEAD~1 > /dev/null && since=(--since HEAD~1) ;;
+        *) since=(--since "$base") ;;
+    esac
+    if (cd "$g" && GP_ROM_DIR="$roms" GP_GAMES_DIR={{quote(justfile_directory())}} {{quote(gp)}} clip check . ${since[@]+"${since[@]}"}); then
+        echo "screens: $name passed"
+    else
+        echo "screens: $name FAILED (a clip's screen fell; gp clip check . --accept keeps a fall the owner chose)" >&2
+        exit 1
+    fi
 
 # Each MAME capture this game's oracle/mame-captures.toml names, played on
 # gp-arcade: every frame, AY writes too. Needs the romset (SYSTEM.zip), the
