@@ -1,0 +1,56 @@
+format = "gp-actor 1"
+name = "spikes"
+identity = "spikes"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+pictures = ["AH01", "AH02", "AH03", "AH04", "AH05", "GV16", "L01", "L02"]
+
+[[figure]]
+name = "arm-sprite-customer-24-with-95-bank0"
+
+[[figure.frame]]
+k = 1
+art = "art/sprite-customer-24-with-95-bank0.png"
+size = [32, 32]
+at = [0, 0]
+
+[[figure]]
+name = "guest-drink-95-bank0"
+depth = 1
+anchors = ["sprite-customer-95@0"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-spikes"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-with-95-bank0"
+under = true
+at = [0, 0]

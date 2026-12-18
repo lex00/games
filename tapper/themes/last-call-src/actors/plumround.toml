@@ -1,0 +1,62 @@
+format = "gp-actor 1"
+name = "plumround"
+identity = "plumround"
+shares = ["sprite-customer-24@0"]
+pictures = ["EF01", "EF02", "EF03", "FG01", "FG02", "FG03", "FG04", "FG05", "HI10"]
+
+[[figure]]
+name = "front-drink-front-bank0"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/drink-front-bank0.png"
+size = [32, 32]
+at = [-32, 0]
+
+[[figure]]
+name = "guest-drink-e3-bank0"
+depth = 1
+anchors = ["sprite-customer-e3@0"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-redfin"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-bank0"
+under = true
+at = [0, 0]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "front"
+child = "front-drink-front-bank0"
+at = [0, 0]

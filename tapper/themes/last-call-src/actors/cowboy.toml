@@ -1,0 +1,86 @@
+format = "gp-actor 1"
+name = "cowboy"
+identity = "cowboy"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+pictures = ["B01", "B02", "B03", "GP01", "X01", "X02", "X03", "X04", "X05"]
+
+[[figure]]
+name = "beer-guest-bank3"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/beer-guest-bank3-1.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 2
+art = "art/drink/beer-guest-bank3-2.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 3
+art = "art/drink/beer-guest-bank3-3.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 4
+art = "art/drink/beer-guest-bank3-4.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 5
+art = "art/drink/beer-guest-bank3-5.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 6
+art = "art/drink/beer-guest-bank3-6.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure]]
+name = "guest-drink-1f-bank3"
+depth = 1
+anchors = ["sprite-customer-1f@3"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-guest-bank3"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-bank3"
+under = true
+at = [0, 0]

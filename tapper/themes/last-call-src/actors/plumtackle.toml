@@ -1,0 +1,86 @@
+format = "gp-actor 1"
+name = "plumtackle"
+identity = "plumtackle"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+pictures = ["DN01", "DN02", "ER01", "ER02", "ER03", "ER04", "ER05", "HA11"]
+
+[[figure]]
+name = "beer-helmet-bank0"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/beer-helmet-bank0-1.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 2
+art = "art/drink/beer-helmet-bank0-2.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 3
+art = "art/drink/beer-helmet-bank0-3.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 4
+art = "art/drink/beer-helmet-bank0-4.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 5
+art = "art/drink/beer-helmet-bank0-5.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 6
+art = "art/drink/beer-helmet-bank0-6.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure]]
+name = "guest-drink-b9-bank0"
+depth = 1
+anchors = ["sprite-customer-b9@0"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-helmet-bank0"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-bank0"
+under = true
+at = [0, 0]

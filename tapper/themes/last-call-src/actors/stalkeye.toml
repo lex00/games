@@ -1,0 +1,47 @@
+format = "gp-actor 1"
+name = "stalkeye"
+identity = "stalkeye"
+shares = ["sprite-customer-24@3"]
+pictures = ["AJ01", "AJ02", "AJ03", "AJ04", "AJ05", "HH10", "N01", "N02", "N03"]
+
+[[figure]]
+name = "guest-drink-d9-bank3"
+depth = 1
+anchors = ["sprite-customer-d9@3"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-stalkeye"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-bank3"
+under = true
+at = [0, 0]

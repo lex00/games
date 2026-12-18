@@ -1,0 +1,86 @@
+format = "gp-actor 1"
+name = "ashslugger"
+identity = "ashslugger"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+pictures = ["DQ01", "DQ02", "EQ01", "EQ02", "EQ03", "EQ04", "EQ05", "GZ12"]
+
+[[figure]]
+name = "beer-batter-bank1"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/beer-batter-bank1-1.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 2
+art = "art/drink/beer-batter-bank1-2.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 3
+art = "art/drink/beer-batter-bank1-3.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 4
+art = "art/drink/beer-batter-bank1-4.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 5
+art = "art/drink/beer-batter-bank1-5.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 6
+art = "art/drink/beer-batter-bank1-6.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure]]
+name = "guest-drink-b1-bank1"
+depth = 1
+anchors = ["sprite-customer-b1@1"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-batter-bank1"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-bank1"
+under = true
+at = [0, 0]

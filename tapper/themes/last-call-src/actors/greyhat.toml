@@ -1,0 +1,86 @@
+format = "gp-actor 1"
+name = "greyhat"
+identity = "greyhat"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+pictures = ["DJ01", "DJ02", "EK01", "EK02", "EK03", "EK04", "EK05", "FM02"]
+
+[[figure]]
+name = "beer-greyhat"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/beer-greyhat-1.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 2
+art = "art/drink/beer-greyhat-2.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 3
+art = "art/drink/beer-greyhat-3.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 4
+art = "art/drink/beer-greyhat-4.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 5
+art = "art/drink/beer-greyhat-5.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 6
+art = "art/drink/beer-greyhat-6.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure]]
+name = "guest-drink-31-bank1"
+depth = 1
+anchors = ["sprite-customer-31@1"]
+
+[[figure.input]]
+name = "glass"
+kind = "claim"
+build = "sprite-customer-24"
+at = 32
+y = [0, 0]
+left = -32
+
+[[figure.input]]
+name = "bands"
+kind = "count"
+build = "sprite-bonus_object-15"
+at = 12
+y = [-16, 0]
+left = -22
+
+[[figure.slot]]
+name = "mug"
+child = "guest-glass"
+at = [32, 0]
+on = ["glass"]
+
+[[figure.slot]]
+on_slot = "mug"
+name = "beer"
+child = "beer-greyhat"
+under = true
+at = [-32, 0]
+frame = "bands"
+
+[[figure.slot]]
+on_slot = "mug"
+name = "arm"
+child = "arm-sprite-customer-24-bank1"
+under = true
+at = [0, 0]
