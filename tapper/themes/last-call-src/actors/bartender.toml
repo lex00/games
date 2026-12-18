@@ -3,16 +3,73 @@ name = "bartender"
 identity = "bartender"
 pictures = ["A04", "A05", "A06", "A07", "HJ01", "HJ05", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "S01", "S02", "S03", "W02", "W03"]
 
+[[figure]]
+name = "server-drink"
+anchors = ["sprite-player-41"]
+
+[[figure.slot]]
+name = "glass"
+child = "server-glass"
+
+[[figure.slot]]
+name = "beer"
+child = "server-beer"
+frame = "age 4"
+
+[[figure]]
+name = "server-glass"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/glass-player-41.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure]]
+name = "server-beer"
+
+[[figure.frame]]
+k = 1
+art = "art/drink/beer-player-41-6.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 2
+art = "art/drink/beer-player-41-5.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 3
+art = "art/drink/beer-player-41-4.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 4
+art = "art/drink/beer-player-41-3.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 5
+art = "art/drink/beer-player-41-2.png"
+size = [48, 32]
+at = [0, 0]
+
+[[figure.frame]]
+k = 6
+art = "art/drink/beer-player-41-1.png"
+size = [48, 32]
+at = [0, 0]
+
 [[art]]
 lines = """
-also sprite-player-41 art/drink/glass-player-41.png 48 32 0 0
-# His glass's beer from his face to the bands, a picture for each count of bands on the frames the game shows it (runway/player_beer.py).
-#+ also sprite-player-41 art/drink/beer-player-41-6.png 48 32 0 0 from=0 to=4
-#+ also sprite-player-41 art/drink/beer-player-41-5.png 48 32 0 0 from=4 to=8
-#+ also sprite-player-41 art/drink/beer-player-41-4.png 48 32 0 0 from=8 to=12
-#+ also sprite-player-41 art/drink/beer-player-41-3.png 48 32 0 0 from=12 to=16
-#+ also sprite-player-41 art/drink/beer-player-41-2.png 48 32 0 0 from=16 to=20
-#+ also sprite-player-41 art/drink/beer-player-41-1.png 48 32 0 0 from=20"""
+# His drink is a sprite of his (gameprinter issue 169): his glass, then its beer from his face to the bands, a
+# picture for each count of bands on the frames the game shows it (runway/player_beer.py), four frames each from
+# the frame he takes his drinking picture, the last held (`frame age 4`). It draws as the six timed `also` lines
+# drew before."""
 
 [[art]]
 lines = """
