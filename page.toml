@@ -2,3 +2,7 @@
 # from when it is given no --game (page/release-check.sh; gameprinter
 # docs/web.md "Deploying the public page").
 game = "donkey-kong"
+
+# The theme the page shows with it, as NAMESPACE/NAME: gameprinter's
+# `just web-page` reads it (the release check has the same as its default).
+content = "lex00/turnips"
