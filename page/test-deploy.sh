@@ -65,6 +65,19 @@ grep -q 'visits    not recorded' "$work/out" || fail "--list doesn't say the pag
 run "$page" && fail "a page that records no visits went up to the owner's worker"
 grep -q 'records no visits' "$work/out" || fail "the refusal doesn't say why: $(cat "$work/out")"
 grep -q 'versions upload' "$log" && fail "wrangler was called for a page that records no visits: $(cat "$log")"
+# --no-visits says a page that records nothing is meant: the refusal is
+# gone (what follows needs the network, so only the refusal is read).
+run "$page" --no-visits
+grep -q 'records no visits' "$work/out" && fail "--no-visits didn't lift the refusal: $(cat "$work/out")"
+# A page built with the key holds posthog-init.js, and the preview says so.
+with_key="$work/page-key"
+cp -R "$page" "$with_key"
+echo "made up" > "$with_key/posthog-init.js"
+digest_key=$(python3 -I "$tools/scripts/web/page-digest.py" "$with_key") || fail "no digest"
+printf 'bundle %s\nid made-up\ngame made-up\nfull 1\nroms none\nwhen 2026-11-15T00:00:00\n' "$with_key" > "$GP_HOME/work/page-release/passed/$digest_key"
+run "$with_key" --list || fail "--list of a page with the key failed: $(cat "$work/out")"
+grep -q 'visits    recorded' "$work/out" || fail "a page with the key isn't said to record visits: $(cat "$work/out")"
+run "$page" --list || fail "--list with the defaults failed: $(cat "$work/out")"
 grep -q 'worker    gameprinter (https://gameprinter.intentius.workers.dev)' "$work/out" || fail "the defaults aren't the owner's worker and address: $(cat "$work/out")"
 
 run "$page" --list --worker acme-page --address https://games.acme.example/ || fail "--address failed: $(cat "$work/out")"
