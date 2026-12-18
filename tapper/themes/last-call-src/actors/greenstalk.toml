@@ -51,8 +51,7 @@ lines = """
 #+ recolor sprite-customer-dd 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-dd box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-dd box=0,0,5,14 9=- 12=-
-#+ recolor sprite-customer-dd box=0,23,5,31 9=- 12=-
-also sprite-customer-dd art/obj/mug-held.png 32 32 0 0"""
+#+ recolor sprite-customer-dd box=0,23,5,31 9=- 12=-"""
 
 [[art]]
 lines = """
@@ -62,7 +61,6 @@ lines = """
 [[art]]
 lines = """
 # stalkeye in bank 1, recoloured from his bank 3 pictures.
-also sprite-customer-dd@1 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-d4@1 art/sprite-customer-d4-bank1.png 32 32 0 0
 pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
 pic sprite-customer-d6@1 art/sprite-customer-d6-bank1.png 32 32 0 0

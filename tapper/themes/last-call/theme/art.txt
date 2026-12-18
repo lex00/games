@@ -73,32 +73,31 @@ pic letter-x000 pieces/card/none.png 16 16 0 0
 #+ recolor sprite-customer-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-23 box=0,0,5,14 9=- 12=-
 #+ recolor sprite-customer-23 box=0,23,5,31 9=- 12=-
-also sprite-customer-23 art/obj/mug-held.png 32 32 0 0
 #+ recolor sprite-customer-dd 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-dd box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-dd box=0,0,5,14 9=- 12=-
 #+ recolor sprite-customer-dd box=0,23,5,31 9=- 12=-
-also sprite-customer-dd art/obj/mug-held.png 32 32 0 0
 #+ recolor sprite-customer-f1 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-f1 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-f1 box=0,0,5,14 9=- 12=-
 #+ recolor sprite-customer-f1 box=0,23,5,31 9=- 12=-
-also sprite-customer-f1 art/obj/mug-held.png 32 32 0 0
 #+ recolor sprite-customer-fb 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-fb box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-fb box=0,0,5,14 9=- 12=-
 #+ recolor sprite-customer-fb box=0,23,5,31 9=- 12=-
-also sprite-customer-fb art/obj/mug-held.png 32 32 0 0
 #+ recolor sprite-scene_customer-23 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-scene_customer-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-scene_customer-23 box=0,0,5,14 9=- 12=-
 #+ recolor sprite-scene_customer-23 box=0,23,5,31 9=- 12=-
-also sprite-scene_customer-23 art/obj/mug-held.png 32 32 0 0
 #+ recolor sprite-bonus_object-23 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-bonus_object-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-bonus_object-23 box=0,0,5,14 9=- 12=-
 #+ recolor sprite-bonus_object-23 box=0,23,5,31 9=- 12=-
-also sprite-bonus_object-23 art/obj/mug-held.png 32 32 0 0
+#+ sprite caught-mug
+#+ sprite_anchor caught-mug sprite-customer-23 sprite-customer-dd sprite-customer-f1 sprite-customer-fb sprite-scene_customer-23 sprite-bonus_object-23
+#+ sprite_slot caught-mug mug held-mug
+#+ sprite held-mug
+#+ sprite_frame held-mug 1 art/obj/mug-held.png 32 32 0 0
 # fit-cut recolor sprite-scene_customer-24 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 # A drinking guest holds our empty glass where the board's mug was (runway/drinkmug.py).
 #+ recolor sprite-customer-1f box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
@@ -5075,7 +5074,6 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 # Every bank-3 guest's caught glass, as in banks 0 and 1: the fitted hand 23@3 has a pic line of its own, so the plain
 # name's glass above no longer holds in bank 3, and until 2026-12-07 this line held only beside the long-nosed guest (1e@3).
-also sprite-customer-23@3 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -5530,7 +5528,6 @@ pic sprite-bonus_object-67 art/obj/blank.png 32 32 0 0
 pic sprite-bonus_object-5b art/close/bartender-first.png 32 64 0 -32
 pic sprite-bonus_object-5a art/obj/blank.png 32 32 0 0
 also sprite-scene_customer-1f@3 art/drink/glass-1f.png 48 32 0 0
-also sprite-scene_customer-23@3 art/obj/mug-held.png 32 32 0 0
 pic sprite-scene_customer-24@3 art/sprite-scene_customer-24-bank3.png 32 32 0 0
 pic sprite-customer-24@3 art/sprite-customer-24-bank3.png 32 32 0 0
 pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
@@ -5542,8 +5539,6 @@ pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-23@1 art/obj/mug-held.png 32 32 0 0
-also sprite-scene_customer-23@1 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -5596,8 +5591,6 @@ also sprite-scene_customer-23@1 art/obj/mug-held.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-23@0 art/obj/mug-held.png 32 32 0 0
-also sprite-scene_customer-23@0 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -6338,7 +6331,6 @@ pic sprite-customer-c2 art/sprite-customer-c2.png 32 32 0 0
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-dd@3 art/obj/mug-held.png 32 32 0 0
 # Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
@@ -6350,7 +6342,6 @@ also sprite-customer-e7@3 art/drink/catch-front-bank3.png 32 36 0 -4
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-f1@3 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
@@ -6364,7 +6355,6 @@ also sprite-customer-f1@3 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 pic sprite-customer-ef art/sprite-customer-ef.png 32 32 0 0
-also sprite-customer-fb@1 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-f9 art/sprite-customer-f9.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
@@ -7588,7 +7578,6 @@ pic sprite-customer-94@3 art/sprite-customer-94-bank3.png 32 32 0 0
 # mop in bank 0, recoloured from his bank 1 pictures.
 # mop in bank 3, recoloured from his bank 1 pictures.
 # stalkeye in bank 0, recoloured from his bank 3 pictures.
-also sprite-customer-dd@0 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-d4@0 art/sprite-customer-d4-bank0.png 32 32 0 0
 pic sprite-customer-d5@0 art/sprite-customer-d5-bank0.png 32 32 0 0
 pic sprite-customer-d6@0 art/sprite-customer-d6-bank0.png 32 32 0 0
@@ -7600,7 +7589,6 @@ pic sprite-customer-dd@0 art/sprite-customer-dd-bank0.png 32 32 0 0
 pic sprite-customer-dc@0 art/sprite-customer-dc-bank0.png 32 32 0 0
 pic sprite-customer-db@0 art/sprite-customer-db-bank0.png 32 32 0 0
 # stalkeye in bank 1, recoloured from his bank 3 pictures.
-also sprite-customer-dd@1 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-d4@1 art/sprite-customer-d4-bank1.png 32 32 0 0
 pic sprite-customer-d5@1 art/sprite-customer-d5-bank1.png 32 32 0 0
 pic sprite-customer-d6@1 art/sprite-customer-d6-bank1.png 32 32 0 0
@@ -7646,7 +7634,6 @@ pic sprite-customer-e4@1 art/sprite-customer-e4-bank1.png 32 32 0 0
 pic sprite-customer-e3@1 art/sprite-customer-e3-bank1.png 32 32 0 0
 pic sprite-customer-e5@1 art/sprite-customer-e5-bank1.png 32 32 0 0
 # bigmouth in bank 0, recoloured from his bank 3 pictures.
-also sprite-customer-f1@0 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-ee@0 art/sprite-customer-ee-bank0.png 32 32 0 0
 pic sprite-customer-e8@0 art/sprite-customer-e8-bank0.png 32 32 0 0
 pic sprite-customer-e9@0 art/sprite-customer-e9-bank0.png 32 32 0 0
@@ -7657,7 +7644,6 @@ pic sprite-customer-ec@0 art/sprite-customer-ec-bank0.png 32 32 0 0
 pic sprite-customer-f1@0 art/sprite-customer-f1-bank0.png 32 32 0 0
 pic sprite-customer-f0@0 art/sprite-customer-f0-bank0.png 32 32 0 0
 # bigmouth in bank 1, recoloured from his bank 3 pictures.
-also sprite-customer-f1@1 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-ee@1 art/sprite-customer-ee-bank1.png 32 32 0 0
 pic sprite-customer-e8@1 art/sprite-customer-e8-bank1.png 32 32 0 0
 pic sprite-customer-e9@1 art/sprite-customer-e9-bank1.png 32 32 0 0
@@ -7668,7 +7654,6 @@ pic sprite-customer-ec@1 art/sprite-customer-ec-bank1.png 32 32 0 0
 pic sprite-customer-f1@1 art/sprite-customer-f1-bank1.png 32 32 0 0
 pic sprite-customer-f0@1 art/sprite-customer-f0-bank1.png 32 32 0 0
 # crested in bank 0, recoloured from his bank 1 pictures.
-also sprite-customer-fb@0 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-f3@0 art/sprite-customer-f3-bank0.png 32 32 0 0
 pic sprite-customer-f2@0 art/sprite-customer-f2-bank0.png 32 32 0 0
 pic sprite-customer-f4@0 art/sprite-customer-f4-bank0.png 32 32 0 0
@@ -7679,7 +7664,6 @@ pic sprite-customer-f6@0 art/sprite-customer-f6-bank0.png 32 32 0 0
 pic sprite-customer-fb@0 art/sprite-customer-fb-bank0.png 32 32 0 0
 pic sprite-customer-f7@0 art/sprite-customer-f7-bank0.png 32 32 0 0
 # crested in bank 3, recoloured from his bank 1 pictures.
-also sprite-customer-fb@3 art/obj/mug-held.png 32 32 0 0
 pic sprite-customer-f3@3 art/sprite-customer-f3-bank3.png 32 32 0 0
 pic sprite-customer-f2@3 art/sprite-customer-f2-bank3.png 32 32 0 0
 pic sprite-customer-f4@3 art/sprite-customer-f4-bank3.png 32 32 0 0

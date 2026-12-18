@@ -140,6 +140,23 @@ art = "art/drink/beer-guest-6.png"
 size = [48, 32]
 at = [-32, 0]
 
+[[figure]]
+name = "caught-mug"
+anchors = ["sprite-customer-23", "sprite-customer-dd", "sprite-customer-f1", "sprite-customer-fb", "sprite-scene_customer-23", "sprite-bonus_object-23"]
+
+[[figure.slot]]
+name = "mug"
+child = "held-mug"
+
+[[figure]]
+name = "held-mug"
+
+[[figure.frame]]
+k = 1
+art = "art/obj/mug-held.png"
+size = [32, 32]
+at = [0, 0]
+
 [[art]]
 lines = """
 # A held mug keeps the board's hand on its handle (runway/heldmug.py).
@@ -150,8 +167,7 @@ lines = """
 #+ recolor sprite-customer-23 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-customer-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-customer-23 box=0,0,5,14 9=- 12=-
-#+ recolor sprite-customer-23 box=0,23,5,31 9=- 12=-
-also sprite-customer-23 art/obj/mug-held.png 32 32 0 0"""
+#+ recolor sprite-customer-23 box=0,23,5,31 9=- 12=-"""
 
 [[art]]
 lines = """
@@ -159,12 +175,10 @@ lines = """
 #+ recolor sprite-scene_customer-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-scene_customer-23 box=0,0,5,14 9=- 12=-
 #+ recolor sprite-scene_customer-23 box=0,23,5,31 9=- 12=-
-also sprite-scene_customer-23 art/obj/mug-held.png 32 32 0 0
 #+ recolor sprite-bonus_object-23 2=- 4=- 7=- 10=- 14=- 15=-
 #+ recolor sprite-bonus_object-23 box=6,0,31,31 9=- 12=-
 #+ recolor sprite-bonus_object-23 box=0,0,5,14 9=- 12=-
-#+ recolor sprite-bonus_object-23 box=0,23,5,31 9=- 12=-
-also sprite-bonus_object-23 art/obj/mug-held.png 32 32 0 0"""
+#+ recolor sprite-bonus_object-23 box=0,23,5,31 9=- 12=-"""
 
 [[art]]
 lines = """
@@ -191,8 +205,6 @@ lines = """
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-23@1 art/obj/mug-held.png 32 32 0 0
-also sprite-scene_customer-23@1 art/obj/mug-held.png 32 32 0 0
 
 # Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
