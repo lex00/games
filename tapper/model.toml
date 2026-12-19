@@ -7,6 +7,7 @@ source = "tapper"
 view = "side"
 frame_rate = "30"
 systems = ["rules", "entity_states", "counters", "spawn", "platformer.player", "platformer.enemies", "platformer.contact", "exits", "camera"]
+events = ["flow.attract", "flow.game", "flow.over"]
 
 [model.extensions]
 platformer = "0.4"
@@ -39133,6 +39134,43 @@ entity = "bars"
 x = 0
 y = 0
 
+[rules.flow]
+description = "The game's mode as a machine: it follows E3BD (counter mode), which tapper_flow and tapper_bars set, each firing the event of the mode it sets. It draws and stops nothing; scenes and actions that need a rule state hang on it"
+initial = "game"
+
+[rules.flow.states.attract]
+description = "E3BD 1: the attract mode ($4AB8, $4E3D)"
+
+[[rules.flow.states.attract.transition]]
+to = "game"
+on = "flow.game"
+
+[[rules.flow.states.attract.transition]]
+to = "over"
+on = "flow.over"
+
+[rules.flow.states.game]
+description = "E3BD 0: in a game"
+
+[[rules.flow.states.game.transition]]
+to = "attract"
+on = "flow.attract"
+
+[[rules.flow.states.game.transition]]
+to = "over"
+on = "flow.over"
+
+[rules.flow.states.over]
+description = "E3BD 2: game over"
+
+[[rules.flow.states.over.transition]]
+to = "game"
+on = "flow.game"
+
+[[rules.flow.states.over.transition]]
+to = "attract"
+on = "flow.attract"
+
 [counters.attract_frames]
 description = "The frames since the attract mode began (its logo, $3D76), 0 out of it; tapper_flow sets it each frame, and the attract's lines of text are drawn by it"
 
@@ -41823,3 +41861,11 @@ note = "From the board, not this game: MAME 0.276's mcr.cpp: Midway MCR's screen
 
 [[evidence."present.screen".refs]]
 at = "mame-0.276:mcr.cpp"
+
+[evidence."rules.flow"]
+source = "inferred"
+confidence = 60
+note = "The mode's three values and the code that sets each: 0 at a game's start ($4AEF, $584F), 1 at the attract mode ($4AB8, $4E3D), 2 at game over; the machine follows the hooks' counter mode"
+
+[[evidence."rules.flow".refs]]
+at = "ext/src/lib.rs:1"

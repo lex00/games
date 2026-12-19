@@ -1328,6 +1328,15 @@ impl Bartender {
     }
 }
 
+/// Fires the event of the mode just set (counter mode, E3BD), so the
+/// model's flow machine (rules.flow) follows it. A model without the
+/// event is left as it is.
+fn flow_mode(cx: &mut ExtCx<'_>, event: &str) {
+    if let Some(e) = cx.event(event) {
+        cx.fire(e, None);
+    }
+}
+
 /// The game's flow between plays: for now, a level's start. The level
 /// setup at $4B3F clears the level's RAM (E6F2 to E733, so E6F2 is 0 on
 /// that frame and on no other in a game), waits a frame, then draws the
@@ -1469,6 +1478,7 @@ impl Flow {
             // wait in $5E99 ($4B47); tapper_bars goes on from the next.
             cx.set_counter("credits", now - 1);
             cx.set_counter("mode", 0);
+            flow_mode(cx, "flow.game");
             // $4AEF writes no video RAM: a start taken in the attract mode
             // leaves its screen up on the start's frame, its credit line
             // too, and $4B3F empties it on the next (tapper.poweron.001
@@ -1721,6 +1731,7 @@ impl Flow {
     /// 6). Every object goes ($5F31).
     fn attract(cx: &mut ExtCx<'_>, credits: i64) {
         cx.set_counter("mode", 1);
+        flow_mode(cx, "flow.attract");
         cx.set_counter("mode_shown", 1);
         let t = if credits > 0 { attract_at(cx, "attract_demo") } else { 0 };
         cx.me.ext[3] = (cx.me.ext[3] & !0xff) | if credits > 0 { 6 } else { 1 };
@@ -7726,6 +7737,7 @@ impl Ext for Bars {
             let c = ((fb.ext[3] >> 24) & 0xffff) + 1;
             if c == 1 {
                 cx.set_counter("mode", 2);
+                flow_mode(cx, "flow.over");
                 cx.set_counter("mode_shown", 2);
             }
             let wait = cx

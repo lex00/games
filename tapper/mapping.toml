@@ -1064,6 +1064,13 @@ presentation = true
 ram = [0xE3B8]
 
 [[field]]
+note = "Not compared: the flow machine's state, loaded from the mode's byte E3BD (0 in a game, 1 attract mode, 2 game over) so a start in any mode enters its state"
+path = "rules.flow.state"
+presentation = true
+ram = [0xE3BD]
+values = ["game", "attract", "over"]
+
+[[field]]
 note = "Not compared until the model keeps it: The mode, E3BD: 0 in a game, 1 attract mode, 2 game over"
 path = "counters.mode"
 presentation = true
