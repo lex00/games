@@ -3034,9 +3034,9 @@ fn place_cast(cx: &mut ExtCx<'_>, scene: Option<Vec<BonusObj>>, drawn: Vec<Bonus
             let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ck, Fx::from_int(o.x), Fx::from_int(o.y), left);
             b.ext[0] = (i64::from(left) << 8) | (o.flags << 16) | (o.pic << 24);
             if let Some(h) = find(o.at + 4)
-                && let Some(at) = held_at(o, &h)
+                && held_at(o, &h).is_some()
             {
-                b.ext[2] = (h.pic << 16) | (h.y << 24) | (h.pic << at);
+                b.ext[2] = (h.pic << 16) | (h.y << 24);
             }
             b.ext[1] = slot + 1;
             b.ext[3] = (slot << 16) | SCENE_CAST;
@@ -3701,21 +3701,6 @@ fn run_layers(cx: &mut ExtCx<'_>, on: bool) {
     } else if cx.kind("beer").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k)) {
         cx.run_scene("pour_layers_go");
     }
-}
-
-/// A customer's word 2 with its held mug as drawn: its picture (byte 2)
-/// in byte 4 facing right (16 right of the customer, $1098) or byte 5
-/// facing left (16 left, $109C), 0 while it is hidden (byte 3, its y, 0).
-/// Bytes 4 and 5 level with it, 6 and 7 4 above (as it is pushed back),
-/// so each draws at its own offset. The state mapping loads bytes 0 to 3
-/// only, so a loaded start derives the rest here too (Bars::loaded).
-fn held_mug_drawn(c: &gp_sim::world::Body) -> i64 {
-    let y2 = (c.ext[2] >> 24) & 0xff;
-    let held = if y2 != 0 { (c.ext[2] >> 16) & 0xff } else { 0 };
-    let left = (c.ext[0] >> 8) & 1 == 1;
-    let above = y2 != 0 && (c.y.floor() - y2) & 0xff == 4;
-    let at = 32 + 8 * (i64::from(left) + 2 * i64::from(above));
-    (c.ext[2] & 0xffff_ffff) | (held << at)
 }
 
 /// The drinkers' bubbles ($130C): the model's scene customer_bubbles on a
@@ -5170,28 +5155,17 @@ impl Ext for Bars {
         // the loaded frame's list.
         let t = table_read(cx);
         table_places(cx, &t);
-        // The customers' held mugs as drawn (word 2's bytes 4 to 7) and a
-        // drinker's bubbles ($130C's objects from E1AE, bonus_object, which
-        // the mapping loads only in the bonus round): nothing loads them,
-        // and the step derives them from what is loaded, so they are
+        // A drinker's bubbles ($130C's objects from E1AE, bonus_object,
+        // which the mapping loads only in the bonus round): nothing loads
+        // them, and the step derives them from what is loaded, so they are
         // derived here as it does. The board draws the frame after the
-        // loaded one from the loaded bodies, which showed neither
-        // (tapper.beer-drinks.008 frame 1: the bubbles at 302,262 to 272,
-        // the mugs held at 230 and 292).
+        // loaded one from the loaded bodies (tapper.beer-drinks.008 frame
+        // 1: the bubbles at 302,262 to 272). The mugs the customers hold
+        // the model draws from word 2's bytes 2 and 3, which load.
         // The game's state the bubbles are placed in, once the load's
         // other bodies are asked for (run_bubbles).
         let mut bubbles_at = None;
-        if let Some(ck) = cx.kind("customer") {
-            let custs: Vec<(usize, gp_sim::world::Body)> =
-                cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == ck).map(|(i, b)| (i, *b)).collect();
-            for (id, c) in &custs {
-                let w = held_mug_drawn(c);
-                if w != c.ext[2] {
-                    let mut b = *c;
-                    b.ext[2] = w;
-                    cx.set_body(*id, b);
-                }
-            }
+        if cx.kind("customer").is_some() {
             // As the step's bubbles: out of the bonus round and the
             // instruction scene, not in a game over (whose play objects go
             // as it starts), the bartender on his bar and no slide.
@@ -7957,18 +7931,12 @@ impl Ext for Bars {
                         set_cust_timer(&mut c, wait);
                     }
                 }
-                // $11AA: watching the show, standing, its picture
-                // mirrored while bit 2 of its timer is 0 ($11B2 to $11C5);
-                // at 0 back to waiting with its slot's wait ($11CA to
-                // $11EA), 255 frames after the pickup.
+                // $11AA: watching the show, standing; at 0 back to waiting
+                // with its slot's wait ($11CA to $11EA), 255 frames after
+                // the pickup. Its picture mirrored while bit 2 of its timer
+                // is 0 ($11B2 to $11C5) is the model's: the customer's
+                // board sprite's clips, by its state and timer.
                 6 => {
-                    // Mirrored while bit 2 of the timer is 0: it turns as
-                    // that bit changes (the timer counting down from 255,
-                    // at 251, 247 and on), and turns back as it ends.
-                    let mirrored = |t: i64| t < 252 && t & 4 == 0;
-                    if mirrored(t) != mirrored(t + 1) || (t == 0 && mirrored(1)) {
-                        c.ext[0] ^= 0x10 << 16;
-                    }
                     if t == 0 {
                         c.ext[0] &= !0xff;
                         set_cust_timer(&mut c, wait);
@@ -8030,7 +7998,6 @@ impl Ext for Bars {
                 }
                 c.ext[2] = (c.ext[2] & 0xffff) | (pic2 << 16) | (y2 << 24);
             }
-            c.ext[2] = held_mug_drawn(&c);
             bodies[k].1 = c;
         }
 

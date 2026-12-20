@@ -3199,6 +3199,56 @@ size = [16, 16]
 [entities.customer.board_sprite]
 slot = "board_sprites"
 
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+byte = 3
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 252
+byte = 3
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+byte = 3
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 3
+mask = 4
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+flip = true
+
+[entities.customer.board_sprite.clips.frames.picture]
+byte = 3
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
 [[entities.customer.board_sprite.extra]]
 offset = [16, 0]
 
@@ -3207,7 +3257,20 @@ byte = 2
 word = 0
 
 [entities.customer.board_sprite.extra.picture]
-byte = 4
+byte = 2
+word = 2
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 2
+word = 0
+
+[entities.customer.board_sprite.extra.y]
+byte = 3
 word = 2
 
 [[entities.customer.board_sprite.extra]]
@@ -3218,7 +3281,20 @@ byte = 2
 word = 0
 
 [entities.customer.board_sprite.extra.picture]
-byte = 5
+byte = 2
+word = 2
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 2
+word = 0
+
+[entities.customer.board_sprite.extra.y]
+byte = 3
 word = 2
 
 [[entities.customer.board_sprite.extra]]
@@ -3229,7 +3305,20 @@ byte = 2
 word = 0
 
 [entities.customer.board_sprite.extra.picture]
-byte = 6
+byte = 2
+word = 2
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 2
+word = 0
+
+[entities.customer.board_sprite.extra.y]
+byte = 3
 word = 2
 
 [[entities.customer.board_sprite.extra]]
@@ -3240,7 +3329,20 @@ byte = 2
 word = 0
 
 [entities.customer.board_sprite.extra.picture]
-byte = 7
+byte = 2
+word = 2
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 2
+word = 0
+
+[entities.customer.board_sprite.extra.y]
+byte = 3
 word = 2
 
 [[entities.customer.board_sprite.figures]]
@@ -45312,6 +45414,14 @@ note = "gp code listing on tapper.l8.001: the customers' handlers, picked by sta
 
 [[evidence."entities.customer".refs]]
 at = "clip:tapper.l8.001"
+
+[evidence."entities.customer.board_sprite"]
+source = "observed"
+confidence = 70
+note = "The mug a customer holds is its object's second sprite (+4 to +7): its picture (+6) and its own y (+4, 0 hidden), 16 toward the tap ($1098 facing right, $109C facing left), which the board draws as the extra sprites do: word 2's bytes 2 and 3 as loaded and as tapper_bars keeps them, the side by the record's +0D (word 0's byte 1). Two of the four extras serve the customer's states 0 and 1 (pushed back, the mug just caught 4 above unless its picture set is $DE) and two the later ones, so the poses keep their extras. Watching the show ($11AA, state 6) the customer is mirrored while bit 2 of its timer (+4, word 3's byte 3) is 0 and the timer is below 252 ($11B2 to $11C5): the clips, the first that holds drawing. tapper.l8.001, beer-drinks.008, demo.001, tip.001 to tip.003 hold every sprite frame they held; with the flip left out tip.001 and tip.002 fall"
+
+[[evidence."entities.customer.board_sprite".refs]]
+at = "clip:tapper.tip.002"
 
 [evidence."entities.dancer"]
 source = "observed"
