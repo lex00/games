@@ -2152,6 +2152,14 @@ note = "gp element inputs on tapper.l1.001: the send ($13CC, 'send' in labels.to
 [[evidence."entities.mug".refs]]
 at = "clip:tapper.l1.001"
 
+[evidence."entities.mug.board_sprite"]
+source = "observed"
+confidence = 70
+note = "A mug's picture and flags by its flags (+4, word 3) and the game's state, as the program writes them into its object and the board copies them: a mug a customer's slide knocks over (word 3 bit 9) is the broken glass ($1EB2); a mug that fell (word 3 bit 8) keeps its picture on the frame it falls (state 12, E6FF 0), is drawn empty or full as it rises ($23B0 to $23E6, E6FF 1), then the crash after its rise ($2407) and a picture a frame from the table at $24F4 by E709 (the flow's word 2 byte 1) counting 11 down ($242A, E6FF 2), its last, which tapper_bars leaves in word 0 as E709 reaches 0, kept after: a start after the crash keeps the picture it loaded (tapper.gameover-high-score-table.002 frame 0). The throw's picture and flags ($1100 to $111F) and a full mug's picture, which the move flips every few frames ($07BE), stay the word 0 tapper_bars keeps. The clips read the flow's state (word 3 byte 0) and E6FF (byte 2)"
+
+[[evidence."entities.mug.board_sprite".refs]]
+at = "clip:tapper.l6.001"
+
 [evidence."entities.player"]
 source = "observed"
 confidence = 60

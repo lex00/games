@@ -3949,6 +3949,171 @@ size = [16, 16]
 [entities.mug.board_sprite]
 slot = "board_sprites"
 
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+slot = "mug_picture_knocked"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+mask = 2
+word = 3
+
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+slot = "fall_picture_empty"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+mask = 1
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+mask = 1
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+entity = "flow"
+equals = 12
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 2
+entity = "flow"
+equals = 1
+word = 3
+
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+slot = "fall_picture_full"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+mask = 1
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+entity = "flow"
+equals = 12
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 2
+entity = "flow"
+equals = 1
+word = 3
+
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[entities.mug.board_sprite.clips.count_from]
+byte = 1
+entity = "flow"
+word = 2
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 10
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 10
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 9
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 8
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 7
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 6
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 5
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 4
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 3
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 2
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 1
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+slot = "fall_picture_crash"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+mask = 1
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+entity = "flow"
+equals = 12
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 2
+entity = "flow"
+equals = 2
+word = 3
+
 [entities.mug.board_sprite.flags]
 word = 0
 

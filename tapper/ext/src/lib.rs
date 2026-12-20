@@ -5037,14 +5037,9 @@ impl Ext for Bars {
                     // $23B5 to $23DC: his hands to his head (the model's
                     // scene lost_pose_fall).
                     cx.run_scene("lost_pose_fall");
-                    // $23B0 to $23E6: the fallen mug's picture, $10
-                    // empty, $14 full (bit 0 of its +4).
-                    let one = |n: &str| cx.table(n).first().copied().unwrap_or(0);
-                    let (empty_pic, full_pic) = (one("fall_picture_empty"), one("fall_picture_full"));
-                    for (_, b) in bodies.iter_mut().filter(|(_, b)| b.kind == mug_k && b.ext[3] & 0x100 != 0) {
-                        let pic = if b.ext[3] & 1 != 0 { empty_pic } else { full_pic };
-                        b.ext[0] = (b.ext[0] & !0xff00) | (pic << 8);
-                    }
+                    // $23B0 to $23E6, $2407 and $242A: the fallen mug's
+                    // pictures are the model's, the mug's board sprite's
+                    // clips by its flags and the flow's E6FF and E709.
                     // $23EA: the mug's fall asks for $1A (the
                     // `sound_life` rows are the program from $23EA).
                     ask(cx, "sound_life", &[0x01]);
@@ -5064,11 +5059,6 @@ impl Ext for Bars {
                         e706 = 1;
                         e709 = 12;
                         next_sub = 2;
-                        // $2407: after its rise, picture $11.
-                        let pic = cx.table("fall_picture_crash").first().copied().unwrap_or(0);
-                        for (_, b) in bodies.iter_mut().filter(|(_, b)| b.kind == mug_k && b.ext[3] & 0x100 != 0) {
-                            b.ext[0] = (b.ext[0] & !0xff00) | (pic << 8);
-                        }
                         // $2402: its crash asks for $1B.
                         ask(cx, "sound_life", &[0x19]);
                     }
@@ -5078,12 +5068,9 @@ impl Ext for Bars {
                     e709 = (e709 - 1) & 0xff;
                     if e709 == 0 {
                         next_sub = 3;
-                    } else {
-                        // $242A: the crash, a picture a frame from the
-                        // table at $24F4 (its +5 counts them, from 0 as
-                        // E709 counts 11 down).
-                        let k = usize::try_from(11 - e709).unwrap_or(0);
-                        if let Some(&pic) = cx.table("fall_crash_pictures").get(k) {
+                        // Its last picture stays in its object from here on
+                        // (the model's clips draw E6FF 1 and 2 only).
+                        if let Some(&pic) = cx.table("fall_crash_pictures").get(10) {
                             for (_, b) in bodies.iter_mut().filter(|(_, b)| b.kind == mug_k && b.ext[3] & 0x100 != 0) {
                                 b.ext[0] = (b.ext[0] & !0xff00) | (pic << 8);
                             }
@@ -5465,10 +5452,9 @@ impl Ext for Bars {
                             let mx = m.x.floor();
                             let hit = if left { mx <= bx + 16 } else { bx - 8 < mx };
                             if m.ext[3] & 0x200 == 0 && (m.ext[3] >> 4) & 0xf == rbar && m.y.floor() != 0 && hit {
+                                // $1EB2: its picture is the broken glass,
+                                // the model's clip by this flag.
                                 m.ext[3] |= 0x200;
-                                // $1EB2: its picture is the broken glass.
-                                let pic = cx.table("mug_picture_knocked").first().copied().unwrap_or(0);
-                                m.ext[0] = (m.ext[0] & !(0xff << 8)) | ((pic & 0xff) << 8);
                                 m.y = Fx::from_int(m.y.floor() - 3);
                                 // $1EAD: each mug knocked over asks for $1B.
                                 knocked += 1;
