@@ -272,6 +272,7 @@ build = "sprite-bonus_object-15"
 
 [[body]]
 name = "bartender"
+entity = "player"
 
 [[body.pose]]
 name = "tap-06"
@@ -8154,3 +8155,1556 @@ not = ["br187__1__n", "br187__1__m1"]
 [[room.cells]]
 name = "br187__1__d"
 not = ["br187__1__n", "br187__1__s"]
+
+[[room]]
+name = "screen_7121"
+screen = "screen_7121"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "pside"
+tiles = ["0x200"]
+
+[[room.cells]]
+name = "pback"
+tiles = ["0x008"]
+
+[[room.cells]]
+name = "pfl"
+tiles = ["0x004"]
+
+[[room.cells]]
+name = "pkeg"
+tiles = ["0x20d", "0x215", "0x21c", "0x221", "0x222", "0x229", "0x22a", "0x231", "0x232", "0x233", "0x237", "0x238", "0x239"]
+
+[[room.cells]]
+name = "pkegat"
+tiles = ["0x222"]
+
+[[room.cells]]
+name = "pbar"
+tiles = ["0x368", "0x228", "0x230"]
+
+[[room.cells]]
+name = "pbarfoot"
+tiles = ["0x369"]
+
+[[room.cells]]
+name = "pdoor_at"
+tiles = ["0x21e"]
+
+[[room.cells]]
+name = "pdoorup_at"
+tiles = ["0x218"]
+
+[[room.cells]]
+name = "psign"
+tiles = ["0x296", "0x297", "0x298", "0x299", "0x29a", "0x29b", "0x29c", "0x29d", "0x29e", "0x29f", "0x2a0", "0x2a1", "0x2a2", "0x2a3", "0x2a4", "0x2a5", "0x2a6", "0x2a7", "0x2a8", "0x2a9", "0x2aa", "0x2ab", "0x2ac", "0x2ad", "0x2ae", "0x2af", "0x2b0", "0x2b1", "0x2b2", "0x2b3", "0x2b4", "0x2b5", "0x2b6", "0x2b7", "0x2b8", "0x2b9", "0x2ba", "0x2bb", "0x2bc", "0x2bd", "0x2be", "0x2bf", "0x2c0", "0x2c1", "0x2c2", "0x2c3", "0x2c4", "0x2c5"]
+
+[[room.cells]]
+name = "psign_at"
+tiles = ["0x2b8"]
+
+[[room.cells]]
+name = "ppuke"
+tiles = ["0x248", "0x270", "0x271"]
+
+[[room.cells]]
+name = "plampcell"
+tiles = ["0x241", "0x242"]
+
+[[room.cells]]
+name = "plamp"
+tiles = ["0x241"]
+
+[[room.cells]]
+name = "pra"
+tiles = ["0x205", "0x209", "0x20e", "0x216", "0x217", "0x218", "0x21d", "0x21e", "0x21f", "0x223", "0x224", "0x225", "0x226", "0x22b", "0x22d", "0x22e", "0x23a", "0x23c", "0x23e", "0x23f", "0x246", "0x24b", "0x24d", "0x24e", "0x262", "0x263", "0x264", "0x265", "0x267", "0x268", "0x269", "0x26a", "0x26b", "0x26d", "0x26e", "0x272", "0x273", "0x274", "0x276", "0x278", "0x213", "0x243", "0x244", "0x247", "0x248", "0x24c", "0x24f", "0x250", "0x266", "0x275", "0x277", "0x279"]
+
+[[room.cells]]
+name = "prb"
+tiles = ["0x203", "0x207", "0x208", "0x20c", "0x20f", "0x210", "0x214", "0x219", "0x220", "0x227", "0x22c", "0x22f", "0x234", "0x235", "0x236"]
+
+[[room.cells]]
+name = "pstray"
+tiles = ["0x273"]
+cols = ["4"]
+rows = ["2"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.mask]]
+name = "steel"
+colors = ["r>0+145", "0>r-147", "g>0+145", "0>g-147", "b>0+145", "0>b-147"]
+
+[[room.mask]]
+name = "steel-2"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "steel_shade"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "pw000000"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "dk-2"
+colors = ["r>0-1", "0>r-1", "g>0+35", "0>g-37", "b>0+181", "0>b-183"]
+
+[[room.mask]]
+name = "pw006d00"
+colors = ["r>0-1", "0>r-1", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw009200"
+colors = ["r>0-1", "0>r-1", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw2492ff"
+colors = ["r>0+35", "0>r-37", "g>0+145", "0>g-147", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "pbartex"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw6d2400"
+colors = ["r>0+108", "0>r-110", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-2"
+colors = ["r>0+145", "0>r-147", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb0000"
+colors = ["r>0+218", "0>r-220", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb4924"
+colors = ["r>0+218", "0>r-220", "g>0+72", "0>g-74", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "dk-3"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-3"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk-4"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwff9200"
+colors = ["r>0+254", "0>r-256", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room]]
+name = "screen_7121"
+screen = "screen_7121"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "pside__x1"
+tiles = ["617"]
+cols = ["4"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pside__x2"
+tiles = ["617"]
+cols = ["27"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pside__x3"
+tiles = ["617"]
+cols = ["23"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pside__x4"
+tiles = ["617"]
+cols = ["27"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pside__x5"
+tiles = ["617"]
+cols = ["27"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pside__x6"
+tiles = ["617"]
+cols = ["27"]
+rows = ["5"]
+
+[[room.cells]]
+name = "pside__x7"
+tiles = ["631"]
+cols = ["24"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pside__x8"
+tiles = ["617"]
+cols = ["27"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pside__x9"
+tiles = ["617"]
+cols = ["29"]
+rows = ["9"]
+
+[[room.cells]]
+name = "pside__x10"
+tiles = ["617"]
+cols = ["30"]
+rows = ["9"]
+
+[[room.cells]]
+name = "pside__x11"
+tiles = ["700"]
+cols = ["29"]
+rows = ["10"]
+
+[[room.cells]]
+name = "pside__x12"
+tiles = ["699"]
+cols = ["30"]
+rows = ["10"]
+
+[[room.cells]]
+name = "pside__x13"
+tiles = ["702"]
+cols = ["29"]
+rows = ["11"]
+
+[[room.cells]]
+name = "pside__x14"
+tiles = ["704"]
+cols = ["29"]
+rows = ["12"]
+
+[[room.cells]]
+name = "pside"
+tiles = ["617", "622", "631", "665", "669", "699-700", "702", "704", "706"]
+not = ["pside__x1", "pside__x2", "pside__x3", "pside__x4", "pside__x5", "pside__x6", "pside__x7", "pside__x8", "pside__x9", "pside__x10", "pside__x11", "pside__x12", "pside__x13", "pside__x14"]
+
+[[room.cells]]
+name = "pside__1"
+tiles = ["682"]
+cols = ["30"]
+rows = ["14"]
+not = ["pside__x1", "pside__x2", "pside__x3", "pside__x4", "pside__x5", "pside__x6", "pside__x7", "pside__x8", "pside__x9", "pside__x10", "pside__x11", "pside__x12", "pside__x13", "pside__x14"]
+
+[[room.cells]]
+name = "pback__x1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "pback__x2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "pback__x3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pback__x4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pback__x5"
+tiles = ["8"]
+cols = ["9"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pback__x6"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pback__x7"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pback__x8"
+tiles = ["8"]
+cols = ["9"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x11"
+tiles = ["8"]
+cols = ["21"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x12"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pback__x13"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pback__x14"
+tiles = ["8"]
+cols = ["21"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pback__x15"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "pback__x16"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "pback__x17"
+tiles = ["8"]
+cols = ["10"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback__x18"
+tiles = ["8"]
+cols = ["11"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback__x19"
+tiles = ["8"]
+cols = ["17"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback__x20"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback"
+tiles = ["8", "697-698", "722-727", "731", "742"]
+not = ["pback__x1", "pback__x2", "pback__x3", "pback__x4", "pback__x5", "pback__x6", "pback__x7", "pback__x8", "pback__x9", "pback__x10", "pback__x11", "pback__x12", "pback__x13", "pback__x14", "pback__x15", "pback__x16", "pback__x17", "pback__x18", "pback__x19", "pback__x20"]
+
+[[room.cells]]
+name = "pfl"
+tiles = ["4"]
+
+[[room.cells]]
+name = "pkeg"
+tiles = ["647-655", "657-660"]
+
+[[room.cells]]
+name = "pkegat"
+tiles = ["651"]
+
+[[room.cells]]
+name = "pbar"
+tiles = ["2", "646", "950"]
+
+[[room.cells]]
+name = "pbarfoot"
+tiles = ["664"]
+
+[[room.cells]]
+name = "pdoor_at"
+tiles = ["637"]
+
+[[room.cells]]
+name = "pdoorup_at"
+tiles = ["629"]
+
+[[room.cells]]
+name = "psign"
+tiles = ["158-170", "728-730", "732-741", "743-761"]
+
+[[room.cells]]
+name = "psign__1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign__2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign__3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "psign__4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "psign__5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "psign__6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "psign__7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "psign__8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "psign__9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "psign__10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "psign__11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "psign__12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "psign__13"
+tiles = ["8"]
+cols = ["10"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign__14"
+tiles = ["8"]
+cols = ["11"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign__15"
+tiles = ["8"]
+cols = ["17"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign__16"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign_at"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "ppuke__x1"
+tiles = ["672"]
+cols = ["3"]
+rows = ["8"]
+
+[[room.cells]]
+name = "ppuke__x2"
+tiles = ["672"]
+cols = ["2"]
+rows = ["11"]
+
+[[room.cells]]
+name = "ppuke"
+tiles = ["672"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__1"
+tiles = ["8"]
+cols = ["9"]
+rows = ["2"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__2"
+tiles = ["8"]
+cols = ["9"]
+rows = ["3"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__3"
+tiles = ["8"]
+cols = ["21"]
+rows = ["3"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__4"
+tiles = ["8"]
+cols = ["21"]
+rows = ["4"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "plampcell"
+tiles = ["680-681"]
+
+[[room.cells]]
+name = "plamp"
+tiles = ["681"]
+
+[[room.cells]]
+name = "pra__x1"
+tiles = ["700"]
+cols = ["25"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pra__x2"
+tiles = ["699"]
+cols = ["26"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pra__x3"
+tiles = ["702"]
+cols = ["25"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pra__x4"
+tiles = ["704"]
+cols = ["25"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pra__x5"
+tiles = ["682"]
+cols = ["30"]
+rows = ["14"]
+
+[[room.cells]]
+name = "pra"
+tiles = ["623", "625", "629-630", "632-634", "636-642", "656", "666-668", "670-679", "682-696", "699-705"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__1"
+tiles = ["617"]
+cols = ["4"]
+rows = ["2"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__2"
+tiles = ["617"]
+cols = ["27"]
+rows = ["2"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__3"
+tiles = ["617"]
+cols = ["23"]
+rows = ["3"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__4"
+tiles = ["617"]
+cols = ["27"]
+rows = ["3"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__5"
+tiles = ["617"]
+cols = ["27"]
+rows = ["4"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__6"
+tiles = ["617"]
+cols = ["27"]
+rows = ["5"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__7"
+tiles = ["631"]
+cols = ["24"]
+rows = ["6"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__8"
+tiles = ["617"]
+cols = ["27"]
+rows = ["6"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__9"
+tiles = ["617"]
+cols = ["29"]
+rows = ["9"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__10"
+tiles = ["617"]
+cols = ["30"]
+rows = ["9"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "prb"
+tiles = ["619-621", "624", "626-628", "635", "643-645", "661-663"]
+
+[[room.cells]]
+name = "psign_at__at1_psignpic"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign_at__at1_puke0"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign_at__at1_puke1"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign_at__at1_pposters"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign_at__at1_pspeaker0"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign_at__at1_pspeaker1"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.mask]]
+name = "steel"
+colors = ["r>0+145", "0>r-147", "g>0+145", "0>g-147", "b>0+145", "0>b-147"]
+
+[[room.mask]]
+name = "steel-2"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "steel_shade"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "pw000000"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "dk-2"
+colors = ["r>0-1", "0>r-1", "g>0+35", "0>g-37", "b>0+181", "0>b-183"]
+
+[[room.mask]]
+name = "pw006d00"
+colors = ["r>0-1", "0>r-1", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw009200"
+colors = ["r>0-1", "0>r-1", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw2492ff"
+colors = ["r>0+35", "0>r-37", "g>0+145", "0>g-147", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "pbartex"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw6d2400"
+colors = ["r>0+108", "0>r-110", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-2"
+colors = ["r>0+145", "0>r-147", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb0000"
+colors = ["r>0+218", "0>r-220", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb4924"
+colors = ["r>0+218", "0>r-220", "g>0+72", "0>g-74", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "dk-3"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-3"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk-4"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwff9200"
+colors = ["r>0+254", "0>r-256", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room]]
+name = "screen_78a1"
+screen = "screen_78a1"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "pside"
+tiles = ["0x200"]
+
+[[room.cells]]
+name = "pback"
+tiles = ["0x008"]
+
+[[room.cells]]
+name = "pfl"
+tiles = ["0x004"]
+
+[[room.cells]]
+name = "pkeg"
+tiles = ["0x20d", "0x215", "0x21c", "0x221", "0x222", "0x229", "0x22a", "0x231", "0x232", "0x233", "0x237", "0x238", "0x239"]
+
+[[room.cells]]
+name = "pkegat"
+tiles = ["0x222"]
+
+[[room.cells]]
+name = "pbar"
+tiles = ["0x368", "0x228", "0x230"]
+
+[[room.cells]]
+name = "pbarfoot"
+tiles = ["0x369"]
+
+[[room.cells]]
+name = "pdoor_at"
+tiles = ["0x21e"]
+
+[[room.cells]]
+name = "pdoorup_at"
+tiles = ["0x218"]
+
+[[room.cells]]
+name = "psign"
+tiles = ["0x296", "0x297", "0x298", "0x299", "0x29a", "0x29b", "0x29c", "0x29d", "0x29e", "0x29f", "0x2a0", "0x2a1", "0x2a2", "0x2a3", "0x2a4", "0x2a5", "0x2a6", "0x2a7", "0x2a8", "0x2a9", "0x2aa", "0x2ab", "0x2ac", "0x2ad", "0x2ae", "0x2af", "0x2b0", "0x2b1", "0x2b2", "0x2b3", "0x2b4", "0x2b5", "0x2b6", "0x2b7", "0x2b8", "0x2b9", "0x2ba", "0x2bb", "0x2bc", "0x2bd", "0x2be", "0x2bf", "0x2c0", "0x2c1", "0x2c2", "0x2c3", "0x2c4", "0x2c5"]
+
+[[room.cells]]
+name = "psign_at"
+tiles = ["0x2b8"]
+
+[[room.cells]]
+name = "ppuke"
+tiles = ["0x248", "0x270", "0x271"]
+
+[[room.cells]]
+name = "plampcell"
+tiles = ["0x241", "0x242"]
+
+[[room.cells]]
+name = "plamp"
+tiles = ["0x241"]
+
+[[room.cells]]
+name = "pra"
+tiles = ["0x205", "0x209", "0x20e", "0x216", "0x217", "0x218", "0x21d", "0x21e", "0x21f", "0x223", "0x224", "0x225", "0x226", "0x22b", "0x22d", "0x22e", "0x23a", "0x23c", "0x23e", "0x23f", "0x246", "0x24b", "0x24d", "0x24e", "0x262", "0x263", "0x264", "0x265", "0x267", "0x268", "0x269", "0x26a", "0x26b", "0x26d", "0x26e", "0x272", "0x273", "0x274", "0x276", "0x278", "0x213", "0x243", "0x244", "0x247", "0x248", "0x24c", "0x24f", "0x250", "0x266", "0x275", "0x277", "0x279"]
+
+[[room.cells]]
+name = "prb"
+tiles = ["0x203", "0x207", "0x208", "0x20c", "0x20f", "0x210", "0x214", "0x219", "0x220", "0x227", "0x22c", "0x22f", "0x234", "0x235", "0x236"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.mask]]
+name = "steel"
+colors = ["r>0+145", "0>r-147", "g>0+145", "0>g-147", "b>0+145", "0>b-147"]
+
+[[room.mask]]
+name = "steel-2"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "steel_shade"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "pw000000"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "dk-2"
+colors = ["r>0-1", "0>r-1", "g>0+35", "0>g-37", "b>0+181", "0>b-183"]
+
+[[room.mask]]
+name = "pw006d00"
+colors = ["r>0-1", "0>r-1", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw009200"
+colors = ["r>0-1", "0>r-1", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw2492ff"
+colors = ["r>0+35", "0>r-37", "g>0+145", "0>g-147", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "pbartex"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw6d2400"
+colors = ["r>0+108", "0>r-110", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-2"
+colors = ["r>0+145", "0>r-147", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb0000"
+colors = ["r>0+218", "0>r-220", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb4924"
+colors = ["r>0+218", "0>r-220", "g>0+72", "0>g-74", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "dk-3"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-3"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk-4"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwff9200"
+colors = ["r>0+254", "0>r-256", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room]]
+name = "screen_78a1"
+screen = "screen_78a1"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "pside__x1"
+tiles = ["617"]
+cols = ["27"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pside__x2"
+tiles = ["617"]
+cols = ["7"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pside__x3"
+tiles = ["617"]
+cols = ["27"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pside__x4"
+tiles = ["617"]
+cols = ["27"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pside__x5"
+tiles = ["617"]
+cols = ["27"]
+rows = ["5"]
+
+[[room.cells]]
+name = "pside__x6"
+tiles = ["631"]
+cols = ["6"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pside__x7"
+tiles = ["617"]
+cols = ["27"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pside__x8"
+tiles = ["617"]
+cols = ["29"]
+rows = ["9"]
+
+[[room.cells]]
+name = "pside__x9"
+tiles = ["617"]
+cols = ["30"]
+rows = ["9"]
+
+[[room.cells]]
+name = "pside__x10"
+tiles = ["700"]
+cols = ["29"]
+rows = ["10"]
+
+[[room.cells]]
+name = "pside__x11"
+tiles = ["699"]
+cols = ["30"]
+rows = ["10"]
+
+[[room.cells]]
+name = "pside__x12"
+tiles = ["702"]
+cols = ["29"]
+rows = ["11"]
+
+[[room.cells]]
+name = "pside__x13"
+tiles = ["704"]
+cols = ["29"]
+rows = ["12"]
+
+[[room.cells]]
+name = "pside"
+tiles = ["617", "622", "631", "665", "669", "699-700", "702", "704", "706"]
+not = ["pside__x1", "pside__x2", "pside__x3", "pside__x4", "pside__x5", "pside__x6", "pside__x7", "pside__x8", "pside__x9", "pside__x10", "pside__x11", "pside__x12", "pside__x13"]
+
+[[room.cells]]
+name = "pside__1"
+tiles = ["682"]
+cols = ["30"]
+rows = ["14"]
+not = ["pside__x1", "pside__x2", "pside__x3", "pside__x4", "pside__x5", "pside__x6", "pside__x7", "pside__x8", "pside__x9", "pside__x10", "pside__x11", "pside__x12", "pside__x13"]
+
+[[room.cells]]
+name = "pback__x1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "pback__x2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "pback__x3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pback__x4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pback__x5"
+tiles = ["8"]
+cols = ["9"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pback__x6"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pback__x7"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pback__x8"
+tiles = ["8"]
+cols = ["9"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x11"
+tiles = ["8"]
+cols = ["21"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pback__x12"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pback__x13"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pback__x14"
+tiles = ["8"]
+cols = ["21"]
+rows = ["4"]
+
+[[room.cells]]
+name = "pback__x15"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "pback__x16"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "pback__x17"
+tiles = ["8"]
+cols = ["10"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback__x18"
+tiles = ["8"]
+cols = ["11"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback__x19"
+tiles = ["8"]
+cols = ["17"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback__x20"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "pback"
+tiles = ["8", "697-698", "722-727", "731", "742"]
+not = ["pback__x1", "pback__x2", "pback__x3", "pback__x4", "pback__x5", "pback__x6", "pback__x7", "pback__x8", "pback__x9", "pback__x10", "pback__x11", "pback__x12", "pback__x13", "pback__x14", "pback__x15", "pback__x16", "pback__x17", "pback__x18", "pback__x19", "pback__x20"]
+
+[[room.cells]]
+name = "pfl"
+tiles = ["4"]
+
+[[room.cells]]
+name = "pkeg"
+tiles = ["647-655", "657-660"]
+
+[[room.cells]]
+name = "pkegat"
+tiles = ["651"]
+
+[[room.cells]]
+name = "pbar"
+tiles = ["2", "646", "950"]
+
+[[room.cells]]
+name = "pbarfoot"
+tiles = ["664"]
+
+[[room.cells]]
+name = "pdoor_at"
+tiles = ["637"]
+
+[[room.cells]]
+name = "pdoorup_at"
+tiles = ["629"]
+
+[[room.cells]]
+name = "psign"
+tiles = ["158-170", "728-730", "732-741", "743-761"]
+
+[[room.cells]]
+name = "psign__1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign__2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "psign__3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "psign__4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "psign__5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "psign__6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "psign__7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "psign__8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "psign__9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "psign__10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "psign__11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "psign__12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "psign__13"
+tiles = ["8"]
+cols = ["10"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign__14"
+tiles = ["8"]
+cols = ["11"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign__15"
+tiles = ["8"]
+cols = ["17"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign__16"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "psign_at"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "ppuke__x1"
+tiles = ["672"]
+cols = ["3"]
+rows = ["8"]
+
+[[room.cells]]
+name = "ppuke__x2"
+tiles = ["672"]
+cols = ["2"]
+rows = ["11"]
+
+[[room.cells]]
+name = "ppuke"
+tiles = ["672"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__1"
+tiles = ["8"]
+cols = ["9"]
+rows = ["2"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__2"
+tiles = ["8"]
+cols = ["9"]
+rows = ["3"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__3"
+tiles = ["8"]
+cols = ["21"]
+rows = ["3"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "ppuke__4"
+tiles = ["8"]
+cols = ["21"]
+rows = ["4"]
+not = ["ppuke__x1", "ppuke__x2"]
+
+[[room.cells]]
+name = "plampcell"
+tiles = ["680-681"]
+
+[[room.cells]]
+name = "plamp"
+tiles = ["681"]
+
+[[room.cells]]
+name = "pra__x1"
+tiles = ["700"]
+cols = ["25"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pra__x2"
+tiles = ["699"]
+cols = ["26"]
+rows = ["1"]
+
+[[room.cells]]
+name = "pra__x3"
+tiles = ["702"]
+cols = ["25"]
+rows = ["2"]
+
+[[room.cells]]
+name = "pra__x4"
+tiles = ["704"]
+cols = ["25"]
+rows = ["3"]
+
+[[room.cells]]
+name = "pra__x5"
+tiles = ["682"]
+cols = ["30"]
+rows = ["14"]
+
+[[room.cells]]
+name = "pra"
+tiles = ["623", "625", "629-630", "632-634", "636-642", "656", "666-668", "670-679", "682-696", "699-705"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__1"
+tiles = ["617"]
+cols = ["27"]
+rows = ["2"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__2"
+tiles = ["617"]
+cols = ["7"]
+rows = ["3"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__3"
+tiles = ["617"]
+cols = ["27"]
+rows = ["3"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__4"
+tiles = ["617"]
+cols = ["27"]
+rows = ["4"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__5"
+tiles = ["617"]
+cols = ["27"]
+rows = ["5"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__6"
+tiles = ["631"]
+cols = ["6"]
+rows = ["6"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__7"
+tiles = ["617"]
+cols = ["27"]
+rows = ["6"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__8"
+tiles = ["617"]
+cols = ["29"]
+rows = ["9"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "pra__9"
+tiles = ["617"]
+cols = ["30"]
+rows = ["9"]
+not = ["pra__x1", "pra__x2", "pra__x3", "pra__x4", "pra__x5"]
+
+[[room.cells]]
+name = "prb"
+tiles = ["619-621", "624", "626-628", "635", "643-645", "661-663"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.mask]]
+name = "steel"
+colors = ["r>0+145", "0>r-147", "g>0+145", "0>g-147", "b>0+145", "0>b-147"]
+
+[[room.mask]]
+name = "steel-2"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "steel_shade"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "pw000000"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "dk-2"
+colors = ["r>0-1", "0>r-1", "g>0+35", "0>g-37", "b>0+181", "0>b-183"]
+
+[[room.mask]]
+name = "pw006d00"
+colors = ["r>0-1", "0>r-1", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw009200"
+colors = ["r>0-1", "0>r-1", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw2492ff"
+colors = ["r>0+35", "0>r-37", "g>0+145", "0>g-147", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "pbartex"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pw6d2400"
+colors = ["r>0+108", "0>r-110", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-2"
+colors = ["r>0+145", "0>r-147", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb0000"
+colors = ["r>0+218", "0>r-220", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwdb4924"
+colors = ["r>0+218", "0>r-220", "g>0+72", "0>g-74", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "dk-3"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pbartex-3"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "dk-4"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwff9200"
+colors = ["r>0+254", "0>r-256", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "pwffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room]]
+name = "screen_attract_logo"
+screen = "screen_attract_logo"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "lnight"
+tiles = ["0x000-0x3ff"]
+
+[[room.cells]]
+name = "logo_at"
+tiles = ["0x18f"]
+
+[[room]]
+name = "screen_attract_logo"
+screen = "screen_attract_logo"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "lnight"
+tiles = ["0-1023"]
+
+[[room.cells]]
+name = "logo_at"
+tiles = ["358"]

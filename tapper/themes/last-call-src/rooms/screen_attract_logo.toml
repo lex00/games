@@ -1,75 +1,88 @@
-format = "gp-room 1"
+format = "gp-room 2"
 name = "screen_attract_logo"
+placed = true
 
-[[art]]
-lines = """
-#+ room screen_attract_logo sets=tapper,tapperg,tappera
-#+ room_cells lnight tile=0x000-0x3ff
-#+ room_cells logo_at tile=0x18f
-#+ room_fill lnight logoblack
-# The title card: the Last Call sign on black, where the board draws its logo (cells 3 to 28 across, 7 to 16 down),
-# placed by the logo's top left letter cell (tile 0x18f, once on the screen). Its letters fill with drink one stage at
-# a time as the board lights its own logo's letters: the stage changes on the attract counter's frames where the
-# board's looks change (17, 23, ... 89), and from 89 on the sign is full.
-stage_piece logoblack pieces/logo/black.png 128 128
-stage_piece logo01 pieces/logo/fill-01.png 3328 1280
-stage_piece logo02 pieces/logo/fill-02.png 3328 1280
-stage_piece logo03 pieces/logo/fill-03.png 3328 1280
-stage_piece logo04 pieces/logo/fill-04.png 3328 1280
-stage_piece logo05 pieces/logo/fill-05.png 3328 1280
-stage_piece logo06 pieces/logo/fill-06.png 3328 1280
-stage_piece logo07 pieces/logo/fill-07.png 3328 1280
-stage_piece logo08 pieces/logo/fill-08.png 3328 1280
-stage_piece logo09 pieces/logo/fill-09.png 3328 1280
-stage_piece logo10 pieces/logo/fill-10.png 3328 1280
-stage_piece logo11 pieces/logo/fill-11.png 3328 1280
-stage_piece logo12 pieces/logo/fill-12.png 3328 1280
-stage_piece logo13 pieces/logo/fill-13.png 3328 1280
-stage_piece logo14 pieces/logo/fill-14.png 3328 1280
-#+ room_react logo_at -16 -16 logo14:1
-#+ room_react_when logo01 attract_frames < 17
-#+ room_react_when logo02 attract_frames < 23
-#+ room_react_when logo03 attract_frames < 29
-#+ room_react_when logo04 attract_frames < 35
-#+ room_react_when logo05 attract_frames < 41
-#+ room_react_when logo06 attract_frames < 47
-#+ room_react_when logo07 attract_frames < 53
-#+ room_react_when logo08 attract_frames < 59
-#+ room_react_when logo09 attract_frames < 65
-#+ room_react_when logo10 attract_frames < 71
-#+ room_react_when logo11 attract_frames < 77
-#+ room_react_when logo12 attract_frames < 83
-#+ room_react_when logo13 attract_frames < 89
-# rootbeer rooms begin: written by last-call-src/scripts/rootbeer-rooms/rootbeer_rooms.py, do not edit by hand
-# The rooms on rbtapper, its own background tile codes for the same cells as tapper's.
-# One-cell pieces mirrored, for the cells the two sets mirror otherwise.
-stage_piece br187__mx pieces/rootbeer/br187-mx.png 128 128
-stage_piece e013__mx pieces/rootbeer/e013-mx.png 128 128
-stage_piece t001__mx pieces/rootbeer/t001-mx.png 128 128
-stage_piece t004__mx pieces/rootbeer/t004-mx.png 128 128
-stage_piece t008__mx pieces/rootbeer/t008-mx.png 128 128
-stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128"""
+[[piece]]
+name = "logoblack"
+art = "pieces/logo/black.png"
+size = [16, 16]
+cells = "lnight"
 
-[[art]]
-lines = """
-#+ room screen_attract_logo sets=rbtapper
-#+ room_cells lnight tile=0-1023
-#+ room_cells logo_at tile=358
-#+ room_fill lnight logoblack
-#+ room_react logo_at -16 -16 logo14:1
-#+ room_react_when logo01 attract_frames < 17
-#+ room_react_when logo02 attract_frames < 23
-#+ room_react_when logo03 attract_frames < 29
-#+ room_react_when logo04 attract_frames < 35
-#+ room_react_when logo05 attract_frames < 41
-#+ room_react_when logo06 attract_frames < 47
-#+ room_react_when logo07 attract_frames < 53
-#+ room_react_when logo08 attract_frames < 59
-#+ room_react_when logo09 attract_frames < 65
-#+ room_react_when logo10 attract_frames < 71
-#+ room_react_when logo11 attract_frames < 77
-#+ room_react_when logo12 attract_frames < 83
-#+ room_react_when logo13 attract_frames < 89"""
+[[piece]]
+name = "logo14"
+art = "pieces/logo/fill-14.png"
+size = [416, 160]
+cells = "logo_at"
+lay = "at"
+at = [-16, -16]
+hold = 1
+note = """
+The title card: the Last Call sign on black, where the board draws its logo (cells 3 to 28 across, 7 to 16 down),
+placed by the logo's top left letter cell (tile 0x18f, once on the screen). Its letters fill with drink one stage at
+a time as the board lights its own logo's letters: the stage changes on the attract counter's frames where the
+board's looks change (17, 23, ... 89), and from 89 on the sign is full."""
 
-[[made_from]]
-lines = "placed screen_attract_logo screen_attract_logo-1 screen_attract_logo-2 screen_attract_logo-3 screen_attract_logo-4 screen_attract_logo-5 screen_attract_logo-6 screen_attract_logo-7"
+[[piece.when]]
+name = "logo01"
+art = "pieces/logo/fill-01.png"
+test = "attract_frames < 17"
+
+[[piece.when]]
+name = "logo02"
+art = "pieces/logo/fill-02.png"
+test = "attract_frames < 23"
+
+[[piece.when]]
+name = "logo03"
+art = "pieces/logo/fill-03.png"
+test = "attract_frames < 29"
+
+[[piece.when]]
+name = "logo04"
+art = "pieces/logo/fill-04.png"
+test = "attract_frames < 35"
+
+[[piece.when]]
+name = "logo05"
+art = "pieces/logo/fill-05.png"
+test = "attract_frames < 41"
+
+[[piece.when]]
+name = "logo06"
+art = "pieces/logo/fill-06.png"
+test = "attract_frames < 47"
+
+[[piece.when]]
+name = "logo07"
+art = "pieces/logo/fill-07.png"
+test = "attract_frames < 53"
+
+[[piece.when]]
+name = "logo08"
+art = "pieces/logo/fill-08.png"
+test = "attract_frames < 59"
+
+[[piece.when]]
+name = "logo09"
+art = "pieces/logo/fill-09.png"
+test = "attract_frames < 65"
+
+[[piece.when]]
+name = "logo10"
+art = "pieces/logo/fill-10.png"
+test = "attract_frames < 71"
+
+[[piece.when]]
+name = "logo11"
+art = "pieces/logo/fill-11.png"
+test = "attract_frames < 77"
+
+[[piece.when]]
+name = "logo12"
+art = "pieces/logo/fill-12.png"
+test = "attract_frames < 83"
+
+[[piece.when]]
+name = "logo13"
+art = "pieces/logo/fill-13.png"
+test = "attract_frames < 89"

@@ -979,3 +979,11 @@ fit = "model"
 [[pose]]
 name = "scene_customer-24"
 fit = "model"
+
+[[under]]
+rooms = ["screen_8021", "screen_87a1", "screen_8f21", "screen_96a1"]
+at = [0, 26]
+note = """
+A small round hover craft carries the bartender on the space screens: drawn under him wherever he stands, pours or
+walks, its deck at his feet, its jets flickering all the time."""
+frame = [{ name = "craft0", hold = 4 }, { name = "craft1", hold = 4 }, { name = "craft2", hold = 4 }, { name = "craft1", hold = 4 }]

@@ -1,398 +1,2204 @@
-format = "gp-room 1"
+format = "gp-room 2"
 name = "text"
 
-[[art]]
-lines = """
-# The idle panel's lines, centred in its frame; the bonus round's win
-# line in the theme's own words. Rows 4 and 7 are left where the game puts them: on the extra life screen those
-# rows are a number and two short texts side by side (20000 PTS), and centring each piece by itself laid one over
-# the other.
-#+ text_center 8 22 3 3
-#+ text_center 8 22 5 6
-#+ text_say bonus_text_win_1 ON THE HOUSE"""
+[[part]]
 
-[[art]]
-lines = """
-pic letter-x33c pieces/space/none.png 16 16 0 0
-pic letter-x33d pieces/space/none.png 16 16 0 0
-pic letter-x33e pieces/space/none.png 16 16 0 0
-pic letter-x33f pieces/space/none.png 16 16 0 0
-pic letter-x340 pieces/space/none.png 16 16 0 0
-pic letter-x341 pieces/space/none.png 16 16 0 0"""
+[[part.text]]
+center = [8, 22, 3, 3]
+note = """
+The idle panel's lines, centred in its frame; the bonus round's win
+line in the theme's own words. Rows 4 and 7 are left where the game puts them: on the extra life screen those
+rows are a number and two short texts side by side (20000 PTS), and centring each piece by itself laid one over
+the other."""
 
-[[art]]
-lines = """
-pic counter-table_1_b-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_2_b-0 art/font/letter-0.png 16 16 0 0
-pic letter-Z art/font/letter-Z.png 16 16 0 0
-pic letter-x000 pieces/card/none.png 16 16 0 0"""
+[[part.text]]
+center = [8, 22, 5, 6]
 
-[[art]]
-lines = """
-pic letter-A art/font/letter-A.png 16 16 0 0
-pic letter-B art/font/letter-B.png 16 16 0 0
-pic letter-C art/font/letter-C.png 16 16 0 0
-pic letter-D art/font/letter-D.png 16 16 0 0
-pic letter-E art/font/letter-E.png 16 16 0 0
-pic letter-F art/font/letter-F.png 16 16 0 0
-pic letter-G art/font/letter-G.png 16 16 0 0
-pic letter-H art/font/letter-H.png 16 16 0 0
-pic letter-I art/font/letter-I.png 16 16 0 0
-pic letter-J art/font/letter-J.png 16 16 0 0
-pic letter-K art/font/letter-K.png 16 16 0 0
-pic letter-L art/font/letter-L.png 16 16 0 0
-pic letter-M art/font/letter-M.png 16 16 0 0
-pic letter-N art/font/letter-N.png 16 16 0 0
-pic letter-O art/font/letter-O.png 16 16 0 0
-pic letter-P art/font/letter-P.png 16 16 0 0
-pic letter-R art/font/letter-R.png 16 16 0 0
-pic letter-S art/font/letter-S.png 16 16 0 0
-pic letter-T art/font/letter-T.png 16 16 0 0
-pic letter-U art/font/letter-U.png 16 16 0 0
-pic letter-V art/font/letter-V.png 16 16 0 0
-pic letter-W art/font/letter-W.png 16 16 0 0
-pic letter-X art/font/letter-X.png 16 16 0 0
-pic letter-Y art/font/letter-Y.png 16 16 0 0
-pic letter-0 art/font/letter-0.png 16 16 0 0
-pic letter-1 art/font/letter-1.png 16 16 0 0
-pic letter-2 art/font/letter-2.png 16 16 0 0
-pic letter-3 art/font/letter-3.png 16 16 0 0
-pic letter-5 art/font/letter-5.png 16 16 0 0
-pic letter-7 art/font/letter-7.png 16 16 0 0
-# The board draws its copyright sign with this tile.
-pic letter-x03a art/font/copyright.png 16 16 0 0
-pic counter-score-0 art/font/letter-0.png 16 16 0 0
-pic counter-score-1 art/font/letter-1.png 16 16 0 0
-pic counter-score-2 art/font/letter-2.png 16 16 0 0
-pic counter-score-3 art/font/letter-3.png 16 16 0 0
-pic counter-score-4 art/font/letter-4.png 16 16 0 0
-pic counter-score-5 art/font/letter-5.png 16 16 0 0
-pic counter-score-6 art/font/letter-6.png 16 16 0 0
-pic counter-score-7 art/font/letter-7.png 16 16 0 0
-pic counter-score-8 art/font/letter-8.png 16 16 0 0
-pic counter-score-9 art/font/letter-9.png 16 16 0 0
-pic counter-score_2-0 art/font/letter-0.png 16 16 0 0
-pic counter-score_2-1 art/font/letter-1.png 16 16 0 0
-pic counter-score_2-2 art/font/letter-2.png 16 16 0 0
-pic counter-score_2-3 art/font/letter-3.png 16 16 0 0
-pic counter-score_2-4 art/font/letter-4.png 16 16 0 0
-pic counter-score_2-5 art/font/letter-5.png 16 16 0 0
-pic counter-score_2-6 art/font/letter-6.png 16 16 0 0
-pic counter-score_2-7 art/font/letter-7.png 16 16 0 0
-pic counter-score_2-8 art/font/letter-8.png 16 16 0 0
-pic counter-score_2-9 art/font/letter-9.png 16 16 0 0
-pic counter-cleared-0 art/font/letter-0.png 16 16 0 0
-pic counter-cleared-1 art/font/letter-1.png 16 16 0 0
-pic counter-cleared-2 art/font/letter-2.png 16 16 0 0
-pic counter-cleared-3 art/font/letter-3.png 16 16 0 0
-pic counter-cleared-4 art/font/letter-4.png 16 16 0 0
-pic counter-cleared-5 art/font/letter-5.png 16 16 0 0
-pic counter-cleared-6 art/font/letter-6.png 16 16 0 0
-pic counter-cleared-7 art/font/letter-7.png 16 16 0 0
-pic counter-cleared-8 art/font/letter-8.png 16 16 0 0
-pic counter-cleared-9 art/font/letter-9.png 16 16 0 0
-pic counter-credits_shown-0 art/font/letter-0.png 16 16 0 0
-pic counter-credits_shown-1 art/font/letter-1.png 16 16 0 0
-pic counter-credits_shown-2 art/font/letter-2.png 16 16 0 0
-pic counter-credits_shown-3 art/font/letter-3.png 16 16 0 0
-pic counter-credits_shown-4 art/font/letter-4.png 16 16 0 0
-pic counter-credits_shown-5 art/font/letter-5.png 16 16 0 0
-pic counter-credits_shown-6 art/font/letter-6.png 16 16 0 0
-pic counter-credits_shown-7 art/font/letter-7.png 16 16 0 0
-pic counter-credits_shown-8 art/font/letter-8.png 16 16 0 0
-pic counter-credits_shown-9 art/font/letter-9.png 16 16 0 0
-pic counter-cleared_shown-0 art/font/letter-0.png 16 16 0 0
-pic counter-cleared_shown-1 art/font/letter-1.png 16 16 0 0
-pic counter-cleared_shown-2 art/font/letter-2.png 16 16 0 0
-pic counter-cleared_shown-3 art/font/letter-3.png 16 16 0 0
-pic counter-cleared_shown-4 art/font/letter-4.png 16 16 0 0
-pic counter-cleared_shown-5 art/font/letter-5.png 16 16 0 0
-pic counter-cleared_shown-6 art/font/letter-6.png 16 16 0 0
-pic counter-cleared_shown-7 art/font/letter-7.png 16 16 0 0
-pic counter-cleared_shown-8 art/font/letter-8.png 16 16 0 0
-pic counter-cleared_shown-9 art/font/letter-9.png 16 16 0 0
-pic counter-extra_first-0 art/font/letter-0.png 16 16 0 0
-pic counter-extra_first-1 art/font/letter-1.png 16 16 0 0
-pic counter-extra_first-2 art/font/letter-2.png 16 16 0 0
-pic counter-extra_first-3 art/font/letter-3.png 16 16 0 0
-pic counter-extra_first-4 art/font/letter-4.png 16 16 0 0
-pic counter-extra_first-5 art/font/letter-5.png 16 16 0 0
-pic counter-extra_first-6 art/font/letter-6.png 16 16 0 0
-pic counter-extra_first-7 art/font/letter-7.png 16 16 0 0
-pic counter-extra_first-8 art/font/letter-8.png 16 16 0 0
-pic counter-extra_first-9 art/font/letter-9.png 16 16 0 0
-pic counter-extra_every-0 art/font/letter-0.png 16 16 0 0
-pic counter-extra_every-1 art/font/letter-1.png 16 16 0 0
-pic counter-extra_every-2 art/font/letter-2.png 16 16 0 0
-pic counter-extra_every-3 art/font/letter-3.png 16 16 0 0
-pic counter-extra_every-4 art/font/letter-4.png 16 16 0 0
-pic counter-extra_every-5 art/font/letter-5.png 16 16 0 0
-pic counter-extra_every-6 art/font/letter-6.png 16 16 0 0
-pic counter-extra_every-7 art/font/letter-7.png 16 16 0 0
-pic counter-extra_every-8 art/font/letter-8.png 16 16 0 0
-pic counter-extra_every-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_1_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_1_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_1_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_1_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_1_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_1_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_1_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_1_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_1_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_1_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_1_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_1_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_1_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_1_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_1_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_1_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_1_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_1_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_1_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_1_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_2_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_2_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_2_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_2_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_2_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_2_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_2_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_2_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_2_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_2_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_2_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_2_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_2_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_2_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_2_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_2_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_2_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_2_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_2_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_2_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_3_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_3_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_3_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_3_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_3_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_3_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_3_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_3_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_3_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_3_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_3_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_3_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_3_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_3_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_3_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_3_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_3_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_3_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_3_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_3_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_4_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_4_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_4_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_4_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_4_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_4_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_4_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_4_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_4_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_4_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_4_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_4_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_4_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_4_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_4_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_4_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_4_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_4_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_4_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_4_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_5_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_5_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_5_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_5_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_5_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_5_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_5_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_5_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_5_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_5_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_5_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_5_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_5_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_5_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_5_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_5_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_5_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_5_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_5_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_5_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_6_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_6_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_6_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_6_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_6_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_6_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_6_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_6_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_6_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_6_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_6_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_6_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_6_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_6_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_6_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_6_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_6_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_6_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_6_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_6_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_7_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_7_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_7_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_7_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_7_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_7_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_7_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_7_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_7_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_7_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_7_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_7_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_7_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_7_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_7_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_7_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_7_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_7_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_7_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_7_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_8_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_8_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_8_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_8_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_8_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_8_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_8_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_8_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_8_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_8_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_8_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_8_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_8_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_8_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_8_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_8_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_8_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_8_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_8_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_8_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_9_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_9_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_9_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_9_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_9_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_9_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_9_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_9_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_9_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_9_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_9_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_9_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_9_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_9_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_9_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_9_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_9_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_9_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_9_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_9_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_10_place-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_10_place-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_10_place-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_10_place-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_10_place-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_10_place-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_10_place-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_10_place-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_10_place-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_10_place-9 art/font/letter-9.png 16 16 0 0
-pic counter-table_10_score-0 art/font/letter-0.png 16 16 0 0
-pic counter-table_10_score-1 art/font/letter-1.png 16 16 0 0
-pic counter-table_10_score-2 art/font/letter-2.png 16 16 0 0
-pic counter-table_10_score-3 art/font/letter-3.png 16 16 0 0
-pic counter-table_10_score-4 art/font/letter-4.png 16 16 0 0
-pic counter-table_10_score-5 art/font/letter-5.png 16 16 0 0
-pic counter-table_10_score-6 art/font/letter-6.png 16 16 0 0
-pic counter-table_10_score-7 art/font/letter-7.png 16 16 0 0
-pic counter-table_10_score-8 art/font/letter-8.png 16 16 0 0
-pic counter-table_10_score-9 art/font/letter-9.png 16 16 0 0
-pic counter-lives_shown art/font/glass.png 16 16 0 0
-# The second player's score stays off the screen while it is 0: a lone 0 in the corner of a one-player game.
-# The self-test's colour bars at power-on are left off: the game boots from black to the logo.
-#+ counter_off boot_bars
-#+ counter_off score_2 when score_2 == 0"""
+[[part.text]]
+say = "bonus_text_win_1"
+words = "ON THE HOUSE"
 
-[[art]]
-lines = """
-# --- the ending credits scene, approved by the owner on 2026-12-08 (trial 3e; last-call-src/scripts/credits, and
-# last-call-src/README.md, The ending credits) ---
-# The letters the roll needs that no board text of the game uses. Their pictures were in art/font already
-# (the font record, runway/font16.py): the digits at the theme's scale, Q at 32 by 32.
-pic letter-4 art/font/letter-4.png 16 16 0 0
-pic letter-6 art/font/letter-6.png 16 16 0 0
-pic letter-8 art/font/letter-8.png 16 16 0 0
-pic letter-9 art/font/letter-9.png 16 16 0 0
-pic letter-Q art/font/letter-Q.png 16 16 0 0"""
+[[part]]
 
-[[made_from]]
-lines = """
-placed letter-x33e letter-x33f letter-x340 letter-x341 sprite-bar_end-74 sprite-bar_end-7b counter-table_1_b-0
-placed counter-table_2_b-0 letter-Z letter-x000 sprite-customer-dd sprite-customer-f1 sprite-customer-fb"""
+[[part.text]]
+letter = "x33c"
+art = "pieces/space/none.png"
+size = [16, 16]
 
-[[made_from]]
-lines = """
-placed letter-H letter-I letter-J letter-K letter-L letter-M letter-N letter-O
-placed letter-P letter-R letter-S letter-T letter-U letter-V letter-W letter-X
-placed letter-Y letter-0 letter-1 letter-2 letter-3 letter-5 letter-7 letter-x03a
-placed counter-score-0 counter-score-1 counter-score-2 counter-score-3 counter-score-4 counter-score-5 counter-score-6 counter-score-7
-placed counter-score-8 counter-score-9 counter-score_2-0 counter-score_2-1 counter-score_2-2 counter-score_2-3 counter-score_2-4 counter-score_2-5
-placed counter-score_2-6 counter-score_2-7 counter-score_2-8 counter-score_2-9 counter-cleared-0 counter-cleared-1 counter-cleared-2 counter-cleared-3
-placed counter-cleared-4 counter-cleared-5 counter-cleared-6 counter-cleared-7 counter-cleared-8 counter-cleared-9 counter-credits_shown-0 counter-credits_shown-1
-placed counter-credits_shown-2 counter-credits_shown-3 counter-credits_shown-4 counter-credits_shown-5 counter-credits_shown-6 counter-credits_shown-7 counter-credits_shown-8 counter-credits_shown-9
-placed counter-cleared_shown-0 counter-cleared_shown-1 counter-cleared_shown-2 counter-cleared_shown-3 counter-cleared_shown-4 counter-cleared_shown-5 counter-cleared_shown-6 counter-cleared_shown-7
-placed counter-cleared_shown-8 counter-cleared_shown-9 counter-extra_first-0 counter-extra_first-1 counter-extra_first-2 counter-extra_first-3 counter-extra_first-4 counter-extra_first-5
-placed counter-extra_first-6 counter-extra_first-7 counter-extra_first-8 counter-extra_first-9 counter-extra_every-0 counter-extra_every-1 counter-extra_every-2 counter-extra_every-3
-placed counter-extra_every-4 counter-extra_every-5 counter-extra_every-6 counter-extra_every-7 counter-extra_every-8 counter-extra_every-9 counter-table_1_place-0 counter-table_1_place-1
-placed counter-table_1_place-2 counter-table_1_place-3 counter-table_1_place-4 counter-table_1_place-5 counter-table_1_place-6 counter-table_1_place-7 counter-table_1_place-8 counter-table_1_place-9
-placed counter-table_1_score-0 counter-table_1_score-1 counter-table_1_score-2 counter-table_1_score-3 counter-table_1_score-4 counter-table_1_score-5 counter-table_1_score-6 counter-table_1_score-7
-placed counter-table_1_score-8 counter-table_1_score-9 counter-table_2_place-0 counter-table_2_place-1 counter-table_2_place-2 counter-table_2_place-3 counter-table_2_place-4 counter-table_2_place-5
-placed counter-table_2_place-6 counter-table_2_place-7 counter-table_2_place-8 counter-table_2_place-9 counter-table_2_score-0 counter-table_2_score-1 counter-table_2_score-2 counter-table_2_score-3
-placed counter-table_2_score-4 counter-table_2_score-5 counter-table_2_score-6 counter-table_2_score-7 counter-table_2_score-8 counter-table_2_score-9 counter-table_3_place-0 counter-table_3_place-1
-placed counter-table_3_place-2 counter-table_3_place-3 counter-table_3_place-4 counter-table_3_place-5 counter-table_3_place-6 counter-table_3_place-7 counter-table_3_place-8 counter-table_3_place-9
-placed counter-table_3_score-0 counter-table_3_score-1 counter-table_3_score-2 counter-table_3_score-3 counter-table_3_score-4 counter-table_3_score-5 counter-table_3_score-6 counter-table_3_score-7
-placed counter-table_3_score-8 counter-table_3_score-9 counter-table_4_place-0 counter-table_4_place-1 counter-table_4_place-2 counter-table_4_place-3 counter-table_4_place-4 counter-table_4_place-5
-placed counter-table_4_place-6 counter-table_4_place-7 counter-table_4_place-8 counter-table_4_place-9 counter-table_4_score-0 counter-table_4_score-1 counter-table_4_score-2 counter-table_4_score-3
-placed counter-table_4_score-4 counter-table_4_score-5 counter-table_4_score-6 counter-table_4_score-7 counter-table_4_score-8 counter-table_4_score-9 counter-table_5_place-0 counter-table_5_place-1
-placed counter-table_5_place-2 counter-table_5_place-3 counter-table_5_place-4 counter-table_5_place-5 counter-table_5_place-6 counter-table_5_place-7 counter-table_5_place-8 counter-table_5_place-9
-placed counter-table_5_score-0 counter-table_5_score-1 counter-table_5_score-2 counter-table_5_score-3 counter-table_5_score-4 counter-table_5_score-5 counter-table_5_score-6 counter-table_5_score-7
-placed counter-table_5_score-8 counter-table_5_score-9 counter-table_6_place-0 counter-table_6_place-1 counter-table_6_place-2 counter-table_6_place-3 counter-table_6_place-4 counter-table_6_place-5
-placed counter-table_6_place-6 counter-table_6_place-7 counter-table_6_place-8 counter-table_6_place-9 counter-table_6_score-0 counter-table_6_score-1 counter-table_6_score-2 counter-table_6_score-3
-placed counter-table_6_score-4 counter-table_6_score-5 counter-table_6_score-6 counter-table_6_score-7 counter-table_6_score-8 counter-table_6_score-9 counter-table_7_place-0 counter-table_7_place-1
-placed counter-table_7_place-2 counter-table_7_place-3 counter-table_7_place-4 counter-table_7_place-5 counter-table_7_place-6 counter-table_7_place-7 counter-table_7_place-8 counter-table_7_place-9
-placed counter-table_7_score-0 counter-table_7_score-1 counter-table_7_score-2 counter-table_7_score-3 counter-table_7_score-4 counter-table_7_score-5 counter-table_7_score-6 counter-table_7_score-7
-placed counter-table_7_score-8 counter-table_7_score-9 counter-table_8_place-0 counter-table_8_place-1 counter-table_8_place-2 counter-table_8_place-3 counter-table_8_place-4 counter-table_8_place-5
-placed counter-table_8_place-6 counter-table_8_place-7 counter-table_8_place-8 counter-table_8_place-9 counter-table_8_score-0 counter-table_8_score-1 counter-table_8_score-2 counter-table_8_score-3
-placed counter-table_8_score-4 counter-table_8_score-5 counter-table_8_score-6 counter-table_8_score-7 counter-table_8_score-8 counter-table_8_score-9 counter-table_9_place-0 counter-table_9_place-1
-placed counter-table_9_place-2 counter-table_9_place-3 counter-table_9_place-4 counter-table_9_place-5 counter-table_9_place-6 counter-table_9_place-7 counter-table_9_place-8 counter-table_9_place-9
-placed counter-table_9_score-0 counter-table_9_score-1 counter-table_9_score-2 counter-table_9_score-3 counter-table_9_score-4 counter-table_9_score-5 counter-table_9_score-6 counter-table_9_score-7
-placed counter-table_9_score-8 counter-table_9_score-9 counter-table_10_place-0 counter-table_10_place-1 counter-table_10_place-2 counter-table_10_place-3 counter-table_10_place-4 counter-table_10_place-5
-placed counter-table_10_place-6 counter-table_10_place-7 counter-table_10_place-8 counter-table_10_place-9 counter-table_10_score-0 counter-table_10_score-1 counter-table_10_score-2 counter-table_10_score-3
-placed counter-table_10_score-4 counter-table_10_score-5 counter-table_10_score-6 counter-table_10_score-7 counter-table_10_score-8 counter-table_10_score-9 counter-lives_shown"""
+[[part.text]]
+letter = "x33d"
+art = "pieces/space/none.png"
+size = [16, 16]
 
-[[made_from]]
-lines = "placed letter-4 letter-6 letter-8 letter-9 letter-Q"
+[[part.text]]
+letter = "x33e"
+art = "pieces/space/none.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "x33f"
+art = "pieces/space/none.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "x340"
+art = "pieces/space/none.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "x341"
+art = "pieces/space/none.png"
+size = [16, 16]
+placed = true
+
+[[part]]
+
+[[part.text]]
+counter = "table_1_b"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_b"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "Z"
+art = "art/font/letter-Z.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "x000"
+art = "pieces/card/none.png"
+size = [16, 16]
+placed = true
+
+[[part]]
+
+[[part.text]]
+letter = "A"
+art = "art/font/letter-A.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "B"
+art = "art/font/letter-B.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "C"
+art = "art/font/letter-C.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "D"
+art = "art/font/letter-D.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "E"
+art = "art/font/letter-E.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "F"
+art = "art/font/letter-F.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "G"
+art = "art/font/letter-G.png"
+size = [16, 16]
+
+[[part.text]]
+letter = "H"
+art = "art/font/letter-H.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "I"
+art = "art/font/letter-I.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "J"
+art = "art/font/letter-J.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "K"
+art = "art/font/letter-K.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "L"
+art = "art/font/letter-L.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "M"
+art = "art/font/letter-M.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "N"
+art = "art/font/letter-N.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "O"
+art = "art/font/letter-O.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "P"
+art = "art/font/letter-P.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "R"
+art = "art/font/letter-R.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "S"
+art = "art/font/letter-S.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "T"
+art = "art/font/letter-T.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "U"
+art = "art/font/letter-U.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "V"
+art = "art/font/letter-V.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "W"
+art = "art/font/letter-W.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "X"
+art = "art/font/letter-X.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "Y"
+art = "art/font/letter-Y.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "0"
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "1"
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "2"
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "3"
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "5"
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "7"
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "x03a"
+art = "art/font/copyright.png"
+size = [16, 16]
+placed = true
+note = "The board draws its copyright sign with this tile."
+
+[[part.text]]
+counter = "score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "score_2"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "credits_shown"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "cleared_shown"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_first"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "extra_every"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_1_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_2_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_3_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_4_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_5_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_6_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_7_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_8_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_9_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_place"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 0
+art = "art/font/letter-0.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 1
+art = "art/font/letter-1.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 2
+art = "art/font/letter-2.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 3
+art = "art/font/letter-3.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 4
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 5
+art = "art/font/letter-5.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 6
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 7
+art = "art/font/letter-7.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 8
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+counter = "table_10_score"
+digit = 9
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part]]
+
+[[part.text]]
+off = "boot_bars"
+note = """
+The second player's score stays off the screen while it is 0: a lone 0 in the corner of a one-player game.
+The self-test's colour bars at power-on are left off: the game boots from black to the logo."""
+
+[[part.text]]
+off = "score_2"
+when = "score_2 == 0"
+
+[[part]]
+
+[[part.text]]
+letter = "4"
+art = "art/font/letter-4.png"
+size = [16, 16]
+placed = true
+note = """
+--- the ending credits scene, approved by the owner on 2026-12-08 (trial 3e; last-call-src/scripts/credits, and
+last-call-src/README.md, The ending credits) ---
+The letters the roll needs that no board text of the game uses. Their pictures were in art/font already
+(the font record, runway/font16.py): the digits at the theme's scale, Q at 32 by 32."""
+
+[[part.text]]
+letter = "6"
+art = "art/font/letter-6.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "8"
+art = "art/font/letter-8.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "9"
+art = "art/font/letter-9.png"
+size = [16, 16]
+placed = true
+
+[[part.text]]
+letter = "Q"
+art = "art/font/letter-Q.png"
+size = [16, 16]
+placed = true

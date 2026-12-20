@@ -1,245 +1,760 @@
-format = "gp-room 1"
+format = "gp-room 2"
 name = "stage"
 
-[[art]]
-lines = """
+[stage]
+scale = 8
+backdrop = [[40, 30, 60], [20, 16, 30]]
+note = """
 
-# Tapper is drawn by its board: sizes and places are in the board's picture's pixels
-# (512 by 480). `gp theme look sheet --game GAME` lists the sprite codes each entity
-# shows, from your own romset, with a contact sheet of them (never commit it).
+Tapper is drawn by its board: sizes and places are in the board's picture's pixels
+(512 by 480). `gp theme look sheet --game GAME` lists the sprite codes each entity
+shows, from your own romset, with a contact sheet of them (never commit it).
 
-# TO DRAW the screen screen_saloon: 512 by 480 (`pic screen_saloon art/screen_saloon.png 512 480 0 0`)
+TO DRAW the screen screen_saloon: 512 by 480 (`pic screen_saloon art/screen_saloon.png 512 480 0 0`)
 
-# TO DRAW the screen screen_attract_logo: 512 by 480 (`pic screen_attract_logo art/screen_attract_logo.png 512 480 0 0`)
+TO DRAW the screen screen_attract_logo: 512 by 480 (`pic screen_attract_logo art/screen_attract_logo.png 512 480 0 0`)
 
-# TO DRAW the screen screen_attract_demo: 512 by 480 (`pic screen_attract_demo art/screen_attract_demo.png 512 480 0 0`)
+TO DRAW the screen screen_attract_demo: 512 by 480 (`pic screen_attract_demo art/screen_attract_demo.png 512 480 0 0`)
 
-# TO DRAW the screen screen_bonus: 512 by 480 (`pic screen_bonus art/screen_bonus.png 512 480 0 0`)
+TO DRAW the screen screen_bonus: 512 by 480 (`pic screen_bonus art/screen_bonus.png 512 480 0 0`)
 
-# TO DRAW the screen screen_69a1: 512 by 480 (`pic screen_69a1 art/screen_69a1.png 512 480 0 0`)
+TO DRAW the screen screen_69a1: 512 by 480 (`pic screen_69a1 art/screen_69a1.png 512 480 0 0`)
 
-# TO DRAW the screen screen_7121: 512 by 480 (`pic screen_7121 art/screen_7121.png 512 480 0 0`)
+TO DRAW the screen screen_7121: 512 by 480 (`pic screen_7121 art/screen_7121.png 512 480 0 0`)
 
-# TO DRAW the screen screen_78a1: 512 by 480 (`pic screen_78a1 art/screen_78a1.png 512 480 0 0`)
+TO DRAW the screen screen_78a1: 512 by 480 (`pic screen_78a1 art/screen_78a1.png 512 480 0 0`)
 
-# TO DRAW the screen screen_8021: 512 by 480 (`pic screen_8021 art/screen_8021.png 512 480 0 0`)
+TO DRAW the screen screen_8021: 512 by 480 (`pic screen_8021 art/screen_8021.png 512 480 0 0`)
 
-# TO DRAW the screen screen_87a1: 512 by 480 (`pic screen_87a1 art/screen_87a1.png 512 480 0 0`)
+TO DRAW the screen screen_87a1: 512 by 480 (`pic screen_87a1 art/screen_87a1.png 512 480 0 0`)
 
-# TO DRAW the screen screen_8f21: 512 by 480 (`pic screen_8f21 art/screen_8f21.png 512 480 0 0`)
+TO DRAW the screen screen_8f21: 512 by 480 (`pic screen_8f21 art/screen_8f21.png 512 480 0 0`)
 
-# TO DRAW the screen screen_96a1: 512 by 480 (`pic screen_96a1 art/screen_96a1.png 512 480 0 0`)
+TO DRAW the screen screen_96a1: 512 by 480 (`pic screen_96a1 art/screen_96a1.png 512 480 0 0`)
 
-# TO DRAW the screen screen_9e21: 512 by 480 (`pic screen_9e21 art/screen_9e21.png 512 480 0 0`)
+TO DRAW the screen screen_9e21: 512 by 480 (`pic screen_9e21 art/screen_9e21.png 512 480 0 0`)
 
-# TO DRAW the screen screen_a5a1: 512 by 480 (`pic screen_a5a1 art/screen_a5a1.png 512 480 0 0`)
+TO DRAW the screen screen_a5a1: 512 by 480 (`pic screen_a5a1 art/screen_a5a1.png 512 480 0 0`)
 
-# TO DRAW bar_end: 32 by 32 a picture, one line per code, sprite-bar_end-CODE; the codes your sheet saw it show: 74, 7b
+TO DRAW bar_end: 32 by 32 a picture, one line per code, sprite-bar_end-CODE; the codes your sheet saw it show: 74, 7b
 
-# TO DRAW bartender_part: 32 by 32 a picture, one line per code, sprite-bartender_part-CODE; the codes your sheet saw it show: 00, 02, 03, 05, 06, 08, 0a, 0d, 0f, 19, 24, 25, 27, 36, 37, 3f, 45, 46, 47, 48, 49, 4a, 4b, 4c, 72, a2, a4
+TO DRAW bartender_part: 32 by 32 a picture, one line per code, sprite-bartender_part-CODE; the codes your sheet saw it show: 00, 02, 03, 05, 06, 08, 0a, 0d, 0f, 19, 24, 25, 27, 36, 37, 3f, 45, 46, 47, 48, 49, 4a, 4b, 4c, 72, a2, a4
 
-# TO DRAW bonus_object: 32 by 32 a picture, one line per code, sprite-bonus_object-CODE; the codes your sheet saw it show: 22, 4e, 57, 58, 59, 5a, 5b, 5c, 5d, 5e, 5f, 60, 61, 62, 63, 64, 65, 66, 67, 69, 6a, 6c
+TO DRAW bonus_object: 32 by 32 a picture, one line per code, sprite-bonus_object-CODE; the codes your sheet saw it show: 22, 4e, 57, 58, 59, 5a, 5b, 5c, 5d, 5e, 5f, 60, 61, 62, 63, 64, 65, 66, 67, 69, 6a, 6c
 
-# TO DRAW customer: 32 by 32 a picture, one line per code, sprite-customer-CODE; the codes your sheet saw it show: 1a, 1b, 1c, 1d, 1e, 1f, 20, 22, 23, 24, 2c, 2d, 2e, 2f, 30, 31, 32, 38, 39, 3a, 3b, 3c, 3d, 3e, 76, 77, 78, 79, 7a, 7c, 7e, 80, 81, 82, 83, 84, 85, 86, 88, 89, 8a, 8b, 8c, 8d, 8e, 90, 91, 92, 93, 94, 95, 96, 98, 99, 9a, 9b, 9c, 9d, 9e, ac, ad, ae, af, b0, b1, b2, b4, b5, b6, b7, b8, b9, ba, bc, bd, be, bf, c0, c1, c2, c4, c5, c6, c7, c8, c9, ca, d4, d5, d6, d7, d8, d9, da, dc, dd, de, df, e0, e1, e2, e3, e4, e6, e7, e8, e9, ea, eb, ec, ed, ee, f0, f1, f2, f3, f4, f5, f6, f7, f8, fa, fb
+TO DRAW customer: 32 by 32 a picture, one line per code, sprite-customer-CODE; the codes your sheet saw it show: 1a, 1b, 1c, 1d, 1e, 1f, 20, 22, 23, 24, 2c, 2d, 2e, 2f, 30, 31, 32, 38, 39, 3a, 3b, 3c, 3d, 3e, 76, 77, 78, 79, 7a, 7c, 7e, 80, 81, 82, 83, 84, 85, 86, 88, 89, 8a, 8b, 8c, 8d, 8e, 90, 91, 92, 93, 94, 95, 96, 98, 99, 9a, 9b, 9c, 9d, 9e, ac, ad, ae, af, b0, b1, b2, b4, b5, b6, b7, b8, b9, ba, bc, bd, be, bf, c0, c1, c2, c4, c5, c6, c7, c8, c9, ca, d4, d5, d6, d7, d8, d9, da, dc, dd, de, df, e0, e1, e2, e3, e4, e6, e7, e8, e9, ea, eb, ec, ed, ee, f0, f1, f2, f3, f4, f5, f6, f7, f8, fa, fb
 
-# TO DRAW dancer: 32 by 32 a picture, one line per code, sprite-dancer-CODE; the codes your sheet saw it show: 00, fc, fd, fe, ff
+TO DRAW dancer: 32 by 32 a picture, one line per code, sprite-dancer-CODE; the codes your sheet saw it show: 00, fc, fd, fe, ff
 
-# TO DRAW legend: 32 by 32 a picture, one line per code, sprite-legend-CODE; the codes your sheet saw it show: 17, 4d, 78, 89, be, f5
+TO DRAW legend: 32 by 32 a picture, one line per code, sprite-legend-CODE; the codes your sheet saw it show: 17, 4d, 78, 89, be, f5
 
-# TO DRAW mug: 32 by 32 a picture, one line per code, sprite-mug-CODE; the codes your sheet saw it show: 00, 0e, 10, 11, 12, 13, 14, 16, 17
+TO DRAW mug: 32 by 32 a picture, one line per code, sprite-mug-CODE; the codes your sheet saw it show: 00, 0e, 10, 11, 12, 13, 14, 16, 17
 
-# TO DRAW player: 32 by 32 a picture, one line per code, sprite-player-CODE; the codes your sheet saw it show: 00, 01, 04, 07, 18, 26, 28, 29, 2a, 2b, 33, 34, 35, 40, 41, 42, 43, 44, 71, a1, a3
+TO DRAW player: 32 by 32 a picture, one line per code, sprite-player-CODE; the codes your sheet saw it show: 00, 01, 04, 07, 18, 26, 28, 29, 2a, 2b, 33, 34, 35, 40, 41, 42, 43, 44, 71, a1, a3
 
-# TO DRAW tap: 32 by 32 a picture, one line per code, sprite-tap-CODE; the codes your sheet saw it show: 00, 09
+TO DRAW tap: 32 by 32 a picture, one line per code, sprite-tap-CODE; the codes your sheet saw it show: 00, 09
 
-# TO DRAW tip: 32 by 32 a picture, one line per code, sprite-tip-CODE; the codes your sheet saw it show: 4d
+TO DRAW tip: 32 by 32 a picture, one line per code, sprite-tip-CODE; the codes your sheet saw it show: 4d
 
-# TO DRAW the digits of score: 16 by 16 each, counter-score-0 to counter-score-9
+TO DRAW the digits of score: 16 by 16 each, counter-score-0 to counter-score-9
 
-# TO DRAW the digits of score_2: 16 by 16 each, counter-score_2-0 to counter-score_2-9
+TO DRAW the digits of score_2: 16 by 16 each, counter-score_2-0 to counter-score_2-9
 
-# TO DRAW the digits of cleared: 16 by 16 each, counter-cleared-0 to counter-cleared-9
+TO DRAW the digits of cleared: 16 by 16 each, counter-cleared-0 to counter-cleared-9
 
-# TO DRAW the digits of credits: 16 by 16 each, counter-credits-0 to counter-credits-9
+TO DRAW the digits of credits: 16 by 16 each, counter-credits-0 to counter-credits-9
 
-# TO DRAW the tile lives_shown repeats: 16 by 16, counter-lives_shown
+TO DRAW the tile lives_shown repeats: 16 by 16, counter-lives_shown
 
-# TO DRAW counter end (entity.bar_end): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW counter end (entity.bar_end): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW server's lower half and dispenser parts (entity.npc_299): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW server's lower half and dispenser parts (entity.npc_299): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW between-rounds game pieces (entity.bonus_object): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW between-rounds game pieces (entity.bonus_object): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW guest (entity.customer): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW guest (entity.customer): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW dancer (entity.npc_031): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW dancer (entity.npc_031): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW how-to-play pictures (entity.legend): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW how-to-play pictures (entity.legend): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW glass (entity.mug): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW glass (entity.mug): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW server (entity.player): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW server (entity.player): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW drink dispenser handle (entity.tap): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
+TO DRAW drink dispenser handle (entity.tap): 32 by 32 game pixels, draw at 64 by 64. 0 poses: 
 
-# TO DRAW coin (entity.tip): 32 by 32 game pixels, draw at 64 by 64. 1 pose: a small stack of coins on a folded note, lying on the counter
+TO DRAW coin (entity.tip): 32 by 32 game pixels, draw at 64 by 64. 1 pose: a small stack of coins on a folded note, lying on the counter
 
-# TO DRAW first room, frontier tavern (screen.screen_saloon): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW first room, frontier tavern (screen.screen_saloon): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW title card (screen.screen_attract_logo): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW title card (screen.screen_attract_logo): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW how-to-play screen (screen.screen_attract_demo): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW how-to-play screen (screen.screen_attract_demo): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW between-rounds counter (screen.screen_bonus): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW between-rounds counter (screen.screen_bonus): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW second room, open-air stadium (screen.screen_69a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW second room, open-air stadium (screen.screen_69a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW third room, loud club (screen.screen_7121): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW third room, loud club (screen.screen_7121): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW third room, loud club, second look (screen.screen_78a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW third room, loud club, second look (screen.screen_78a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW fourth room, orbital lounge (screen.screen_8021): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW fourth room, orbital lounge (screen.screen_8021): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW fourth room, orbital lounge, second look (screen.screen_87a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW fourth room, orbital lounge, second look (screen.screen_87a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW fourth room, orbital lounge, third look (screen.screen_8f21): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW fourth room, orbital lounge, third look (screen.screen_8f21): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW fourth room, orbital lounge, fourth look (screen.screen_96a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW fourth room, orbital lounge, fourth look (screen.screen_96a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW first room, frontier tavern, second look (screen.screen_9e21): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW first room, frontier tavern, second look (screen.screen_9e21): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW first room, frontier tavern, third look (screen.screen_a5a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
+TO DRAW first room, frontier tavern, third look (screen.screen_a5a1): 512 by 480 game pixels, draw at 1024 by 960. 1 pose: base
 
-# TO DRAW digits (digits.score): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
+TO DRAW digits (digits.score): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
 
-# TO DRAW digits (digits.score_2): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
+TO DRAW digits (digits.score_2): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
 
-# TO DRAW digits (digits.cleared): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
+TO DRAW digits (digits.cleared): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
 
-# TO DRAW digits (digits.credits): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
+TO DRAW digits (digits.credits): 16 by 16 game pixels, draw at 32 by 32. 10 poses: the digit 0; the digit 1; the digit 2; the digit 3; the digit 4; the digit 5; the digit 6; the digit 7; the digit 8; the digit 9
 
-# TO DRAW counter mark (tile.lives_shown): 16 by 16 game pixels, draw at 32 by 32. 1 pose: one mark
+TO DRAW counter mark (tile.lives_shown): 16 by 16 game pixels, draw at 32 by 32. 1 pose: one mark
 
-# The first room, built from pieces on the screen's own cells (placeholders while
-# the classes are tested; flat colours, no art yet).
-stage 8 40 30 60 20 16 30
-stage_piece bar_ends_9e21 pieces/saloon/bar_ends_9e21.png 4096 3840
-stage_piece bar_ends_a5a1 pieces/saloon/bar_ends_a5a1.png 4096 3840
-stage_piece bar_ends_saloon pieces/saloon/bar_ends_saloon.png 4096 3840
-stage_piece bar_ends_78a1 pieces/punk/bar_ends_78a1.png 4096 3840
-stage_piece bar_ends_7121 pieces/punk/bar_ends_7121.png 4096 3840
-stage_piece t007 pieces/saloon/t007.png 128 128
-stage_piece t011 pieces/saloon/t011.png 128 128
-stage_piece t012 pieces/saloon/t012.png 128 128
-stage_piece t013 pieces/saloon/t013.png 128 128
-stage_piece t014 pieces/saloon/t014.png 128 128
-stage_piece psignpic pieces/punk/sign.png 1072 652
-stage_piece puke0 pieces/punk/puke0.png 208 304
-stage_piece puke1 pieces/punk/puke1.png 208 304
-stage_piece pposters pieces/punk/posters.png 544 2592
-stage_piece pspeaker0 pieces/punk/speaker0.png 272 624
-stage_piece pspeaker1 pieces/punk/speaker1.png 272 624
-stage_piece steel_shade pieces/punk/steel_shade.png 4096 3840
-stage_piece blocks_shade pieces/punk/blocks_shade.png 4096 3840
-stage_piece lamp_dim pieces/punk/lamp_dim.png 256 248
-stage_piece lamp_mid pieces/punk/lamp_mid.png 256 248
-stage_piece lamp_bright pieces/punk/lamp_bright.png 256 248
-stage_piece pkegpic pieces/punk/keg.png 416 816
-stage_piece leak0 pieces/punk/leak0.png 416 816
-stage_piece leak1 pieces/punk/leak1.png 416 816
-stage_piece leak2 pieces/punk/leak2.png 416 816
-stage_piece leak3 pieces/punk/leak3.png 416 816
-stage_piece pdoormain pieces/punk/door_main.png 432 832
-stage_piece pdoorupper pieces/punk/door_upper.png 320 288
-stage_piece pbartex pieces/punk/bar.png 4096 3840
-stage_piece steel pieces/punk/steel.png 4096 3840
-stage_piece blocks pieces/punk/blocks.png 4096 3840
-stage_piece pfloor pieces/punk/floor.png 4096 3840
-stage_piece pw922400 pieces/punk/sw/pw922400.png 128 128
-stage_piece pw494949 pieces/punk/sw/pw494949.png 128 128
-stage_piece pwff0000 pieces/punk/sw/pwff0000.png 128 128
-stage_piece pw929292 pieces/punk/sw/pw929292.png 128 128
-stage_piece pw6d6d6d pieces/punk/sw/pw6d6d6d.png 128 128
-stage_piece pw492400 pieces/punk/sw/pw492400.png 128 128
-stage_piece pw000000 pieces/punk/sw/pw000000.png 128 128
-stage_piece pwff6d00 pieces/punk/sw/pwff6d00.png 128 128
-stage_piece pw00006d pieces/punk/sw/pw00006d.png 128 128
-stage_piece pwffffff pieces/punk/sw/pwffffff.png 128 128
-stage_piece pwdb9200 pieces/punk/sw/pwdb9200.png 128 128
-stage_piece pw0024b6 pieces/punk/sw/pw0024b6.png 128 128
-stage_piece pwdb0000 pieces/punk/sw/pwdb0000.png 128 128
-stage_piece pwdb4924 pieces/punk/sw/pwdb4924.png 128 128
-stage_piece pw2492ff pieces/punk/sw/pw2492ff.png 128 128
-stage_piece pw6d2400 pieces/punk/sw/pw6d2400.png 128 128
-stage_piece pw009200 pieces/punk/sw/pw009200.png 128 128
-stage_piece pw006d00 pieces/punk/sw/pw006d00.png 128 128
-stage_piece pwff9200 pieces/punk/sw/pwff9200.png 128 128
-stage_piece sshippic pieces/space/ship.png 768 340
-stage_piece st0be pieces/space/t0be.png 128 128
-stage_piece st0bf pieces/space/t0bf.png 128 128
-stage_piece st0c0 pieces/space/t0c0.png 128 128
-stage_piece st0c1 pieces/space/t0c1.png 128 128
-stage_piece st0c2 pieces/space/t0c2.png 128 128
-stage_piece st0c3 pieces/space/t0c3.png 128 128
-stage_piece st0c4 pieces/space/t0c4.png 128 128
-stage_piece st0c5 pieces/space/t0c5.png 128 128
-stage_piece st0c6 pieces/space/t0c6.png 128 128
-stage_piece st0cd pieces/space/t0cd.png 128 128
-stage_piece st0ce pieces/space/t0ce.png 128 128
-stage_piece st0b7 pieces/space/t0b7.png 128 128
-stage_piece st0b8 pieces/space/t0b8.png 128 128
-stage_piece st0b9 pieces/space/t0b9.png 128 128
-stage_piece st0ba pieces/space/t0ba.png 128 128
-stage_piece st0bb pieces/space/t0bb.png 128 128
-stage_piece st0bc pieces/space/t0bc.png 128 128
-stage_piece st0bd pieces/space/t0bd.png 128 128
-stage_piece st0c7 pieces/space/t0c7.png 128 128
-stage_piece st0c8 pieces/space/t0c8.png 128 128
-stage_piece st0ca pieces/space/t0ca.png 128 128
-stage_piece st0cb pieces/space/t0cb.png 128 128
-stage_piece st0f7 pieces/space/t0f7.png 128 128
-stage_piece st0f6 pieces/space/t0f6.png 128 128
-stage_piece sdisc pieces/space/disc.png 416 288
-stage_piece st0ee pieces/space/t0ee.png 128 128
-stage_piece craft0 pieces/space/craft0.png 352 304
-stage_piece craft1 pieces/space/craft1.png 352 304
-stage_piece craft2 pieces/space/craft2.png 352 304
-stage_piece sp000000 pieces/space/sw/sp000000.png 128 128
-stage_piece picture pieces/saloon/picture.png 512 2252
-stage_piece painting01 pieces/saloon/painting01.png 512 2252
-stage_piece painting02 pieces/saloon/painting02.png 512 2252
-stage_piece painting03 pieces/saloon/painting03.png 512 2252
-stage_piece painting04 pieces/saloon/painting04.png 512 2252
-stage_piece painting05 pieces/saloon/painting05.png 512 2252
-stage_piece painting06 pieces/saloon/painting06.png 512 2252
-stage_piece painting07 pieces/saloon/painting07.png 512 2252
-stage_piece painting08 pieces/saloon/painting08.png 512 2252
-stage_piece painting09 pieces/saloon/painting09.png 512 2252
-stage_piece painting10 pieces/saloon/painting10.png 512 2252
-stage_piece painting11 pieces/saloon/painting11.png 512 2252
-stage_piece painting12 pieces/saloon/painting12.png 512 2252
-stage_piece wallpic00 pieces/saloon/wallpic00.png 880 576
-stage_piece wallpic01 pieces/saloon/wallpic01.png 880 576
-stage_piece wallpic02 pieces/saloon/wallpic02.png 880 576
-stage_piece wallpic03 pieces/saloon/wallpic03.png 880 576
-stage_piece wallpic04 pieces/saloon/wallpic04.png 880 576
-stage_piece wallpic05 pieces/saloon/wallpic05.png 880 576
-stage_piece wallpic06 pieces/saloon/wallpic06.png 880 576
-stage_piece wallpic07 pieces/saloon/wallpic07.png 880 576
-stage_piece wallpic08 pieces/saloon/wallpic08.png 880 576
-stage_piece wallpic09 pieces/saloon/wallpic09.png 880 576
-stage_piece wallpic10 pieces/saloon/wallpic10.png 880 576
-stage_piece wallpic11 pieces/saloon/wallpic11.png 880 576
-stage_piece wallpic12 pieces/saloon/wallpic12.png 880 576
-stage_piece walllamp_l pieces/saloon/walllamp_l.png 96 304
-stage_piece walllamp_r pieces/saloon/walllamp_r.png 96 304
-stage_piece figure pieces/saloon/figure.png 512 640
-stage_piece buck_right_oh pieces/saloon/buck_right_oh.png 496 784
-stage_piece buck_right_hearts pieces/saloon/buck_right_hearts.png 496 808
-stage_piece moose_oh pieces/saloon/moose_oh.png 600 664
-stage_piece moose_hearts pieces/saloon/moose_hearts.png 600 824
-stage_piece moose pieces/saloon/moose.png 600 664
-stage_piece moose_right pieces/saloon/moose_right.png 600 664
-stage_piece moose_right_oh pieces/saloon/moose_right_oh.png 600 664
-stage_piece moose_right_hearts pieces/saloon/moose_right_hearts.png 600 824
-stage_piece idle_tap pieces/saloon/idle_tap.png 256 256"""
+The first room, built from pieces on the screen's own cells (placeholders while
+the classes are tested; flat colours, no art yet)."""
+
+[[stage_piece]]
+name = "bar_ends_9e21"
+art = "pieces/saloon/bar_ends_9e21.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "bar_ends_a5a1"
+art = "pieces/saloon/bar_ends_a5a1.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "bar_ends_saloon"
+art = "pieces/saloon/bar_ends_saloon.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "bar_ends_78a1"
+art = "pieces/punk/bar_ends_78a1.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "bar_ends_7121"
+art = "pieces/punk/bar_ends_7121.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "t007"
+art = "pieces/saloon/t007.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t011"
+art = "pieces/saloon/t011.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t012"
+art = "pieces/saloon/t012.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t013"
+art = "pieces/saloon/t013.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t014"
+art = "pieces/saloon/t014.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "psignpic"
+art = "pieces/punk/sign.png"
+size = [1072, 652]
+
+[[stage_piece]]
+name = "puke0"
+art = "pieces/punk/puke0.png"
+size = [208, 304]
+
+[[stage_piece]]
+name = "puke1"
+art = "pieces/punk/puke1.png"
+size = [208, 304]
+
+[[stage_piece]]
+name = "pposters"
+art = "pieces/punk/posters.png"
+size = [544, 2592]
+
+[[stage_piece]]
+name = "pspeaker0"
+art = "pieces/punk/speaker0.png"
+size = [272, 624]
+
+[[stage_piece]]
+name = "pspeaker1"
+art = "pieces/punk/speaker1.png"
+size = [272, 624]
+
+[[stage_piece]]
+name = "steel_shade"
+art = "pieces/punk/steel_shade.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "blocks_shade"
+art = "pieces/punk/blocks_shade.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "lamp_dim"
+art = "pieces/punk/lamp_dim.png"
+size = [256, 248]
+
+[[stage_piece]]
+name = "lamp_mid"
+art = "pieces/punk/lamp_mid.png"
+size = [256, 248]
+
+[[stage_piece]]
+name = "lamp_bright"
+art = "pieces/punk/lamp_bright.png"
+size = [256, 248]
+
+[[stage_piece]]
+name = "pkegpic"
+art = "pieces/punk/keg.png"
+size = [416, 816]
+
+[[stage_piece]]
+name = "leak0"
+art = "pieces/punk/leak0.png"
+size = [416, 816]
+
+[[stage_piece]]
+name = "leak1"
+art = "pieces/punk/leak1.png"
+size = [416, 816]
+
+[[stage_piece]]
+name = "leak2"
+art = "pieces/punk/leak2.png"
+size = [416, 816]
+
+[[stage_piece]]
+name = "leak3"
+art = "pieces/punk/leak3.png"
+size = [416, 816]
+
+[[stage_piece]]
+name = "pdoormain"
+art = "pieces/punk/door_main.png"
+size = [432, 832]
+
+[[stage_piece]]
+name = "pdoorupper"
+art = "pieces/punk/door_upper.png"
+size = [320, 288]
+
+[[stage_piece]]
+name = "pbartex"
+art = "pieces/punk/bar.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "steel"
+art = "pieces/punk/steel.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "blocks"
+art = "pieces/punk/blocks.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "pfloor"
+art = "pieces/punk/floor.png"
+size = [4096, 3840]
+
+[[stage_piece]]
+name = "pw922400"
+art = "pieces/punk/sw/pw922400.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw494949"
+art = "pieces/punk/sw/pw494949.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwff0000"
+art = "pieces/punk/sw/pwff0000.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw929292"
+art = "pieces/punk/sw/pw929292.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw6d6d6d"
+art = "pieces/punk/sw/pw6d6d6d.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw492400"
+art = "pieces/punk/sw/pw492400.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw000000"
+art = "pieces/punk/sw/pw000000.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwff6d00"
+art = "pieces/punk/sw/pwff6d00.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw00006d"
+art = "pieces/punk/sw/pw00006d.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwffffff"
+art = "pieces/punk/sw/pwffffff.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwdb9200"
+art = "pieces/punk/sw/pwdb9200.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw0024b6"
+art = "pieces/punk/sw/pw0024b6.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwdb0000"
+art = "pieces/punk/sw/pwdb0000.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwdb4924"
+art = "pieces/punk/sw/pwdb4924.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw2492ff"
+art = "pieces/punk/sw/pw2492ff.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw6d2400"
+art = "pieces/punk/sw/pw6d2400.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw009200"
+art = "pieces/punk/sw/pw009200.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pw006d00"
+art = "pieces/punk/sw/pw006d00.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "pwff9200"
+art = "pieces/punk/sw/pwff9200.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "sshippic"
+art = "pieces/space/ship.png"
+size = [768, 340]
+
+[[stage_piece]]
+name = "st0be"
+art = "pieces/space/t0be.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0bf"
+art = "pieces/space/t0bf.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c0"
+art = "pieces/space/t0c0.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c1"
+art = "pieces/space/t0c1.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c2"
+art = "pieces/space/t0c2.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c3"
+art = "pieces/space/t0c3.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c4"
+art = "pieces/space/t0c4.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c5"
+art = "pieces/space/t0c5.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c6"
+art = "pieces/space/t0c6.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0cd"
+art = "pieces/space/t0cd.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0ce"
+art = "pieces/space/t0ce.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0b7"
+art = "pieces/space/t0b7.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0b8"
+art = "pieces/space/t0b8.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0b9"
+art = "pieces/space/t0b9.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0ba"
+art = "pieces/space/t0ba.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0bb"
+art = "pieces/space/t0bb.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0bc"
+art = "pieces/space/t0bc.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0bd"
+art = "pieces/space/t0bd.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c7"
+art = "pieces/space/t0c7.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0c8"
+art = "pieces/space/t0c8.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0ca"
+art = "pieces/space/t0ca.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0cb"
+art = "pieces/space/t0cb.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0f7"
+art = "pieces/space/t0f7.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "st0f6"
+art = "pieces/space/t0f6.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "sdisc"
+art = "pieces/space/disc.png"
+size = [416, 288]
+
+[[stage_piece]]
+name = "st0ee"
+art = "pieces/space/t0ee.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "craft0"
+art = "pieces/space/craft0.png"
+size = [352, 304]
+
+[[stage_piece]]
+name = "craft1"
+art = "pieces/space/craft1.png"
+size = [352, 304]
+
+[[stage_piece]]
+name = "craft2"
+art = "pieces/space/craft2.png"
+size = [352, 304]
+
+[[stage_piece]]
+name = "sp000000"
+art = "pieces/space/sw/sp000000.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "picture"
+art = "pieces/saloon/picture.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting01"
+art = "pieces/saloon/painting01.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting02"
+art = "pieces/saloon/painting02.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting03"
+art = "pieces/saloon/painting03.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting04"
+art = "pieces/saloon/painting04.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting05"
+art = "pieces/saloon/painting05.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting06"
+art = "pieces/saloon/painting06.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting07"
+art = "pieces/saloon/painting07.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting08"
+art = "pieces/saloon/painting08.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting09"
+art = "pieces/saloon/painting09.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting10"
+art = "pieces/saloon/painting10.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting11"
+art = "pieces/saloon/painting11.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "painting12"
+art = "pieces/saloon/painting12.png"
+size = [512, 2252]
+
+[[stage_piece]]
+name = "wallpic00"
+art = "pieces/saloon/wallpic00.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic01"
+art = "pieces/saloon/wallpic01.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic02"
+art = "pieces/saloon/wallpic02.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic03"
+art = "pieces/saloon/wallpic03.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic04"
+art = "pieces/saloon/wallpic04.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic05"
+art = "pieces/saloon/wallpic05.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic06"
+art = "pieces/saloon/wallpic06.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic07"
+art = "pieces/saloon/wallpic07.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic08"
+art = "pieces/saloon/wallpic08.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic09"
+art = "pieces/saloon/wallpic09.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic10"
+art = "pieces/saloon/wallpic10.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic11"
+art = "pieces/saloon/wallpic11.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "wallpic12"
+art = "pieces/saloon/wallpic12.png"
+size = [880, 576]
+
+[[stage_piece]]
+name = "walllamp_l"
+art = "pieces/saloon/walllamp_l.png"
+size = [96, 304]
+
+[[stage_piece]]
+name = "walllamp_r"
+art = "pieces/saloon/walllamp_r.png"
+size = [96, 304]
+
+[[stage_piece]]
+name = "figure"
+art = "pieces/saloon/figure.png"
+size = [512, 640]
+
+[[stage_piece]]
+name = "buck_right_oh"
+art = "pieces/saloon/buck_right_oh.png"
+size = [496, 784]
+
+[[stage_piece]]
+name = "buck_right_hearts"
+art = "pieces/saloon/buck_right_hearts.png"
+size = [496, 808]
+
+[[stage_piece]]
+name = "moose_oh"
+art = "pieces/saloon/moose_oh.png"
+size = [600, 664]
+
+[[stage_piece]]
+name = "moose_hearts"
+art = "pieces/saloon/moose_hearts.png"
+size = [600, 824]
+
+[[stage_piece]]
+name = "moose"
+art = "pieces/saloon/moose.png"
+size = [600, 664]
+
+[[stage_piece]]
+name = "moose_right"
+art = "pieces/saloon/moose_right.png"
+size = [600, 664]
+
+[[stage_piece]]
+name = "moose_right_oh"
+art = "pieces/saloon/moose_right_oh.png"
+size = [600, 664]
+
+[[stage_piece]]
+name = "moose_right_hearts"
+art = "pieces/saloon/moose_right_hearts.png"
+size = [600, 824]
+
+[[stage_piece]]
+name = "idle_tap"
+art = "pieces/saloon/idle_tap.png"
+size = [256, 256]
+
+[[stage_piece]]
+name = "br187__mx"
+art = "pieces/rootbeer/br187-mx.png"
+size = [128, 128]
+note = """
+rootbeer rooms begin: written by last-call-src/scripts/rootbeer-rooms/rootbeer_rooms.py, do not edit by hand
+The rooms on rbtapper, its own background tile codes for the same cells as tapper's.
+One-cell pieces mirrored, for the cells the two sets mirror otherwise."""
+
+[[stage_piece]]
+name = "e013__mx"
+art = "pieces/rootbeer/e013-mx.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t001__mx"
+art = "pieces/rootbeer/t001-mx.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t004__mx"
+art = "pieces/rootbeer/t004-mx.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t008__mx"
+art = "pieces/rootbeer/t008-mx.png"
+size = [128, 128]
+
+[[stage_piece]]
+name = "t015__mx"
+art = "pieces/rootbeer/t015-mx.png"
+size = [128, 128]
