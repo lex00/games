@@ -6,7 +6,7 @@ description = "Tapper (tapper), a skeleton for the other genre written by gp gam
 source = "tapper"
 view = "side"
 frame_rate = "30"
-systems = ["rules", "entity_states", "counters", "spawn", "platformer.player", "platformer.enemies", "platformer.contact", "exits", "camera"]
+systems = ["rules", "entity_states", "counters", "spawn", "platformer.player", "platformer.enemies", "platformer.contact", "scenes", "exits", "camera"]
 events = ["flow.attract", "flow.game", "flow.over"]
 
 [model.extensions]
@@ -39177,6 +39177,42 @@ description = "The frames since the attract mode began (its logo, $3D76), 0 out 
 [counters.attract_screen]
 description = "The attract mode's screen: 1 the logo's ($3D76), 2 the demo's ($4AAA) from attract_demo frames in, 3 the high scores after its demo game ($4A37), 0 out of the attract mode (E3BD not 1); tapper_flow sets it each frame from the attract's frames, and the looks pick the screen by it"
 
+[counters.bo_adj]
+description = "The scene bar_objects' far end's step out, 7 either way or 0"
+
+[counters.bo_far]
+description = "The scene bar_objects' far end's x for the tap's word"
+
+[counters.bo_flags]
+description = "its flags"
+
+[counters.bo_idx]
+description = "The scene bar_objects' bar end, 1 to 8"
+
+[counters.bo_k]
+description = "The scene bar_objects' bar, 0 to 3"
+
+[counters.bo_layout]
+description = "The level's layout as $4D13 reads it, set by the hook that runs the scene bar_objects: a bit a bar, 1 for a tap on the left"
+
+[counters.bo_left]
+description = "The scene bar_objects' bar has its tap on the left"
+
+[counters.bo_pic]
+description = "its picture"
+
+[counters.bo_row]
+description = "The scene bar_objects' place in the bar_objects table"
+
+[counters.bo_shown]
+description = "The bar shown (E3B8) as $4D13 reads it, set by the hook that runs the scene bar_objects"
+
+[counters.bo_x]
+description = "its x"
+
+[counters.bo_y]
+description = "The scene bar_objects' object's y"
+
 [counters.bonus]
 description = "1 from the bonus round's start ($2500, called at $569D) to its end, which the hooks keep: no RAM byte marks the bonus round by itself"
 
@@ -39533,6 +39569,1227 @@ description = "The high scores' place 9: its score, E047 to E049 in packed BCD r
 
 [counters.table_entered]
 description = "1 once this game over's score is in the high scores' table ($2C1A to $2C6E, the game over's first frame); 0 out of the game over. A clip that starts in the initials (E3BD 2) loads 1, its entry being in E014 already"
+
+[scenes.bar_end_piece]
+description = "One bar's end piece ($4D13's second group, E356 on) as a body of kind bar_end, its word 1 its place among the eight plus 1 (bo_idx). An object whose y is 0 isn't made"
+routine = "$4D13"
+
+[scenes.bar_end_piece.actors.end]
+entity = "bar_end"
+
+[scenes.bar_end_piece.actors.end.bind]
+make = true
+
+[scenes.bar_end_piece.actors.end.bind.where]
+field = "word1"
+
+[scenes.bar_end_piece.actors.end.bind.where.equals]
+counter = "bo_idx"
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+counter = "bo_row"
+
+[scenes.bar_end_piece.steps.set.from]
+counter = "bo_left"
+
+[scenes.bar_end_piece.steps.set.from.times]
+value = 48
+
+[[scenes.bar_end_piece.steps.set.from.plus]]
+value = 16
+
+[[scenes.bar_end_piece.steps.set.from.plus]]
+counter = "bo_k"
+
+[scenes.bar_end_piece.steps.set.from.plus.times]
+value = 4
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+counter = "bo_y"
+
+[scenes.bar_end_piece.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_end_piece.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.goto]
+to = "done"
+
+[scenes.bar_end_piece.steps.goto.when]
+counter = "bo_y"
+
+[scenes.bar_end_piece.steps.goto.when.equals]
+value = 0
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+counter = "bo_flags"
+
+[scenes.bar_end_piece.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_end_piece.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_end_piece.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+counter = "bo_pic"
+
+[scenes.bar_end_piece.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_end_piece.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_end_piece.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+counter = "bo_x"
+
+[scenes.bar_end_piece.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_end_piece.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_end_piece.steps.set.from.row_from.plus]]
+value = 3
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+actor = "end"
+field = "x"
+
+[scenes.bar_end_piece.steps.set.from]
+counter = "bo_x"
+
+[scenes.bar_end_piece.steps.set.from.and]
+value = 255
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+actor = "end"
+field = "y"
+
+[scenes.bar_end_piece.steps.set.from]
+counter = "bo_y"
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+
+[scenes.bar_end_piece.steps.set]
+actor = "end"
+field = "word0"
+
+[scenes.bar_end_piece.steps.set.from]
+counter = "bo_pic"
+
+[scenes.bar_end_piece.steps.set.from.times]
+value = 256
+
+[[scenes.bar_end_piece.steps.set.from.plus]]
+counter = "bo_flags"
+
+[[scenes.bar_end_piece.steps]]
+pc = "$4D13"
+label = "done"
+
+[scenes.bar_end_piece.steps.set]
+counter = "bo_row"
+
+[scenes.bar_end_piece.steps.set.from]
+value = 0
+
+[scenes.bar_ends_go]
+description = "The bars' end pieces and far ends go: a level's end ($5615) and a setup's $5F31 empty E356 on"
+routine = "$4D13"
+
+[[scenes.bar_ends_go.steps]]
+pc = "$4D13"
+
+[scenes.bar_ends_go.steps.clear]
+entity = "bar_end"
+
+[scenes.bar_far_end]
+description = "One bar's far end ($4D13's third group, E366 on): as bar_end_piece, with its x 7 further out in the sports and the space bar and 2 more in the sports bar, and there its picture $74, or $4E in the sports bar ($4D9F, $4DA5)"
+routine = "$4D13"
+
+[scenes.bar_far_end.actors.end]
+entity = "bar_end"
+
+[scenes.bar_far_end.actors.end.bind]
+make = true
+
+[scenes.bar_far_end.actors.end.bind.where]
+field = "word1"
+
+[scenes.bar_far_end.actors.end.bind.where.equals]
+counter = "bo_idx"
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_row"
+
+[scenes.bar_far_end.steps.set.from]
+counter = "bo_left"
+
+[scenes.bar_far_end.steps.set.from.times]
+value = 48
+
+[[scenes.bar_far_end.steps.set.from.plus]]
+value = 32
+
+[[scenes.bar_far_end.steps.set.from.plus]]
+counter = "bo_k"
+
+[scenes.bar_far_end.steps.set.from.plus.times]
+value = 4
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_y"
+
+[scenes.bar_far_end.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_far_end.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.goto]
+to = "done"
+
+[scenes.bar_far_end.steps.goto.when]
+counter = "bo_y"
+
+[scenes.bar_far_end.steps.goto.when.equals]
+value = 0
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_flags"
+
+[scenes.bar_far_end.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_far_end.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_far_end.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_pic"
+
+[scenes.bar_far_end.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_far_end.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_far_end.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_x"
+
+[scenes.bar_far_end.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_far_end.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_far_end.steps.set.from.row_from.plus]]
+value = 3
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.when]
+counter = "bo_shown"
+
+[scenes.bar_far_end.steps.when.equals]
+value = 1
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_x"
+
+[scenes.bar_far_end.steps.set.add]
+value = 2
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_adj"
+
+[scenes.bar_far_end.steps.set.from]
+value = 0
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.when]
+counter = "bo_shown"
+bits = 1
+
+[scenes.bar_far_end.steps.when.not_equals]
+value = 0
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_adj"
+
+[scenes.bar_far_end.steps.set.from]
+value = 7
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.when]
+counter = "bo_flags"
+bits = 16
+
+[scenes.bar_far_end.steps.when.equals]
+value = 0
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_adj"
+
+[scenes.bar_far_end.steps.set.from]
+counter = "bo_adj"
+
+[scenes.bar_far_end.steps.set.from.times]
+value = -1
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_x"
+
+[scenes.bar_far_end.steps.set.add]
+counter = "bo_adj"
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.when]
+counter = "bo_shown"
+
+[scenes.bar_far_end.steps.when.equals]
+value = 1
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_pic"
+
+[scenes.bar_far_end.steps.set.from]
+value = 78
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.when]
+counter = "bo_shown"
+
+[scenes.bar_far_end.steps.when.equals]
+value = 3
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_pic"
+
+[scenes.bar_far_end.steps.set.from]
+value = 116
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+actor = "end"
+field = "x"
+
+[scenes.bar_far_end.steps.set.from]
+counter = "bo_x"
+
+[scenes.bar_far_end.steps.set.from.and]
+value = 255
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+actor = "end"
+field = "y"
+
+[scenes.bar_far_end.steps.set.from]
+counter = "bo_y"
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+
+[scenes.bar_far_end.steps.set]
+actor = "end"
+field = "word0"
+
+[scenes.bar_far_end.steps.set.from]
+counter = "bo_pic"
+
+[scenes.bar_far_end.steps.set.from.times]
+value = 256
+
+[[scenes.bar_far_end.steps.set.from.plus]]
+counter = "bo_flags"
+
+[[scenes.bar_far_end.steps]]
+pc = "$4D13"
+label = "done"
+
+[scenes.bar_far_end.steps.set]
+counter = "bo_row"
+
+[scenes.bar_far_end.steps.set.from]
+value = 0
+
+[scenes.bar_objects]
+description = "$4D13 (the setup's $5DF6): the taps and the bars' end pieces and far ends by the level's layout (bo_layout: a bit a bar, 1 for a tap on the left) and the bar shown (bo_shown, E3B8). tapper_flow runs it at a level's start and tapper_bars on the demo setup's frame that draws the stage, each setting the two counters first"
+routine = "$4D13"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.clear]
+entity = "bar_end"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 1
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_tap"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 2
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_tap"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 2
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 4
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_tap"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 3
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 8
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_tap"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 1
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_end_piece"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 2
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 2
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_end_piece"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 2
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 4
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 3
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_end_piece"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 3
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 8
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 4
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_end_piece"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 1
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 5
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_far_end"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 2
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 6
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_far_end"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 2
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 4
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 7
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_far_end"
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_k"
+
+[scenes.bar_objects.steps.set.from]
+value = 3
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 0
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.when]
+counter = "bo_layout"
+bits = 8
+
+[scenes.bar_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bar_objects.steps.set]
+counter = "bo_left"
+
+[scenes.bar_objects.steps.set.from]
+value = 1
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.set]
+counter = "bo_idx"
+
+[scenes.bar_objects.steps.set.from]
+value = 8
+
+[[scenes.bar_objects.steps]]
+pc = "$4D13"
+
+[scenes.bar_objects.steps.call]
+scene = "bar_far_end"
+
+[scenes.bar_tap]
+description = "One bar's tap ($4D13's first group, E346 on) from its side's row of bar_objects: its place, its flags and picture (word 2) and its bar's far end's x (word 0), 7 further out in the sports and the space bar and 2 more in the sports bar ($4D89 to $4DBE). The counters bo_k (the bar) and bo_left (its tap on the left) say which"
+routine = "$4D13"
+
+[scenes.bar_tap.actors.tap]
+entity = "tap"
+
+[scenes.bar_tap.actors.tap.bind.nth]
+counter = "bo_k"
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+counter = "bo_row"
+
+[scenes.bar_tap.steps.set.from]
+counter = "bo_left"
+
+[scenes.bar_tap.steps.set.from.times]
+value = 48
+
+[[scenes.bar_tap.steps.set.from.plus]]
+value = 0
+
+[[scenes.bar_tap.steps.set.from.plus]]
+counter = "bo_k"
+
+[scenes.bar_tap.steps.set.from.plus.times]
+value = 4
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.when]
+counter = "bo_left"
+
+[scenes.bar_tap.steps.when.equals]
+value = 1
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "x"
+
+[scenes.bar_tap.steps.set.from]
+counter = "bo_k"
+
+[scenes.bar_tap.steps.set.from.times]
+value = 16
+
+[[scenes.bar_tap.steps.set.from.plus]]
+value = 13
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.when]
+counter = "bo_left"
+
+[scenes.bar_tap.steps.when.equals]
+value = 0
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "x"
+
+[scenes.bar_tap.steps.set.from]
+value = 225
+
+[[scenes.bar_tap.steps.set.from.minus]]
+counter = "bo_k"
+
+[scenes.bar_tap.steps.set.from.minus.times]
+value = 16
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "facing"
+
+[scenes.bar_tap.steps.set.from]
+counter = "bo_left"
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.bar_tap.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_tap.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "word2.b0"
+
+[scenes.bar_tap.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_tap.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_tap.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "word2.b1"
+
+[scenes.bar_tap.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_tap.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_tap.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+counter = "bo_flags"
+
+[scenes.bar_tap.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_tap.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_tap.steps.set.from.row_from.plus]]
+value = 33
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+counter = "bo_far"
+
+[scenes.bar_tap.steps.set.from]
+table = "bar_objects"
+
+[scenes.bar_tap.steps.set.from.row_from]
+counter = "bo_row"
+
+[[scenes.bar_tap.steps.set.from.row_from.plus]]
+value = 35
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.when]
+counter = "bo_shown"
+
+[scenes.bar_tap.steps.when.equals]
+value = 1
+
+[scenes.bar_tap.steps.set]
+counter = "bo_far"
+
+[scenes.bar_tap.steps.set.add]
+value = 2
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+counter = "bo_adj"
+
+[scenes.bar_tap.steps.set.from]
+value = 0
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.when]
+counter = "bo_shown"
+bits = 1
+
+[scenes.bar_tap.steps.when.not_equals]
+value = 0
+
+[scenes.bar_tap.steps.set]
+counter = "bo_adj"
+
+[scenes.bar_tap.steps.set.from]
+value = 7
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.when]
+counter = "bo_flags"
+bits = 16
+
+[scenes.bar_tap.steps.when.equals]
+value = 0
+
+[scenes.bar_tap.steps.set]
+counter = "bo_adj"
+
+[scenes.bar_tap.steps.set.from]
+counter = "bo_adj"
+
+[scenes.bar_tap.steps.set.from.times]
+value = -1
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+counter = "bo_far"
+
+[scenes.bar_tap.steps.set.add]
+counter = "bo_adj"
+
+[[scenes.bar_tap.steps]]
+pc = "$4D13"
+
+[scenes.bar_tap.steps.set]
+actor = "tap"
+field = "word0"
+
+[scenes.bar_tap.steps.set.from]
+counter = "bo_far"
+
+[scenes.bar_tap.steps.set.from.and]
+value = 255
 
 [present.screen]
 size = [512, 480]
@@ -41899,4 +43156,44 @@ confidence = 60
 note = "The mode's three values and the code that sets each: 0 at a game's start ($4AEF, $584F), 1 at the attract mode ($4AB8, $4E3D), 2 at game over; the machine follows the hooks' counter mode"
 
 [[evidence."rules.flow".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.bar_end_piece"]
+source = "observed"
+confidence = 70
+note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from $4DCC (48 bytes a side, 4 an object) by the layout's bits, and $4D89 to $4DBE move the far ends in the sports and the space bar; written from tapper_flow's place_bar_objects, which it replaces. The numbers 13, 225 and 16 are the flow's tap_left, tap_right and tap_step; 7, 2, $4E and $74 the code's immediates"
+
+[[evidence."scenes.bar_end_piece".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.bar_ends_go"]
+source = "observed"
+confidence = 70
+note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from $4DCC (48 bytes a side, 4 an object) by the layout's bits, and $4D89 to $4DBE move the far ends in the sports and the space bar; written from tapper_flow's place_bar_objects, which it replaces. The numbers 13, 225 and 16 are the flow's tap_left, tap_right and tap_step; 7, 2, $4E and $74 the code's immediates"
+
+[[evidence."scenes.bar_ends_go".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.bar_far_end"]
+source = "observed"
+confidence = 70
+note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from $4DCC (48 bytes a side, 4 an object) by the layout's bits, and $4D89 to $4DBE move the far ends in the sports and the space bar; written from tapper_flow's place_bar_objects, which it replaces. The numbers 13, 225 and 16 are the flow's tap_left, tap_right and tap_step; 7, 2, $4E and $74 the code's immediates"
+
+[[evidence."scenes.bar_far_end".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.bar_objects"]
+source = "observed"
+confidence = 70
+note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from $4DCC (48 bytes a side, 4 an object) by the layout's bits, and $4D89 to $4DBE move the far ends in the sports and the space bar; written from tapper_flow's place_bar_objects, which it replaces. The numbers 13, 225 and 16 are the flow's tap_left, tap_right and tap_step; 7, 2, $4E and $74 the code's immediates"
+
+[[evidence."scenes.bar_objects".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.bar_tap"]
+source = "observed"
+confidence = 70
+note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from $4DCC (48 bytes a side, 4 an object) by the layout's bits, and $4D89 to $4DBE move the far ends in the sports and the space bar; written from tapper_flow's place_bar_objects, which it replaces. The numbers 13, 225 and 16 are the flow's tap_left, tap_right and tap_step; 7, 2, $4E and $74 the code's immediates"
+
+[[evidence."scenes.bar_tap".refs]]
 at = "ext/src/lib.rs:1"

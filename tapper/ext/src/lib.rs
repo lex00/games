@@ -130,7 +130,11 @@ fn gone_next_word(name: &str) -> usize {
 /// each body, as hide_play_objects: one removed this step stays removed
 /// (tapper.l4.001's last frame, a level's end whose setup empties a mug).
 fn gone_next(cx: &mut ExtCx<'_>, on: bool) {
+    let ends_going = on && bar_ends_going(cx);
     for name in GONE_NEXT_KINDS {
+        if name == "bar_end" && ends_going {
+            continue;
+        }
         let Some(k) = cx.kind(name) else {
             continue;
         };
@@ -2083,103 +2087,29 @@ impl Ext for Flow {
 /// bartender, and by tapper_bars on the demo setup's frame that draws the
 /// stage, a frame before him. The number of bar_end bodies it spawned.
 fn place_bar_objects(cx: &mut ExtCx<'_>, layout: i64, shown: i64) -> usize {
-    let Some(tap_kind) = cx.kind("tap") else { return 0 };
-    let fp = |cx: &ExtCx<'_>, n: &str| {
-        cx.kind("flow")
-            .and_then(|k| cx.spec.kinds[k].ext_params.get(n))
-            .map_or(0, |v| v.floor())
-    };
-    let step = fp(cx, "tap_step");
-    {
-        // $4D13 (the setup's $5DF6): each bar's tap (E346 + 4 a bar) and
-        // far end (E366 + 4 a bar) from the bar_objects row of its side,
-        // y, flags, picture and x; in the sports and the space bar (E3B8
-        // 1, 3) the far end 7 further out, and 2 more in the sports bar
-        // ($4D89 to $4DBE). The tap keeps its flags and picture in word
-        // 2 for its board sprite, the far end's x in word 0.
-        let objects = cx.table("bar_objects").to_vec();
-        let mut k = 0;
-        for (id, b) in cx.world.bodies.iter().enumerate() {
-            if b.kind == tap_kind && k < 4 {
-                let left = layout & (1 << k) != 0;
-                let mut t = *b;
-                t.x = Fx::from_int(if left {
-                    fp(cx, "tap_left") + step * k
-                } else {
-                    fp(cx, "tap_right") - step * k
-                });
-                t.facing_left = left;
-                let row = usize::from(left) * 48 + usize::try_from(k).unwrap_or(0) * 4;
-                if let (Some(tap), Some(end)) = (objects.get(row..row + 4), objects.get(row + 32..row + 36)) {
-                    t.y = Fx::from_int(tap[0]);
-                    t.ext[2] = (t.ext[2] & !0xffff) | tap[1] | (tap[2] << 8);
-                    let mut far = end[3];
-                    if shown == 1 || shown == 3 {
-                        if shown == 1 {
-                            far += 2;
-                        }
-                        far = if end[1] & 0x10 != 0 { far + 7 } else { far - 7 };
-                    }
-                    t.ext[0] = far & 0xff;
-                }
-                cx.set_body(id, t);
-                k += 1;
-            }
-        }
-        // The end pieces and far ends ($4D13's second and third groups, to
-        // E356 and E366), as bodies of kind bar_end in that order; the far
-        // ends 7 further out in the sports and the space bar, as the taps'
-        // word 0 has them, and drawn in that bar's own picture.
-        let mut spawned = 0;
-        if let Some(ek) = cx.kind("bar_end") {
-            let old: Vec<usize> = cx
-                .world
-                .bodies
-                .iter()
-                .enumerate()
-                .filter(|(_, b)| b.alive && b.kind == ek)
-                .map(|(i, _)| i)
-                .collect();
-            for id in old {
-                cx.remove(id);
-            }
-            let mut ends: Vec<gp_sim::world::Body> = Vec::new();
-            for group in [16usize, 32] {
-                for bar in 0..4usize {
-                    let left = layout & (1 << bar) != 0;
-                    let at = usize::from(left) * 48 + group + bar * 4;
-                    let Some(o) = objects.get(at..at + 4) else { continue };
-                    if o[0] == 0 {
-                        continue;
-                    }
-                    let mut x = o[3] + if group == 32 && shown == 1 { 2 } else { 0 };
-                    if group == 32 && (shown == 1 || shown == 3) {
-                        x = if o[1] & 0x10 != 0 { x + 7 } else { x - 7 };
-                    }
-                    // $4D9F and $4DA5: in those two bars the far end's
-                    // picture is $74, or $4E in the sports bar, whatever
-                    // the row holds.
-                    let pic = match (group, shown) {
-                        (32, 1) => 0x4E,
-                        (32, 3) => 0x74,
-                        _ => o[2],
-                    };
-                    let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ek, Fx::from_int(x & 0xff), Fx::from_int(o[0]), false);
-                    b.ext[0] = o[1] | (pic << 8);
-                    b.ext[1] = i64::try_from((group - 16) / 4 + bar + 1).unwrap_or(0);
-                    ends.push(b);
-                }
-            }
-            // Spawned bodies take their ids in order from the world's end.
-            let first = cx.world.bodies.len();
-            for (n, b) in ends.iter().enumerate() {
-                cx.spawn(ek, b.x, b.y, false);
-                cx.set_body(first + n, *b);
-            }
-            spawned = ends.len();
-        }
-        spawned
+    if cx.kind("tap").is_none() {
+        return 0;
     }
+    // The model's scene bar_objects places them, in its turn among this
+    // hook's requests; it reads the layout and the bar shown from these.
+    cx.set_counter("bo_layout", layout);
+    cx.set_counter("bo_shown", shown);
+    if !cx.run_scene("bar_objects") || cx.kind("bar_end").is_none() {
+        return 0;
+    }
+    // The bodies it makes: an end piece or a far end whose y isn't 0.
+    let objects = cx.table("bar_objects");
+    let mut spawned = 0;
+    for group in [16usize, 32] {
+        for bar in 0..4usize {
+            let left = layout & (1 << bar) != 0;
+            let at = usize::from(left) * 48 + group + bar * 4;
+            if objects.get(at).is_some_and(|y| *y != 0) {
+                spawned += 1;
+            }
+        }
+    }
+    spawned
 }
 
 /// A bar's end piece or far end (E356 on): tapper_flow puts them in with
@@ -4674,7 +4604,8 @@ fn high_score_table(cx: &mut ExtCx<'_>, phase: i64, letters: [i64; 3], at: i64, 
 /// GONE_NEXT on every play object but the bonus_object kind's, set over
 /// this step's last word on each body: one removed this step stays removed.
 fn hide_play_objects(cx: &mut ExtCx<'_>) {
-    for name in GONE_NEXT_KINDS.into_iter().filter(|n| *n != "bonus_object") {
+    let ends_going = bar_ends_going(cx);
+    for name in GONE_NEXT_KINDS.into_iter().filter(|n| *n != "bonus_object" && !(*n == "bar_end" && ends_going)) {
         let Some(k) = cx.kind(name) else { continue };
         let w = gone_next_word(name);
         let ids: Vec<usize> = cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == k).map(|(i, _)| i).collect();
@@ -4728,19 +4659,17 @@ fn empty_play_objects(cx: &mut ExtCx<'_>) {
 /// The bars' end pieces and far ends (kind bar_end) go: a level's end
 /// ($5615) and a setup's $5F31 empty E356 on.
 fn bar_ends_go(cx: &mut ExtCx<'_>) {
-    if let Some(ek) = cx.kind("bar_end") {
-        let ids: Vec<usize> = cx
-            .world
-            .bodies
-            .iter()
-            .enumerate()
-            .filter(|(_, b)| b.alive && b.kind == ek)
-            .map(|(i, _)| i)
-            .collect();
-        for id in ids {
-            cx.remove(id);
-        }
-    }
+    cx.run_scene("bar_ends_go");
+}
+
+/// Whether this step has already asked for the bars' ends to go (the
+/// scene bar_ends_go among its requests): a later request must not put
+/// one back.
+fn bar_ends_going(cx: &ExtCx<'_>) -> bool {
+    let Some(scene) = cx.spec.scenes.iter().position(|s| s.name == "bar_ends_go") else {
+        return false;
+    };
+    cx.requests().iter().any(|r| matches!(r, gp_sim::ext::Request::RunScene(i) if *i == scene))
 }
 
 /// A bar end whose object (E356 on) a hook's object takes is that object
