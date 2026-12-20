@@ -2433,6 +2433,89 @@ at = "clip:tapper.l9.001"
 [[evidence."scenes.bartender_emptied".refs]]
 at = "clip:tapper.poweron.001"
 
+[evidence."scenes.bonus_burst_objects"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $284D to $293B on tapper.bonus.002: the burst's 27 rows put in from E2B2 one a frame, x by the can's, taken away from the last one a frame from $28D9, the first staying; $49A3 turns bit $10 of every slot's flags after each odd step; then the two drops of $3BFF. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_burst_objects".refs]]
+at = "clip:tapper.bonus.002"
+
+[evidence."scenes.bonus_can"]
+source = "observed"
+confidence = 70
+note = "The 16 objects from E262 as the round's code writes them. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_can".refs]]
+at = "clip:tapper.bonus.001"
+
+[evidence."scenes.bonus_objects_go"]
+source = "observed"
+confidence = 70
+note = "Out of the round's frames the original's objects are emptied ($5F31). Written from tapper_bars' place_objects, which removed the objects it no longer wanted"
+
+[[evidence."scenes.bonus_objects_go".refs]]
+at = "clip:tapper.bonus.001"
+
+[evidence."scenes.bonus_opened"]
+source = "observed"
+confidence = 70
+note = "$27C2 and $28F2 put the beer in E2AA by the can's first object and empty that object. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_opened".refs]]
+at = "clip:tapper.bonus.001"
+
+[evidence."scenes.bonus_pair_can"]
+source = "observed"
+confidence = 70
+note = "bonus_pairs' rows are words naming a can's first object, E262 and 8 a can on. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_pair_can".refs]]
+at = "clip:tapper.bonus.001"
+
+[evidence."scenes.bonus_place"]
+source = "observed"
+confidence = 70
+note = "An object of the round's with y 0 is empty: the board draws none. Written from tapper_bars' place_objects, which removed it"
+
+[[evidence."scenes.bonus_place".refs]]
+at = "clip:tapper.bonus.001"
+
+[evidence."scenes.bonus_put"]
+source = "observed"
+confidence = 70
+note = "The round's objects (y, flags, picture, x) as bodies by their place. Written from tapper_bars' place_objects, which placed them"
+
+[[evidence."scenes.bonus_put".refs]]
+at = "clip:tapper.bonus.001"
+
+[evidence."scenes.bonus_round_objects"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $2500 to $296F on tapper.bonus.001 and bonus.002: the cans from $255F's table (bonus_objects), the bandit's shakes from 53 (29 frames each), his walk off 2 a frame to bandit_stop and blink of 40, the shuffle's 16 swaps of 9 frames ($4F17, 5 for $5003 from 6 levels cleared) and the bartender at the pointer's can 10 frames after it, the win's and loss's pictures and lines, the burst ($28AD, $28D9, $49A3) and the drops ($3BFF). The pictures and flags are the code's immediates in their one-byte slots; the frames (23, 53, 29, 198, 40, the swaps' 4 and 8 a frame, 20, 21, 22, 76, 77, 80, 104) are the round's as the code's waits add up to them, the hook's numbers it replaces. The draws (the can shaken, the can never shaken, the swaps' pairs) and the stick (the can pointed at, the choice's frame) stay tapper_bars', in counters. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_round_objects".refs]]
+at = "clip:tapper.bonus.001"
+
+[[evidence."scenes.bonus_round_objects".refs]]
+at = "clip:tapper.bonus.002"
+
+[evidence."scenes.bonus_spray"]
+source = "observed"
+confidence = 70
+note = "$284D puts the can's top in E2AA by the can's first object. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_spray".refs]]
+at = "clip:tapper.bonus.002"
+
+[evidence."scenes.bonus_swap"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $4F17 and $5003 on tapper.bonus.001 and bonus.003: each swap lifts the next can and moves the pair across. Written from tapper_bars' bonus_scene, which it replaces"
+
+[[evidence."scenes.bonus_swap".refs]]
+at = "clip:tapper.bonus.001"
+
 [evidence."scenes.bubble_place"]
 source = "observed"
 confidence = 70
@@ -2503,6 +2586,28 @@ confidence = 70
 note = "gp code listing of $130C called from $4869 (tapper-m3-five's first level's end, frames 1301 to 1325): $1324's bubbles from E1AE as he drinks from 85, one gone from the top each 4 frames, the last at 109. The frames are the end's as its waits add up, the hook's numbers it replaces. Written from tapper_bars' drink_bubbles, which it replaces"
 
 [[evidence."scenes.end_bubbles".refs]]
+at = "clip:tapper.l1.001"
+
+[evidence."scenes.end_glass"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $4687 to $4707 and the end scripts' glass routines ($58C5, $5904, $4881, $489A, $2DF7, $50EF, $51A9, $594D) on tapper.l1.001, l4.001, l14.001 and clear.004: the glass beside him from the end's frame 109, kicked at 124, in E356 from 128 a step each 2 frames. The rows are the immediates' places in the end_pose_b, glass_arcs, end_hops, end_lift and glass_down slots; the frames 109, 124, 128, 192, 194, 196 and 200 are the end's frames as the code's waits add up to them, the hook's numbers it replaces. Written from tapper_bars' kicked_glass, which it replaces"
+
+[[evidence."scenes.end_glass".refs]]
+at = "clip:tapper.l1.001"
+
+[[evidence."scenes.end_glass".refs]]
+at = "clip:tapper.l4.001"
+
+[[evidence."scenes.end_glass".refs]]
+at = "clip:tapper.clear.004"
+
+[evidence."scenes.end_glass_put"]
+source = "observed"
+confidence = 70
+note = "The glass's object as $46E2 and the scripts' routines write it (y, flags, picture, x). Written from tapper_bars' place_objects, which placed it"
+
+[[evidence."scenes.end_glass_put".refs]]
 at = "clip:tapper.l1.001"
 
 [evidence."scenes.end_hop_head"]
@@ -2613,6 +2718,14 @@ note = "gp code listing of $5404 to $54E0 on tapper.l5.001: $5489, 30 frames aft
 
 [[evidence."scenes.intro_pose_late".refs]]
 at = "clip:tapper.l5.001"
+
+[evidence."scenes.loose_objects_go"]
+source = "observed"
+confidence = 70
+note = "Objects from E18E a start loaded and no scene keeps are gone from the next frame, as the code empties or rewrites them. Written from tapper_bars' place_objects, which removed every object it didn't want"
+
+[[evidence."scenes.loose_objects_go".refs]]
+at = "clip:tapper.demo.001"
 
 [evidence."scenes.lost_pose_fall"]
 source = "observed"

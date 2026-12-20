@@ -2699,59 +2699,66 @@ fn bonus_card(cx: &mut ExtCx<'_>, c: i64, cleared: i64) {
     }
 }
 
-/// A sprite object of the bonus round as the game keeps it: its address
-/// (E18E on), y, flags, picture and x. A y of 0 is no picture.
-#[derive(Clone, Copy)]
-struct BonusObj {
-    at: i64,
-    y: i64,
-    flags: i64,
-    pic: i64,
-    x: i64,
+/// The bonus round on a frame of tapper_bars: out of it; in it with
+/// nothing drawn (before frame 23, or as it returns); drawing, with the
+/// round's frame and what its draws and the stick have chosen (the counters
+/// the model's scene bonus_round_objects reads: bn_c, bn_shaking,
+/// bn_unshaken, bn_pick, bn_ptr, bn_at); or its last wait from a clip's
+/// start, whose loaded objects stay.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Round {
+    Off,
+    Idle,
+    Draw([i64; 6]),
+    Hold,
 }
 
-/// The board's sprite objects from E18E that hooks place by address (the
-/// bonus round's, the pour's, the instruction scene's) as bodies of kind
-/// `ok`: one kept is the same body, one gone is removed, a new one spawned.
-/// The cheerleader's are the model's scene's ([`cheerleader`]), and so are
-/// the level end's layers and bubbles ([`run_end_objects`]).
-fn place_objects(cx: &mut ExtCx<'_>, ok: usize, want: &[BonusObj]) {
-    use gp_sim::world::Body;
-    let have: Vec<(usize, Body)> = cx
-        .world
-        .bodies
-        .iter()
-        .enumerate()
-        .filter(|(_, b)| b.alive && b.kind == ok && !is_cheerleader(b) && b.ext[2] != END_OBJECT)
-        .map(|(i, b)| (i, *b))
-        .collect();
-    // Word 1 is the object's place from E18E, plus 1: its sprite RAM
-    // entry (present.sprite_order).
-    let key = |at: i64| (at - 0xE18E) / 4 + 1;
-    for (id, b) in &have {
-        match want.iter().find(|o| key(o.at) == b.ext[1]) {
-            Some(o) => {
-                let mut b = *b;
-                b.x = Fx::from_int(o.x);
-                b.y = Fx::from_int(o.y);
-                b.ext[0] = o.flags | (o.pic << 8);
-                cx.set_body(*id, b);
+/// The bonus round's pictures on the round's frame (`bonus_round`'s count,
+/// after it): drawn from frame 23 until it returns (`done`).
+fn round_draws(fb: &gp_sim::world::Body, done: bool) -> Round {
+    let c = (fb.ext[3] >> 24) & 0xffff;
+    if done || c < 23 {
+        return Round::Idle;
+    }
+    let field = |at: u32| (fb.ext[2] >> at) & 7;
+    let next = (fb.ext[3] >> 48) & 0xffff;
+    let at = if next >= 0x8000 { next - 0x8000 } else { -1 };
+    Round::Draw([c, field(55), field(40), field(43), field(46), at])
+}
+
+/// The round's objects as the model's scenes place them, run last in a
+/// step: bonus_round_objects on a frame it draws (with its counters), else
+/// bonus_objects_go when any of its objects is up; and loose_objects_go
+/// for the objects from E18E no scene keeps (a start's, the instruction
+/// scene's) but in the round's last wait from a clip's start.
+fn run_round(cx: &mut ExtCx<'_>, round: Round) {
+    let Some(ok) = cx.kind("bonus_object") else { return };
+    let up = |cx: &ExtCx<'_>, word2: i64| cx.world.bodies.iter().any(|b| b.alive && b.kind == ok && b.ext[2] == word2);
+    match round {
+        Round::Hold => return,
+        Round::Draw(v) => {
+            for (name, v) in ["bn_c", "bn_shaking", "bn_unshaken", "bn_pick", "bn_ptr", "bn_at"].into_iter().zip(v) {
+                if cx.counter(name) != Some(v) {
+                    cx.set_counter(name, v);
+                }
             }
-            None => cx.remove(*id),
+            cx.run_scene("bonus_round_objects");
+        }
+        Round::Off | Round::Idle => {
+            if up(cx, ROUND_OBJECT) {
+                cx.run_scene("bonus_objects_go");
+            }
         }
     }
-    for o in want.iter().filter(|o| !have.iter().any(|(_, b)| b.ext[1] == key(o.at))) {
-        let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ok, Fx::from_int(o.x), Fx::from_int(o.y), false);
-        b.ext[0] = o.flags | (o.pic << 8);
-        b.ext[1] = key(o.at);
-        // Its id: the world's end plus every spawn asked for this step,
-        // mugs and customers included.
-        let id = cx.world.bodies.len()
-            + cx.requests().iter().filter(|r| matches!(r, gp_sim::ext::Request::Spawn { .. })).count();
-        cx.spawn(ok, b.x, b.y, false);
-        cx.set_body(id, b);
+    let loose = up(cx, 0) || cx.kind("scene_customer").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k));
+    if loose {
+        cx.run_scene("loose_objects_go");
     }
 }
+
+/// Word 2 of the bonus round's objects (bonus_object bodies the scene
+/// bonus_round_objects makes).
+const ROUND_OBJECT: i64 = 3;
 
 /// Each tap's word 3: its bar plus 1, so present.sprite_order gives bar
 /// k's tap the sprite RAM entry of its object E346 + 4k (111 + k) whichever
@@ -2907,13 +2914,13 @@ fn scene_resume(waits: &[SceneWait], state: i64, call: usize, b: i64, left: i64)
 /// a move ($214B) or a walk empties both counts, and the layers with them.
 /// The level's end pours its own mug the same way. `twice_now`: this
 /// step's end hook drew a second run of $4742 on the end's frame 109,
-/// which the flow's word read here does not hold yet. Gives the level's
-/// end's glass, whether the play pour's layers show (the model's scene
-/// pour_layers places them, run_layers) and the end's frame from 16 on
-/// (its layers and bubbles are the model's scenes end_layers and
-/// end_bubbles, run_end_objects).
-fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool, Option<i64>) {
-    let none = (Vec::new(), false, None);
+/// which the flow's word read here does not hold yet. Gives whether the
+/// play pour's layers show (the model's scene pour_layers places them,
+/// run_layers) and the end's frame from 16 on (its layers, bubbles and
+/// glass are the model's scenes end_layers, end_bubbles and end_glass,
+/// run_end_objects).
+fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (bool, Option<i64>) {
+    let none = (false, None);
     let Some(pk) = cx.kind("player") else { return none };
     let Some(me) = cx.world.bodies.iter().find(|b| b.alive && b.kind == pk) else { return none };
     if me.y.floor() == 0 || out_of_play(cx) {
@@ -2927,7 +2934,9 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool, Option<
     if cx.counter("intro").is_some_and(|i| i > 0) {
         return none;
     }
-    let Some((_, tap_left)) = Bartender::tap(cx, me.ext[0] & 3) else { return none };
+    if Bartender::tap(cx, me.ext[0] & 3).is_none() {
+        return none;
+    }
     // A level's end ($4742, from the end script's frame 56 as
     // Bartender::end_pose counts it): the handle down, then each 2 frames
     // ($477F, six times) a layer 2 above the last in the first free
@@ -2961,19 +2970,18 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool, Option<
         let w3 = fb.ext[3] | if twice_now { END_TWICE } else { 0 };
         let n = ((w3 >> 24) & 0xffff) + 1;
         let n = if n >= 109 && w3 & END_TWICE != 0 { n - 53 } else { n };
-        let objs = kicked_glass(cx, me, n, tap_left, fb.ext[3]);
         // A pour the last serve cut short keeps its layers: the play
         // routine stops with E715 where it was, and the objects stay until
         // $4603, 15 frames in, empties them with the rest of his
         // (tapper.l14.001 frames 2967 to 2982).
-        return (objs, n < 16, Some(n).filter(|&n| n >= 16));
+        return (n < 16, Some(n).filter(|&n| n >= 16));
     }
-    (Vec::new(), true, None)
+    (true, None)
 }
 
-/// The level end's layers and bubbles: on its frame `end` (from 16, as
-/// pour_layers counts it) the model's scenes end_layers and end_bubbles
-/// with counter end_n at it; else end_objects_go when any is up. Run last
+/// The level end's layers, bubbles and glass: on its frame `end` (from
+/// 16, as pour_layers counts it) the model's scenes end_layers,
+/// end_bubbles and end_glass with counter end_n at it; else end_objects_go when any is up. Run last
 /// in a step, after every spawn it asked for.
 fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>) {
     match end {
@@ -2981,6 +2989,7 @@ fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>) {
             cx.set_counter("end_n", n);
             cx.run_scene("end_layers");
             cx.run_scene("end_bubbles");
+            cx.run_scene("end_glass");
         }
         None => {
             if cx.kind("bonus_object").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k && b.ext[2] == END_OBJECT)) {
@@ -2991,7 +3000,8 @@ fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>) {
 }
 
 /// Word 2 of the level end's layers and bubbles (bonus_object bodies the
-/// scenes end_layers and end_bubbles make): place_objects leaves them.
+/// scenes end_layers, end_bubbles and end_glass make): end_objects_go
+/// takes them away out of the end.
 const END_OBJECT: i64 = 2;
 
 /// The play pour's layers in the mug at the tap: the model's scene
@@ -3022,425 +3032,10 @@ fn run_bubbles(cx: &mut ExtCx<'_>, on: bool, state: i64) {
     }
 }
 
-/// The glass of a level's end, after he drinks it ($4687 to $4707): from
-/// frame 109 the empty glass ($17) in E2E2 beside him, 2 above his y and
-/// 14 out from where he stood (he steps 1 that way, $46BF); from 124, the
-/// kick ($46CC), the glass tipped ($10) 8 lower; from 128 it is in E356
-/// and the script moves it, a step each 2 frames, its flags from the
-/// table at $56C2 by a count of the steps mod 8 (E706, from 0 at $46C8):
-/// - scripts 0 and 3 ($58C5): 22 steps, up 10 at first and 1 less each
-///   step, 1 along away from the tap each step. Script 0 ($4881): 3
-///   lower, then $45E3 breaks it, a picture a frame from the table at
-///   $24F4 (12), and empties it. Script 3 ($48D1): $50EF or $51A9 bounce
-///   it 10 steps (up 3 at first, 1 less each, 1 along, the flags' count
-///   mod 4), then stand it ($17); $51A9 puts him under it 4 frames on
-///   and it rides on his head as he hops (5 frames a hop, 5 up and down
-///   by turns, along by the table at $519F).
-/// - scripts 1 and 2 ($5904): the same arc for 21 steps, 1 along every
-///   other step. Script 1 ($489A): $45E3 breaks it where it came down
-///   (on his head). Script 2 ($2DF7): it stands ($17) at his feet, 2 out
-///   on a left-tap bar.
-/// - script 4 ($594D): straight up 10 a step until at $EE or higher, then
-///   gone.
-fn kicked_glass(cx: &ExtCx<'_>, me: &gp_sim::world::Body, n: i64, left: bool, w3: i64) -> Vec<BonusObj> {
-    let b = |at: i64| imm(cx, "end_pose_b", 0x467B, at);
-    let arc = |at: i64| imm(cx, "glass_arcs", 0x58C5, at);
-    let hop = |at: i64| imm(cx, "end_hops", 0x50EF, at);
-    let turns = cx.table("glass_turns");
-    let turn = |k: i64| turns.get(usize::try_from(k.rem_euclid(8)).unwrap_or(0)).copied().unwrap_or(0);
-    let crash = cx.table("glass_crash");
-    let script = match Bartender::end_pose(cx, w3) {
-        Pose::End { script, .. } => script,
-        _ => -1,
-    };
-    let interlude_b = (w3 >> 8) & 3 != 3 && w3 & END_INTERLUDE_B != 0;
-    // Where he stood at the kick: script 3's interludes move him after it
-    // (tapper_bars, on frames before this one's), so those moves come off.
-    let (mut my, mut mx) = (me.y.floor(), me.x.floor());
-    if script == 3 {
-        let away = if left { 1 } else { -1 };
-        let hops = cx.table("hop_steps");
-        let step = |k: i64| hops.get(usize::try_from(k).unwrap_or(0)).map_or(0, |&v| if v >= 0x80 { v - 0x100 } else { v });
-        let first = if interlude_b {
-            if n > 194 {
-                mx -= 5 * away;
-                my -= 5;
-            }
-            if n > 196 {
-                mx -= 14 * away;
-                my += 9;
-            }
-            200
-        } else {
-            192
-        };
-        for k in (0..10).filter(|k| first + 5 * k < n) {
-            mx -= step(k);
-            my -= if k % 2 == 0 { 5 } else { -5 };
-        }
-        mx &= 0xff;
-    }
-    // Where he stood before the step: the glass is placed from there
-    // ($469F reads his x before $46B4 to $46BF step him). On 109 itself
-    // tapper_bars takes the step after this is read, so his x is still
-    // the one before it (tapper.l1.001 frame 226: the glass at 175, not
-    // 174).
-    let stood = if n == 109 {
-        mx
-    } else if left {
-        mx + 1
-    } else {
-        mx - 1
-    };
-    let gx = if left { stood + b(0x46A3) - b(0x46AC) } else { stood + b(0x46A3) };
-    let flags = if left { b(0x46B0) } else { b(0x469E) };
-    let gy = my - b(0x4693);
-    let at_side = |y: i64, pic: i64| BonusObj { at: 0xE2E2, y: y & 0xff, flags, pic, x: gx & 0xff };
-    if (109..124).contains(&n) {
-        return vec![at_side(gy, b(0x469A))];
-    }
-    if (124..128).contains(&n) {
-        return vec![at_side(gy + b(0x46D8), b(0x46D3))];
-    }
-    let t = n - 128;
-    if t < 0 {
-        return Vec::new();
-    }
-    let y0 = gy + b(0x46D8);
-    let pic = b(0x46FC);
-    let dir = if left { 1 } else { -1 };
-    let glass = |y: i64, flags: i64, pic: i64, x: i64| vec![BonusObj { at: 0xE356, y: y & 0xff, flags, pic, x: x & 0xff }];
-    if script == 4 {
-        // $594D: up c a step; after each step's wait, gone at $EE.
-        let (c, top) = (imm(cx, "end_lift", 0x594D, 0x5953), imm(cx, "end_lift", 0x594D, 0x5980));
-        let last = (1..64).find(|&j| y0 + c * j >= top).unwrap_or(64);
-        if t >= 2 * last {
-            return Vec::new();
-        }
-        let k = t / 2 + 1;
-        return glass(y0 + c * k, turn(k), pic, gx);
-    }
-    // The arc: $58C5 (scripts 0, 3) or $5904 (1, 2).
-    let wide = script == 0 || script == 3;
-    let (c0, steps) = if wide { (arc(0x58C6), arc(0x58CB)) } else { (arc(0x5905), arc(0x590A)) };
-    let along = |k: i64| if wide { k } else { (k + 1) / 2 };
-    let at_step = |k: i64| -> (i64, i64) { (y0 + (0..k).map(|j| c0 - j).sum::<i64>(), gx + dir * along(k)) };
-    if t < 2 * steps {
-        let k = t / 2 + 1;
-        let (y, x) = at_step(k);
-        return glass(y, turn(k), pic, x);
-    }
-    let (ye, xe) = at_step(steps);
-    let fe = turn(steps);
-    let u = t - 2 * steps;
-    match script {
-        0 if u < 12 => {
-            // $4887: 3 lower; $45E3: a picture a frame.
-            let p = crash.get(usize::try_from(u).unwrap_or(0)).copied().unwrap_or(pic);
-            glass(ye - 3, fe, p, xe)
-        }
-        1 if u < 12 => {
-            let p = crash.get(usize::try_from(u).unwrap_or(0)).copied().unwrap_or(pic);
-            glass(ye, fe, p, xe)
-        }
-        2 => {
-            // $2DF7: at his feet.
-            let d = imm(cx, "glass_down", 0x2DF7, 0x2E08);
-            let x = mx + if left { d } else { 0 };
-            glass(my, imm(cx, "glass_down", 0x2DF7, 0x2E0F), imm(cx, "glass_down", 0x2DF7, 0x2E13), x)
-        }
-        3 => {
-            // $50EF/$51A9's bounce: the same code from either start.
-            let (c, nb, m4) = (hop(0x50F9), hop(0x50FB), hop(0x5116));
-            let bounce = |m: i64| (ye + (0..m).map(|j| c - j).sum::<i64>(), xe + dir * m);
-            if u < 2 * nb {
-                let m = u / 2 + 1;
-                let (y, x) = bounce(m);
-                return glass(y, turn(m % m4), pic, x);
-            }
-            let (yb, xb) = bounce(nb);
-            let (f, p) = if interlude_b { (hop(0x51F0), hop(0x51F4)) } else { (hop(0x5136), hop(0x513A)) };
-            let w = u - 2 * nb;
-            if !interlude_b || w < 8 {
-                return glass(yb, f, p, xb);
-            }
-            // $5263: 10 hops of 5 frames from 8 on, the glass on his head.
-            let (hc, hw) = (hop(0x5266), hop(0x529E));
-            let k = ((w - 8) / hw + 1).min(10);
-            let dy = if k % 2 == 1 { hc } else { 0 };
-            let dx: i64 = (0..k)
-                .map(|i| {
-                    let v = hop(0x519F + i);
-                    if v >= 0x80 { v - 0x100 } else { v }
-                })
-                .sum();
-            glass(yb + dy, f, p, xb + dx)
-        }
-        _ => Vec::new(),
-    }
-}
-
 /// A one-byte table's byte (an immediate the round's code writes, lifted
 /// from the player's romset).
 fn byte_of(cx: &ExtCx<'_>, name: &str) -> i64 {
     cx.table(name).first().copied().unwrap_or(0)
-}
-
-/// The bonus round's pictures on the round's frame (`bonus_round`'s
-/// count), as $2500 to $296F write them, and the line of text it shows
-/// (counter bonus_text). The objects from E262 come in at frame 23
-/// ($255F: bonus_objects, the six cans of two sprites each and the
-/// bartender's four); each shake (from 53, 29 frames) puts the bandit
-/// (E226, E22A) at the shaken can's place from bonus_bandit_places
-/// ($25A3), moves his first sprite 16 frames ($25D4), shows his hand
-/// (E35A) 5 ($25E3) and shakes the can twice, hiding it 2 frames of
-/// each 4 ($260B to $2645). Then he walks off 2 a frame ($2669) to
-/// bonus_bandit_stop and blinks five times of 8 ($2684). Each swap of the
-/// shuffle ($4F17 with 9 frames, $5003 with 5) lifts the next can, moves
-/// the pair 8 a frame across and puts it down; their places come back as
-/// the objects trade. The bartender stands at the pointer's can ($2720)
-/// from 10 frames after the shuffle; a choice ($2787) changes his
-/// pictures for 20 frames, then a win ($27C2) opens the can (E2AA) and a
-/// loss ($284D) sprays it first.
-fn bonus_scene(cx: &ExtCx<'_>, fb: &gp_sim::world::Body, cleared: i64, done: bool) -> (Vec<BonusObj>, i64) {
-    let c = (fb.ext[3] >> 24) & 0xffff;
-    if done || c < 23 {
-        return (Vec::new(), 0);
-    }
-    let table = cx.table("bonus_objects");
-    let mut objs: Vec<BonusObj> = (0..16)
-        .map(|i| {
-            let r = table.get(i * 4..i * 4 + 4).unwrap_or(&[0, 0, 0, 0]);
-            BonusObj { at: 0xE262 + 4 * i as i64, y: r[0], flags: r[1], pic: r[2], x: r[3] }
-        })
-        .collect();
-    let places = cx.table("bonus_bandit_places");
-    let place = |k: i64| -> (i64, i64) {
-        let k = usize::try_from(k).unwrap_or(0);
-        (places.get(2 * k).copied().unwrap_or(0), places.get(2 * k + 1).copied().unwrap_or(0))
-    };
-    let field = |at: u32| (fb.ext[2] >> at) & 7;
-    let (unshaken, pick, ptr, shaking) = (field(40), field(43), field(46), field(55));
-    let fast = cleared >= 6;
-    let d = if fast { 5 } else { 9 };
-    let start = if c >= 198 { shuffle_start(cx, shaking) } else { i64::MAX / 2 };
-    let shuffle_end = start + 16 * d;
-    let mut text = 0;
-    let bf = byte_of(cx, "bandit_flags");
-    let hf = byte_of(cx, "hand_flags");
-    // The bandit's two sprites and his hand.
-    let mut bandit = [BonusObj { at: 0xE226, y: 0, flags: bf, pic: 0, x: 0 }, BonusObj { at: 0xE22A, y: 0, flags: bf, pic: 0, x: 0 }];
-    let mut hand = BonusObj { at: 0xE35A, y: 0, flags: hf, pic: 0, x: 0 };
-    // $253D: the round's first line while the cans wait ($2579), still up
-    // on the first shake's frame, its line going a frame after the bandit
-    // comes (tapper.bonus.001 frame 31).
-    if c <= 53 {
-        text = 1;
-    }
-    if c < 53 {
-        // The cans wait: no bandit yet.
-    } else if c < 53 + 5 * 29 {
-        let f = (c - 53) % 29;
-        let (ty, tx) = place(shaking);
-        let shake = matches!(f, 21 | 22 | 25 | 26);
-        bandit[0] = BonusObj {
-            y: ty + f.min(15) + 1,
-            pic: byte_of(cx, if shake { "bandit_pic_shake" } else { "bandit_pic_top" }),
-            x: tx,
-            ..bandit[0]
-        };
-        if f < 16 {
-            bandit[1] = BonusObj { y: ty, pic: byte_of(cx, "bandit_pic_bottom"), x: tx, ..bandit[1] };
-        } else {
-            hand = if shake {
-                BonusObj { y: ty + 32, pic: byte_of(cx, "hand_pic_shake"), x: tx, ..hand }
-            } else {
-                BonusObj { y: ty + 16, pic: byte_of(cx, "hand_pic"), x: (tx + 16) & 0xff, ..hand }
-            };
-            if shake {
-                objs[usize::try_from(2 * shaking).unwrap_or(0)].y = 0;
-            }
-        }
-    } else {
-        // The walk off ($2655 to $2680) from the last shake's place, then
-        // the blink ($2684 to $26A7), then standing there.
-        let (ty, tx) = place(shaking);
-        let steps = bandit_walk(cx, shaking);
-        let w = (c - 198 + 1).min(steps);
-        let blink = c - 198 - steps;
-        let off = (0..40).contains(&blink) && blink % 8 < 4;
-        bandit[0] = BonusObj {
-            y: ty + 16,
-            pic: byte_of(cx, if off { "bandit_pic_shake" } else { "bandit_pic_top" }),
-            x: (tx - 2 * w) & 0xff,
-            ..bandit[0]
-        };
-        if !off {
-            bandit[1] = BonusObj { y: ty + 16, pic: byte_of(cx, "bandit_pic_walk"), x: (tx + 16 - 2 * w) & 0xff, ..bandit[1] };
-        }
-    }
-    // The shuffle's swap under way: the pair or pairs it names, each can
-    // and the one after it.
-    if (start..shuffle_end).contains(&c) {
-        let f = (c - start) % d;
-        let pairs = flow_table(cx, "bonus_pairs");
-        let can = |w: usize| -> i64 {
-            let a = pairs.get(2 * w).copied().unwrap_or(0) + 256 * pairs.get(2 * w + 1).copied().unwrap_or(0);
-            (a - 0xE262).div_euclid(8)
-        };
-        let p = usize::try_from(pick).unwrap_or(0);
-        let firsts = if fast { vec![can(p)] } else { vec![can(2 * p), can(2 * p + 1)] };
-        let (lift, across) = if fast {
-            (if f == 4 { 0 } else { 8 }, 8 * f.clamp(0, 3))
-        } else {
-            (4 * (f + 1).min(3).min(9 - f - 1).max(0), 8 * (f - 2).clamp(0, 3))
-        };
-        for a in firsts {
-            let (ia, ib) = (usize::try_from(2 * a).unwrap_or(0), usize::try_from(2 * a + 2).unwrap_or(0));
-            if ib < 12 {
-                objs[ib].y -= lift;
-                objs[ib].x = (objs[ib].x - across) & 0xff;
-                objs[ia].x = (objs[ia].x + across) & 0xff;
-            }
-        }
-    }
-    if c >= shuffle_end {
-        let next = (fb.ext[3] >> 48) & 0xffff;
-        let at = (next >= 0x8000).then_some(next - 0x8000);
-        if c >= shuffle_end + 10 {
-            // $2720: the bartender at the pointer's can.
-            let (ty, tx) = place(ptr);
-            let names = match at {
-                Some(at) if c >= at + 20 && ptr == unshaken => ["bartender_pic_win_1", "bartender_pic_win_2", "bartender_pic_win_3"],
-                Some(at) if c >= at + 76 && ptr != unshaken => ["bartender_pic_lose_1", "bartender_pic_lose_2", "bartender_pic_lose_3"],
-                // A choice made by the last read of B or after a move is
-                // set ahead (at the read's frame); his pictures change on
-                // it, not before (tapper.bonus.002 frames 935 and 936).
-                Some(at) if c >= at => ["bartender_pic_open_1", "bartender_pic_open_2", "bartender_pic_open_3"],
-                _ => ["bartender_pic_wait_1", "bartender_pic_wait_2", "bartender_pic_wait_3"],
-            };
-            let (fl, fr) = (byte_of(cx, "bartender_flags"), byte_of(cx, "bartender_flags_right"));
-            let pics = names.map(|n| byte_of(cx, n));
-            objs[12] = BonusObj { at: 0xE292, y: ty + 16, flags: fl, pic: pics[0], x: (tx + 5) & 0xff };
-            objs[13] = BonusObj { at: 0xE296, y: ty + 16, flags: fl, pic: pics[1], x: (tx + 21) & 0xff };
-            objs[14] = BonusObj { at: 0xE29A, y: ty + 32, flags: fl, pic: pics[2], x: (tx + 5) & 0xff };
-            objs[15] = BonusObj { at: 0xE29E, y: ty + 32, flags: fr, pic: pics[2], x: (tx + 21) & 0xff };
-        }
-        // $26BF to $26DA queue the four lines with $5F44 as the shuffle
-        // ends; the vblank's $5CED copies them in on the next frame
-        // (tapper.bonus.001, .002 and .003 frame 410: blank on the
-        // shuffle's last, the lines from the frame after).
-        if c > shuffle_end {
-            text = 2;
-        }
-        if let Some(at) = at
-            && c >= at + 20
-        {
-            let k = usize::try_from(2 * ptr).unwrap_or(0);
-            let (cy, cxp) = (objs[k].y, objs[k].x);
-            let beer = |dy: i64, pic: &str, dx: i64| BonusObj {
-                at: 0xE2AA,
-                y: cy + dy,
-                flags: byte_of(cx, "beer_flags"),
-                pic: byte_of(cx, pic),
-                x: (cxp + dx) & 0xff,
-            };
-            if ptr == unshaken {
-                // $27C2: the can opened, the win's lines, then the second
-                // blinking every 10 frames from 10 on ($282E): six turns
-                // of B ($2830, off when B is even), the last on from 60,
-                // then $296F with both lines left up (tapper.bonus.001
-                // frames 1022 to 1041).
-                objs.push(beer(16, "beer_pic", -11));
-                objs[k].y = 0;
-                // The lines come a frame after the can and the points: the
-                // instructions stay up on the check's frame, and the blink
-                // runs a frame behind it (tapper.bonus.001 frames 956, 966).
-                let t = c - at - 21;
-                text = if t < 0 {
-                    2
-                } else if t < 10 || t >= 60 || ((t - 10) / 10) % 2 == 1 {
-                    3
-                } else {
-                    4
-                };
-            } else {
-                // $284D: the can's top for 2 frames, the spray, then the
-                // can opened and the loss's line ($28F2). As the win's, the
-                // lines change a frame after the code queues them ($5CED's
-                // copy): the instructions stay up on the check's frame and
-                // the loss's line comes a frame after the can is opened
-                // (tapper.bonus.002 frames 956 and 1012).
-                text = if c < at + 21 { 2 } else { 0 };
-                if c < at + 22 {
-                    objs.push(beer(2, "beer_pic_spray", -2));
-                } else if c < at + 76 {
-                    // The can's top stays through the burst, its flags 0
-                    // ($28AC), until the can is opened (tapper.bonus.002).
-                    objs.push(BonusObj { flags: 0, ..beer(2, "beer_pic_spray", -2) });
-                    // $28AD: the burst, its 27 objects (bonus_burst) put in
-                    // from E2B2 one a frame, x by the can's, then from
-                    // $28D9 taken away one a frame from the last; the
-                    // first stays until the can is opened. After each odd
-                    // step of either loop $49A3 turns bit $10 of every
-                    // slot's flags, so an object's bit counts the odd
-                    // put-in steps from its own on and the odd take-away
-                    // steps so far.
-                    let t = c - (at + 22);
-                    let rows = cx.table("bonus_burst");
-                    // The odd numbers from a to b.
-                    let odd = |a: i64, b: i64| if b < a { 0 } else { (b + 1) / 2 - a / 2 };
-                    let (put, taken) = ((t - 1).min(26), t - 28);
-                    for m in 0..27i64 {
-                        let shown = t > m && (m == 0 || t < 55 - m);
-                        let r = rows.get(usize::try_from(4 * m).unwrap_or(0)..usize::try_from(4 * m + 4).unwrap_or(0));
-                        if let (true, Some(r)) = (shown, r) {
-                            let turns = odd(m, put) + odd(0, taken);
-                            let flags = r[1] ^ (0x10 * (turns & 1));
-                            objs.push(BonusObj { at: 0xE2B2 + 4 * m, y: r[0], flags, pic: r[2], x: (r[3] + cxp) & 0xff });
-                        }
-                    }
-                } else {
-                    objs.push(beer(16, "beer_pic", -11));
-                    objs[k].y = 0;
-                    if c >= at + 77 {
-                        text = 5;
-                    }
-                    // $2931 and $2934 call $3BFF twice: two drops (E2B2,
-                    // E2B6) from his feet, x 4 and 12 past his first
-                    // sprite, falling 1 each 2 frames for 40 frames, each
-                    // step turning bit $10 of both flags ($3C39, $3C3C);
-                    // a new call sets the first's flags again and leaves
-                    // the second's (the burst's last, $13, on the first
-                    // call); $2937 and $293B take them away
-                    // (tapper.bonus.002 from frame 1013).
-                    let t = c - (at + 76);
-                    if (0..80).contains(&t) {
-                        let (ty, tx) = place(ptr);
-                        let (call, k) = (t / 40, (t % 40) / 2);
-                        let first = byte_of(cx, "bonus_drop_flags");
-                        let turned = if k % 2 == 1 { first ^ 0x10 } else { first };
-                        let second = if k == 0 && call == 0 { first ^ 0x10 } else { turned };
-                        let pic = byte_of(cx, "bonus_drop_pic");
-                        for (m, (flags, dx)) in [(turned, 9), (second, 17)].into_iter().enumerate() {
-                            objs.push(BonusObj { at: 0xE2B2 + 4 * m as i64, y: ty + 32 - k, flags, pic, x: (tx + dx) & 0xff });
-                        }
-                    }
-                    // $293F to $296D: the can that wasn't shaken (the first
-                    // from E262 whose second sprite's flags are 0) blinks,
-                    // its y 0 a frame and back a frame, 12 times, before
-                    // $296F's wait (tapper.bonus.002 frames 1093 to 1115).
-                    if (80..104).contains(&t) && (t - 80) % 2 == 0 {
-                        objs[usize::try_from(2 * unshaken).unwrap_or(0)].y = 0;
-                    }
-                }
-            }
-        }
-    }
-    objs.extend(bandit);
-    objs.push(hand);
-    objs.retain(|o| o.y != 0);
-    (objs, text)
 }
 
 /// GAME OVER on the bottom bar (counter game_over_text): $2441 with no
@@ -3571,7 +3166,7 @@ fn initials_screen(cx: &mut ExtCx<'_>) -> bool {
 }
 
 /// The cheerleader's bodies: bonus_object ones that the model's scene
-/// cheerleader marks with word 2 1; place_objects leaves them to it.
+/// cheerleader marks with word 2 1; the other scenes leave them to it.
 fn is_cheerleader(b: &gp_sim::world::Body) -> bool {
     b.ext[2] == 1
 }
@@ -3858,28 +3453,6 @@ fn bar_ends_going(cx: &ExtCx<'_>) -> bool {
         return false;
     };
     cx.requests().iter().any(|r| matches!(r, gp_sim::ext::Request::RunScene(i) if *i == scene))
-}
-
-/// A bar end whose object (E356 on) a hook's object takes is that object
-/// now, so it goes: the end script's glass is put in E356 ($46E2 on), and
-/// a clip started inside the script loads it as the bar end of slot 0,
-/// which then stood where the glass was while the glass moved on
-/// (tapper.clear.004, frames 8 to 58: one glass on his head, and one left
-/// behind).
-fn bar_ends_taken(cx: &mut ExtCx<'_>, want: &[BonusObj]) {
-    let Some(ek) = cx.kind("bar_end") else { return };
-    let gone: Vec<usize> = cx.requests().iter().filter_map(|r| if let gp_sim::ext::Request::Remove(i) = r { Some(*i) } else { None }).collect();
-    let ids: Vec<usize> = cx
-        .world
-        .bodies
-        .iter()
-        .enumerate()
-        .filter(|(i, b)| b.alive && b.kind == ek && !gone.contains(i) && want.iter().any(|o| o.at == 0xE356 + 4 * (b.ext[1] - 1)))
-        .map(|(i, _)| i)
-        .collect();
-    for id in ids {
-        cx.remove(id);
-    }
 }
 
 /// The frame's palette cycles ($01CC, from the interrupt every frame while
@@ -4425,7 +3998,7 @@ impl Ext for Bars {
         // starts in $58C5's first wait, E3A9 $5901 with B 22): $58C5
         // (scripts 0 and 3, 22 steps) or $5904 (scripts 1 and 2, 21), each
         // a step and a wait of 2 with B counting the steps down, from the
-        // end's frame 128 (kicked_glass). $232B's place and B give the
+        // end's frame 128 (the model's scene end_glass). $232B's place and B give the
         // frame, as for $51A9 in `step`, less the frames the wait has left
         // (the timer for $2346, none in state 16). The end's draws before
         // it are taken as if $4742 ran once, which the poses count the same
@@ -4544,27 +4117,10 @@ impl Ext for Bars {
         // E715 and E714, so the loaded frame would show the tap with no mug
         // until then (tapper.drink-far-end.001 frames 0 and 1: E715 0 and
         // E714 1, the full mug's three layers at 380,178 to 380,194). Placed
-        // here as `step` places them (the level's end's objects here, the
-        // play pour's by the scene after the load's spawns); a layer
-        // already loaded is kept, so a second load adds none.
-        let mut layers_at = false;
-        let mut end_at = None;
-        if let Some(ok) = cx.kind("bonus_object") {
-            let key = |at: i64| (at - 0xE18E) / 4 + 1;
-            let have: Vec<i64> = cx.world.bodies.iter().filter(|b| b.alive && b.kind == ok).map(|b| b.ext[1]).collect();
-            let (end_objs, layers, end) = pour_layers(cx, false);
-            layers_at = layers;
-            end_at = end;
-            for o in end_objs.into_iter().filter(|o| !have.contains(&key(o.at))) {
-                let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ok, Fx::from_int(o.x), Fx::from_int(o.y), false);
-                b.ext[0] = o.flags | (o.pic << 8);
-                b.ext[1] = key(o.at);
-                let id = cx.world.bodies.len()
-                    + cx.requests().iter().filter(|r| matches!(r, gp_sim::ext::Request::Spawn { .. })).count();
-                cx.spawn(ok, b.x, b.y, false);
-                cx.set_body(id, b);
-            }
-        }
+        // here as `step` places them, by the scenes after the load's
+        // spawns, which keep a layer already loaded, so a second load adds
+        // none.
+        let (layers_at, end_at) = if cx.kind("bonus_object").is_some() { pour_layers(cx, false) } else { (false, None) };
         if let Some(state) = bubbles_at {
             run_bubbles(cx, true, state);
         }
@@ -4671,13 +4227,7 @@ impl Ext for Bars {
                     cx.fire_own("instructions.start");
                 }
                 Some(_) => {}
-                None => {
-                    for name in ["bonus_object", "scene_customer"] {
-                        if let Some(k) = cx.kind(name) {
-                            place_objects(cx, k, &[]);
-                        }
-                    }
-                }
+                None => run_round(cx, Round::Off),
             }
             game_over_text(cx);
             room_moments(cx);
@@ -4721,9 +4271,9 @@ impl Ext for Bars {
         // scenes do it as the step ends (run_dancer_ops).
         let dancer_k = cx.kind("dancer");
         let mut dancer_ops: Vec<DancerOp> = Vec::new();
-        // The bonus round's pictures this frame (bonus_scene), with its line
-        // of text; None out of the round.
-        let mut bonus_objs: Option<(Vec<BonusObj>, i64)> = None;
+        // The bonus round this frame: whether it draws and what with
+        // (the model's scene bonus_round_objects).
+        let mut round = Round::Off;
         // Word 0 above the walk: E72E (customers' throws left to the next
         // tip), E72F (tips left this level) and E006 (the tips setting,
         // copied from the program's defaults at boot by $0517).
@@ -6370,7 +5920,7 @@ impl Ext for Bars {
             // (bonus_card); the level's last frame and the round's first
             // still have the old one (tapper.l9.001 frame 1734).
             bonus_card(cx, (fb.ext[3] >> 24) & 0xffff, cleared);
-            bonus_objs = Some(bonus_scene(cx, &fb, cleared, next));
+            round = round_draws(&fb, next);
             if next {
                 // $2500 returns to $569D: $56A0's $2EA1, then the setup
                 // ($2304, $22F7), state 8 as at a level's end.
@@ -6401,22 +5951,7 @@ impl Ext for Bars {
                 // The round's objects as the clip's start loaded them stay
                 // up through the wait, with its line (bonus_text, which
                 // `loaded` set).
-                if let Some(ok) = cx.kind("bonus_object") {
-                    let objs: Vec<BonusObj> = cx
-                        .world
-                        .bodies
-                        .iter()
-                        .filter(|b| b.alive && b.kind == ok && b.ext[1] > 0)
-                        .map(|b| BonusObj {
-                            at: 0xE18E + 4 * (b.ext[1] - 1),
-                            y: b.y.floor(),
-                            flags: b.ext[0] & 0xff,
-                            pic: (b.ext[0] >> 8) & 0xff,
-                            x: b.x.floor(),
-                        })
-                        .collect();
-                    bonus_objs = Some((objs, cx.counter("bonus_text").unwrap_or(0)));
-                }
+                round = Round::Hold;
             }
             cx.set_body(fid, fb);
         } else if (state == 15 || state == 16) && sub == 7 && let Some((fid, mut fb)) = flow {
@@ -7487,27 +7022,14 @@ impl Ext for Bars {
         game_over_text(cx);
         room_moments(cx);
         let cheering = initials_screen(cx);
-        // The bonus round's objects, by address: one kept is the same
-        // body, one gone (y 0, or out of the round) is removed.
         // The drinkers' bubbles: the model's scene customer_bubbles places
         // them on the frames the play routine makes them.
         let mut bubbles_on = false;
         let mut layers_on = false;
         let mut end_on = None;
-        if let Some(ok) = cx.kind("bonus_object") {
-            let in_round = bonus_objs.is_some();
-            let (mut want, mut text) = bonus_objs.unwrap_or_default();
-            // When the round returns ($296F's 15 frames), its last line stays
-            // on the screen until the next setup draws the stage ($5DF6
-            // clears counter bonus): tapper.bonus.001 frames 1032 to 1041.
-            // Only once the round draws nothing: the loss's spray has no line
-            // while its objects are up.
-            if text == 0 && want.is_empty() && cx.counter("bonus") == Some(1) {
-                text = cx.counter("bonus_text").unwrap_or(0);
-            }
-            if !in_round {
-                let (end_objs, layers, end) = pour_layers(cx, end_twice_now);
-                want.extend(end_objs);
+        if cx.kind("bonus_object").is_some() {
+            if round == Round::Off {
+                let (layers, end) = pour_layers(cx, end_twice_now);
                 layers_on = layers;
                 end_on = end;
                 // $1CE1's $1D3C empties the bubbles as the slide starts, and
@@ -7526,42 +7048,33 @@ impl Ext for Bars {
                     .is_some_and(|b| b.y.floor() == 0);
                 bubbles_on = !(bubbles_gone || set_up || sliding || off_bar);
             }
-            if cx.counter("bonus_text") != Some(text) {
-                cx.set_counter("bonus_text", text);
-            }
-            // E2E6 is the bartender's own object, sprite RAM entry 87, the
-            // player's (present.sprite_order): in a loss the burst's 14th
-            // row ($28AD) is put there. As a bonus_object it wanted the
-            // entry the player (at y 0 through the round) had, and was
-            // drawn under the row before it, so the player draws it, as
-            // the instruction scene's bartender is; the
-            // burst's 14th row went under its 13th (tapper.bonus.002
-            // frames 973 to 1000).
-            if in_round
-                && let Some(pk) = cx.kind("player")
-                && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk).map(|(i, b)| (i, *b))
-            {
-                let mut b = pb;
-                match want.iter().position(|o| o.at == 0xE2E6) {
-                    Some(k) => {
-                        let o = want.remove(k);
-                        b.x = Fx::from_int(o.x);
-                        b.y = Fx::from_int(o.y);
-                        b.ext[2] = (b.ext[2] & !(0xffff << 16)) | ((o.flags & 0xff) << 16) | ((o.pic & 0xff) << 24);
+            match round {
+                // The scene sets the line.
+                Round::Draw(_) => {}
+                // The round's last wait from a clip's start keeps the line
+                // `loaded` set, and the objects it loaded: E2E6, the
+                // bartender's own object, is the player's (sprite RAM entry
+                // 87), at y 0 while the round's other objects are up.
+                Round::Hold => {
+                    let up = cx.kind("bonus_object").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k && b.ext[1] > 0));
+                    if up
+                        && let Some(pk) = player_k
+                        && let Some((pid, mut b)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk).map(|(i, b)| (i, *b))
+                        && b.y != Fx::ZERO
+                    {
+                        b.y = Fx::ZERO;
+                        cx.set_body(pid, b);
                     }
-                    // $28D9 takes it away (its y 0) while the round's
-                    // other objects are still up.
-                    None if !want.is_empty() => b.y = Fx::ZERO,
-                    None => {}
                 }
-                if b.x != pb.x || b.y != pb.y || b.ext != pb.ext {
-                    cx.set_body(pid, b);
+                // When the round returns ($296F's 15 frames), its last line
+                // stays on the screen until the next setup draws the stage
+                // ($5DF6 clears counter bonus): tapper.bonus.001 frames 1032
+                // to 1041.
+                Round::Off | Round::Idle => {
+                    if cx.counter("bonus") != Some(1) && cx.counter("bonus_text").is_some_and(|t| t != 0) {
+                        cx.set_counter("bonus_text", 0);
+                    }
                 }
-            }
-            bar_ends_taken(cx, &want);
-            place_objects(cx, ok, &want);
-            if let Some(sk) = cx.kind("scene_customer") {
-                place_objects(cx, sk, &[]);
             }
         }
         if sprites_gone_next {
@@ -7575,6 +7088,7 @@ impl Ext for Bars {
         run_bubbles(cx, bubbles_on, state);
         run_layers(cx, layers_on);
         run_end_objects(cx, end_on);
+        run_round(cx, round);
         cheerleader(cx, cheering);
         if let Some(name) = intro_scene {
             cx.run_scene(name);

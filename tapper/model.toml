@@ -2752,7 +2752,7 @@ x = 0
 y = 0
 
 [entities.bonus_object]
-description = "A sprite object of the bonus round ($2500 to $296F): the cans, the bandit and his hand, the bartender and the opened can, 4 bytes each (y, flags, picture, x) from E226 to E35A. tapper_bars places and moves them as the round's code writes them, by place. Word 0 is the flags and 256 times the picture, word 1 the object's place from E18E plus 1, its sprite RAM entry as for the other kinds, word 2 1 for the cheerleader's three (the scene cheerleader's; tapper_bars leaves those to it). Drawn, never compared"
+description = "A sprite object from E18E, 4 bytes each (y, flags, picture, x), made and moved by the model's scenes: the bonus round's ($2500 to $296F: the cans, the bandit and his hand, the bartender, the opened can, the burst; bonus_round_objects, word 2 3), the level end's layers, bubbles and glass (end_layers, end_bubbles, end_glass, word 2 2), the cheerleader's three (cheerleader, word 2 1) and the instruction scene's (instr_object, word 2 0, as a clip's start loads them; loose_objects_go takes those away out of the scene). Word 0 is the flags and 256 times the picture, word 1 the object's place from E18E plus 1, its sprite RAM entry as for the other kinds. Drawn, never compared"
 ext = "tapper_bonus_object"
 no_slot = true
 role = "npc"
@@ -4872,6 +4872,390 @@ description = "The frames since the attract mode began (its logo, $3D76), 0 out 
 [counters.attract_screen]
 description = "The attract mode's screen: 1 the logo's ($3D76), 2 the demo's ($4AAA) from attract_demo frames in, 3 the high scores after its demo game ($4A37), 0 out of the attract mode (E3BD not 1); tapper_flow sets it each frame from the attract's frames, and the looks pick the screen by it"
 
+[counters.bn_a]
+description = "The scenes bonus_pair_can and bonus_swap: a can, 0 to 5"
+
+[counters.bn_across]
+description = "The scene bonus_round_objects: how far the swap's pair has moved across this frame"
+
+[counters.bn_at]
+description = "The bonus round: the round's frame the choice was made on (the stick), -1 before it, which tapper_bars sets for bonus_round_objects"
+
+[counters.bn_bp0]
+description = "The bonus round's bandit's first sprite (E226): its picture"
+
+[counters.bn_bp1]
+description = "The bonus round's bandit's second sprite (E22A): its picture"
+
+[counters.bn_burst]
+description = "The scenes bonus_round_objects and bonus_burst_objects: 1 while the loss's burst is up"
+
+[counters.bn_bx0]
+description = "The bonus round's bandit's first sprite (E226): its x"
+
+[counters.bn_bx1]
+description = "The bonus round's bandit's second sprite (E22A): its x"
+
+[counters.bn_by0]
+description = "The bonus round's bandit's first sprite (E226): its y, 0 for none"
+
+[counters.bn_by1]
+description = "The bonus round's bandit's second sprite (E22A): its y, 0 for none"
+
+[counters.bn_c]
+description = "The bonus round's frame (bonus_round's count), which tapper_bars sets before it runs the scene bonus_round_objects"
+
+[counters.bn_cx]
+description = "The scenes bonus_round_objects, bonus_opened, bonus_spray and bonus_burst_objects: the x of the first object of the can pointed at"
+
+[counters.bn_cy]
+description = "The scenes bonus_round_objects, bonus_opened and bonus_spray: the y of the first object of the can pointed at"
+
+[counters.bn_d]
+description = "The scene bonus_round_objects: the frames of a swap (9 for $4F17, 5 for $5003)"
+
+[counters.bn_dc]
+description = "The scene bonus_round_objects: which call of $3BFF the drops are in, 0 or 1"
+
+[counters.bn_df]
+description = "The scenes bonus_round_objects and bonus_burst_objects: the first drop's flags"
+
+[counters.bn_df2]
+description = "The scenes bonus_round_objects and bonus_burst_objects: the second drop's flags"
+
+[counters.bn_dk]
+description = "The scene bonus_round_objects: the drops' steps down in this call"
+
+[counters.bn_dy]
+description = "The scenes bonus_round_objects and bonus_burst_objects: the drops' y, 0 for none"
+
+[counters.bn_end]
+description = "The scene bonus_round_objects: the round's frame the shuffle ends"
+
+[counters.bn_f_0]
+description = "The scene bonus_round_objects: the flags of object 0 of the 16 from E262"
+
+[counters.bn_f_1]
+description = "The scene bonus_round_objects: the flags of object 1 of the 16 from E262"
+
+[counters.bn_f_10]
+description = "The scene bonus_round_objects: the flags of object 10 of the 16 from E262"
+
+[counters.bn_f_11]
+description = "The scene bonus_round_objects: the flags of object 11 of the 16 from E262"
+
+[counters.bn_f_12]
+description = "The scene bonus_round_objects: the flags of object 12 of the 16 from E262"
+
+[counters.bn_f_13]
+description = "The scene bonus_round_objects: the flags of object 13 of the 16 from E262"
+
+[counters.bn_f_14]
+description = "The scene bonus_round_objects: the flags of object 14 of the 16 from E262"
+
+[counters.bn_f_15]
+description = "The scene bonus_round_objects: the flags of object 15 of the 16 from E262"
+
+[counters.bn_f_2]
+description = "The scene bonus_round_objects: the flags of object 2 of the 16 from E262"
+
+[counters.bn_f_3]
+description = "The scene bonus_round_objects: the flags of object 3 of the 16 from E262"
+
+[counters.bn_f_4]
+description = "The scene bonus_round_objects: the flags of object 4 of the 16 from E262"
+
+[counters.bn_f_5]
+description = "The scene bonus_round_objects: the flags of object 5 of the 16 from E262"
+
+[counters.bn_f_6]
+description = "The scene bonus_round_objects: the flags of object 6 of the 16 from E262"
+
+[counters.bn_f_7]
+description = "The scene bonus_round_objects: the flags of object 7 of the 16 from E262"
+
+[counters.bn_f_8]
+description = "The scene bonus_round_objects: the flags of object 8 of the 16 from E262"
+
+[counters.bn_f_9]
+description = "The scene bonus_round_objects: the flags of object 9 of the 16 from E262"
+
+[counters.bn_hp]
+description = "The bonus round's bandit's hand (E35A): its picture"
+
+[counters.bn_hx]
+description = "The bonus round's bandit's hand (E35A): its x"
+
+[counters.bn_hy]
+description = "The bonus round's bandit's hand (E35A): its y, 0 for none"
+
+[counters.bn_i]
+description = "The scenes bonus_round_objects and bonus_can: an object of the 16 from E262"
+
+[counters.bn_j]
+description = "The scene bonus_burst_objects: a step counted"
+
+[counters.bn_key]
+description = "The scenes bonus_place and bonus_put: the object's word 1, its place from E18E plus 1"
+
+[counters.bn_kf]
+description = "The bonus round's can top or beer (E2AA): its flags"
+
+[counters.bn_kp]
+description = "The bonus round's can top or beer (E2AA): its picture"
+
+[counters.bn_kx]
+description = "The bonus round's can top or beer (E2AA): its x"
+
+[counters.bn_ky]
+description = "The bonus round's can top or beer (E2AA): its y, 0 for none"
+
+[counters.bn_lift]
+description = "The scene bonus_round_objects: how high the swap's can is lifted this frame"
+
+[counters.bn_m]
+description = "The scene bonus_burst_objects: the object from E2B2, 0 to 26"
+
+[counters.bn_me]
+description = "The scenes bonus_round_objects and bonus_burst_objects: 1 when the burst's 14th row is up, in the bartender's own object E2E6"
+
+[counters.bn_mf]
+description = "The burst's 14th row (E2E6): its flags"
+
+[counters.bn_mp]
+description = "The burst's 14th row (E2E6): its picture"
+
+[counters.bn_mx]
+description = "The burst's 14th row (E2E6): its x"
+
+[counters.bn_my]
+description = "The burst's 14th row (E2E6): its y"
+
+[counters.bn_n]
+description = "The scene bonus_round_objects: the steps of the bandit's walk off ($2669 to $267E)"
+
+[counters.bn_off]
+description = "The scene bonus_round_objects: 1 on a frame the bandit's blink is off"
+
+[counters.bn_p1]
+description = "The scene bonus_round_objects: the bartender's first picture"
+
+[counters.bn_p2]
+description = "The scene bonus_round_objects: the bartender's second picture"
+
+[counters.bn_p3]
+description = "The scene bonus_round_objects: the bartender's third picture"
+
+[counters.bn_p_0]
+description = "The scene bonus_round_objects: the picture of object 0 of the 16 from E262"
+
+[counters.bn_p_1]
+description = "The scene bonus_round_objects: the picture of object 1 of the 16 from E262"
+
+[counters.bn_p_10]
+description = "The scene bonus_round_objects: the picture of object 10 of the 16 from E262"
+
+[counters.bn_p_11]
+description = "The scene bonus_round_objects: the picture of object 11 of the 16 from E262"
+
+[counters.bn_p_12]
+description = "The scene bonus_round_objects: the picture of object 12 of the 16 from E262"
+
+[counters.bn_p_13]
+description = "The scene bonus_round_objects: the picture of object 13 of the 16 from E262"
+
+[counters.bn_p_14]
+description = "The scene bonus_round_objects: the picture of object 14 of the 16 from E262"
+
+[counters.bn_p_15]
+description = "The scene bonus_round_objects: the picture of object 15 of the 16 from E262"
+
+[counters.bn_p_2]
+description = "The scene bonus_round_objects: the picture of object 2 of the 16 from E262"
+
+[counters.bn_p_3]
+description = "The scene bonus_round_objects: the picture of object 3 of the 16 from E262"
+
+[counters.bn_p_4]
+description = "The scene bonus_round_objects: the picture of object 4 of the 16 from E262"
+
+[counters.bn_p_5]
+description = "The scene bonus_round_objects: the picture of object 5 of the 16 from E262"
+
+[counters.bn_p_6]
+description = "The scene bonus_round_objects: the picture of object 6 of the 16 from E262"
+
+[counters.bn_p_7]
+description = "The scene bonus_round_objects: the picture of object 7 of the 16 from E262"
+
+[counters.bn_p_8]
+description = "The scene bonus_round_objects: the picture of object 8 of the 16 from E262"
+
+[counters.bn_p_9]
+description = "The scene bonus_round_objects: the picture of object 9 of the 16 from E262"
+
+[counters.bn_par]
+description = "The scene bonus_burst_objects: 1 when bit $10 of the row's flags is turned"
+
+[counters.bn_pf]
+description = "The scenes bonus_place and bonus_put: the object's flags"
+
+[counters.bn_pic]
+description = "The scene bonus_round_objects: the bartender's pictures, 0 waiting, 1 open, 2 a win, 3 a loss"
+
+[counters.bn_pick]
+description = "The bonus round: the pair of rows of bonus_pairs the shuffle's swap takes (a draw), which tapper_bars sets for bonus_round_objects"
+
+[counters.bn_pp]
+description = "The scenes bonus_place and bonus_put: the object's picture"
+
+[counters.bn_ppx]
+description = "The scenes bonus_round_objects and bonus_burst_objects: the x of the place of the can pointed at"
+
+[counters.bn_ppy]
+description = "The scene bonus_round_objects: the y of the place of the can pointed at"
+
+[counters.bn_ptr]
+description = "The bonus round: the can the bartender stands at, moved by the stick, which tapper_bars sets for bonus_round_objects"
+
+[counters.bn_put]
+description = "The scene bonus_burst_objects: the last of the burst's rows put in"
+
+[counters.bn_px]
+description = "The scenes bonus_place and bonus_put: the object's x"
+
+[counters.bn_py]
+description = "The scenes bonus_place and bonus_put: the object's y, 0 for none"
+
+[counters.bn_q]
+description = "The scene bonus_round_objects: the win's line as it blinks"
+
+[counters.bn_row]
+description = "The scenes bonus_round_objects and bonus_pair_can: the row of bonus_pairs"
+
+[counters.bn_sh]
+description = "The scene bonus_round_objects: 1 on a frame the can is shaken"
+
+[counters.bn_shaking]
+description = "The bonus round: the can the bandit shakes or last shook (a draw), which tapper_bars sets for bonus_round_objects"
+
+[counters.bn_start]
+description = "The scene bonus_round_objects: the round's frame the shuffle starts"
+
+[counters.bn_t]
+description = "The scenes bonus_round_objects and bonus_burst_objects: a frame count of the part of the round under way"
+
+[counters.bn_taken]
+description = "The scene bonus_burst_objects: the burst's steps of taking away so far, less 1"
+
+[counters.bn_tx]
+description = "The scene bonus_round_objects: the shaken can's place's x"
+
+[counters.bn_ty]
+description = "The scene bonus_round_objects: the shaken can's place's y"
+
+[counters.bn_unshaken]
+description = "The bonus round: the can never shaken (a draw), which tapper_bars sets for bonus_round_objects"
+
+[counters.bn_w]
+description = "The scenes bonus_round_objects and bonus_pair_can: the bandit's walk so far; a can's object's address"
+
+[counters.bn_x_0]
+description = "The scene bonus_round_objects: the x of object 0 of the 16 from E262"
+
+[counters.bn_x_1]
+description = "The scene bonus_round_objects: the x of object 1 of the 16 from E262"
+
+[counters.bn_x_10]
+description = "The scene bonus_round_objects: the x of object 10 of the 16 from E262"
+
+[counters.bn_x_11]
+description = "The scene bonus_round_objects: the x of object 11 of the 16 from E262"
+
+[counters.bn_x_12]
+description = "The scene bonus_round_objects: the x of object 12 of the 16 from E262"
+
+[counters.bn_x_13]
+description = "The scene bonus_round_objects: the x of object 13 of the 16 from E262"
+
+[counters.bn_x_14]
+description = "The scene bonus_round_objects: the x of object 14 of the 16 from E262"
+
+[counters.bn_x_15]
+description = "The scene bonus_round_objects: the x of object 15 of the 16 from E262"
+
+[counters.bn_x_2]
+description = "The scene bonus_round_objects: the x of object 2 of the 16 from E262"
+
+[counters.bn_x_3]
+description = "The scene bonus_round_objects: the x of object 3 of the 16 from E262"
+
+[counters.bn_x_4]
+description = "The scene bonus_round_objects: the x of object 4 of the 16 from E262"
+
+[counters.bn_x_5]
+description = "The scene bonus_round_objects: the x of object 5 of the 16 from E262"
+
+[counters.bn_x_6]
+description = "The scene bonus_round_objects: the x of object 6 of the 16 from E262"
+
+[counters.bn_x_7]
+description = "The scene bonus_round_objects: the x of object 7 of the 16 from E262"
+
+[counters.bn_x_8]
+description = "The scene bonus_round_objects: the x of object 8 of the 16 from E262"
+
+[counters.bn_x_9]
+description = "The scene bonus_round_objects: the x of object 9 of the 16 from E262"
+
+[counters.bn_y_0]
+description = "The scene bonus_round_objects: the y, 0 for none of object 0 of the 16 from E262"
+
+[counters.bn_y_1]
+description = "The scene bonus_round_objects: the y, 0 for none of object 1 of the 16 from E262"
+
+[counters.bn_y_10]
+description = "The scene bonus_round_objects: the y, 0 for none of object 10 of the 16 from E262"
+
+[counters.bn_y_11]
+description = "The scene bonus_round_objects: the y, 0 for none of object 11 of the 16 from E262"
+
+[counters.bn_y_12]
+description = "The scene bonus_round_objects: the y, 0 for none of object 12 of the 16 from E262"
+
+[counters.bn_y_13]
+description = "The scene bonus_round_objects: the y, 0 for none of object 13 of the 16 from E262"
+
+[counters.bn_y_14]
+description = "The scene bonus_round_objects: the y, 0 for none of object 14 of the 16 from E262"
+
+[counters.bn_y_15]
+description = "The scene bonus_round_objects: the y, 0 for none of object 15 of the 16 from E262"
+
+[counters.bn_y_2]
+description = "The scene bonus_round_objects: the y, 0 for none of object 2 of the 16 from E262"
+
+[counters.bn_y_3]
+description = "The scene bonus_round_objects: the y, 0 for none of object 3 of the 16 from E262"
+
+[counters.bn_y_4]
+description = "The scene bonus_round_objects: the y, 0 for none of object 4 of the 16 from E262"
+
+[counters.bn_y_5]
+description = "The scene bonus_round_objects: the y, 0 for none of object 5 of the 16 from E262"
+
+[counters.bn_y_6]
+description = "The scene bonus_round_objects: the y, 0 for none of object 6 of the 16 from E262"
+
+[counters.bn_y_7]
+description = "The scene bonus_round_objects: the y, 0 for none of object 7 of the 16 from E262"
+
+[counters.bn_y_8]
+description = "The scene bonus_round_objects: the y, 0 for none of object 8 of the 16 from E262"
+
+[counters.bn_y_9]
+description = "The scene bonus_round_objects: the y, 0 for none of object 9 of the 16 from E262"
+
 [counters.bo_adj]
 description = "The scene bar_objects' far end's step out, 7 either way or 0"
 
@@ -5137,6 +5521,69 @@ description = "Loaded at a clip's start only: the sound queue as the frame ended
 
 [counters.game_over_text]
 description = "1 while GAME OVER is on the bottom bar: from the frame $2441 queues it with no lives left ($244B) through its two waits of 60 ($2467, $24D8) to the game over's first frame (state 13), whose $2B82 clears the screen on the next; 0 otherwise. tapper_bars sets it each frame from the flow's state"
+
+[counters.gl_a]
+description = "The scene end_glass: how far along the arc has taken the glass"
+
+[counters.gl_at]
+description = "The scene end_glass: the glass's object's word 1, its place from E18E plus 1 (86 E2E2 beside him, 115 E356 in the air), or 0 for none"
+
+[counters.gl_c]
+description = "The scene end_glass: the arc's or the bounce's first rise"
+
+[counters.gl_dx]
+description = "The scene end_glass: how far along his hops in $51A9 have taken the glass on his head"
+
+[counters.gl_ex]
+description = "The scene end_glass: the glass's x at the arc's end"
+
+[counters.gl_f]
+description = "The scenes end_glass and end_glass_put: the glass's flags"
+
+[counters.gl_gx]
+description = "The scene end_glass: the glass's x beside him ($46A3)"
+
+[counters.gl_gy]
+description = "The scene end_glass: the glass's y beside him ($4693), then where the kick ($46D8) leaves it"
+
+[counters.gl_i]
+description = "The scene end_glass: his hop, from 0"
+
+[counters.gl_k]
+description = "The scene end_glass: a step count of the glass's path (or of his hops, or the frame they end on)"
+
+[counters.gl_left]
+description = "The scene end_glass: 1 when his bar's tap is on its left"
+
+[counters.gl_m]
+description = "The scene end_glass: the bounce's steps mod $5116's count, for its flags"
+
+[counters.gl_n]
+description = "The scene end_glass: the arc's or the bounce's steps"
+
+[counters.gl_p]
+description = "The scenes end_glass and end_glass_put: the glass's picture"
+
+[counters.gl_px]
+description = "The scenes end_glass and end_glass_put: the glass's x"
+
+[counters.gl_py]
+description = "The scenes end_glass and end_glass_put: the glass's y"
+
+[counters.gl_s]
+description = "The scene end_glass: his x before the step $46B4 takes, or the frame his next hop starts"
+
+[counters.gl_t]
+description = "The scene end_glass: the frames from the glass's first step in E356 (the end's frame 128), then from the arc's end, then from the bounce's"
+
+[counters.gl_w]
+description = "The scene end_glass: 1 for $58C5's arc (along every step), 0 for $5904's"
+
+[counters.gl_x]
+description = "The scene end_glass: his x where he stood at the kick (script 3's hops taken off)"
+
+[counters.gl_y]
+description = "The scene end_glass: his y where he stood at the kick (script 3's hops taken off)"
 
 [counters.initials]
 description = "The game over's initials ($2B82, state 13 and E3BD 2): 0 out of them; 1 from the frame $3CE1 clears the screen and draws the table's new entry (with $2B82's palette writes to F860 and F86D), 2 once the interrupt has written the three strings $2C87 to $2C99 queue and the letter's colour is set ($2CDD), 3 once the cheerleader's objects ($2CBD, $2B0C) are in sprite RAM; back to 0 as the game over ends (state 0, $4A27, 1203 frames on: the initials' timer of $4B0 at $2CA7). tapper_bars sets it each frame from the flow's count"

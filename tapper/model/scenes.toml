@@ -1264,6 +1264,3869 @@ all = true
 [scenes.bartender_emptied.steps.set.from]
 value = 0
 
+[scenes.bonus_burst_objects]
+description = "The objects from E2B2 in a loss: the burst ($28AD), its 27 rows of bonus_burst put in one a frame, x by the can's, then from $28D9 taken away one a frame from the last, the first staying until the can is opened; after each odd step of either loop $49A3 turns bit $10 of every slot's flags. Its 14th row is the bartender's own object E2E6 (bn_me, bn_mx to bn_mp). Else the two drops (bn_dy, $3BFF) in the first two, or none"
+routine = "$28AD"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "burst"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_burst"
+
+[scenes.bonus_burst_objects.steps.goto.when.equals]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "plain"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_m"
+
+[[scenes.bonus_burst_objects.steps.set.from.plus]]
+value = 74
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "put"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.goto.when.at_least]
+value = 2
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_dy"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$3C39"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_df"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$3C3C"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_df2"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_burst_objects.steps.set.from]
+table = "bonus_drop_pic"
+row = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_ppx"
+
+[[scenes.bonus_burst_objects.steps.set.from.plus]]
+value = 9
+
+[scenes.bonus_burst_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_ppx"
+
+[[scenes.bonus_burst_objects.steps.set.from.plus]]
+value = 17
+
+[scenes.bonus_burst_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "put"
+
+[scenes.bonus_burst_objects.steps.call]
+scene = "bonus_place"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "plain"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.goto.when.below]
+value = 27
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "done"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "burst"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_burst_objects.steps.set.from.minus]]
+counter = "bn_at"
+
+[[scenes.bonus_burst_objects.steps.set.from.minus]]
+value = 22
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_put"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_t"
+
+[[scenes.bonus_burst_objects.steps.set.from.minus]]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_put"
+
+[scenes.bonus_burst_objects.steps.when.at_least]
+value = 26
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_put"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 26
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_taken"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_t"
+
+[[scenes.bonus_burst_objects.steps.set.from.minus]]
+value = 28
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_j"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_par"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "taken"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "taken_done"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_j"
+
+[scenes.bonus_burst_objects.steps.goto.when.at_least]
+counter = "bn_taken"
+
+[[scenes.bonus_burst_objects.steps.goto.when.at_least.plus]]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_j"
+bits = 1
+
+[scenes.bonus_burst_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_par"
+
+[scenes.bonus_burst_objects.steps.set.xor]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_j"
+
+[scenes.bonus_burst_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "taken"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "taken_done"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_j"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "puts"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "put_done"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_j"
+
+[scenes.bonus_burst_objects.steps.goto.when.at_least]
+counter = "bn_put"
+
+[[scenes.bonus_burst_objects.steps.goto.when.at_least.plus]]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_j"
+bits = 1
+
+[scenes.bonus_burst_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_par"
+
+[scenes.bonus_burst_objects.steps.set.xor]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_j"
+
+[scenes.bonus_burst_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "puts"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "put_done"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_m"
+
+[[scenes.bonus_burst_objects.steps.set.from.plus]]
+value = 74
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "row_put"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_burst_objects.steps.goto.when.below]
+counter = "bn_m"
+
+[[scenes.bonus_burst_objects.steps.goto.when.below.plus]]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "row_y"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.goto.when.equals]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "row_put"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_burst_objects.steps.goto.when.at_least]
+value = 55
+
+[[scenes.bonus_burst_objects.steps.goto.when.at_least.minus]]
+counter = "bn_m"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "row_y"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_burst_objects.steps.set.from]
+table = "bonus_burst"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_burst_objects.steps.set.from]
+table = "bonus_burst"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_burst_objects.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$49A3"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_par"
+
+[scenes.bonus_burst_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_burst_objects.steps.set.xor]
+value = 16
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_burst_objects.steps.set.from]
+table = "bonus_burst"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_burst_objects.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_burst_objects.steps.set.from]
+table = "bonus_burst"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_burst_objects.steps.set.from.row_from.plus]]
+value = 3
+
+[[scenes.bonus_burst_objects.steps.set.from.plus]]
+counter = "bn_cx"
+
+[scenes.bonus_burst_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "row_put"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.goto.when.not_equals]
+value = 13
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_me"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_mx"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_px"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_my"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_py"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_mf"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_pf"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_mp"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_pp"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_burst_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "row_put"
+
+[scenes.bonus_burst_objects.steps.call]
+scene = "bonus_place"
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$49A3"
+
+[scenes.bonus_burst_objects.steps.when]
+counter = "bn_m"
+bits = 1
+
+[scenes.bonus_burst_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_par"
+
+[scenes.bonus_burst_objects.steps.set.xor]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_burst_objects.steps.goto]
+to = "put_done"
+
+[scenes.bonus_burst_objects.steps.goto.when]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.goto.when.below]
+value = 27
+
+[[scenes.bonus_burst_objects.steps]]
+pc = "$28AD"
+label = "done"
+
+[scenes.bonus_burst_objects.steps.set]
+counter = "bn_m"
+
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_m"
+
+[scenes.bonus_can]
+description = "Object bn_i of the 16 from E262 (the cans, then the bartender's four) from the counters bn_y_, bn_f_, bn_p_ and bn_x_, put or taken away by bonus_place"
+routine = "$255F"
+
+[[scenes.bonus_can.steps]]
+pc = "$255F"
+
+[scenes.bonus_can.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_can.steps.set.from]
+counter = "bn_i"
+
+[[scenes.bonus_can.steps.set.from.plus]]
+value = 54
+
+[[scenes.bonus_can.steps]]
+pc = "$255F"
+
+[scenes.bonus_can.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_can.steps.set.from]
+counter = "bn_y_{}"
+
+[scenes.bonus_can.steps.set.from.index]
+counter = "bn_i"
+
+[[scenes.bonus_can.steps]]
+pc = "$255F"
+
+[scenes.bonus_can.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_can.steps.set.from]
+counter = "bn_f_{}"
+
+[scenes.bonus_can.steps.set.from.index]
+counter = "bn_i"
+
+[[scenes.bonus_can.steps]]
+pc = "$255F"
+
+[scenes.bonus_can.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_can.steps.set.from]
+counter = "bn_p_{}"
+
+[scenes.bonus_can.steps.set.from.index]
+counter = "bn_i"
+
+[[scenes.bonus_can.steps]]
+pc = "$255F"
+
+[scenes.bonus_can.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_can.steps.set.from]
+counter = "bn_x_{}"
+
+[scenes.bonus_can.steps.set.from.index]
+counter = "bn_i"
+
+[[scenes.bonus_can.steps]]
+pc = "$255F"
+
+[scenes.bonus_can.steps.call]
+scene = "bonus_place"
+
+[scenes.bonus_objects_go]
+description = "The bonus round's objects go (the bonus_object bodies whose word 2 is 3) when the round draws none: before its frame 23, after it returns, or out of it"
+routine = "$5F31"
+
+[[scenes.bonus_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.bonus_objects_go.steps.clear]
+entity = "bonus_object"
+
+[scenes.bonus_objects_go.steps.clear.where]
+field = "word2"
+
+[scenes.bonus_objects_go.steps.clear.where.equals]
+value = 3
+
+[scenes.bonus_opened]
+description = "The can pointed at opened ($27C2, $28F2): its beer (E2AA) 16 lower and 11 back from the can's first object, which goes"
+routine = "$27C2"
+
+[[scenes.bonus_opened.steps]]
+pc = "$27C2"
+
+[scenes.bonus_opened.steps.set]
+counter = "bn_ky"
+
+[scenes.bonus_opened.steps.set.from]
+counter = "bn_cy"
+
+[[scenes.bonus_opened.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_opened.steps]]
+pc = "$27C2"
+
+[scenes.bonus_opened.steps.set]
+counter = "bn_kp"
+
+[scenes.bonus_opened.steps.set.from]
+table = "beer_pic"
+row = 0
+
+[[scenes.bonus_opened.steps]]
+pc = "$27C2"
+
+[scenes.bonus_opened.steps.set]
+counter = "bn_kx"
+
+[scenes.bonus_opened.steps.set.from]
+counter = "bn_cx"
+
+[[scenes.bonus_opened.steps.set.from.minus]]
+value = 11
+
+[scenes.bonus_opened.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_opened.steps]]
+pc = "$27C2"
+
+[scenes.bonus_opened.steps.set]
+counter = "bn_y_{}"
+
+[scenes.bonus_opened.steps.set.index]
+counter = "bn_ptr"
+
+[scenes.bonus_opened.steps.set.index.times]
+value = 2
+
+[scenes.bonus_opened.steps.set.from]
+value = 0
+
+[scenes.bonus_pair_can]
+description = "The can (0 to 5) row bn_row of bonus_pairs names, a word that is its object's address (E262 + 8 a can), into bn_a"
+routine = "$4F17"
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+
+[scenes.bonus_pair_can.steps.set]
+counter = "bn_w"
+
+[scenes.bonus_pair_can.steps.set.from]
+table = "bonus_pairs"
+
+[scenes.bonus_pair_can.steps.set.from.row_from]
+counter = "bn_row"
+
+[scenes.bonus_pair_can.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.bonus_pair_can.steps.set.from.plus]]
+table = "bonus_pairs"
+
+[scenes.bonus_pair_can.steps.set.from.plus.row_from]
+counter = "bn_row"
+
+[scenes.bonus_pair_can.steps.set.from.plus.row_from.times]
+value = 2
+
+[[scenes.bonus_pair_can.steps.set.from.plus.row_from.plus]]
+value = 1
+
+[scenes.bonus_pair_can.steps.set.from.plus.times]
+value = 256
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+
+[scenes.bonus_pair_can.steps.set]
+counter = "bn_a"
+
+[scenes.bonus_pair_can.steps.set.from]
+value = 0
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+label = "loop"
+
+[scenes.bonus_pair_can.steps.goto]
+to = "done"
+
+[scenes.bonus_pair_can.steps.goto.when]
+counter = "bn_w"
+
+[scenes.bonus_pair_can.steps.goto.when.below]
+value = 57962
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+
+[scenes.bonus_pair_can.steps.set]
+counter = "bn_a"
+
+[scenes.bonus_pair_can.steps.set.add]
+value = 1
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+
+[scenes.bonus_pair_can.steps.set]
+counter = "bn_w"
+
+[scenes.bonus_pair_can.steps.set.sub]
+value = 8
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+
+[scenes.bonus_pair_can.steps.goto]
+to = "loop"
+
+[scenes.bonus_pair_can.steps.goto.when]
+counter = "bn_a"
+
+[scenes.bonus_pair_can.steps.goto.when.below]
+value = 6
+
+[[scenes.bonus_pair_can.steps]]
+pc = "$4F17"
+label = "done"
+
+[scenes.bonus_pair_can.steps.set]
+counter = "bn_a"
+
+[scenes.bonus_pair_can.steps.set.from]
+counter = "bn_a"
+
+[scenes.bonus_place]
+description = "The bonus round's object bn_key as bn_py says: gone at y 0 (the code's empty object), else put by bonus_put"
+routine = "$2500"
+
+[[scenes.bonus_place.steps]]
+pc = "$2500"
+
+[scenes.bonus_place.steps.when]
+counter = "bn_py"
+
+[scenes.bonus_place.steps.when.equals]
+value = 0
+
+[scenes.bonus_place.steps.clear]
+entity = "bonus_object"
+
+[scenes.bonus_place.steps.clear.where]
+field = "word1"
+
+[scenes.bonus_place.steps.clear.where.equals]
+counter = "bn_key"
+
+[[scenes.bonus_place.steps]]
+pc = "$2500"
+
+[scenes.bonus_place.steps.when]
+counter = "bn_py"
+
+[scenes.bonus_place.steps.when.not_equals]
+value = 0
+
+[scenes.bonus_place.steps.call]
+scene = "bonus_put"
+
+[scenes.bonus_put]
+description = "One sprite object of the bonus round (bonus_round_objects): word 1 bn_key (its place from E18E plus 1), made when there is none, at bn_px and bn_py, flags bn_pf and picture bn_pp, word 2 3 (the round's; bonus_objects_go takes them away out of it)"
+routine = "$2500"
+
+[scenes.bonus_put.actors.obj]
+entity = "bonus_object"
+
+[scenes.bonus_put.actors.obj.bind]
+make = true
+
+[scenes.bonus_put.actors.obj.bind.where]
+field = "word1"
+
+[scenes.bonus_put.actors.obj.bind.where.equals]
+counter = "bn_key"
+
+[[scenes.bonus_put.steps]]
+pc = "$2500"
+
+[scenes.bonus_put.steps.set]
+actor = "obj"
+field = "x"
+
+[scenes.bonus_put.steps.set.from]
+counter = "bn_px"
+
+[[scenes.bonus_put.steps]]
+pc = "$2500"
+
+[scenes.bonus_put.steps.set]
+actor = "obj"
+field = "y"
+
+[scenes.bonus_put.steps.set.from]
+counter = "bn_py"
+
+[[scenes.bonus_put.steps]]
+pc = "$2500"
+
+[scenes.bonus_put.steps.set]
+actor = "obj"
+field = "word0"
+
+[scenes.bonus_put.steps.set.from]
+counter = "bn_pp"
+
+[scenes.bonus_put.steps.set.from.times]
+value = 256
+
+[[scenes.bonus_put.steps.set.from.plus]]
+counter = "bn_pf"
+
+[[scenes.bonus_put.steps]]
+pc = "$2500"
+
+[scenes.bonus_put.steps.set]
+actor = "obj"
+field = "word2"
+
+[scenes.bonus_put.steps.set.from]
+value = 3
+
+[scenes.bonus_round_objects]
+description = "The bonus round's pictures on the round's frame bn_c ($2500 to $296F; tapper_bars counts it and runs this last in its step from frame 23 while the round runs), with its line of text (counter bonus_text). The objects from E262 come in at 23 (bonus_objects: six cans of two sprites each and the bartender's four); each shake (from 53, 29 frames) puts the bandit (E226, E22A) at the shaken can's place from bonus_bandit_places ($25A3), moves his first sprite 16 frames ($25D4), shows his hand (E35A) 5 ($25E3) and shakes the can twice, hiding it 2 frames of each 4 ($260B to $2645). Then he walks off 2 a frame ($2669) to bandit_stop and blinks five times of 8 ($2684). Each swap of the shuffle ($4F17 with 9 frames, $5003 with 5 from 6 levels cleared) lifts the next can, moves the pair 8 a frame across and puts it down. The bartender stands at the pointer's can ($2720) from 10 frames after the shuffle; a choice ($2787) changes his pictures for 20 frames, then a win ($27C2) opens the can (E2AA) and blinks its line, and a loss ($284D) sprays it, bursts (bonus_burst from E2B2, the 14th in the bartender's own object E2E6), opens it, drops two drops from his feet ($3BFF) and blinks the can that wasn't shaken. The draws and the stick stay tapper_bars': the can shaken (bn_shaking), the one never shaken (bn_unshaken), the pair each swap takes (bn_pick), the can pointed at (bn_ptr) and the frame the choice was made (bn_at, -1 before)"
+routine = "$2500"
+
+[scenes.bonus_round_objects.actors.me]
+entity = "player"
+
+[scenes.bonus_round_objects.actors.me.bind]
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+label = "objs"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_{}"
+
+[scenes.bonus_round_objects.steps.set.index]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_objects"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_f_{}"
+
+[scenes.bonus_round_objects.steps.set.index]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_objects"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_round_objects.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p_{}"
+
+[scenes.bonus_round_objects.steps.set.index]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_objects"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_round_objects.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_x_{}"
+
+[scenes.bonus_round_objects.steps.set.index]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_objects"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.bonus_round_objects.steps.set.from.row_from.plus]]
+value = 3
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "objs"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by0"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by1"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hy"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_ky"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_dy"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bx0"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bx1"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hx"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp0"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp1"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hp"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_burst"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_me"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_ty"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_bandit_places"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_shaking"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_tx"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_bandit_places"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_shaking"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$253D"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$253D"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.when.below]
+value = 54
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2579"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 53
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2579"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "walk"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 198
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+value = 53
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+label = "mod29"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "shake_f"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 29
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.sub]
+value = 29
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "mod29"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+label = "shake_f"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 21
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 22
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 25
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 26
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25D4"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by0"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+counter = "bn_t"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25D4"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 16
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by0"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25CA"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp0"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_pic_top"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260D"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp0"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_pic_shake"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25A3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bx0"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_tx"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "hand"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25CE"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by1"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25CE"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp1"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_pic_bottom"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25CE"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bx1"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_tx"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25CE"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+label = "hand"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "shaking"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_sh"
+
+[scenes.bonus_round_objects.steps.goto.when.equals]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hy"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hp"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "hand_pic"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hx"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_tx"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+label = "shaking"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hy"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 32
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hp"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "hand_pic_shake"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_hx"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_tx"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_{}"
+
+[scenes.bonus_round_objects.steps.set.index]
+counter = "bn_shaking"
+
+[scenes.bonus_round_objects.steps.set.index.times]
+value = 2
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$260B"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+label = "walk"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$267E"
+label = "steps"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "walked"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 128
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$267E"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "walked"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_tx"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+table = "bandit_stop"
+row = 0
+
+[[scenes.bonus_round_objects.steps.goto.when.below.plus]]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.goto.when.below.plus.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "steps"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+label = "walked"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_w"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+value = 197
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_w"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_w"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_n"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2684"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+value = 198
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_n"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2684"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_off"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2684"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "blinked"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2684"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "blinked"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 40
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2690"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+bits = 7
+
+[scenes.bonus_round_objects.steps.when.below]
+value = 4
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_off"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2655"
+label = "blinked"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by0"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2655"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp0"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_pic_top"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2690"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_off"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp0"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_pic_shake"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bx0"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_tx"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_w"
+
+[scenes.bonus_round_objects.steps.set.from.minus.times]
+value = 2
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2690"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "shuffle"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_off"
+
+[scenes.bonus_round_objects.steps.goto.when.equals]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$265F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_by1"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ty"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$265F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bp1"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_pic_walk"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2669"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_bx1"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_tx"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_w"
+
+[scenes.bonus_round_objects.steps.set.from.minus.times]
+value = 2
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+label = "shuffle"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_d"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 9
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "cleared"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 6
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_d"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 5
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$26B0"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_start"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_n"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 238
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$26BF"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_end"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_start"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+counter = "bn_d"
+
+[scenes.bonus_round_objects.steps.set.from.plus.times]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "after"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+counter = "bn_start"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "after"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+counter = "bn_end"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_start"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+label = "modd"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "swap_f"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+counter = "bn_d"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.sub]
+counter = "bn_d"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "modd"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+label = "swap_f"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "fast"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_d"
+
+[scenes.bonus_round_objects.steps.goto.when.equals]
+value = 5
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_t"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 3
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 3
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 9
+
+[[scenes.bonus_round_objects.steps.when.at_least.minus]]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 8
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_t"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from.times]
+value = 4
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_across"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 2
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_across"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from.times]
+value = 8
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 5
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_across"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 24
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_row"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_pick"
+
+[scenes.bonus_round_objects.steps.set.from.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_pair_can"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_swap"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_row"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_pick"
+
+[scenes.bonus_round_objects.steps.set.from.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_pair_can"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_swap"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$4F17"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "after"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+label = "fast"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 8
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 4
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_lift"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_across"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from.times]
+value = 8
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 3
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_across"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 24
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_row"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_pick"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_pair_can"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$5003"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_swap"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$26BF"
+label = "after"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+counter = "bn_end"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$272C"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_ppy"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_bandit_places"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_ptr"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$272C"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_ppx"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_bandit_places"
+
+[scenes.bonus_round_objects.steps.set.from.row_from]
+counter = "bn_ptr"
+
+[scenes.bonus_round_objects.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "lines"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+counter = "bn_end"
+
+[[scenes.bonus_round_objects.steps.goto.when.below.plus]]
+value = 10
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2787"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "pics"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_at"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2787"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "pics"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2787"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "lose"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_ptr"
+
+[scenes.bonus_round_objects.steps.goto.when.not_equals]
+counter = "bn_unshaken"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.when.at_least.plus]]
+value = 20
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "pics"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$284D"
+label = "lose"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.when.at_least.plus]]
+value = 76
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 3
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+label = "pics"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_q"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 12
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 0
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p1"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_wait_1"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 0
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p2"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_wait_2"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 0
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p3"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_wait_3"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p1"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_open_1"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p2"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_open_2"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p3"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_open_3"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 2
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p1"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_win_1"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 2
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p2"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_win_2"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 2
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p3"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_win_3"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 3
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p1"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_lose_1"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 3
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p2"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_lose_2"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_pic"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 3
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p3"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_pic_lose_3"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_12"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppy"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_13"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppy"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_14"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppy"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 32
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_15"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppy"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 32
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_x_12"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppx"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 5
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_x_13"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppx"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 21
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_x_14"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppx"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 5
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_x_15"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppx"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 21
+
+[scenes.bonus_round_objects.steps.set.from.and]
+value = 255
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_f_12"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_f_13"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_f_14"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_f_15"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bartender_flags_right"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p_12"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_p1"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p_13"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_p2"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p_14"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_p3"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2720"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_p_15"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_p3"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$26BF"
+label = "lines"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+counter = "bn_end"
+
+[[scenes.bonus_round_objects.steps.when.at_least.plus]]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2787"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_at"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2787"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.goto.when.below.plus]]
+value = 20
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_cy"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_y_{}"
+
+[scenes.bonus_round_objects.steps.set.from.index]
+counter = "bn_ptr"
+
+[scenes.bonus_round_objects.steps.set.from.index.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_cx"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_x_{}"
+
+[scenes.bonus_round_objects.steps.set.from.index]
+counter = "bn_ptr"
+
+[scenes.bonus_round_objects.steps.set.from.index.times]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_kf"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "beer_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "loss"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_ptr"
+
+[scenes.bonus_round_objects.steps.goto.when.not_equals]
+counter = "bn_unshaken"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_opened"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$282E"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+value = 21
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$282E"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$282E"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 3
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$282E"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 10
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$282E"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 60
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.sub]
+value = 10
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_q"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 4
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+label = "blink"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "blink_set"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 10
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.sub]
+value = 10
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_q"
+
+[scenes.bonus_round_objects.steps.set.xor]
+value = 7
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "blink"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+label = "blink_set"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_q"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2830"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$284D"
+label = "loss"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.when.at_least.plus]]
+value = 21
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$284D"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "burst"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.goto.when.at_least.plus]]
+value = 22
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$284D"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_spray"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$284D"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+label = "burst"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "opened"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.goto.when.at_least.plus]]
+value = 76
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AC"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_spray"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AC"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_kf"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_burst"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28F2"
+label = "opened"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_opened"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28F2"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_c"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.when.at_least.plus]]
+value = 77
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bonus_text"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 5
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2931"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_c"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_at"
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+value = 76
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2931"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "unshaken"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 80
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_dc"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "drop_k"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 40
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.sub]
+value = 40
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_dc"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+label = "drop_k"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_dk"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+label = "drop_loop"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "drop_at"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.sub]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_dk"
+
+[scenes.bonus_round_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "drop_loop"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3C13"
+label = "drop_at"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_df"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bonus_drop_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3C39"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_dk"
+bits = 1
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_df"
+
+[scenes.bonus_round_objects.steps.set.xor]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3C3C"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_df2"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_df"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3C3C"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "drop_put"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_dk"
+
+[scenes.bonus_round_objects.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3C3C"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_dc"
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 0
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_df2"
+
+[scenes.bonus_round_objects.steps.set.xor]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+label = "drop_put"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_dy"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ppy"
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+value = 32
+
+[[scenes.bonus_round_objects.steps.set.from.minus]]
+counter = "bn_dk"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$3BFF"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$293F"
+label = "unshaken"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "place"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.goto.when.at_least]
+value = 104
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$293F"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_t"
+bits = 1
+
+[scenes.bonus_round_objects.steps.when.equals]
+value = 0
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_y_{}"
+
+[scenes.bonus_round_objects.steps.set.index]
+counter = "bn_unshaken"
+
+[scenes.bonus_round_objects.steps.set.index.times]
+value = 2
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+label = "place"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+label = "cans"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_can"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.add]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$255F"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "cans"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.goto.when.below]
+value = 16
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 39
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_by0"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_bp0"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_bx0"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 40
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_by1"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "bandit_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_bp1"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_bx1"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25C2"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 116
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_hy"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_round_objects.steps.set.from]
+table = "hand_flags"
+row = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_hp"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_hx"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_key"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 72
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_py"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_ky"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pf"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_kf"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_pp"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_kp"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_px"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_kx"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$27C2"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_place"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$25E3"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_hy"
+
+[scenes.bonus_round_objects.steps.when.not_equals]
+value = 0
+
+[scenes.bonus_round_objects.steps.clear]
+entity = "bar_end"
+
+[scenes.bonus_round_objects.steps.clear.where]
+field = "word1"
+
+[scenes.bonus_round_objects.steps.clear.where.equals]
+value = 2
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.call]
+scene = "bonus_burst_objects"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "me_on"
+
+[scenes.bonus_round_objects.steps.goto.when]
+counter = "bn_me"
+
+[scenes.bonus_round_objects.steps.goto.when.equals]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28D9"
+
+[scenes.bonus_round_objects.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 0
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28D9"
+
+[scenes.bonus_round_objects.steps.goto]
+to = "end"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+label = "me_on"
+
+[scenes.bonus_round_objects.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_mx"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_my"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_mf"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$28AD"
+
+[scenes.bonus_round_objects.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_mp"
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$2500"
+label = "end"
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_i"
+
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_i"
+
+[scenes.bonus_spray]
+description = "The can's top as $284D sprays it (E2AA): 2 lower and 2 back from the can's first object"
+routine = "$284D"
+
+[[scenes.bonus_spray.steps]]
+pc = "$284D"
+
+[scenes.bonus_spray.steps.set]
+counter = "bn_ky"
+
+[scenes.bonus_spray.steps.set.from]
+counter = "bn_cy"
+
+[[scenes.bonus_spray.steps.set.from.plus]]
+value = 2
+
+[[scenes.bonus_spray.steps]]
+pc = "$284D"
+
+[scenes.bonus_spray.steps.set]
+counter = "bn_kp"
+
+[scenes.bonus_spray.steps.set.from]
+table = "beer_pic_spray"
+row = 0
+
+[[scenes.bonus_spray.steps]]
+pc = "$284D"
+
+[scenes.bonus_spray.steps.set]
+counter = "bn_kx"
+
+[scenes.bonus_spray.steps.set.from]
+counter = "bn_cx"
+
+[[scenes.bonus_spray.steps.set.from.minus]]
+value = 2
+
+[scenes.bonus_spray.steps.set.from.and]
+value = 255
+
+[scenes.bonus_swap]
+description = "One swap of the shuffle under way ($4F17, $5003): the can bn_a's second object (the next can's first, 2 bn_a + 2, while it is a can) lifted bn_lift and moved bn_across back, its first moved bn_across on"
+routine = "$4F17"
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+
+[scenes.bonus_swap.steps.goto]
+to = "done"
+
+[scenes.bonus_swap.steps.goto.when]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.goto.when.at_least]
+value = 5
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+
+[scenes.bonus_swap.steps.set]
+counter = "bn_y_{}"
+
+[scenes.bonus_swap.steps.set.index]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.set.index.times]
+value = 2
+
+[[scenes.bonus_swap.steps.set.index.plus]]
+value = 2
+
+[scenes.bonus_swap.steps.set.sub]
+counter = "bn_lift"
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+
+[scenes.bonus_swap.steps.set]
+counter = "bn_x_{}"
+
+[scenes.bonus_swap.steps.set.index]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.set.index.times]
+value = 2
+
+[[scenes.bonus_swap.steps.set.index.plus]]
+value = 2
+
+[scenes.bonus_swap.steps.set.sub]
+counter = "bn_across"
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+
+[scenes.bonus_swap.steps.set]
+counter = "bn_x_{}"
+
+[scenes.bonus_swap.steps.set.index]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.set.index.times]
+value = 2
+
+[[scenes.bonus_swap.steps.set.index.plus]]
+value = 2
+
+[scenes.bonus_swap.steps.set.and]
+value = 255
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+
+[scenes.bonus_swap.steps.set]
+counter = "bn_x_{}"
+
+[scenes.bonus_swap.steps.set.index]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.set.index.times]
+value = 2
+
+[scenes.bonus_swap.steps.set.add]
+counter = "bn_across"
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+
+[scenes.bonus_swap.steps.set]
+counter = "bn_x_{}"
+
+[scenes.bonus_swap.steps.set.index]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.set.index.times]
+value = 2
+
+[scenes.bonus_swap.steps.set.and]
+value = 255
+
+[[scenes.bonus_swap.steps]]
+pc = "$4F17"
+label = "done"
+
+[scenes.bonus_swap.steps.set]
+counter = "bn_a"
+
+[scenes.bonus_swap.steps.set.from]
+counter = "bn_a"
+
 [scenes.bubble_place]
 description = "Where the drinker in slot bub_s puts his bubbles ($1332 to $133C): 6 along from his x, 11 back when he faces the tap's way (his record's +0D), and a line lower in state 11"
 routine = "$130C"
@@ -2641,6 +6504,1803 @@ counter = "end_i"
 
 [scenes.end_bubbles.steps.goto.when.below]
 imm = "$1324"
+
+[scenes.end_glass]
+description = "The glass of a level's end after he drinks it ($4687 to $4707, then the script's own), on the end's frame in counter end_n (from 109): the empty glass ($469A) in E2E2 beside him, 2 above his y and 14 out from where he stood; from 124 the kick ($46CC), tipped ($46D3) 8 lower; from 128 in E356, moved a step each 2 frames, its flags from glass_turns by the steps mod 8 (E706). Scripts 0 and 3 take $58C5's arc, 1 and 2 $5904's (along every other step); then script 0 ($4881) and 1 ($489A) break it (glass_crash, a picture a frame, 0's 3 lower), 2 ($2DF7) stands it at his feet, 3 bounces it ($50EF, $51A9) and stands it, riding on his head as he hops in $51A9's interlude; script 4 ($594D) lifts it straight up until $5980's top. Where he stood: he has taken $46BF's step from 109 on, and script 3's interludes have moved him since (his hops, hop_steps), this frame's moves too. Bodies of kind bonus_object, word 1 their place from E18E plus 1 (86 for E2E2, 115 for E356), word 2 2 (the end's, which end_objects_go takes away out of the end); in E356 it takes bar end 0's object, so that bar end goes. None once his objects are emptied (his y 0: the bonus round's $5F31 on the end's last frame, tapper.sh12a.001). tapper_bars runs it last in its step on each frame of the end from 16, after end_layers and end_bubbles"
+routine = "$4687"
+
+[scenes.end_glass.actors.me]
+entity = "player"
+
+[scenes.end_glass.actors.me.bind]
+
+[scenes.end_glass.actors.tap]
+entity = "tap"
+
+[scenes.end_glass.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.end_glass.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.end_glass.steps]]
+pc = "$4687"
+
+[scenes.end_glass.steps.set]
+counter = "gl_at"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$4687"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_glass.steps.goto.when.below]
+value = 109
+
+[[scenes.end_glass.steps]]
+pc = "$5F31"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[scenes.end_glass.steps.goto.when]
+actor = "me"
+field = "y"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$46A3"
+
+[scenes.end_glass.steps.set]
+counter = "gl_left"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$46A3"
+
+[scenes.end_glass.steps.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_glass.steps.when.not_equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_left"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$469F"
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_glass.steps]]
+pc = "$4693"
+
+[scenes.end_glass.steps.set]
+counter = "gl_y"
+
+[scenes.end_glass.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.goto]
+to = "stood"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.not_equals]
+value = 3
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+value = 192
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.goto]
+to = "hops"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_interlude_b"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+value = 200
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.goto]
+to = "hops"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_glass.steps.goto.when.below]
+value = 194
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.set]
+counter = "gl_y"
+
+[scenes.end_glass.steps.set.sub]
+value = 5
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.sub]
+value = 5
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.add]
+value = 5
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.goto]
+to = "hops"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_glass.steps.goto.when.below]
+value = 196
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.set]
+counter = "gl_y"
+
+[scenes.end_glass.steps.set.add]
+value = 9
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.sub]
+value = 14
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.add]
+value = 14
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+label = "hops"
+
+[scenes.end_glass.steps.set]
+counter = "gl_i"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+label = "hop"
+
+[scenes.end_glass.steps.goto]
+to = "hops_done"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_i"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 10
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.goto]
+to = "hops_done"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_glass.steps.goto.when.below]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.sub]
+table = "hop_steps"
+signed = true
+
+[scenes.end_glass.steps.set.sub.row_from]
+counter = "gl_i"
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.when]
+counter = "gl_i"
+bits = 1
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_y"
+
+[scenes.end_glass.steps.set.sub]
+value = 5
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.when]
+counter = "gl_i"
+bits = 1
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_y"
+
+[scenes.end_glass.steps.set.add]
+value = 5
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.set]
+counter = "gl_i"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.add]
+value = 5
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+
+[scenes.end_glass.steps.goto]
+to = "hop"
+
+[[scenes.end_glass.steps]]
+pc = "$5180"
+label = "hops_done"
+
+[scenes.end_glass.steps.set]
+counter = "gl_x"
+
+[scenes.end_glass.steps.set.and]
+value = 255
+
+[[scenes.end_glass.steps]]
+pc = "$46B4"
+label = "stood"
+
+[scenes.end_glass.steps.set]
+counter = "gl_s"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_x"
+
+[[scenes.end_glass.steps]]
+pc = "$46B4"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_s"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$46B4"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_s"
+
+[scenes.end_glass.steps.set.sub]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$46A3"
+
+[scenes.end_glass.steps.set]
+counter = "gl_gx"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_s"
+
+[[scenes.end_glass.steps.set.from.plus]]
+table = "end_pose_b"
+row = 40
+
+[[scenes.end_glass.steps]]
+pc = "$46AC"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_gx"
+
+[scenes.end_glass.steps.set.sub]
+table = "end_pose_b"
+row = 49
+
+[[scenes.end_glass.steps]]
+pc = "$469E"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "end_pose_b"
+row = 35
+
+[[scenes.end_glass.steps]]
+pc = "$46B0"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "end_pose_b"
+row = 53
+
+[[scenes.end_glass.steps]]
+pc = "$4693"
+
+[scenes.end_glass.steps.set]
+counter = "gl_gy"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_y"
+
+[[scenes.end_glass.steps.set.from.minus]]
+table = "end_pose_b"
+row = 24
+
+[[scenes.end_glass.steps]]
+pc = "$46CC"
+
+[scenes.end_glass.steps.goto]
+to = "kick"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_glass.steps.goto.when.at_least]
+value = 124
+
+[[scenes.end_glass.steps]]
+pc = "$469A"
+
+[scenes.end_glass.steps.set]
+counter = "gl_at"
+
+[scenes.end_glass.steps.set.from]
+value = 86
+
+[[scenes.end_glass.steps]]
+pc = "$469A"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps]]
+pc = "$469A"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gy"
+
+[[scenes.end_glass.steps]]
+pc = "$469A"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "end_pose_b"
+row = 31
+
+[[scenes.end_glass.steps]]
+pc = "$469A"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$46CC"
+label = "kick"
+
+[scenes.end_glass.steps.goto]
+to = "air"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_glass.steps.goto.when.at_least]
+value = 128
+
+[[scenes.end_glass.steps]]
+pc = "$46D3"
+
+[scenes.end_glass.steps.set]
+counter = "gl_at"
+
+[scenes.end_glass.steps.set.from]
+value = 86
+
+[[scenes.end_glass.steps]]
+pc = "$46D3"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps]]
+pc = "$46D8"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gy"
+
+[[scenes.end_glass.steps.set.from.plus]]
+table = "end_pose_b"
+row = 93
+
+[[scenes.end_glass.steps]]
+pc = "$46D3"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "end_pose_b"
+row = 88
+
+[[scenes.end_glass.steps]]
+pc = "$46D3"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$46E2"
+label = "air"
+
+[scenes.end_glass.steps.set]
+counter = "gl_at"
+
+[scenes.end_glass.steps.set.from]
+value = 115
+
+[[scenes.end_glass.steps]]
+pc = "$46D8"
+
+[scenes.end_glass.steps.set]
+counter = "gl_gy"
+
+[scenes.end_glass.steps.set.add]
+table = "end_pose_b"
+row = 93
+
+[[scenes.end_glass.steps]]
+pc = "$46FC"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "end_pose_b"
+row = 129
+
+[[scenes.end_glass.steps]]
+pc = "$46E2"
+
+[scenes.end_glass.steps.set]
+counter = "gl_t"
+
+[scenes.end_glass.steps.set.from]
+counter = "end_n"
+
+[[scenes.end_glass.steps.set.from.minus]]
+value = 128
+
+[[scenes.end_glass.steps]]
+pc = "$594D"
+
+[scenes.end_glass.steps.goto]
+to = "arc"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.not_equals]
+value = 4
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gy"
+
+[[scenes.end_glass.steps.set.from.plus]]
+table = "end_lift"
+row = 6
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+label = "lift"
+
+[scenes.end_glass.steps.goto]
+to = "lift_show"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.below]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.below.times]
+value = 2
+
+[[scenes.end_glass.steps]]
+pc = "$5980"
+
+[scenes.end_glass.steps.when]
+counter = "gl_py"
+
+[scenes.end_glass.steps.when.at_least]
+table = "end_lift"
+row = 51
+
+[scenes.end_glass.steps.set]
+counter = "gl_at"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$5980"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_at"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.add]
+table = "end_lift"
+row = 6
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+
+[scenes.end_glass.steps.goto]
+to = "lift"
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+label = "lift_show"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps]]
+pc = "$56C2"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_turns"
+
+[scenes.end_glass.steps.set.from.row_from]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.row_from.and]
+value = 7
+
+[[scenes.end_glass.steps]]
+pc = "$5953"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+label = "arc"
+
+[scenes.end_glass.steps.set]
+counter = "gl_c"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_arcs"
+row = 1
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_n"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_arcs"
+row = 6
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_w"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.goto]
+to = "arc_go"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.goto]
+to = "arc_go"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 3
+
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.set]
+counter = "gl_c"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_arcs"
+row = 64
+
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.set]
+counter = "gl_n"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_arcs"
+row = 69
+
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.set]
+counter = "gl_w"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+label = "arc_go"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_a"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gy"
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_c"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+label = "arc_loop"
+
+[scenes.end_glass.steps.goto]
+to = "arc_show"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.below]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.below.times]
+value = 2
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.goto]
+to = "arc_end"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.equals]
+counter = "gl_n"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.add]
+counter = "gl_c"
+
+[[scenes.end_glass.steps.set.add.minus]]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.when]
+counter = "gl_w"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_a"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.goto]
+to = "arc_loop"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_w"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.when]
+counter = "gl_k"
+bits = 1
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_a"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.goto]
+to = "arc_loop"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+label = "arc_show"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_a"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps.set.from.minus]]
+counter = "gl_a"
+
+[[scenes.end_glass.steps]]
+pc = "$56C2"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_turns"
+
+[scenes.end_glass.steps.set.from.row_from]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.row_from.and]
+value = 7
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+label = "arc_end"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_a"
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_gx"
+
+[[scenes.end_glass.steps.set.from.minus]]
+counter = "gl_a"
+
+[[scenes.end_glass.steps]]
+pc = "$56C2"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_turns"
+
+[scenes.end_glass.steps.set.from.row_from]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.row_from.and]
+value = 7
+
+[[scenes.end_glass.steps]]
+pc = "$58C5"
+
+[scenes.end_glass.steps.set]
+counter = "gl_t"
+
+[scenes.end_glass.steps.set.sub]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.sub.times]
+value = 2
+
+[[scenes.end_glass.steps]]
+pc = "$489A"
+
+[scenes.end_glass.steps.goto]
+to = "crash"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$2DF7"
+
+[scenes.end_glass.steps.goto]
+to = "down"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 2
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.goto]
+to = "bounce"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 3
+
+[[scenes.end_glass.steps]]
+pc = "$4887"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.sub]
+value = 3
+
+[[scenes.end_glass.steps]]
+pc = "$45E3"
+label = "crash"
+
+[scenes.end_glass.steps.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.when.at_least]
+value = 12
+
+[scenes.end_glass.steps.set]
+counter = "gl_at"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$45E3"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_crash"
+
+[scenes.end_glass.steps.set.from.row_from]
+counter = "gl_t"
+
+[[scenes.end_glass.steps]]
+pc = "$45E3"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$2DF7"
+label = "down"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_y"
+
+[[scenes.end_glass.steps]]
+pc = "$2E08"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_x"
+
+[[scenes.end_glass.steps]]
+pc = "$2E08"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.add]
+table = "glass_down"
+row = 17
+
+[[scenes.end_glass.steps]]
+pc = "$2E0F"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_down"
+row = 24
+
+[[scenes.end_glass.steps]]
+pc = "$2E13"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_down"
+row = 28
+
+[[scenes.end_glass.steps]]
+pc = "$2DF7"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$50F9"
+label = "bounce"
+
+[scenes.end_glass.steps.set]
+counter = "gl_c"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 10
+
+[[scenes.end_glass.steps]]
+pc = "$50FB"
+
+[scenes.end_glass.steps.set]
+counter = "gl_n"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 12
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.set]
+counter = "gl_ex"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_px"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5116"
+
+[scenes.end_glass.steps.set]
+counter = "gl_m"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5116"
+
+[scenes.end_glass.steps.when]
+counter = "gl_m"
+
+[scenes.end_glass.steps.when.equals]
+table = "end_hops"
+row = 39
+
+[scenes.end_glass.steps.set]
+counter = "gl_m"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$50F9"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.add]
+counter = "gl_c"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+label = "b_loop"
+
+[scenes.end_glass.steps.goto]
+to = "b_show"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.below]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.below.times]
+value = 2
+
+[[scenes.end_glass.steps]]
+pc = "$50FB"
+
+[scenes.end_glass.steps.goto]
+to = "b_after"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.equals]
+counter = "gl_n"
+
+[[scenes.end_glass.steps]]
+pc = "$50F9"
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.add]
+counter = "gl_c"
+
+[[scenes.end_glass.steps.set.add.minus]]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5116"
+
+[scenes.end_glass.steps.set]
+counter = "gl_m"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5116"
+
+[scenes.end_glass.steps.when]
+counter = "gl_m"
+
+[scenes.end_glass.steps.when.equals]
+table = "end_hops"
+row = 39
+
+[scenes.end_glass.steps.set]
+counter = "gl_m"
+
+[scenes.end_glass.steps.set.from]
+value = 0
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.goto]
+to = "b_loop"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+label = "b_show"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_ex"
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_ex"
+
+[[scenes.end_glass.steps.set.from.minus]]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$56C2"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "glass_turns"
+
+[scenes.end_glass.steps.set.from.row_from]
+counter = "gl_m"
+
+[scenes.end_glass.steps.set.from.row_from.and]
+value = 7
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+label = "b_after"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_ex"
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.when]
+counter = "gl_left"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_ex"
+
+[[scenes.end_glass.steps.set.from.minus]]
+counter = "gl_k"
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.set]
+counter = "gl_t"
+
+[scenes.end_glass.steps.set.sub]
+counter = "gl_n"
+
+[scenes.end_glass.steps.set.sub.times]
+value = 2
+
+[[scenes.end_glass.steps]]
+pc = "$51A9"
+
+[scenes.end_glass.steps.goto]
+to = "b_ib"
+
+[scenes.end_glass.steps.goto.when]
+counter = "end_interlude_b"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$5136"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 71
+
+[[scenes.end_glass.steps]]
+pc = "$513A"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 75
+
+[[scenes.end_glass.steps]]
+pc = "$50EF"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[[scenes.end_glass.steps]]
+pc = "$51F0"
+label = "b_ib"
+
+[scenes.end_glass.steps.set]
+counter = "gl_f"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 257
+
+[[scenes.end_glass.steps]]
+pc = "$51F4"
+
+[scenes.end_glass.steps.set]
+counter = "gl_p"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 261
+
+[[scenes.end_glass.steps]]
+pc = "$5263"
+
+[scenes.end_glass.steps.goto]
+to = "put"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.below]
+value = 8
+
+[[scenes.end_glass.steps]]
+pc = "$5263"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$519F"
+
+[scenes.end_glass.steps.set]
+counter = "gl_dx"
+
+[scenes.end_glass.steps.set.from]
+table = "end_hops"
+row = 176
+signed = true
+
+[[scenes.end_glass.steps]]
+pc = "$529E"
+
+[scenes.end_glass.steps.set]
+counter = "gl_s"
+
+[scenes.end_glass.steps.set.from]
+value = 8
+
+[[scenes.end_glass.steps.set.from.plus]]
+table = "end_hops"
+row = 431
+
+[[scenes.end_glass.steps]]
+pc = "$5263"
+label = "hh"
+
+[scenes.end_glass.steps.goto]
+to = "hh_done"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.equals]
+value = 10
+
+[[scenes.end_glass.steps]]
+pc = "$529E"
+
+[scenes.end_glass.steps.goto]
+to = "hh_done"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.below]
+counter = "gl_s"
+
+[[scenes.end_glass.steps]]
+pc = "$519F"
+
+[scenes.end_glass.steps.set]
+counter = "gl_dx"
+
+[scenes.end_glass.steps.set.add]
+table = "end_hops"
+signed = true
+
+[scenes.end_glass.steps.set.add.row_from]
+counter = "gl_k"
+
+[[scenes.end_glass.steps.set.add.row_from.plus]]
+value = 176
+
+[[scenes.end_glass.steps]]
+pc = "$5263"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.add]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$529E"
+
+[scenes.end_glass.steps.set]
+counter = "gl_s"
+
+[scenes.end_glass.steps.set.add]
+table = "end_hops"
+row = 431
+
+[[scenes.end_glass.steps]]
+pc = "$5263"
+
+[scenes.end_glass.steps.goto]
+to = "hh"
+
+[[scenes.end_glass.steps]]
+pc = "$519F"
+label = "hh_done"
+
+[scenes.end_glass.steps.set]
+counter = "gl_px"
+
+[scenes.end_glass.steps.set.add]
+counter = "gl_dx"
+
+[[scenes.end_glass.steps]]
+pc = "$5266"
+
+[scenes.end_glass.steps.when]
+counter = "gl_k"
+bits = 1
+
+[scenes.end_glass.steps.when.equals]
+value = 1
+
+[scenes.end_glass.steps.set]
+counter = "gl_py"
+
+[scenes.end_glass.steps.set.add]
+table = "end_hops"
+row = 375
+
+[[scenes.end_glass.steps]]
+pc = "$46E2"
+label = "put"
+
+[scenes.end_glass.steps.when]
+counter = "gl_at"
+
+[scenes.end_glass.steps.when.not_equals]
+value = 86
+
+[scenes.end_glass.steps.clear]
+entity = "bonus_object"
+
+[scenes.end_glass.steps.clear.where]
+field = "word1"
+
+[scenes.end_glass.steps.clear.where.equals]
+value = 86
+
+[[scenes.end_glass.steps]]
+pc = "$46E2"
+
+[scenes.end_glass.steps.when]
+counter = "gl_at"
+
+[scenes.end_glass.steps.when.not_equals]
+value = 115
+
+[scenes.end_glass.steps.clear]
+entity = "bonus_object"
+
+[scenes.end_glass.steps.clear.where]
+field = "word1"
+
+[scenes.end_glass.steps.clear.where.equals]
+value = 115
+
+[[scenes.end_glass.steps]]
+pc = "$46E2"
+
+[scenes.end_glass.steps.when]
+counter = "gl_at"
+
+[scenes.end_glass.steps.when.equals]
+value = 115
+
+[scenes.end_glass.steps.clear]
+entity = "bar_end"
+
+[scenes.end_glass.steps.clear.where]
+field = "word1"
+
+[scenes.end_glass.steps.clear.where.equals]
+value = 1
+
+[[scenes.end_glass.steps]]
+pc = "$46E2"
+
+[scenes.end_glass.steps.when]
+counter = "gl_at"
+
+[scenes.end_glass.steps.when.not_equals]
+value = 0
+
+[scenes.end_glass.steps.call]
+scene = "end_glass_put"
+
+[scenes.end_glass_put]
+description = "The end's glass (end_glass) in its object: word 1 gl_at, made when there is none, at gl_px and gl_py, flags gl_f and picture gl_p, word 2 2 (the end's)"
+routine = "$46E2"
+
+[scenes.end_glass_put.actors.glass]
+entity = "bonus_object"
+
+[scenes.end_glass_put.actors.glass.bind]
+make = true
+
+[scenes.end_glass_put.actors.glass.bind.where]
+field = "word1"
+
+[scenes.end_glass_put.actors.glass.bind.where.equals]
+counter = "gl_at"
+
+[[scenes.end_glass_put.steps]]
+pc = "$46E2"
+
+[scenes.end_glass_put.steps.set]
+actor = "glass"
+field = "x"
+
+[scenes.end_glass_put.steps.set.from]
+counter = "gl_px"
+
+[scenes.end_glass_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_glass_put.steps]]
+pc = "$46E2"
+
+[scenes.end_glass_put.steps.set]
+actor = "glass"
+field = "y"
+
+[scenes.end_glass_put.steps.set.from]
+counter = "gl_py"
+
+[scenes.end_glass_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_glass_put.steps]]
+pc = "$46E2"
+
+[scenes.end_glass_put.steps.set]
+actor = "glass"
+field = "word0"
+
+[scenes.end_glass_put.steps.set.from]
+counter = "gl_p"
+
+[scenes.end_glass_put.steps.set.from.times]
+value = 256
+
+[[scenes.end_glass_put.steps.set.from.plus]]
+counter = "gl_f"
+
+[[scenes.end_glass_put.steps]]
+pc = "$46E2"
+
+[scenes.end_glass_put.steps.set]
+actor = "glass"
+field = "word2"
+
+[scenes.end_glass_put.steps.set.from]
+value = 2
 
 [scenes.end_hop_head]
 description = "His head 16 above him as he hops in script 3's interlude ($5176 and $5191 in $50EF, $5228, $5255 and $5279 in $51A9): part 4 (bartender_part word 1 5), unless hidden, at his x and 16 above his y. tapper_bars runs it after each move it gives him there"
@@ -9652,6 +15312,28 @@ field = "y"
 
 [scenes.intro_pose_late.steps.set.from]
 value = 0
+
+[scenes.loose_objects_go]
+description = "The objects from E18E no scene keeps go: a clip's start loads them as bonus_object bodies with word 2 0, and the instruction scene's are such too (instr_object); out of the scene and the bonus round's last wait none stays. The scene's customers (scene_customer) go with them"
+routine = "$5F31"
+
+[[scenes.loose_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.loose_objects_go.steps.clear]
+entity = "bonus_object"
+
+[scenes.loose_objects_go.steps.clear.where]
+field = "word2"
+
+[scenes.loose_objects_go.steps.clear.where.equals]
+value = 0
+
+[[scenes.loose_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.loose_objects_go.steps.clear]
+entity = "scene_customer"
 
 [scenes.lost_pose_fall]
 description = "A life lost to a fallen mug ($2389 from $23B5 to $23D9): his picture $23BC's (the player's word 2 byte 3), his head (bartender_part word 1 5) at his x and $23C5's above him (the add's byte) with $23C0's picture, his other four parts hidden, and the tap of his bar put back ($0679, its y from the bar's row of bar_objects). tapper_bars runs it on the state's first frame"
