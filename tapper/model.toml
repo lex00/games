@@ -2752,7 +2752,7 @@ x = 0
 y = 0
 
 [entities.bonus_object]
-description = "A sprite object of the bonus round ($2500 to $296F): the cans, the bandit and his hand, the bartender and the opened can, 4 bytes each (y, flags, picture, x) from E226 to E35A. tapper_bars places and moves them as the round's code writes them, by place. Word 0 is the flags and 256 times the picture, word 1 the object's place from E18E plus 1, its sprite RAM entry as for the other kinds. Drawn, never compared"
+description = "A sprite object of the bonus round ($2500 to $296F): the cans, the bandit and his hand, the bartender and the opened can, 4 bytes each (y, flags, picture, x) from E226 to E35A. tapper_bars places and moves them as the round's code writes them, by place. Word 0 is the flags and 256 times the picture, word 1 the object's place from E18E plus 1, its sprite RAM entry as for the other kinds, word 2 1 for the cheerleader's three (the scene cheerleader's; tapper_bars leaves those to it). Drawn, never compared"
 ext = "tapper_bonus_object"
 no_slot = true
 role = "npc"
@@ -41213,6 +41213,235 @@ pc = "$130C"
 [scenes.bubbles_go.steps.clear]
 entity = "bubble"
 
+[scenes.cheerleader]
+description = "The cheerleader beside the new entry of the high scores' table ($2CB1 to $2CCF, then $2B0C): three bodies of kind bonus_object, their word 1 their places from E18E plus 1 (E18E, E192 and E196) and word 2 1, marking them as hers. y is $2CBC's less 16 a place (counter initials_place), x $2CCB's; the second 16 right ($2B2A), the third 16 up ($2B13); the pictures $2B1A, $2B1E and $2B22, the flags $2B31 for each. tapper_bars runs it each frame she is up (counter initials 2 or 3, the letters not all in, before the wait's last frame) and cheerleader_go once she isn't"
+routine = "$2B0C"
+
+[scenes.cheerleader.actors.right]
+entity = "bonus_object"
+
+[scenes.cheerleader.actors.right.bind]
+make = true
+
+[scenes.cheerleader.actors.right.bind.where]
+field = "word1"
+
+[scenes.cheerleader.actors.right.bind.where.equals]
+value = 2
+
+[scenes.cheerleader.actors.top]
+entity = "bonus_object"
+
+[scenes.cheerleader.actors.top.bind]
+make = true
+
+[scenes.cheerleader.actors.top.bind.where]
+field = "word1"
+
+[scenes.cheerleader.actors.top.bind.where.equals]
+value = 1
+
+[scenes.cheerleader.actors.up]
+entity = "bonus_object"
+
+[scenes.cheerleader.actors.up.bind]
+make = true
+
+[scenes.cheerleader.actors.up.bind.where]
+field = "word1"
+
+[scenes.cheerleader.actors.up.bind.where.equals]
+value = 3
+
+[[scenes.cheerleader.steps]]
+pc = "$2CBB"
+
+[scenes.cheerleader.steps.set]
+actor = "top"
+field = "y"
+
+[scenes.cheerleader.steps.set.from]
+table = "initials"
+row = 432
+
+[[scenes.cheerleader.steps.set.from.minus]]
+counter = "initials_place"
+
+[scenes.cheerleader.steps.set.from.minus.times]
+value = 16
+
+[scenes.cheerleader.steps.set.from.and]
+value = 255
+
+[[scenes.cheerleader.steps]]
+pc = "$2CCA"
+
+[scenes.cheerleader.steps.set]
+actor = "top"
+field = "x"
+
+[scenes.cheerleader.steps.set.from]
+table = "initials"
+row = 447
+
+[[scenes.cheerleader.steps]]
+pc = "$2B19"
+
+[scenes.cheerleader.steps.set]
+actor = "top"
+field = "word0"
+
+[scenes.cheerleader.steps.set.from]
+table = "initials"
+row = 14
+
+[scenes.cheerleader.steps.set.from.times]
+value = 256
+
+[[scenes.cheerleader.steps.set.from.plus]]
+table = "initials"
+row = 37
+
+[[scenes.cheerleader.steps]]
+pc = "$2B0C"
+
+[scenes.cheerleader.steps.set]
+actor = "top"
+field = "word2"
+
+[scenes.cheerleader.steps.set.from]
+value = 1
+
+[[scenes.cheerleader.steps]]
+pc = "$2B12"
+
+[scenes.cheerleader.steps.set]
+actor = "right"
+field = "y"
+
+[scenes.cheerleader.steps.set.from]
+actor = "top"
+field = "y"
+
+[[scenes.cheerleader.steps]]
+pc = "$2B29"
+
+[scenes.cheerleader.steps.set]
+actor = "right"
+field = "x"
+
+[scenes.cheerleader.steps.set.from]
+actor = "top"
+field = "x"
+
+[[scenes.cheerleader.steps.set.from.plus]]
+table = "initials"
+row = 30
+
+[scenes.cheerleader.steps.set.from.and]
+value = 255
+
+[[scenes.cheerleader.steps]]
+pc = "$2B1D"
+
+[scenes.cheerleader.steps.set]
+actor = "right"
+field = "word0"
+
+[scenes.cheerleader.steps.set.from]
+table = "initials"
+row = 18
+
+[scenes.cheerleader.steps.set.from.times]
+value = 256
+
+[[scenes.cheerleader.steps.set.from.plus]]
+table = "initials"
+row = 37
+
+[[scenes.cheerleader.steps]]
+pc = "$2B0C"
+
+[scenes.cheerleader.steps.set]
+actor = "right"
+field = "word2"
+
+[scenes.cheerleader.steps.set.from]
+value = 1
+
+[[scenes.cheerleader.steps]]
+pc = "$2B12"
+
+[scenes.cheerleader.steps.set]
+actor = "up"
+field = "y"
+
+[scenes.cheerleader.steps.set.from]
+actor = "top"
+field = "y"
+
+[[scenes.cheerleader.steps.set.from.minus]]
+table = "initials"
+row = 7
+
+[scenes.cheerleader.steps.set.from.and]
+value = 255
+
+[[scenes.cheerleader.steps]]
+pc = "$2B29"
+
+[scenes.cheerleader.steps.set]
+actor = "up"
+field = "x"
+
+[scenes.cheerleader.steps.set.from]
+actor = "top"
+field = "x"
+
+[[scenes.cheerleader.steps]]
+pc = "$2B21"
+
+[scenes.cheerleader.steps.set]
+actor = "up"
+field = "word0"
+
+[scenes.cheerleader.steps.set.from]
+table = "initials"
+row = 22
+
+[scenes.cheerleader.steps.set.from.times]
+value = 256
+
+[[scenes.cheerleader.steps.set.from.plus]]
+table = "initials"
+row = 37
+
+[[scenes.cheerleader.steps]]
+pc = "$2B0C"
+
+[scenes.cheerleader.steps.set]
+actor = "up"
+field = "word2"
+
+[scenes.cheerleader.steps.set.from]
+value = 1
+
+[scenes.cheerleader_go]
+description = "The cheerleader goes: $2D63 empties her objects on the frame the third letter is entered, and she is gone on the wait's last frame and out of the game over. Her bodies are the bonus_object ones whose word 2 is 1 (the scene cheerleader's)"
+routine = "$2D63"
+
+[[scenes.cheerleader_go.steps]]
+pc = "$2D63"
+
+[scenes.cheerleader_go.steps.clear]
+entity = "bonus_object"
+
+[scenes.cheerleader_go.steps.clear.where]
+field = "word2"
+
+[scenes.cheerleader_go.steps.clear.where.equals]
+value = 1
+
 [scenes.customer_bubbles]
 description = "The drinkers' bubbles ($130C, called from $10A1 as one starts to drink), run by tapper_bars each frame the play routine runs: each drinker (a customer in state 2 with gulps left, by his slot) keeps the block whose first object is at his place, a new one takes the first block with nothing in it, and shows a bubble a gulp left, at most $1324's. The original keeps six blocks ($1312); the model takes as many as there are drinkers, a block of $1319's bytes, 4 an object"
 routine = "$130C"
@@ -45404,6 +45633,22 @@ note = "$130C (called from $10A1 as a customer starts to drink) puts the drinker
 
 [[evidence."scenes.bubbles_go".refs]]
 at = "clip:tapper.beer-drinks.008"
+
+[evidence."scenes.cheerleader"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $2B82 to $2D73 and $2B0C: $2CB1 takes the place less 1 times 16 off $2CBC's immediate for y, x from $2CCB's, flags from $2CCC's; $2B0C puts the second object 16 right and the third 16 up, pictures from $2B1A, $2B1E and $2B22 and flags $2B31's. The rows are the immediates' places in the initials slot (from $2B0C). Written from tapper_bars' initials_screen, which it replaces; tapper.poweron.001 frames 5028 to 5031 and tapper.gameover.001 show her"
+
+[[evidence."scenes.cheerleader".refs]]
+at = "clip:tapper.gameover.001"
+
+[evidence."scenes.cheerleader_go"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $2D57 to $2D6D: $2D63 empties the cheerleader's objects as the third letter is entered; the game over's end ($4A27, then $22B8's $5F31) leaves none. Written from tapper_bars' initials_screen, which it replaces"
+
+[[evidence."scenes.cheerleader_go".refs]]
+at = "clip:tapper.gameover.003"
 
 [evidence."scenes.customer_bubbles"]
 source = "observed"

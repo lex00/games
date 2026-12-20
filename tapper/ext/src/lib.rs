@@ -2875,10 +2875,17 @@ struct BonusObj {
 /// The board's sprite objects from E18E that hooks place by address (the
 /// bonus round's, the pour's, the instruction scene's) as bodies of kind
 /// `ok`: one kept is the same body, one gone is removed, a new one spawned.
+/// The cheerleader's are the model's scene's ([`cheerleader`]).
 fn place_objects(cx: &mut ExtCx<'_>, ok: usize, want: &[BonusObj]) {
     use gp_sim::world::Body;
-    let have: Vec<(usize, Body)> =
-        cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == ok).map(|(i, b)| (i, *b)).collect();
+    let have: Vec<(usize, Body)> = cx
+        .world
+        .bodies
+        .iter()
+        .enumerate()
+        .filter(|(_, b)| b.alive && b.kind == ok && !is_cheerleader(b))
+        .map(|(i, b)| (i, *b))
+        .collect();
     // Word 1 is the object's place from E18E, plus 1: its sprite RAM
     // entry (present.sprite_order).
     let key = |at: i64| (at - 0xE18E) / 4 + 1;
@@ -4226,9 +4233,9 @@ fn room_moments(cx: &mut ExtCx<'_>) {
 
 /// The game over's initials ($2B82 on, state 13 sub 2, the flow's count
 /// from bit 24 of word 3): counter initials for the board's look, texts
-/// and table row, and the cheerleader's three objects (E18E, E192, E196)
-/// for the board. The original's screen, against the count (0 on the
-/// frame tapper_bars moves the flow to sub 2, the original's first frame
+/// and table row, and whether the cheerleader is up ([`cheerleader`]).
+/// The original's screen, against the count (0 on the frame tapper_bars
+/// moves the flow to sub 2, the original's first frame
 /// of state 13): from 0 cleared with the table's new entry ($3CE1), from 2
 /// the three strings ($2C87 to $2C99, queued the frame before and written
 /// by the interrupt) and the letter in its colour ($2CDD), from 3 the
@@ -4236,7 +4243,7 @@ fn room_moments(cx: &mut ExtCx<'_>) {
 /// count's second frame the three letters are entered with the stick and
 /// the tapper ([`initials_entry`]), into the new entry's place of the high
 /// scores' table ([`high_score_table`]).
-fn initials_screen(cx: &mut ExtCx<'_>) -> Vec<BonusObj> {
+fn initials_screen(cx: &mut ExtCx<'_>) -> bool {
     let flow_state = cx
         .kind("flow")
         .and_then(|k| cx.world.bodies.iter().find(|b| b.kind == k))
@@ -4274,7 +4281,7 @@ fn initials_screen(cx: &mut ExtCx<'_>) -> Vec<BonusObj> {
         cx.set_counter("initials", phase);
     }
     let (done, letters, at) = initials_entry(cx, phase, count);
-    let place = high_score_table(cx, phase, letters, at, none);
+    high_score_table(cx, phase, letters, at, none);
     // $2B82's $5E99 empties the draw list and $3CE1's $5F31 the objects
     // from E18E, the taps' (E346 on) among them; the model keeps its taps,
     // the bartender reads them, so the board leaves every play object out
@@ -4286,7 +4293,7 @@ fn initials_screen(cx: &mut ExtCx<'_>) -> Vec<BonusObj> {
     // Placed on the count's third frame ($2CBD), in sprite RAM on the next;
     // emptied ($2D63) on the frame the third letter is entered.
     if phase < 2 || done || ending {
-        return Vec::new();
+        return false;
     }
     // The wait's last frame (tapper_bars sets state 0 in this step): the
     // next frame's picture, drawn from this step's objects, shows no
@@ -4295,21 +4302,28 @@ fn initials_screen(cx: &mut ExtCx<'_>) -> Vec<BonusObj> {
         .kind("flow")
         .and_then(|k| cx.spec.kinds[k].ext_params.get("game_over_wait"))
         .map_or(1203, |v| v.floor());
-    if count + 1 >= wait {
-        return Vec::new();
+    count + 1 < wait
+}
+
+/// The cheerleader's bodies: bonus_object ones that the model's scene
+/// cheerleader marks with word 2 1; place_objects leaves them to it.
+fn is_cheerleader(b: &gp_sim::world::Body) -> bool {
+    b.ext[2] == 1
+}
+
+/// The model's scene cheerleader places her (`up`, [`initials_screen`]'s
+/// answer) where $2CB1 and $2B0C put her objects, at counter
+/// initials_place; once she isn't up, cheerleader_go takes her away. Run
+/// after the step's other bodies are asked for, as the scene makes hers
+/// at once.
+fn cheerleader(cx: &mut ExtCx<'_>, up: bool) {
+    if up {
+        cx.run_scene("cheerleader");
+    } else if let Some(ok) = cx.kind("bonus_object")
+        && cx.world.bodies.iter().any(|b| b.alive && b.kind == ok && is_cheerleader(b))
+    {
+        cx.run_scene("cheerleader_go");
     }
-    // $2CB1: the place less 1 times 16 off $D2 for y, x $10 ($2CC4), flags
-    // 3 ($2CCC); $2B0C: the second object 16 right, the third 16 up, the
-    // pictures $CC, $CD and $CE, flags 3 for each.
-    const I: i64 = 0x2B0C;
-    let b = |at: i64| imm(cx, "initials", I, at);
-    let y = (b(0x2CBC) - ((place * 16) & 0xff)) & 0xff;
-    let x = b(0x2CCB);
-    vec![
-        BonusObj { at: 0xE18E, y, flags: b(0x2B31), pic: b(0x2B1A), x },
-        BonusObj { at: 0xE192, y, flags: b(0x2B31), pic: b(0x2B1E), x: (x + b(0x2B2A)) & 0xff },
-        BonusObj { at: 0xE196, y: (y - b(0x2B13)) & 0xff, flags: b(0x2B31), pic: b(0x2B22), x },
-    ]
 }
 
 /// The initials' three letters, counters initials_letter, initials_letter_2
@@ -4452,10 +4466,10 @@ fn no_place(cx: &ExtCx<'_>) -> bool {
 /// two blanks with the score ($2C54), counter initials_place its place less
 /// 1. Its letters are then the initials' as they step ($2D4E: a blank $20),
 /// and table_P_lit says how many of its letters are drawn in the entry's
-/// colour. Returns initials_place. `none`: the game over's score has no
-/// place ([`no_place`]); table_entered says so until the attract mode's
-/// screen comes on after it.
-fn high_score_table(cx: &mut ExtCx<'_>, phase: i64, letters: [i64; 3], at: i64, none: bool) -> i64 {
+/// colour. `none`: the game over's score has no place ([`no_place`]);
+/// table_entered says so until the attract mode's screen comes on after
+/// it.
+fn high_score_table(cx: &mut ExtCx<'_>, phase: i64, letters: [i64; 3], at: i64, none: bool) {
     let mut t = table_read(cx);
     let mut entered = cx.counter("table_entered").unwrap_or(0);
     let mut place = cx.counter("initials_place").unwrap_or(0).clamp(0, TABLE_PLACES as i64 - 1);
@@ -4509,7 +4523,6 @@ fn high_score_table(cx: &mut ExtCx<'_>, phase: i64, letters: [i64; 3], at: i64, 
             cx.set_counter(n, v);
         }
     }
-    place
 }
 
 /// GONE_NEXT on every play object but the bonus_object kind's, set over
@@ -5588,7 +5601,8 @@ impl Ext for Bars {
             if cx.counter("attract_screen") == Some(0) && after_game_over {
                 empty_play_objects(cx);
             }
-            initials_screen(cx);
+            let up = initials_screen(cx);
+            cheerleader(cx, up);
             cx.set_counter("dancers_on", 0);
             return;
         }
@@ -8413,7 +8427,7 @@ impl Ext for Bars {
         }
         game_over_text(cx);
         room_moments(cx);
-        let cheerleader = initials_screen(cx);
+        let cheering = initials_screen(cx);
         // The bonus round's objects, by address: one kept is the same
         // body, one gone (y 0, or out of the round) is removed.
         // The drinkers' bubbles: the model's scene customer_bubbles places
@@ -8423,7 +8437,6 @@ impl Ext for Bars {
         if let Some(ok) = cx.kind("bonus_object") {
             let in_round = bonus_objs.is_some();
             let (mut want, mut text) = bonus_objs.unwrap_or_default();
-            want.extend(cheerleader);
             // When the round returns ($296F's 15 frames), its last line stays
             // on the screen until the next setup draws the stage ($5DF6
             // clears counter bonus): tapper.bonus.001 frames 1032 to 1041.
@@ -8500,6 +8513,7 @@ impl Ext for Bars {
         // scene makes take no id a request above counted on.
         run_bubbles(cx, bubbles_on, state);
         run_layers(cx, layers_on);
+        cheerleader(cx, cheering);
     }
 
     fn describe(&self) -> Vec<Record> {
