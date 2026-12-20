@@ -13,6 +13,38 @@ The cheerleader beside the best scores (runway/samples/cheer16.png, seedream5.5 
 cut into the board's three pieces of her: the left half with a pom-pom, the right half with the other, the legs.
 The bonus round's cans (closed, opened, on its side) and the spray, each in the original's box."""
 
+[[pose.placed_with]]
+
+[[pose.placed_with]]
+
+[[pose.placed_with.with]]
+body = "cowboy"
+pose = "customer-1e-bank3"
+
+[[pose.placed_with]]
+
+[[pose.placed_with.with]]
+body = "orangehat"
+pose = "customer-1e-bank1"
+
+[[pose.placed_with.with]]
+body = "cowboy"
+pose = "customer-1e-bank3"
+
+[[pose.placed_with]]
+
+[[pose.placed_with.with]]
+body = "rusthat"
+pose = "customer-1e-bank0"
+
+[[pose.placed_with.with]]
+body = "orangehat"
+pose = "customer-1e-bank1"
+
+[[pose.placed_with.with]]
+body = "cowboy"
+pose = "customer-1e-bank3"
+
 [[pose]]
 name = "bar_end-4e"
 art = "art/sprite-bar_end-4e.png"
@@ -441,10 +473,19 @@ lets the counter show through, so he comes up from behind the counter. Ours is t
 (runway/counter_mask.py, from pieces/saloon/btop2.png at x 10 of a cell, where every 4e lands)."""
 picture = "A01"
 fit = "model"
+picture_note = """
+art.txt draws sprite-bonus_object-4e from art/obj/counter-4e.png, the counter top laid over the rising
+trickster (runway/counter_mask.py), not from A01's fitted picture, which is empty."""
 
 [pose.check]
 sha256 = "826b2d9797c1418afe3de141c39925fabdbe806688d1099880e96e9ee49635cb"
 says = "empty: nothing drawn"
+
+[[pose.kept]]
+why = "A01's; A02 shares it"
+
+[[pose.kept]]
+why = "A01's; A03 shares it"
 
 [[pose.when]]
 note = "In the punk club's round the counter top drawn over the rising bandit is the punk bar's (the same script)."
@@ -521,6 +562,9 @@ fit = "model"
 [pose.check]
 sha256 = "1ff2993ec2b1213ba01c0171b9d386a2090073b2e06798d22d079dd1c1765176"
 says = "pens: 115 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,3-24,26"
+
+[[pose.kept]]
+why = "A01's; A02 shares it"
 
 [[pose]]
 name = "bonus_object-6c"
