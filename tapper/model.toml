@@ -5108,11 +5108,23 @@ description = "E3C3: the place of the demo's next press in the list it picks ($5
 [counters.demo_press]
 description = "E38E: the presses the play routine reads, bit 0 right, 1 left, 2 down, 3 up and 4 the tap ($06FE): in a game the stick and the tap as $2B3A reads them, in the demo the byte $59DD picks"
 
+[counters.end_drop]
+description = "The scene end_pose: script 4's frame $4546 starts its drop, after $594D's lift, by the bartender's height (tapper_bartender)"
+
 [counters.end_i]
 description = "The scenes end_layers and end_bubbles: the object they are at"
 
+[counters.end_interlude_b]
+description = "The scene end_pose: 1 when script 3's interlude is $51A9's (a draw), else 0"
+
+[counters.end_land]
+description = "The scene end_pose: script 4's frame the drop lands, 4 a frame from 255 to within 5 of him (tapper_bartender)"
+
 [counters.end_n]
-description = "The scenes end_layers and end_bubbles: the level's end's frame as if $4742 ran once, which tapper_bars counts (a second run of $4742, a draw, puts frames back)"
+description = "The scene end_pose: the level's end's frame as if $4742 ran once, which tapper_bartender counts (a second run of $4742, a draw, puts frames back)"
+
+[counters.end_script]
+description = "The scene end_pose: the level's end script $5623 picks by the levels cleared (0 to 4), which tapper_bartender reads from end_script_lists"
 
 [counters.extra_every]
 description = "The extra life's every, as the instruction scene's close draws it ($3378 to $338E): E00F and E010, the defaults' 16th and 17th bytes that the boot copies ($0517), as two digits; tapper_bars sets it in the attract mode"

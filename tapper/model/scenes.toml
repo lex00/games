@@ -2958,6 +2958,2661 @@ field = "word2"
 [scenes.end_objects_go.steps.clear.where.equals]
 value = 2
 
+[scenes.end_pose]
+description = "A level's end script's pictures of the bartender ($4603, $4742, then the script's own: $4881, $489A, $48D1 with $50EF or $51A9, $48F5 with $594D and $4546), at the end's frame in counter end_n (as if $4742 ran once), set as the script sets them; between its steps his objects stay. The script is counter end_script ($5623's pick by the levels cleared), its interlude counter end_interlude_b (script 3's draw), and script 4's drop's start and landing counters end_drop and end_land. His own object is the player's (word 2 bytes 2 and 3 his flags and picture), his parts bartender_part bodies (word 1 their place from E2EA plus 1, word 0 flags plus 256 times the picture); the tap of his bar is hidden at the pour and put back ($0679, its y from the bar's row of bar_objects). The bartender's hook runs it after his own pose on each frame of the end, and tapper_bars once more on the frame a second run of $4742 starts (as frame 56)"
+routine = "$4603"
+code = ["end_pose_a", "end_pose_b", "end_pose_c", "end_hops", "end_lift", "end_drop", "bartender_pour", "bartender_wait"]
+
+[scenes.end_pose.actors.me]
+entity = "player"
+
+[scenes.end_pose.actors.me.bind]
+
+[scenes.end_pose.actors.p0]
+entity = "bartender_part"
+
+[scenes.end_pose.actors.p0.bind]
+make = true
+
+[scenes.end_pose.actors.p0.bind.where]
+field = "word1"
+
+[scenes.end_pose.actors.p0.bind.where.equals]
+value = 1
+
+[scenes.end_pose.actors.p1]
+entity = "bartender_part"
+
+[scenes.end_pose.actors.p1.bind]
+make = true
+
+[scenes.end_pose.actors.p1.bind.where]
+field = "word1"
+
+[scenes.end_pose.actors.p1.bind.where.equals]
+value = 2
+
+[scenes.end_pose.actors.p2]
+entity = "bartender_part"
+
+[scenes.end_pose.actors.p2.bind]
+make = true
+
+[scenes.end_pose.actors.p2.bind.where]
+field = "word1"
+
+[scenes.end_pose.actors.p2.bind.where.equals]
+value = 3
+
+[scenes.end_pose.actors.p3]
+entity = "bartender_part"
+
+[scenes.end_pose.actors.p3.bind]
+make = true
+
+[scenes.end_pose.actors.p3.bind.where]
+field = "word1"
+
+[scenes.end_pose.actors.p3.bind.where.equals]
+value = 4
+
+[scenes.end_pose.actors.p4]
+entity = "bartender_part"
+
+[scenes.end_pose.actors.p4.bind]
+make = true
+
+[scenes.end_pose.actors.p4.bind.where]
+field = "word1"
+
+[scenes.end_pose.actors.p4.bind.where.equals]
+value = 5
+
+[scenes.end_pose.actors.tap]
+entity = "tap"
+
+[scenes.end_pose.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.end_pose.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.end_pose.steps]]
+pc = "$462C"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$462C"
+
+[[scenes.end_pose.steps]]
+pc = "$4630"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4630"
+
+[[scenes.end_pose.steps]]
+pc = "$4634"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4634"
+
+[[scenes.end_pose.steps]]
+pc = "$4638"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4638"
+
+[[scenes.end_pose.steps]]
+pc = "$463C"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 3
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4640"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 16
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4648"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4648"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4648"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4648"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$466E"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 26
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$466E"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 36
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$466E"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 46
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$466E"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$1351"
+
+[scenes.end_pose.steps.goto]
+to = "tap_right"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$1383"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1383"
+
+[[scenes.end_pose.steps]]
+pc = "$1383"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1383"
+
+[[scenes.end_pose.steps]]
+pc = "$1383"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1383"
+
+[[scenes.end_pose.steps]]
+pc = "$1383"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1383"
+
+[[scenes.end_pose.steps]]
+pc = "$1351"
+
+[scenes.end_pose.steps.goto]
+to = "tap_pose"
+
+[[scenes.end_pose.steps]]
+pc = "$1371"
+label = "tap_right"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1371"
+
+[[scenes.end_pose.steps]]
+pc = "$1371"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1371"
+
+[[scenes.end_pose.steps]]
+pc = "$1371"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1371"
+
+[[scenes.end_pose.steps]]
+pc = "$1371"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$1371"
+
+[[scenes.end_pose.steps]]
+pc = "$136B"
+label = "tap_pose"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$136B"
+
+[[scenes.end_pose.steps]]
+pc = "$138C"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_pose.steps]]
+pc = "$1394"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+imm = "$1394"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$139A"
+
+[scenes.end_pose.steps.goto]
+to = "tap_x"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$139A"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+imm = "$139A"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$139F"
+label = "tap_x"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "x"
+
+[[scenes.end_pose.steps]]
+pc = "$13A4"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$13A4"
+
+[[scenes.end_pose.steps]]
+pc = "$13A8"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$13BA"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_pose.steps.set.from.minus]]
+imm = "$13BA"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$13BF"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "y"
+
+[[scenes.end_pose.steps.set.from.plus]]
+imm = "$13BF"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$13C6"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$13C6"
+
+[[scenes.end_pose.steps]]
+pc = "$13CA"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$13CA"
+
+[[scenes.end_pose.steps]]
+pc = "$4749"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$476B"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$476B"
+
+[[scenes.end_pose.steps]]
+pc = "$4767"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4767"
+
+[[scenes.end_pose.steps]]
+pc = "$476F"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "tap"
+field = "x"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$476F"
+
+[scenes.end_pose.steps.goto]
+to = "handle"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$476F"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 2
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+label = "handle"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 58
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 58
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 60
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 60
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 62
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 62
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 64
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 64
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 66
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 66
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 68
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$477D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 68
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$47DF"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$4808"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4808"
+
+[[scenes.end_pose.steps]]
+pc = "$4801"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4801"
+
+[[scenes.end_pose.steps]]
+pc = "$47DF"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "tap"
+field = "x"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$47DF"
+
+[scenes.end_pose.steps.goto]
+to = "let_go"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$47DF"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 2
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$2088"
+label = "let_go"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$2088"
+
+[[scenes.end_pose.steps]]
+pc = "$208C"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$208C"
+
+[[scenes.end_pose.steps]]
+pc = "$2094"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$2094"
+
+[[scenes.end_pose.steps]]
+pc = "$2085"
+
+[scenes.end_pose.steps.goto]
+to = "let_go_right"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$20C9"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$20C9"
+
+[[scenes.end_pose.steps]]
+pc = "$20D0"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$20D0"
+
+[[scenes.end_pose.steps]]
+pc = "$2085"
+
+[scenes.end_pose.steps.goto]
+to = "let_go_x"
+
+[[scenes.end_pose.steps]]
+pc = "$2090"
+label = "let_go_right"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$2090"
+
+[[scenes.end_pose.steps]]
+pc = "$2098"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$2098"
+
+[[scenes.end_pose.steps]]
+pc = "$20A0"
+label = "let_go_x"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.end_pose.steps]]
+pc = "$20A0"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.end_pose.steps]]
+pc = "$20D5"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_pose.steps.set.from.plus]]
+imm = "$20D5"
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$20D9"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4815"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p1"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4815"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p2"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4815"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p3"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4822"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4822"
+
+[[scenes.end_pose.steps]]
+pc = "$4839"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4839"
+
+[[scenes.end_pose.steps]]
+pc = "$483D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 1
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4844"
+
+[scenes.end_pose.steps.goto]
+to = "drink_right"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$482B"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 16
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4844"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 2
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4844"
+
+[scenes.end_pose.steps.goto]
+to = "drunk"
+
+[[scenes.end_pose.steps]]
+pc = "$482B"
+label = "drink_right"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 16
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4844"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 85
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 2
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4687"
+label = "drunk"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 109
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$468E"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 109
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$468E"
+
+[[scenes.end_pose.steps]]
+pc = "$46CF"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 124
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$46CF"
+
+[[scenes.end_pose.steps]]
+pc = "$46EA"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 128
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$46EA"
+
+[[scenes.end_pose.steps]]
+pc = "$4708"
+
+[scenes.end_pose.steps.goto]
+to = "arm_out"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4708"
+
+[scenes.end_pose.steps.goto]
+to = "arm_out"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 3
+
+[[scenes.end_pose.steps]]
+pc = "$4708"
+
+[scenes.end_pose.steps.goto]
+to = "scripts"
+
+[[scenes.end_pose.steps]]
+pc = "$470B"
+label = "arm_out"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$470B"
+
+[[scenes.end_pose.steps]]
+pc = "$470F"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$470F"
+
+[[scenes.end_pose.steps]]
+pc = "$4713"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4713"
+
+[[scenes.end_pose.steps]]
+pc = "$4717"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$4730"
+
+[scenes.end_pose.steps.goto]
+to = "arm_right"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4730"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 8
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$473B"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$473B"
+
+[[scenes.end_pose.steps]]
+pc = "$4730"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 16
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4730"
+
+[scenes.end_pose.steps.goto]
+to = "scripts"
+
+[[scenes.end_pose.steps]]
+pc = "$471F"
+label = "arm_right"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 8
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$471F"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 172
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p0"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 16
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$5623"
+label = "scripts"
+
+[scenes.end_pose.steps.goto]
+to = "s1"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 1
+
+[[scenes.end_pose.steps]]
+pc = "$5623"
+
+[scenes.end_pose.steps.goto]
+to = "s3"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 3
+
+[[scenes.end_pose.steps]]
+pc = "$5623"
+
+[scenes.end_pose.steps.goto]
+to = "s4"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 4
+
+[[scenes.end_pose.steps]]
+pc = "$5623"
+
+[scenes.end_pose.steps.goto]
+to = "tap"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_script"
+
+[scenes.end_pose.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 184
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
+
+[scenes.end_pose.steps.goto]
+to = "s0_head"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 184
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 8
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
+
+[scenes.end_pose.steps.goto]
+to = "s0_pic"
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
+label = "s0_head"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 184
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 8
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$4910"
+label = "s0_pic"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 184
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4910"
+
+[[scenes.end_pose.steps]]
+pc = "$4914"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 184
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4914"
+
+[[scenes.end_pose.steps]]
+pc = "$491E"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 199
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$491E"
+
+[[scenes.end_pose.steps]]
+pc = "$492F"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 209
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$492F"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 219
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.xor]
+value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
+
+[scenes.end_pose.steps.goto]
+to = "tap"
+
+[[scenes.end_pose.steps]]
+pc = "$48A3"
+label = "s1"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 170
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$48A3"
+
+[[scenes.end_pose.steps]]
+pc = "$48A7"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 170
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$48A7"
+
+[[scenes.end_pose.steps]]
+pc = "$48AB"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 170
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$48AB"
+
+[[scenes.end_pose.steps]]
+pc = "$48AF"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 170
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "y"
+
+[[scenes.end_pose.steps]]
+pc = "$489A"
+
+[scenes.end_pose.steps.goto]
+to = "s1_head"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$48B3"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 170
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 4
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$489A"
+
+[scenes.end_pose.steps.goto]
+to = "s1_gone"
+
+[[scenes.end_pose.steps]]
+pc = "$48B3"
+label = "s1_head"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 170
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 4
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$48C0"
+label = "s1_gone"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 182
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$489A"
+
+[scenes.end_pose.steps.goto]
+to = "tap"
+
+[[scenes.end_pose.steps]]
+pc = "$48D1"
+label = "s3"
+
+[scenes.end_pose.steps.goto]
+to = "s3_b"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_interlude_b"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 1
+
+[[scenes.end_pose.steps]]
+pc = "$5147"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5147"
+
+[[scenes.end_pose.steps]]
+pc = "$514B"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.from]
+imm = "$514B"
+
+[[scenes.end_pose.steps]]
+pc = "$5153"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5153"
+
+[[scenes.end_pose.steps]]
+pc = "$5157"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5157"
+
+[[scenes.end_pose.steps]]
+pc = "$48D1"
+
+[scenes.end_pose.steps.goto]
+to = "s3_head"
+
+[[scenes.end_pose.steps]]
+pc = "$5201"
+label = "s3_b"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5201"
+
+[[scenes.end_pose.steps]]
+pc = "$5205"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5205"
+
+[[scenes.end_pose.steps]]
+pc = "$520D"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$520D"
+
+[[scenes.end_pose.steps]]
+pc = "$5211"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b0"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5211"
+
+[[scenes.end_pose.steps]]
+pc = "$515B"
+label = "s3_head"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "p0"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$515B"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 192
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 1
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$48D1"
+
+[scenes.end_pose.steps.goto]
+to = "tap"
+
+[[scenes.end_pose.steps]]
+pc = "$5990"
+label = "s4"
+
+[scenes.end_pose.steps.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[[scenes.end_pose.steps.when.equals.plus]]
+value = 100
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5990"
+
+[[scenes.end_pose.steps]]
+pc = "$5994"
+
+[scenes.end_pose.steps.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[[scenes.end_pose.steps.when.equals.plus]]
+value = 100
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$5994"
+
+[[scenes.end_pose.steps]]
+pc = "$5998"
+
+[scenes.end_pose.steps.goto]
+to = "s4_late"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.goto.when.not_equals]
+counter = "end_n"
+
+[[scenes.end_pose.steps.goto.when.not_equals.plus]]
+value = 100
+
+[[scenes.end_pose.steps]]
+pc = "$5998"
+
+[scenes.end_pose.steps.goto]
+to = "s4_left"
+
+[scenes.end_pose.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_pose.steps.goto.when.equals]
+value = 1
+
+[[scenes.end_pose.steps]]
+pc = "$5998"
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.plus]]
+value = 3
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$5998"
+
+[scenes.end_pose.steps.goto]
+to = "s4_late"
+
+[[scenes.end_pose.steps]]
+pc = "$5998"
+label = "s4_left"
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "x"
+
+[scenes.end_pose.steps.set.from]
+actor = "p4"
+field = "x"
+
+[[scenes.end_pose.steps.set.from.minus]]
+value = 3
+
+[scenes.end_pose.steps.set.from.and]
+value = 255
+
+[[scenes.end_pose.steps]]
+pc = "$59CE"
+label = "s4_late"
+
+[scenes.end_pose.steps.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[[scenes.end_pose.steps.when.equals.plus]]
+value = 40
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$59CE"
+
+[[scenes.end_pose.steps]]
+pc = "$59D2"
+
+[scenes.end_pose.steps.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[[scenes.end_pose.steps.when.equals.plus]]
+value = 40
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$59D2"
+
+[[scenes.end_pose.steps]]
+pc = "$455E"
+
+[scenes.end_pose.steps.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$455E"
+
+[[scenes.end_pose.steps]]
+pc = "$4562"
+
+[scenes.end_pose.steps.when]
+counter = "end_drop"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$4562"
+
+[[scenes.end_pose.steps]]
+pc = "$45BA"
+
+[scenes.end_pose.steps.when]
+counter = "end_land"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[scenes.end_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.end_pose.steps.set.from]
+imm = "$45BA"
+
+[[scenes.end_pose.steps]]
+pc = "$45BE"
+
+[scenes.end_pose.steps.when]
+counter = "end_land"
+
+[scenes.end_pose.steps.when.equals]
+counter = "end_n"
+
+[scenes.end_pose.steps.set]
+actor = "p4"
+field = "word0.b1"
+
+[scenes.end_pose.steps.set.from]
+imm = "$45BE"
+
+[[scenes.end_pose.steps]]
+pc = "$0679"
+label = "tap"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 16
+
+[scenes.end_pose.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+table = "bar_objects"
+
+[scenes.end_pose.steps.set.from.row_from]
+actor = "me"
+field = "word0"
+
+[scenes.end_pose.steps.set.from.row_from.times]
+value = 4
+
+[scenes.end_pose.steps.set.from.row_from.and]
+value = 12
+
+[[scenes.end_pose.steps]]
+pc = "$1BD4"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 56
+
+[scenes.end_pose.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+value = 0
+
+[[scenes.end_pose.steps]]
+pc = "$0679"
+
+[scenes.end_pose.steps.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.when.equals]
+value = 70
+
+[scenes.end_pose.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.end_pose.steps.set.from]
+table = "bar_objects"
+
+[scenes.end_pose.steps.set.from.row_from]
+actor = "me"
+field = "word0"
+
+[scenes.end_pose.steps.set.from.row_from.times]
+value = 4
+
+[scenes.end_pose.steps.set.from.row_from.and]
+value = 12
+
 [scenes.instr]
 description = "The attract mode's instruction scene ($2EE0, $3CD8's state 6) as its code writes the objects: the bartender (E2E6 and five parts) pours a mug at bar 1, slides it to a customer (E1BE, from $33A3, kind scene_customer), walks to bar 2 for a tip (E25E) and back, and the customer drinks and sends the mug (E2FE, mug slot 0) back. The layers and bubbles are the objects from E18E (bonus_object, word 1 the place plus 1), the taps' objects (E346 on) the taps. It starts on the board's first frame of it, a frame after the code's first, and its last steps empty the screen as state 2 does. A wait's pc is where the routine goes on after it. A start inside it starts it from its first step with instr_skip the frames passed, which the waits take off; the state mapping's [[scenes]] can't place it: $232B's frames left are in whichever timer entry holds $2346, and E3A9 keeps the scene's last place into the demo game"
 routine = "$2EE0"

@@ -2543,6 +2543,23 @@ note = "Out of the end's frames the original's objects from E18E are the play ro
 [[evidence."scenes.end_objects_go".refs]]
 at = "clip:tapper.l1.001"
 
+[evidence."scenes.end_pose"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $4603 to $4881 and the scripts after it on the corpus's level ends (tapper.l1.001, l2, l3, l4, l5, l13 and clear.004): each picture, flag and place is the code's immediate at its address in the end_pose_a ($4603), end_pose_b ($467B), end_pose_c ($491B), end_hops ($50EF), end_lift ($594D), end_drop ($4546), bartender_pour ($1351) and bartender_wait ($2085) slots. The frames (16, 26 to 56, 58 to 68, 70, 85, 109, 124, 128, 170, 172, 182, 184, 192, 199, 209, 219) are the end's frame as the code's waits add up to it, counted as tapper_bars counts the end; the offsets (3, 16, 2, 8, 4, 1) and the mirror bit $10 are the hook's numbers it replaces. Written from tapper_bartender's end_script_pose, which it replaces"
+
+[[evidence."scenes.end_pose".refs]]
+at = "clip:tapper.l1.001"
+
+[[evidence."scenes.end_pose".refs]]
+at = "clip:tapper.l4.001"
+
+[[evidence."scenes.end_pose".refs]]
+at = "clip:tapper.clear.004"
+
+[[evidence."scenes.end_pose".refs]]
+at = "clip:tapper.l7.001"
+
 [evidence."scenes.instr"]
 source = "observed"
 confidence = 70

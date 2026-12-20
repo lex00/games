@@ -270,170 +270,6 @@ fn let_go_pose(cx: &ExtCx<'_>, me: &mut Obj, parts: &mut [Obj; 5], tap_x: i64, t
     parts[3].y = 0;
 }
 
-/// A level's end script's pictures at its frame `n` (counted as tapper_bars
-/// counts it, as if $4742 ran once), set as the script sets them; between
-/// its steps his objects stay. tapper_bars moves him. In rbtapper the end
-/// waves his picture where tapper mirrors him ($47E7), which the model
-/// doesn't follow.
-fn end_script_pose(
-    cx: &ExtCx<'_>,
-    me: &mut Obj,
-    parts: &mut [Obj; 5],
-    tap_y: &mut Option<i64>,
-    (tap_x, left): (i64, bool),
-    (n, script, interlude_b, drop, land): (i64, i64, bool, i64, i64),
-) {
-    let a = |at: i64| imm(cx, "end_pose_a", 0x4603, at);
-    let b = |at: i64| imm(cx, "end_pose_b", 0x467B, at);
-    // The sprite's mirror bit, which the scripts flip ($466E, $4783, $492F).
-    const MIRROR: i64 = 0x10;
-    // $4603, 15 frames in: standing, his arms and the rest gone, his head
-    // above him ($4625 to $4653), and the tap back ($0679).
-    if n == 16 {
-        me.pic = a(0x462C);
-        me.flags = a(0x4630);
-        parts[4].pic = a(0x4634);
-        parts[4].flags = a(0x4638);
-        parts[4].x = (me.x - 3) & 0xff;
-        parts[4].y = (me.y - 0x10) & 0xff;
-        for o in parts.iter_mut().take(4) {
-            o.y = 0;
-        }
-        *tap_y = Some(1);
-    }
-    // $4665: mirrored 4 times, 10 frames apart.
-    if [26, 36, 46, 56].contains(&n) {
-        me.flags ^= MIRROR;
-    }
-    // $4742: the tap hidden ($1BD4), the pose at it ($1351) and the tap's
-    // handle down beside him ($4749 to $476F: 2 further on a bar whose tap
-    // is on the left).
-    let at_tap = (tap_x + if left { 2 } else { 0 }) & 0xff;
-    if n == 56 {
-        *tap_y = Some(0);
-        at_tap_pose(cx, me, parts, left);
-        parts[3] = Obj { y: parts[0].y, flags: b(0x476B), pic: b(0x4767), x: at_tap };
-    }
-    // $477D: the handle mirrored 6 times, 2 frames apart.
-    if (58..=68).contains(&n) && n % 2 == 0 {
-        parts[3].flags ^= MIRROR;
-        parts[3].y = parts[0].y;
-    }
-    // $47DF: the full mug, then the let-go ($2085) and the tap back.
-    if n == 70 {
-        parts[2] = Obj { y: parts[0].y, flags: b(0x4808), pic: b(0x4801), x: at_tap };
-        let_go_pose(cx, me, parts, tap_x, left);
-        *tap_y = Some(1);
-    }
-    // $4815, 15 frames on: the mug in his hand, his arm 16 toward the
-    // far end, his head 2 back ($4844).
-    if n == 85 {
-        parts[1].y = 0;
-        parts[2].y = 0;
-        parts[3].y = 0;
-        me.pic = b(0x4822);
-        parts[0].x = (me.x + if left { -0x10 } else { 0x10 }) & 0xff;
-        parts[0].pic = b(0x4839);
-        parts[0].y = (me.y + 1) & 0xff;
-        parts[4].x = (parts[4].x + if left { 2 } else { -2 }) & 0xff;
-    }
-    // Back in $4603 ($4687 to $46E7): the mug slid along the bar.
-    if n == 109 {
-        parts[0].y = 0;
-        me.pic = b(0x468E);
-    }
-    if n == 124 {
-        me.pic = b(0x46CF);
-    }
-    if n == 128 {
-        me.pic = b(0x46EA);
-    }
-    // $4708, scripts 0 and 3 after $58C5 (172): his arm out by his head.
-    if (script == 0 || script == 3) && n == 172 {
-        me.pic = b(0x470B);
-        parts[4].pic = b(0x470F);
-        parts[0].pic = b(0x4713);
-        parts[0].y = parts[4].y;
-        if left {
-            parts[0].x = (parts[4].x - 8) & 0xff;
-            parts[0].flags = b(0x473B);
-            parts[4].x = (parts[0].x + 0x10) & 0xff;
-        } else {
-            parts[0].x = (parts[4].x + 8) & 0xff;
-            parts[4].x = (parts[0].x - 0x10) & 0xff;
-        }
-    }
-    match script {
-        // $4881: $45E3 (12 frames), then $48FC.
-        0 => {
-            if n == 184 {
-                parts[0].y = 0;
-                parts[4].x = (parts[4].x + if left { -8 } else { 8 }) & 0xff;
-                me.pic = b(0x4910);
-                parts[4].pic = b(0x4914);
-            }
-            if n == 199 {
-                me.pic = imm(cx, "end_pose_c", 0x491B, 0x491E);
-            }
-            if n == 209 || n == 219 {
-                me.flags ^= MIRROR;
-            }
-        }
-        // $489A: after $5904 (170) his arm up, then $45E3.
-        1 => {
-            if n == 170 {
-                me.pic = b(0x48A3);
-                parts[4].pic = b(0x48A7);
-                parts[0].pic = b(0x48AB);
-                parts[0].y = parts[4].y;
-                parts[4].x = (parts[4].x + if left { -4 } else { 4 }) & 0xff;
-            }
-            if n == 182 {
-                parts[0].y = 0;
-            }
-        }
-        // $48D1: the hops' pictures ($50EF, or $51A9's, from 192);
-        // tapper_bars puts his head 16 above him as he hops.
-        3 => {
-            let h = |at: i64| imm(cx, "end_hops", 0x50EF, at);
-            if n == 192 {
-                let (p, f, hp, hf) = if interlude_b { (0x5201, 0x5205, 0x520D, 0x5211) } else { (0x5147, 0x514B, 0x5153, 0x5157) };
-                me.pic = h(p);
-                me.flags = h(f);
-                parts[0].y = 0;
-                parts[4].pic = h(hp);
-                parts[4].flags = h(hf);
-                parts[4].x = (me.x + 1) & 0xff;
-            }
-        }
-        // $48F5: $594D lifts the object above him, then his pictures
-        // ($598D, his head 3 toward the far end; $59CB 60 on), and $4546's
-        // drop: its start ($455B) and its landing ($45B7).
-        4 => {
-            let l = |at: i64| imm(cx, "end_lift", 0x594D, at);
-            let d = |at: i64| imm(cx, "end_drop", 0x4546, at);
-            if n == drop - 100 {
-                me.pic = l(0x5990);
-                parts[4].pic = l(0x5994);
-                parts[4].x = (parts[4].x + if left { -3 } else { 3 }) & 0xff;
-            }
-            if n == drop - 40 {
-                me.pic = l(0x59CE);
-                parts[4].pic = l(0x59D2);
-            }
-            if n == drop {
-                me.pic = d(0x455E);
-                parts[4].pic = d(0x4562);
-            }
-            if n == land {
-                me.pic = d(0x45BA);
-                parts[4].pic = d(0x45BE);
-            }
-        }
-        _ => {}
-    }
-}
-
 /// The pour's bytes in the bartender's word 2 (bytes 5 to 7): E715 (the
 /// pour's count), E714 (the mug full; bit 1 E72C, the frame after a send)
 /// and E718 (a mug to send).
@@ -549,6 +385,7 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
     // while he pours: his objects draw it then.
     let mut tap_y: Option<i64> = None;
     let mut slide_scene: Option<&str> = None;
+    let mut end_scene: Option<[i64; 5]> = None;
     let hide = out_of_play(cx) || me.y == 0;
     let hold = e714 & 2 != 0;
     e714 &= 1;
@@ -681,8 +518,10 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
                     None
                 };
             }
+            // A level's end script's pictures: the model's scene end_pose,
+            // run after his objects are written.
             Pose::End { n, script, interlude_b, drop, land } => {
-                end_script_pose(cx, &mut me, &mut parts, &mut tap_y, (tap_x, tap_left), (n, script, interlude_b, drop, land));
+                end_scene = Some([n, script, i64::from(interlude_b), drop, land]);
             }
             Pose::Sent | Pose::Rest => {
                 // $2231: standing, his picture and his head's changing
@@ -805,6 +644,19 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
     if let Some(name) = slide_scene {
         cx.run_scene(name);
     }
+    if let Some(end) = end_scene {
+        run_end_pose(cx, end);
+    }
+}
+
+/// The model's scene end_pose at a level's end's frame: its counters
+/// end_n, end_script, end_interlude_b, end_drop and end_land, then the
+/// scene, which sets his pictures as the script does on that frame.
+fn run_end_pose(cx: &mut ExtCx<'_>, end: [i64; 5]) {
+    for (name, v) in ["end_n", "end_script", "end_interlude_b", "end_drop", "end_land"].into_iter().zip(end) {
+        cx.set_counter(name, v);
+    }
+    cx.run_scene("end_pose");
 }
 
 /// One of the bartender's other five objects (E2EA on): tapper_bartender
@@ -4241,56 +4093,6 @@ fn place_parts_x(cx: &mut ExtCx<'_>, ks: &[i64], hidden_too: bool, wrap: bool, f
     }
 }
 
-/// The bartender's six objects as a hook other than his own sets them
-/// (tapper_bars, which runs after his): `f` gets his object and his five
-/// parts by place, and what it leaves is written back to the bodies (a
-/// part with no body is left out). The tap of his bar goes to `tap_y`'s
-/// y when `f` gives one: 0 hides it, 1 puts it back ($0679).
-fn bartender_objects(cx: &mut ExtCx<'_>, f: impl FnOnce(&ExtCx<'_>, &mut Obj, &mut [Obj; 5], &mut Option<i64>, (i64, bool))) {
-    let Some(pk) = cx.kind("player") else { return };
-    let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk).map(|(i, b)| (i, *b)) else {
-        return;
-    };
-    let w = pb.ext[2];
-    let mut me = Obj { y: pb.y.floor(), flags: (w >> 16) & 0xff, pic: (w >> 24) & 0xff, x: pb.x.floor() };
-    let mut ids: [Option<usize>; 5] = [None; 5];
-    let mut parts = [Obj::default(); 5];
-    if let Some(qk) = cx.kind("bartender_part") {
-        for (id, b) in cx.world.bodies.iter().enumerate() {
-            if b.alive && b.kind == qk && (1..=5).contains(&b.ext[1]) {
-                let k = usize::try_from(b.ext[1] - 1).unwrap_or(0);
-                ids[k] = Some(id);
-                parts[k] = Obj { y: b.y.floor(), flags: b.ext[0] & 0xff, pic: (b.ext[0] >> 8) & 0xff, x: b.x.floor() };
-            }
-        }
-    }
-    let bar = pb.ext[0] & 3;
-    let tk = cx.kind("tap");
-    let tap = tk.and_then(|tk| cx.world.bodies.iter().enumerate().filter(|(_, b)| b.kind == tk).nth(usize::try_from(bar).unwrap_or(0)).map(|(i, b)| (i, *b)));
-    let tap_at = tap.map_or((0, false), |(_, t)| (t.x.floor(), t.facing_left));
-    let mut tap_y = None;
-    f(cx, &mut me, &mut parts, &mut tap_y, tap_at);
-    let mut b = pb;
-    b.y = Fx::from_int(me.y);
-    b.x = Fx::from_int(me.x);
-    b.ext[2] = (w & !(0xffff << 16)) | ((me.flags & 0xff) << 16) | ((me.pic & 0xff) << 24);
-    cx.set_body(pid, b);
-    for (k, o) in parts.iter().enumerate() {
-        if let Some(id) = ids[k] {
-            let mut q = cx.world.bodies[id];
-            q.y = Fx::from_int(o.y);
-            q.x = Fx::from_int(o.x);
-            q.ext[0] = (o.flags & 0xff) | ((o.pic & 0xff) << 8);
-            cx.set_body(id, q);
-        }
-    }
-    if let (Some(v), Some((id, mut t))) = (tap_y, tap) {
-        let y = if v == 0 { 0 } else { cx.table("bar_objects").get(usize::try_from(bar * 4).unwrap_or(0)).copied().unwrap_or(t.y.floor()) };
-        t.y = Fx::from_int(y);
-        cx.set_body(id, t);
-    }
-}
-
 impl Bars {
     /// The level's end script $5623 picks: the list by the tap's word 1
     /// (E3ED), the entry by the levels cleared mod 10 (end_script_lists).
@@ -6548,14 +6350,18 @@ impl Ext for Bars {
                 let stand = |cx: &ExtCx<'_>, name: &str| {
                     cx.kind("player").and_then(|pk| cx.spec.kinds[pk].ext_params.get(name)).map_or(16, |v| v.floor())
                 };
-                let bar = player_k.and_then(|pk| cx.world.bodies.iter().find(|b| b.alive && b.kind == pk)).map_or(0, |b| b.ext[0]);
-                bartender_objects(cx, |cx, me, parts, tap_y, (tap_x, left)| {
-                    me.x = if left { tap_x + stand(cx, "stand_left") } else { tap_x - stand(cx, "stand_right") };
+                if let Some(pk) = player_k
+                    && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk).map(|(i, b)| (i, *b))
+                    && let Some((tap_x, left)) = Bartender::tap(cx, pb.ext[0] & 3)
+                {
+                    let mut b = pb;
+                    b.x = Fx::from_int(if left { tap_x + stand(cx, "stand_left") } else { tap_x - stand(cx, "stand_right") });
                     // The second run's $1351 sets his y from his bar's row
                     // too ($13A5 to $13B6).
-                    me.y = tap_row_y(cx, bar);
-                    end_script_pose(cx, me, parts, tap_y, (tap_x, left), (56, 0, false, 0, 0));
-                });
+                    b.y = Fx::from_int(tap_row_y(cx, pb.ext[0]));
+                    cx.set_body(pid, b);
+                    run_end_pose(cx, [56, 0, 0, 0, 0]);
+                }
             }
             cx.set_body(fid, fb);
         } else if (state == 15 || state == 16) && sub == 12 && !bonus_entered && let Some((fid, mut fb)) = flow {
