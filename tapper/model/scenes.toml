@@ -1461,9 +1461,6 @@ counter = "bn_put"
 [scenes.bonus_burst_objects.steps.set.from]
 counter = "bn_t"
 
-[[scenes.bonus_burst_objects.steps.set.from.minus]]
-value = 1
-
 [[scenes.bonus_burst_objects.steps]]
 pc = "$28AD"
 
@@ -1471,13 +1468,13 @@ pc = "$28AD"
 counter = "bn_put"
 
 [scenes.bonus_burst_objects.steps.when.at_least]
-value = 26
+value = 27
 
 [scenes.bonus_burst_objects.steps.set]
 counter = "bn_put"
 
 [scenes.bonus_burst_objects.steps.set.from]
-value = 26
+value = 27
 
 [[scenes.bonus_burst_objects.steps]]
 pc = "$28AD"
@@ -1489,129 +1486,52 @@ counter = "bn_taken"
 counter = "bn_t"
 
 [[scenes.bonus_burst_objects.steps.set.from.minus]]
-value = 28
+value = 27
 
 [[scenes.bonus_burst_objects.steps]]
 pc = "$28AD"
 
-[scenes.bonus_burst_objects.steps.set]
-counter = "bn_j"
-
-[scenes.bonus_burst_objects.steps.set.from]
-value = 0
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-
-[scenes.bonus_burst_objects.steps.set]
-counter = "bn_par"
-
-[scenes.bonus_burst_objects.steps.set.from]
-value = 0
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-label = "taken"
-
-[scenes.bonus_burst_objects.steps.goto]
-to = "taken_done"
-
-[scenes.bonus_burst_objects.steps.goto.when]
-counter = "bn_j"
-
-[scenes.bonus_burst_objects.steps.goto.when.at_least]
+[scenes.bonus_burst_objects.steps.when]
 counter = "bn_taken"
 
-[[scenes.bonus_burst_objects.steps.goto.when.at_least.plus]]
-value = 1
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-
-[scenes.bonus_burst_objects.steps.when]
-counter = "bn_j"
-bits = 1
-
-[scenes.bonus_burst_objects.steps.when.equals]
-value = 1
+[scenes.bonus_burst_objects.steps.when.below]
+value = 0
 
 [scenes.bonus_burst_objects.steps.set]
-counter = "bn_par"
-
-[scenes.bonus_burst_objects.steps.set.xor]
-value = 1
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-
-[scenes.bonus_burst_objects.steps.set]
-counter = "bn_j"
-
-[scenes.bonus_burst_objects.steps.set.add]
-value = 1
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-
-[scenes.bonus_burst_objects.steps.goto]
-to = "taken"
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-label = "taken_done"
-
-[scenes.bonus_burst_objects.steps.set]
-counter = "bn_j"
+counter = "bn_taken"
 
 [scenes.bonus_burst_objects.steps.set.from]
 value = 0
 
 [[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-label = "puts"
-
-[scenes.bonus_burst_objects.steps.goto]
-to = "put_done"
-
-[scenes.bonus_burst_objects.steps.goto.when]
-counter = "bn_j"
-
-[scenes.bonus_burst_objects.steps.goto.when.at_least]
-counter = "bn_put"
-
-[[scenes.bonus_burst_objects.steps.goto.when.at_least.plus]]
-value = 1
-
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-
-[scenes.bonus_burst_objects.steps.when]
-counter = "bn_j"
-bits = 1
-
-[scenes.bonus_burst_objects.steps.when.equals]
-value = 1
+pc = "$49A3"
 
 [scenes.bonus_burst_objects.steps.set]
 counter = "bn_par"
 
-[scenes.bonus_burst_objects.steps.set.xor]
-value = 1
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_taken"
+
+[scenes.bonus_burst_objects.steps.set.from.div]
+value = 2
+
+[[scenes.bonus_burst_objects.steps.set.from.plus]]
+counter = "bn_put"
+
+[scenes.bonus_burst_objects.steps.set.from.plus.div]
+value = 2
 
 [[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
+pc = "$49A3"
 
 [scenes.bonus_burst_objects.steps.set]
-counter = "bn_j"
+counter = "bn_par"
 
-[scenes.bonus_burst_objects.steps.set.add]
-value = 1
+[scenes.bonus_burst_objects.steps.set.from]
+counter = "bn_par"
 
-[[scenes.bonus_burst_objects.steps]]
-pc = "$28AD"
-
-[scenes.bonus_burst_objects.steps.goto]
-to = "puts"
+[scenes.bonus_burst_objects.steps.set.from.rem]
+value = 2
 
 [[scenes.bonus_burst_objects.steps]]
 pc = "$28AD"
@@ -1959,11 +1879,24 @@ pc = "$255F"
 scene = "bonus_place"
 
 [scenes.bonus_objects_go]
-description = "The bonus round's objects go (the bonus_object bodies whose word 2 is 3) when the round draws none: before its frame 23, after it returns, or out of it"
+description = "The bonus round's objects go (the bonus_object bodies whose word 2 is 3) on each frame the round draws none (counter bn_c 0 to 22): before its frame 23, after it returns, or out of it"
 routine = "$5F31"
+
+[[scenes.bonus_objects_go.while_counters]]
+counter = "bn_c"
+
+[scenes.bonus_objects_go.while_counters.at_least]
+value = 0
+
+[[scenes.bonus_objects_go.while_counters]]
+counter = "bn_c"
+
+[scenes.bonus_objects_go.while_counters.below]
+value = 23
 
 [[scenes.bonus_objects_go.steps]]
 pc = "$5F31"
+label = "frame"
 
 [scenes.bonus_objects_go.steps.clear]
 entity = "bonus_object"
@@ -1973,6 +1906,18 @@ field = "word2"
 
 [scenes.bonus_objects_go.steps.clear.where.equals]
 value = 3
+
+[[scenes.bonus_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.bonus_objects_go.steps.wait.frames]
+value = 0
+
+[[scenes.bonus_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.bonus_objects_go.steps.goto]
+to = "frame"
 
 [scenes.bonus_opened]
 description = "The can pointed at opened ($27C2, $28F2): its beer (E2AA) 16 lower and 11 back from the can's first object, which goes"
@@ -2071,60 +2016,22 @@ pc = "$4F17"
 counter = "bn_a"
 
 [scenes.bonus_pair_can.steps.set.from]
-value = 0
-
-[[scenes.bonus_pair_can.steps]]
-pc = "$4F17"
-label = "loop"
-
-[scenes.bonus_pair_can.steps.goto]
-to = "done"
-
-[scenes.bonus_pair_can.steps.goto.when]
 counter = "bn_w"
 
-[scenes.bonus_pair_can.steps.goto.when.below]
-value = 57962
+[[scenes.bonus_pair_can.steps.set.from.minus]]
+value = 57954
 
 [[scenes.bonus_pair_can.steps]]
 pc = "$4F17"
-
-[scenes.bonus_pair_can.steps.set]
-counter = "bn_a"
-
-[scenes.bonus_pair_can.steps.set.add]
-value = 1
-
-[[scenes.bonus_pair_can.steps]]
-pc = "$4F17"
-
-[scenes.bonus_pair_can.steps.set]
-counter = "bn_w"
-
-[scenes.bonus_pair_can.steps.set.sub]
-value = 8
-
-[[scenes.bonus_pair_can.steps]]
-pc = "$4F17"
-
-[scenes.bonus_pair_can.steps.goto]
-to = "loop"
-
-[scenes.bonus_pair_can.steps.goto.when]
-counter = "bn_a"
-
-[scenes.bonus_pair_can.steps.goto.when.below]
-value = 6
-
-[[scenes.bonus_pair_can.steps]]
-pc = "$4F17"
-label = "done"
 
 [scenes.bonus_pair_can.steps.set]
 counter = "bn_a"
 
 [scenes.bonus_pair_can.steps.set.from]
 counter = "bn_a"
+
+[scenes.bonus_pair_can.steps.set.from.div]
+value = 8
 
 [scenes.bonus_place]
 description = "The bonus round's object bn_key as bn_py says: gone at y 0 (the code's empty object), else put by bonus_put"
@@ -2222,8 +2129,37 @@ field = "word2"
 [scenes.bonus_put.steps.set.from]
 value = 3
 
+[scenes.bonus_round]
+description = "The bonus round's objects on each frame it draws them: bonus_round_objects while counter bn_c, the round's frame as tapper_bars counts it, is 23 or more"
+routine = "$2500"
+
+[[scenes.bonus_round.while_counters]]
+counter = "bn_c"
+
+[scenes.bonus_round.while_counters.at_least]
+value = 23
+
+[[scenes.bonus_round.steps]]
+pc = "$2500"
+label = "frame"
+
+[scenes.bonus_round.steps.call]
+scene = "bonus_round_objects"
+
+[[scenes.bonus_round.steps]]
+pc = "$2500"
+
+[scenes.bonus_round.steps.wait.frames]
+value = 0
+
+[[scenes.bonus_round.steps]]
+pc = "$2500"
+
+[scenes.bonus_round.steps.goto]
+to = "frame"
+
 [scenes.bonus_round_objects]
-description = "The bonus round's pictures on the round's frame bn_c ($2500 to $296F; tapper_bars counts it and runs this last in its step from frame 23 while the round runs), with its line of text (counter bonus_text). The objects from E262 come in at 23 (bonus_objects: six cans of two sprites each and the bartender's four); each shake (from 53, 29 frames) puts the bandit (E226, E22A) at the shaken can's place from bonus_bandit_places ($25A3), moves his first sprite 16 frames ($25D4), shows his hand (E35A) 5 ($25E3) and shakes the can twice, hiding it 2 frames of each 4 ($260B to $2645). Then he walks off 2 a frame ($2669) to bandit_stop and blinks five times of 8 ($2684). Each swap of the shuffle ($4F17 with 9 frames, $5003 with 5 from 6 levels cleared) lifts the next can, moves the pair 8 a frame across and puts it down. The bartender stands at the pointer's can ($2720) from 10 frames after the shuffle; a choice ($2787) changes his pictures for 20 frames, then a win ($27C2) opens the can (E2AA) and blinks its line, and a loss ($284D) sprays it, bursts (bonus_burst from E2B2, the 14th in the bartender's own object E2E6), opens it, drops two drops from his feet ($3BFF) and blinks the can that wasn't shaken. The draws and the stick stay tapper_bars': the can shaken (bn_shaking), the one never shaken (bn_unshaken), the pair each swap takes (bn_pick), the can pointed at (bn_ptr) and the frame the choice was made (bn_at, -1 before)"
+description = "The bonus round's pictures on the round's frame bn_c ($2500 to $296F; tapper_bars counts it, and the scene bonus_round calls this on each frame from 23 while the round draws), with its line of text (counter bonus_text). The objects from E262 come in at 23 (bonus_objects: six cans of two sprites each and the bartender's four); each shake (from 53, 29 frames) puts the bandit (E226, E22A) at the shaken can's place from bonus_bandit_places ($25A3), moves his first sprite 16 frames ($25D4), shows his hand (E35A) 5 ($25E3) and shakes the can twice, hiding it 2 frames of each 4 ($260B to $2645). Then he walks off 2 a frame ($2669) to bandit_stop and blinks five times of 8 ($2684). Each swap of the shuffle ($4F17 with 9 frames, $5003 with 5 from 6 levels cleared) lifts the next can, moves the pair 8 a frame across and puts it down. The bartender stands at the pointer's can ($2720) from 10 frames after the shuffle; a choice ($2787) changes his pictures for 20 frames, then a win ($27C2) opens the can (E2AA) and blinks its line, and a loss ($284D) sprays it, bursts (bonus_burst from E2B2, the 14th in the bartender's own object E2E6), opens it, drops two drops from his feet ($3BFF) and blinks the can that wasn't shaken. The draws and the stick stay tapper_bars': the can shaken (bn_shaking), the one never shaken (bn_unshaken), the pair each swap takes (bn_pick), the can pointed at (bn_ptr) and the frame the choice was made (bn_at, -1 before)"
 routine = "$2500"
 
 [scenes.bonus_round_objects.actors.me]
@@ -2555,31 +2491,15 @@ value = 53
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$25A3"
-label = "mod29"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "shake_f"
-
-[scenes.bonus_round_objects.steps.goto.when]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.goto.when.below]
-value = 29
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$25A3"
 
 [scenes.bonus_round_objects.steps.set]
 counter = "bn_t"
 
-[scenes.bonus_round_objects.steps.set.sub]
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from.rem]
 value = 29
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$25A3"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "mod29"
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$260B"
@@ -2882,54 +2802,56 @@ label = "walk"
 counter = "bn_n"
 
 [scenes.bonus_round_objects.steps.set.from]
-value = 1
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$267E"
-label = "steps"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "walked"
-
-[scenes.bonus_round_objects.steps.goto.when]
-counter = "bn_n"
-
-[scenes.bonus_round_objects.steps.goto.when.at_least]
-value = 128
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$267E"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "walked"
-
-[scenes.bonus_round_objects.steps.goto.when]
 counter = "bn_tx"
 
-[scenes.bonus_round_objects.steps.goto.when.below]
+[[scenes.bonus_round_objects.steps.set.from.minus]]
 table = "bandit_stop"
 row = 0
 
-[[scenes.bonus_round_objects.steps.goto.when.below.plus]]
-counter = "bn_n"
-
-[scenes.bonus_round_objects.steps.goto.when.below.plus.times]
-value = 2
-
 [[scenes.bonus_round_objects.steps]]
-pc = "$2669"
+pc = "$267E"
 
 [scenes.bonus_round_objects.steps.set]
 counter = "bn_n"
 
-[scenes.bonus_round_objects.steps.set.add]
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.set.from.div]
+value = 2
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
 value = 1
 
 [[scenes.bonus_round_objects.steps]]
-pc = "$2669"
+pc = "$267E"
 
-[scenes.bonus_round_objects.steps.goto]
-to = "steps"
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.when.below]
+value = 1
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 1
+
+[[scenes.bonus_round_objects.steps]]
+pc = "$267E"
+
+[scenes.bonus_round_objects.steps.when]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.when.at_least]
+value = 128
+
+[scenes.bonus_round_objects.steps.set]
+counter = "bn_n"
+
+[scenes.bonus_round_objects.steps.set.from]
+value = 128
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$2669"
@@ -3225,31 +3147,15 @@ counter = "bn_start"
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$4F17"
-label = "modd"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "swap_f"
-
-[scenes.bonus_round_objects.steps.goto.when]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.goto.when.below]
-counter = "bn_d"
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$4F17"
 
 [scenes.bonus_round_objects.steps.set]
 counter = "bn_t"
 
-[scenes.bonus_round_objects.steps.set.sub]
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from.rem]
 counter = "bn_d"
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$4F17"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "modd"
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$5003"
@@ -4211,66 +4117,19 @@ value = 60
 pc = "$2830"
 
 [scenes.bonus_round_objects.steps.set]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.set.sub]
-value = 10
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$2830"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_q"
-
-[scenes.bonus_round_objects.steps.set.from]
-value = 4
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$2830"
-label = "blink"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "blink_set"
-
-[scenes.bonus_round_objects.steps.goto.when]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.goto.when.below]
-value = 10
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$2830"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.set.sub]
-value = 10
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$2830"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_q"
-
-[scenes.bonus_round_objects.steps.set.xor]
-value = 7
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$2830"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "blink"
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$2830"
-label = "blink_set"
-
-[scenes.bonus_round_objects.steps.set]
 counter = "bonus_text"
 
 [scenes.bonus_round_objects.steps.set.from]
-counter = "bn_q"
+value = 3
+
+[[scenes.bonus_round_objects.steps.set.from.plus]]
+counter = "bn_t"
+
+[scenes.bonus_round_objects.steps.set.from.plus.div]
+value = 10
+
+[scenes.bonus_round_objects.steps.set.from.plus.rem]
+value = 2
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$2830"
@@ -4429,69 +4288,10 @@ pc = "$3BFF"
 counter = "bn_dc"
 
 [scenes.bonus_round_objects.steps.set.from]
-value = 0
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "drop_k"
-
-[scenes.bonus_round_objects.steps.goto.when]
 counter = "bn_t"
 
-[scenes.bonus_round_objects.steps.goto.when.below]
+[scenes.bonus_round_objects.steps.set.from.div]
 value = 40
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.set.sub]
-value = 40
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_dc"
-
-[scenes.bonus_round_objects.steps.set.from]
-value = 1
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
-label = "drop_k"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_dk"
-
-[scenes.bonus_round_objects.steps.set.from]
-value = 0
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
-label = "drop_loop"
-
-[scenes.bonus_round_objects.steps.goto]
-to = "drop_at"
-
-[scenes.bonus_round_objects.steps.goto.when]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.goto.when.below]
-value = 2
-
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
-
-[scenes.bonus_round_objects.steps.set]
-counter = "bn_t"
-
-[scenes.bonus_round_objects.steps.set.sub]
-value = 2
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$3BFF"
@@ -4499,14 +4299,14 @@ pc = "$3BFF"
 [scenes.bonus_round_objects.steps.set]
 counter = "bn_dk"
 
-[scenes.bonus_round_objects.steps.set.add]
-value = 1
+[scenes.bonus_round_objects.steps.set.from]
+counter = "bn_t"
 
-[[scenes.bonus_round_objects.steps]]
-pc = "$3BFF"
+[scenes.bonus_round_objects.steps.set.from.div]
+value = 2
 
-[scenes.bonus_round_objects.steps.goto]
-to = "drop_loop"
+[scenes.bonus_round_objects.steps.set.from.rem]
+value = 20
 
 [[scenes.bonus_round_objects.steps]]
 pc = "$3C13"
@@ -5302,8 +5102,14 @@ pc = "$130C"
 entity = "bubble"
 
 [scenes.cheerleader]
-description = "The cheerleader beside the new entry of the high scores' table ($2CB1 to $2CCF, then $2B0C): three bodies of kind bonus_object, their word 1 their places from E18E plus 1 (E18E, E192 and E196) and word 2 1, marking them as hers. y is $2CBC's less 16 a place (counter initials_place), x $2CCB's; the second 16 right ($2B2A), the third 16 up ($2B13); the pictures $2B1A, $2B1E and $2B22, the flags $2B31 for each. tapper_bars runs it each frame she is up (counter initials 2 or 3, the letters not all in, before the wait's last frame) and cheerleader_go once she isn't"
+description = "The cheerleader beside the new entry of the high scores' table ($2CB1 to $2CCF, then $2B0C): three bodies of kind bonus_object, their word 1 their places from E18E plus 1 (E18E, E192 and E196) and word 2 1, marking them as hers. y is $2CBC's less 16 a place (counter initials_place), x $2CCB's; the second 16 right ($2B2A), the third 16 up ($2B13); the pictures $2B1A, $2B1E and $2B22, the flags $2B31 for each. It runs while counter cheer_up is 1, which tapper_bars sets each frame she is up (counter initials 2 or 3, the letters not all in, before the wait's last frame) and cheerleader_go once she isn't"
 routine = "$2B0C"
+
+[[scenes.cheerleader.while_counters]]
+counter = "cheer_up"
+
+[scenes.cheerleader.while_counters.equals]
+value = 1
 
 [scenes.cheerleader.actors.right]
 entity = "bonus_object"
@@ -5343,6 +5149,7 @@ value = 3
 
 [[scenes.cheerleader.steps]]
 pc = "$2CBB"
+label = "frame"
 
 [scenes.cheerleader.steps.set]
 actor = "top"
@@ -5514,12 +5321,31 @@ field = "word2"
 [scenes.cheerleader.steps.set.from]
 value = 1
 
+[[scenes.cheerleader.steps]]
+pc = "$2B0C"
+
+[scenes.cheerleader.steps.wait.frames]
+value = 0
+
+[[scenes.cheerleader.steps]]
+pc = "$2B0C"
+
+[scenes.cheerleader.steps.goto]
+to = "frame"
+
 [scenes.cheerleader_go]
-description = "The cheerleader goes: $2D63 empties her objects on the frame the third letter is entered, and she is gone on the wait's last frame and out of the game over. Her bodies are the bonus_object ones whose word 2 is 1 (the scene cheerleader's)"
+description = "The cheerleader goes, on each frame counter cheer_up is 0 (tapper_bars sets it once she isn't up): $2D63 empties her objects on the frame the third letter is entered, and she is gone on the wait's last frame and out of the game over. Her bodies are the bonus_object ones whose word 2 is 1 (the scene cheerleader's)"
 routine = "$2D63"
+
+[[scenes.cheerleader_go.while_counters]]
+counter = "cheer_up"
+
+[scenes.cheerleader_go.while_counters.equals]
+value = 0
 
 [[scenes.cheerleader_go.steps]]
 pc = "$2D63"
+label = "frame"
 
 [scenes.cheerleader_go.steps.clear]
 entity = "bonus_object"
@@ -5529,6 +5355,18 @@ field = "word2"
 
 [scenes.cheerleader_go.steps.clear.where.equals]
 value = 1
+
+[[scenes.cheerleader_go.steps]]
+pc = "$2D63"
+
+[scenes.cheerleader_go.steps.wait.frames]
+value = 0
+
+[[scenes.cheerleader_go.steps]]
+pc = "$2D63"
+
+[scenes.cheerleader_go.steps.goto]
+to = "frame"
 
 [scenes.customer_bubbles]
 description = "The drinkers' bubbles ($130C, called from $10A1 as one starts to drink), run by tapper_bars each frame the play routine runs: each drinker (a customer in state 2 with gulps left, by his slot) keeps the block whose first object is at his place, a new one takes the first block with nothing in it, and shows a bubble a gulp left, at most $1324's. The original keeps six blocks ($1312); the model takes as many as there are drinkers, a block of $1319's bytes, 4 an object"
@@ -5562,41 +5400,13 @@ counter = "bub_key"
 pc = "$130C"
 
 [scenes.customer_bubbles.steps.set]
-counter = "bub_t"
-
-[scenes.customer_bubbles.steps.set.from]
-value = 0
-
-[[scenes.customer_bubbles.steps]]
-pc = "$130C"
-
-[scenes.customer_bubbles.steps.set]
 counter = "bub_kstep"
 
 [scenes.customer_bubbles.steps.set.from]
-value = 0
-
-[[scenes.customer_bubbles.steps]]
-pc = "$130C"
-label = "ks"
-
-[scenes.customer_bubbles.steps.goto]
-to = "ks_done"
-
-[scenes.customer_bubbles.steps.goto.when]
-counter = "bub_t"
-
-[scenes.customer_bubbles.steps.goto.when.at_least]
 imm = "$1319"
 
-[[scenes.customer_bubbles.steps]]
-pc = "$130C"
-
-[scenes.customer_bubbles.steps.set]
-counter = "bub_t"
-
-[scenes.customer_bubbles.steps.set.add]
-value = 4
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 3
 
 [[scenes.customer_bubbles.steps]]
 pc = "$130C"
@@ -5604,14 +5414,11 @@ pc = "$130C"
 [scenes.customer_bubbles.steps.set]
 counter = "bub_kstep"
 
-[scenes.customer_bubbles.steps.set.add]
-value = 1
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_kstep"
 
-[[scenes.customer_bubbles.steps]]
-pc = "$130C"
-
-[scenes.customer_bubbles.steps.goto]
-to = "ks"
+[scenes.customer_bubbles.steps.set.from.div]
+value = 4
 
 [[scenes.customer_bubbles.steps]]
 pc = "$130C"
@@ -6263,11 +6070,18 @@ field = "word2"
 value = 0
 
 [scenes.dancers_go]
-description = "The dancers go: the show's end ($0C71 to $0C81), a level's end ($5604), a slide ($1CE9), a mug's fall ($238C) and a setup's $5F31 set the 9 objects from E23E to y 0"
+description = "The dancers go, on each frame counter show_set is 1 (tapper_bars sets it at the end of a step that empties them): the show's end ($0C71 to $0C81), a level's end ($5604), a slide ($1CE9), a mug's fall ($238C) and a setup's $5F31 set the 9 objects from E23E to y 0"
 routine = "$0C25"
+
+[[scenes.dancers_go.while_counters]]
+counter = "show_set"
+
+[scenes.dancers_go.while_counters.equals]
+value = 1
 
 [[scenes.dancers_go.steps]]
 pc = "$0C75"
+label = "frame"
 
 [scenes.dancers_go.steps.clear]
 entity = "dancer"
@@ -6280,6 +6094,18 @@ counter = "dancers_on"
 
 [scenes.dancers_go.steps.set.from]
 value = 0
+
+[[scenes.dancers_go.steps]]
+pc = "$0C25"
+
+[scenes.dancers_go.steps.wait.frames]
+value = 0
+
+[[scenes.dancers_go.steps]]
+pc = "$0C25"
+
+[scenes.dancers_go.steps.goto]
+to = "frame"
 
 [scenes.end_bubble_put]
 description = "One bubble of the bartender's drink ($1332 to $1349 in state 11): the object end_i from E1AE, one line below the last from his y plus 1, $1332's along from his x ($1336's back on a bar whose tap is on the left), flags $1346's, picture $1349's"
@@ -6411,7 +6237,7 @@ field = "word2"
 value = 2
 
 [scenes.end_bubbles]
-description = "The bubbles as the bartender drinks at a level's end ($130C, called from $4869 at the end's frame 85, counter end_n): $1324's objects from E1AE, going from the top one each 4 frames, the last at 109. Bodies of kind bonus_object, word 1 their place from E18E plus 1 (9 on), word 2 2 (the end's). tapper_bars runs it last in its step on each frame of the end from 16"
+description = "The bubbles as the bartender drinks at a level's end ($130C, called from $4869 at the end's frame 85, counter end_at): $1324's objects from E1AE, going from the top one each 4 frames, the last at 109. Bodies of kind bonus_object, word 1 their place from E18E plus 1 (9 on), word 2 2 (the end's). The scene end_objects calls it on each frame of the end from 16 (counter end_at)"
 routine = "$130C"
 code = ["bartender_tap"]
 
@@ -6432,7 +6258,7 @@ label = "loop"
 to = "gone"
 
 [scenes.end_bubbles.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_bubbles.steps.goto.when.below]
 value = 85
@@ -6444,7 +6270,7 @@ pc = "$130C"
 to = "gone"
 
 [scenes.end_bubbles.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_bubbles.steps.goto.when.at_least]
 value = 109
@@ -6506,7 +6332,7 @@ counter = "end_i"
 imm = "$1324"
 
 [scenes.end_glass]
-description = "The glass of a level's end after he drinks it ($4687 to $4707, then the script's own), on the end's frame in counter end_n (from 109): the empty glass ($469A) in E2E2 beside him, 2 above his y and 14 out from where he stood; from 124 the kick ($46CC), tipped ($46D3) 8 lower; from 128 in E356, moved a step each 2 frames, its flags from glass_turns by the steps mod 8 (E706). Scripts 0 and 3 take $58C5's arc, 1 and 2 $5904's (along every other step); then script 0 ($4881) and 1 ($489A) break it (glass_crash, a picture a frame, 0's 3 lower), 2 ($2DF7) stands it at his feet, 3 bounces it ($50EF, $51A9) and stands it, riding on his head as he hops in $51A9's interlude; script 4 ($594D) lifts it straight up until $5980's top. Where he stood: he has taken $46BF's step from 109 on, and script 3's interludes have moved him since (his hops, hop_steps), this frame's moves too. Bodies of kind bonus_object, word 1 their place from E18E plus 1 (86 for E2E2, 115 for E356), word 2 2 (the end's, which end_objects_go takes away out of the end); in E356 it takes bar end 0's object, so that bar end goes. None once his objects are emptied (his y 0: the bonus round's $5F31 on the end's last frame, tapper.sh12a.001). tapper_bars runs it last in its step on each frame of the end from 16, after end_layers and end_bubbles"
+description = "The glass of a level's end after he drinks it ($4687 to $4707, then the script's own), on the end's frame in counter end_at (from 109): the empty glass ($469A) in E2E2 beside him, 2 above his y and 14 out from where he stood; from 124 the kick ($46CC), tipped ($46D3) 8 lower; from 128 in E356, moved a step each 2 frames, its flags from glass_turns by the steps mod 8 (E706). Scripts 0 and 3 take $58C5's arc, 1 and 2 $5904's (along every other step); then script 0 ($4881) and 1 ($489A) break it (glass_crash, a picture a frame, 0's 3 lower), 2 ($2DF7) stands it at his feet, 3 bounces it ($50EF, $51A9) and stands it, riding on his head as he hops in $51A9's interlude; script 4 ($594D) lifts it straight up until $5980's top. Where he stood: he has taken $46BF's step from 109 on, and script 3's interludes have moved him since (his hops, hop_steps), this frame's moves too. Bodies of kind bonus_object, word 1 their place from E18E plus 1 (86 for E2E2, 115 for E356), word 2 2 (the end's, which end_objects_go takes away out of the end); in E356 it takes bar end 0's object, so that bar end goes. None once his objects are emptied (his y 0: the bonus round's $5F31 on the end's last frame, tapper.sh12a.001). The scene end_objects calls it on each frame of the end from 16 (counter end_at), after end_layers and end_bubbles"
 routine = "$4687"
 
 [scenes.end_glass.actors.me]
@@ -6540,7 +6366,7 @@ pc = "$4687"
 to = "put"
 
 [scenes.end_glass.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_glass.steps.goto.when.below]
 value = 109
@@ -6652,7 +6478,7 @@ pc = "$51A9"
 to = "hops"
 
 [scenes.end_glass.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_glass.steps.goto.when.below]
 value = 194
@@ -6703,7 +6529,7 @@ pc = "$51A9"
 to = "hops"
 
 [scenes.end_glass.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_glass.steps.goto.when.below]
 value = 196
@@ -6777,7 +6603,7 @@ pc = "$5180"
 to = "hops_done"
 
 [scenes.end_glass.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_glass.steps.goto.when.below]
 counter = "gl_k"
@@ -6976,7 +6802,7 @@ pc = "$46CC"
 to = "kick"
 
 [scenes.end_glass.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_glass.steps.goto.when.at_least]
 value = 124
@@ -7032,7 +6858,7 @@ label = "kick"
 to = "air"
 
 [scenes.end_glass.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_glass.steps.goto.when.at_least]
 value = 128
@@ -7121,7 +6947,7 @@ pc = "$46E2"
 counter = "gl_t"
 
 [scenes.end_glass.steps.set.from]
-counter = "end_n"
+counter = "end_at"
 
 [[scenes.end_glass.steps.set.from.minus]]
 value = 128
@@ -7145,6 +6971,12 @@ pc = "$5953"
 counter = "gl_k"
 
 [scenes.end_glass.steps.set.from]
+counter = "gl_t"
+
+[scenes.end_glass.steps.set.from.div]
+value = 2
+
+[[scenes.end_glass.steps.set.from.plus]]
 value = 1
 
 [[scenes.end_glass.steps]]
@@ -7154,26 +6986,28 @@ pc = "$5953"
 counter = "gl_py"
 
 [scenes.end_glass.steps.set.from]
-counter = "gl_gy"
-
-[[scenes.end_glass.steps.set.from.plus]]
 table = "end_lift"
 row = 6
 
-[[scenes.end_glass.steps]]
-pc = "$5953"
-label = "lift"
-
-[scenes.end_glass.steps.goto]
-to = "lift_show"
-
-[scenes.end_glass.steps.goto.when]
-counter = "gl_t"
-
-[scenes.end_glass.steps.goto.when.below]
+[scenes.end_glass.steps.set.from.times]
 counter = "gl_k"
 
-[scenes.end_glass.steps.goto.when.below.times]
+[[scenes.end_glass.steps.set.from.times.minus]]
+value = 1
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_gy"
+
+[[scenes.end_glass.steps]]
+pc = "$5980"
+
+[scenes.end_glass.steps.goto]
+to = "lift_up"
+
+[scenes.end_glass.steps.goto.when]
+counter = "gl_k"
+
+[scenes.end_glass.steps.goto.when.below]
 value = 2
 
 [[scenes.end_glass.steps]]
@@ -7206,15 +7040,7 @@ value = 0
 
 [[scenes.end_glass.steps]]
 pc = "$5953"
-
-[scenes.end_glass.steps.set]
-counter = "gl_k"
-
-[scenes.end_glass.steps.set.add]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5953"
+label = "lift_up"
 
 [scenes.end_glass.steps.set]
 counter = "gl_py"
@@ -7222,12 +7048,6 @@ counter = "gl_py"
 [scenes.end_glass.steps.set.add]
 table = "end_lift"
 row = 6
-
-[[scenes.end_glass.steps]]
-pc = "$5953"
-
-[scenes.end_glass.steps.goto]
-to = "lift"
 
 [[scenes.end_glass.steps]]
 pc = "$5953"
@@ -7351,16 +7171,28 @@ label = "arc_go"
 counter = "gl_k"
 
 [scenes.end_glass.steps.set.from]
+counter = "gl_t"
+
+[scenes.end_glass.steps.set.from.div]
+value = 2
+
+[[scenes.end_glass.steps.set.from.plus]]
 value = 1
 
 [[scenes.end_glass.steps]]
 pc = "$58C5"
 
+[scenes.end_glass.steps.when]
+counter = "gl_k"
+
+[scenes.end_glass.steps.when.at_least]
+counter = "gl_n"
+
 [scenes.end_glass.steps.set]
-counter = "gl_a"
+counter = "gl_k"
 
 [scenes.end_glass.steps.set.from]
-value = 1
+counter = "gl_n"
 
 [[scenes.end_glass.steps]]
 pc = "$58C5"
@@ -7369,25 +7201,57 @@ pc = "$58C5"
 counter = "gl_py"
 
 [scenes.end_glass.steps.set.from]
-counter = "gl_gy"
+counter = "gl_c"
+
+[scenes.end_glass.steps.set.from.times]
+counter = "gl_k"
 
 [[scenes.end_glass.steps.set.from.plus]]
-counter = "gl_c"
+counter = "gl_gy"
+
+[[scenes.end_glass.steps.set.from.minus]]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.minus.times]
+counter = "gl_k"
+
+[[scenes.end_glass.steps.set.from.minus.times.minus]]
+value = 1
+
+[scenes.end_glass.steps.set.from.minus.div]
+value = 2
 
 [[scenes.end_glass.steps]]
 pc = "$58C5"
-label = "arc_loop"
 
-[scenes.end_glass.steps.goto]
-to = "arc_show"
+[scenes.end_glass.steps.set]
+counter = "gl_a"
 
-[scenes.end_glass.steps.goto.when]
-counter = "gl_t"
-
-[scenes.end_glass.steps.goto.when.below]
+[scenes.end_glass.steps.set.from]
 counter = "gl_k"
 
-[scenes.end_glass.steps.goto.when.below.times]
+[[scenes.end_glass.steps]]
+pc = "$5904"
+
+[scenes.end_glass.steps.when]
+counter = "gl_w"
+
+[scenes.end_glass.steps.when.equals]
+value = 0
+
+[scenes.end_glass.steps.set]
+counter = "gl_a"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.div]
+value = 2
+
+[[scenes.end_glass.steps.set.from.plus]]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.plus.rem]
 value = 2
 
 [[scenes.end_glass.steps]]
@@ -7397,80 +7261,13 @@ pc = "$58C5"
 to = "arc_end"
 
 [scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.at_least]
 counter = "gl_k"
 
-[scenes.end_glass.steps.goto.when.equals]
-counter = "gl_n"
-
-[[scenes.end_glass.steps]]
-pc = "$58C5"
-
-[scenes.end_glass.steps.set]
-counter = "gl_py"
-
-[scenes.end_glass.steps.set.add]
-counter = "gl_c"
-
-[[scenes.end_glass.steps.set.add.minus]]
-counter = "gl_k"
-
-[[scenes.end_glass.steps]]
-pc = "$58C5"
-
-[scenes.end_glass.steps.set]
-counter = "gl_k"
-
-[scenes.end_glass.steps.set.add]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$58C5"
-
-[scenes.end_glass.steps.when]
-counter = "gl_w"
-
-[scenes.end_glass.steps.when.equals]
-value = 1
-
-[scenes.end_glass.steps.set]
-counter = "gl_a"
-
-[scenes.end_glass.steps.set.add]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5904"
-
-[scenes.end_glass.steps.goto]
-to = "arc_loop"
-
-[scenes.end_glass.steps.goto.when]
-counter = "gl_w"
-
-[scenes.end_glass.steps.goto.when.equals]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5904"
-
-[scenes.end_glass.steps.when]
-counter = "gl_k"
-bits = 1
-
-[scenes.end_glass.steps.when.equals]
-value = 1
-
-[scenes.end_glass.steps.set]
-counter = "gl_a"
-
-[scenes.end_glass.steps.set.add]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5904"
-
-[scenes.end_glass.steps.goto]
-to = "arc_loop"
+[scenes.end_glass.steps.goto.when.at_least.times]
+value = 2
 
 [[scenes.end_glass.steps]]
 pc = "$58C5"
@@ -7759,32 +7556,41 @@ pc = "$50EF"
 counter = "gl_k"
 
 [scenes.end_glass.steps.set.from]
+counter = "gl_t"
+
+[scenes.end_glass.steps.set.from.div]
+value = 2
+
+[[scenes.end_glass.steps.set.from.plus]]
 value = 1
 
 [[scenes.end_glass.steps]]
-pc = "$5116"
-
-[scenes.end_glass.steps.set]
-counter = "gl_m"
-
-[scenes.end_glass.steps.set.from]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5116"
+pc = "$50FB"
 
 [scenes.end_glass.steps.when]
-counter = "gl_m"
+counter = "gl_k"
 
-[scenes.end_glass.steps.when.equals]
-table = "end_hops"
-row = 39
+[scenes.end_glass.steps.when.at_least]
+counter = "gl_n"
+
+[scenes.end_glass.steps.set]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from]
+counter = "gl_n"
+
+[[scenes.end_glass.steps]]
+pc = "$5116"
 
 [scenes.end_glass.steps.set]
 counter = "gl_m"
 
 [scenes.end_glass.steps.set.from]
-value = 0
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.from.rem]
+table = "end_hops"
+row = 39
 
 [[scenes.end_glass.steps]]
 pc = "$50F9"
@@ -7795,85 +7601,35 @@ counter = "gl_py"
 [scenes.end_glass.steps.set.add]
 counter = "gl_c"
 
-[[scenes.end_glass.steps]]
-pc = "$50EF"
-label = "b_loop"
-
-[scenes.end_glass.steps.goto]
-to = "b_show"
-
-[scenes.end_glass.steps.goto.when]
-counter = "gl_t"
-
-[scenes.end_glass.steps.goto.when.below]
+[scenes.end_glass.steps.set.add.times]
 counter = "gl_k"
 
-[scenes.end_glass.steps.goto.when.below.times]
+[[scenes.end_glass.steps.set.add.minus]]
+counter = "gl_k"
+
+[scenes.end_glass.steps.set.add.minus.times]
+counter = "gl_k"
+
+[[scenes.end_glass.steps.set.add.minus.times.minus]]
+value = 1
+
+[scenes.end_glass.steps.set.add.minus.div]
 value = 2
 
 [[scenes.end_glass.steps]]
-pc = "$50FB"
+pc = "$50EF"
 
 [scenes.end_glass.steps.goto]
 to = "b_after"
 
 [scenes.end_glass.steps.goto.when]
+counter = "gl_t"
+
+[scenes.end_glass.steps.goto.when.at_least]
 counter = "gl_k"
 
-[scenes.end_glass.steps.goto.when.equals]
-counter = "gl_n"
-
-[[scenes.end_glass.steps]]
-pc = "$50F9"
-
-[scenes.end_glass.steps.set]
-counter = "gl_py"
-
-[scenes.end_glass.steps.set.add]
-counter = "gl_c"
-
-[[scenes.end_glass.steps.set.add.minus]]
-counter = "gl_k"
-
-[[scenes.end_glass.steps]]
-pc = "$50EF"
-
-[scenes.end_glass.steps.set]
-counter = "gl_k"
-
-[scenes.end_glass.steps.set.add]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5116"
-
-[scenes.end_glass.steps.set]
-counter = "gl_m"
-
-[scenes.end_glass.steps.set.add]
-value = 1
-
-[[scenes.end_glass.steps]]
-pc = "$5116"
-
-[scenes.end_glass.steps.when]
-counter = "gl_m"
-
-[scenes.end_glass.steps.when.equals]
-table = "end_hops"
-row = 39
-
-[scenes.end_glass.steps.set]
-counter = "gl_m"
-
-[scenes.end_glass.steps.set.from]
-value = 0
-
-[[scenes.end_glass.steps]]
-pc = "$50EF"
-
-[scenes.end_glass.steps.goto]
-to = "b_loop"
+[scenes.end_glass.steps.goto.when.at_least.times]
+value = 2
 
 [[scenes.end_glass.steps]]
 pc = "$50EF"
@@ -8508,7 +8264,7 @@ field = "word2"
 value = 2
 
 [scenes.end_layers]
-description = "The beer in the mug a level's end pours ($4742, from $477F): from the end's frame 58 (counter end_n, as if $4742 ran once) a layer each 2 frames, six, in the objects from E18E, until $4852 empties them at 85, 15 frames after the full mug ($4815). Bodies of kind bonus_object, word 1 their place from E18E plus 1, word 2 2 (the end's; tapper_bars leaves them to the scenes). tapper_bars runs it last in its step on each frame of the end from 16"
+description = "The beer in the mug a level's end pours ($4742, from $477F): from the end's frame 58 (counter end_at, as if $4742 ran once) a layer each 2 frames, six, in the objects from E18E, until $4852 empties them at 85, 15 frames after the full mug ($4815). Bodies of kind bonus_object, word 1 their place from E18E plus 1, word 2 2 (the end's; tapper_bars leaves them to the scenes). The scene end_objects calls it on each frame of the end from 16 (counter end_at)"
 routine = "$477F"
 code = ["end_pose_b"]
 
@@ -8529,7 +8285,7 @@ label = "loop"
 to = "gone"
 
 [scenes.end_layers.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_layers.steps.goto.when.below]
 value = 58
@@ -8547,7 +8303,7 @@ pc = "$477F"
 to = "gone"
 
 [scenes.end_layers.steps.goto.when]
-counter = "end_n"
+counter = "end_at"
 
 [scenes.end_layers.steps.goto.when.at_least]
 value = 85
@@ -8602,12 +8358,66 @@ counter = "end_i"
 [scenes.end_layers.steps.goto.when.below]
 value = 6
 
+[scenes.end_objects]
+description = "A level's end's objects from its frame 16 ($4742's pour, the drink's bubbles and the glass), while counter end_at, the end's frame as tapper_bars counts it, is 16 or more: end_layers, end_bubbles and end_glass on each frame"
+routine = "$4742"
+
+[[scenes.end_objects.while_counters]]
+counter = "end_at"
+
+[scenes.end_objects.while_counters.at_least]
+value = 16
+
+[[scenes.end_objects.steps]]
+pc = "$477F"
+label = "frame"
+
+[scenes.end_objects.steps.call]
+scene = "end_layers"
+
+[[scenes.end_objects.steps]]
+pc = "$130C"
+
+[scenes.end_objects.steps.call]
+scene = "end_bubbles"
+
+[[scenes.end_objects.steps]]
+pc = "$4687"
+
+[scenes.end_objects.steps.call]
+scene = "end_glass"
+
+[[scenes.end_objects.steps]]
+pc = "$4742"
+
+[scenes.end_objects.steps.wait.frames]
+value = 0
+
+[[scenes.end_objects.steps]]
+pc = "$4742"
+
+[scenes.end_objects.steps.goto]
+to = "frame"
+
 [scenes.end_objects_go]
-description = "The level end's layers and bubbles go (the bonus_object bodies whose word 2 is 2) when the end isn't running: a life lost, a setup or the end left"
+description = "The level end's layers and bubbles go (the bonus_object bodies whose word 2 is 2) on each frame tapper_bars says the end's objects aren't running (counter end_at 0 to 15): a life lost, a setup or the end left"
 routine = "$4852"
+
+[[scenes.end_objects_go.while_counters]]
+counter = "end_at"
+
+[scenes.end_objects_go.while_counters.at_least]
+value = 0
+
+[[scenes.end_objects_go.while_counters]]
+counter = "end_at"
+
+[scenes.end_objects_go.while_counters.below]
+value = 16
 
 [[scenes.end_objects_go.steps]]
 pc = "$4852"
+label = "frame"
 
 [scenes.end_objects_go.steps.clear]
 entity = "bonus_object"
@@ -8617,6 +8427,18 @@ field = "word2"
 
 [scenes.end_objects_go.steps.clear.where.equals]
 value = 2
+
+[[scenes.end_objects_go.steps]]
+pc = "$4852"
+
+[scenes.end_objects_go.steps.wait.frames]
+value = 0
+
+[[scenes.end_objects_go.steps]]
+pc = "$4852"
+
+[scenes.end_objects_go.steps.goto]
+to = "frame"
 
 [scenes.end_pose]
 description = "A level's end script's pictures of the bartender ($4603, $4742, then the script's own: $4881, $489A, $48D1 with $50EF or $51A9, $48F5 with $594D and $4546), at the end's frame in counter end_n (as if $4742 ran once), set as the script sets them; between its steps his objects stay. The script is counter end_script ($5623's pick by the levels cleared), its interlude counter end_interlude_b (script 3's draw), and script 4's drop's start and landing counters end_drop and end_land. His own object is the player's (word 2 bytes 2 and 3 his flags and picture), his parts bartender_part bodies (word 1 their place from E2EA plus 1, word 0 flags plus 256 times the picture); the tap of his bar is hidden at the pour and put back ($0679, its y from the bar's row of bar_objects). The bartender's hook runs it after his own pose on each frame of the end, and tapper_bars once more on the frame a second run of $4742 starts (as frame 56)"
@@ -8701,11 +8523,17 @@ value = 3
 [[scenes.end_pose.steps]]
 pc = "$462C"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "past_16"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 16
+
+[[scenes.end_pose.steps]]
+pc = "$462C"
 
 [scenes.end_pose.steps.set]
 actor = "me"
@@ -8717,12 +8545,6 @@ imm = "$462C"
 [[scenes.end_pose.steps]]
 pc = "$4630"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b2"
@@ -8732,12 +8554,6 @@ imm = "$4630"
 
 [[scenes.end_pose.steps]]
 pc = "$4634"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -8749,12 +8565,6 @@ imm = "$4634"
 [[scenes.end_pose.steps]]
 pc = "$4638"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "word0.b0"
@@ -8764,12 +8574,6 @@ imm = "$4638"
 
 [[scenes.end_pose.steps]]
 pc = "$463C"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -8788,12 +8592,6 @@ value = 255
 [[scenes.end_pose.steps]]
 pc = "$4640"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "y"
@@ -8811,12 +8609,6 @@ value = 255
 [[scenes.end_pose.steps]]
 pc = "$4648"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "y"
@@ -8826,12 +8618,6 @@ value = 0
 
 [[scenes.end_pose.steps]]
 pc = "$4648"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
 
 [scenes.end_pose.steps.set]
 actor = "p1"
@@ -8843,12 +8629,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$4648"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
-
 [scenes.end_pose.steps.set]
 actor = "p2"
 field = "y"
@@ -8859,12 +8639,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$4648"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 16
-
 [scenes.end_pose.steps.set]
 actor = "p3"
 field = "y"
@@ -8874,6 +8648,7 @@ value = 0
 
 [[scenes.end_pose.steps]]
 pc = "$466E"
+label = "past_16"
 
 [scenes.end_pose.steps.when]
 counter = "end_n"
@@ -8923,11 +8698,17 @@ value = 16
 [[scenes.end_pose.steps]]
 pc = "$466E"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "handle"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 56
+
+[[scenes.end_pose.steps]]
+pc = "$466E"
 
 [scenes.end_pose.steps.set]
 actor = "me"
@@ -8952,12 +8733,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$1383"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b2"
@@ -8967,12 +8742,6 @@ imm = "$1383"
 
 [[scenes.end_pose.steps]]
 pc = "$1383"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -8984,12 +8753,6 @@ imm = "$1383"
 [[scenes.end_pose.steps]]
 pc = "$1383"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p1"
 field = "word0.b0"
@@ -8999,12 +8762,6 @@ imm = "$1383"
 
 [[scenes.end_pose.steps]]
 pc = "$1383"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -9023,12 +8780,6 @@ to = "tap_pose"
 pc = "$1371"
 label = "tap_right"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b2"
@@ -9038,12 +8789,6 @@ imm = "$1371"
 
 [[scenes.end_pose.steps]]
 pc = "$1371"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -9055,12 +8800,6 @@ imm = "$1371"
 [[scenes.end_pose.steps]]
 pc = "$1371"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p1"
 field = "word0.b0"
@@ -9070,12 +8809,6 @@ imm = "$1371"
 
 [[scenes.end_pose.steps]]
 pc = "$1371"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -9088,12 +8821,6 @@ imm = "$1371"
 pc = "$136B"
 label = "tap_pose"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b3"
@@ -9103,12 +8830,6 @@ imm = "$136B"
 
 [[scenes.end_pose.steps]]
 pc = "$138C"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -9120,12 +8841,6 @@ field = "x"
 
 [[scenes.end_pose.steps]]
 pc = "$1394"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -9157,12 +8872,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$139A"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "x"
@@ -9181,12 +8890,6 @@ value = 255
 pc = "$139F"
 label = "tap_x"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p1"
 field = "x"
@@ -9198,12 +8901,6 @@ field = "x"
 [[scenes.end_pose.steps]]
 pc = "$13A4"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b1"
@@ -9213,12 +8910,6 @@ imm = "$13A4"
 
 [[scenes.end_pose.steps]]
 pc = "$13A8"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -9230,12 +8921,6 @@ field = "y"
 
 [[scenes.end_pose.steps]]
 pc = "$13BA"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -9254,12 +8939,6 @@ value = 255
 [[scenes.end_pose.steps]]
 pc = "$13BF"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p1"
 field = "y"
@@ -9277,12 +8956,6 @@ value = 255
 [[scenes.end_pose.steps]]
 pc = "$13C6"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p1"
 field = "word0.b1"
@@ -9293,12 +8966,6 @@ imm = "$13C6"
 [[scenes.end_pose.steps]]
 pc = "$13CA"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "word0.b1"
@@ -9308,12 +8975,6 @@ imm = "$13CA"
 
 [[scenes.end_pose.steps]]
 pc = "$4749"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p3"
@@ -9326,12 +8987,6 @@ field = "y"
 [[scenes.end_pose.steps]]
 pc = "$476B"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p3"
 field = "word0.b0"
@@ -9342,12 +8997,6 @@ imm = "$476B"
 [[scenes.end_pose.steps]]
 pc = "$4767"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p3"
 field = "word0.b1"
@@ -9357,12 +9006,6 @@ imm = "$4767"
 
 [[scenes.end_pose.steps]]
 pc = "$476F"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
 
 [scenes.end_pose.steps.set]
 actor = "p3"
@@ -9391,12 +9034,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$476F"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 56
-
 [scenes.end_pose.steps.set]
 actor = "p3"
 field = "x"
@@ -9415,77 +9052,42 @@ value = 255
 pc = "$477D"
 label = "handle"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "past_handle"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.below]
 value = 58
 
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "word0.b0"
+[[scenes.end_pose.steps]]
+pc = "$477D"
 
-[scenes.end_pose.steps.set.xor]
-value = 16
+[scenes.end_pose.steps.goto]
+to = "past_handle"
+
+[scenes.end_pose.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_pose.steps.goto.when.at_least]
+value = 69
 
 [[scenes.end_pose.steps]]
 pc = "$477D"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "past_handle"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
+bits = 1
 
-[scenes.end_pose.steps.when.equals]
-value = 58
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "y"
-
-[scenes.end_pose.steps.set.from]
-actor = "p0"
-field = "y"
+[scenes.end_pose.steps.goto.when.equals]
+value = 1
 
 [[scenes.end_pose.steps]]
 pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 60
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "word0.b0"
-
-[scenes.end_pose.steps.set.xor]
-value = 16
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 60
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "y"
-
-[scenes.end_pose.steps.set.from]
-actor = "p0"
-field = "y"
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 62
 
 [scenes.end_pose.steps.set]
 actor = "p3"
@@ -9496,111 +9098,6 @@ value = 16
 
 [[scenes.end_pose.steps]]
 pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 62
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "y"
-
-[scenes.end_pose.steps.set.from]
-actor = "p0"
-field = "y"
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 64
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "word0.b0"
-
-[scenes.end_pose.steps.set.xor]
-value = 16
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 64
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "y"
-
-[scenes.end_pose.steps.set.from]
-actor = "p0"
-field = "y"
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 66
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "word0.b0"
-
-[scenes.end_pose.steps.set.xor]
-value = 16
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 66
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "y"
-
-[scenes.end_pose.steps.set.from]
-actor = "p0"
-field = "y"
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 68
-
-[scenes.end_pose.steps.set]
-actor = "p3"
-field = "word0.b0"
-
-[scenes.end_pose.steps.set.xor]
-value = 16
-
-[[scenes.end_pose.steps]]
-pc = "$477D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 68
 
 [scenes.end_pose.steps.set]
 actor = "p3"
@@ -9612,12 +9109,19 @@ field = "y"
 
 [[scenes.end_pose.steps]]
 pc = "$47DF"
+label = "past_handle"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "past_70"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 70
+
+[[scenes.end_pose.steps]]
+pc = "$47DF"
 
 [scenes.end_pose.steps.set]
 actor = "p2"
@@ -9630,12 +9134,6 @@ field = "y"
 [[scenes.end_pose.steps]]
 pc = "$4808"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p2"
 field = "word0.b0"
@@ -9646,12 +9144,6 @@ imm = "$4808"
 [[scenes.end_pose.steps]]
 pc = "$4801"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p2"
 field = "word0.b1"
@@ -9661,12 +9153,6 @@ imm = "$4801"
 
 [[scenes.end_pose.steps]]
 pc = "$47DF"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
 
 [scenes.end_pose.steps.set]
 actor = "p2"
@@ -9695,12 +9181,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$47DF"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p2"
 field = "x"
@@ -9719,12 +9199,6 @@ value = 255
 pc = "$2088"
 label = "let_go"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b3"
@@ -9735,12 +9209,6 @@ imm = "$2088"
 [[scenes.end_pose.steps]]
 pc = "$208C"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b1"
@@ -9750,12 +9218,6 @@ imm = "$208C"
 
 [[scenes.end_pose.steps]]
 pc = "$2094"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
 
 [scenes.end_pose.steps.set]
 actor = "p1"
@@ -9780,12 +9242,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$20C9"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b0"
@@ -9795,12 +9251,6 @@ imm = "$20C9"
 
 [[scenes.end_pose.steps]]
 pc = "$20D0"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
 
 [scenes.end_pose.steps.set]
 actor = "p1"
@@ -9819,12 +9269,6 @@ to = "let_go_x"
 pc = "$2090"
 label = "let_go_right"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b0"
@@ -9834,12 +9278,6 @@ imm = "$2090"
 
 [[scenes.end_pose.steps]]
 pc = "$2098"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
 
 [scenes.end_pose.steps.set]
 actor = "p1"
@@ -9852,12 +9290,6 @@ imm = "$2098"
 pc = "$20A0"
 label = "let_go_x"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "x"
@@ -9869,12 +9301,6 @@ field = "x"
 [[scenes.end_pose.steps]]
 pc = "$20A0"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p1"
 field = "x"
@@ -9885,12 +9311,6 @@ field = "x"
 
 [[scenes.end_pose.steps]]
 pc = "$20D5"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
 
 [scenes.end_pose.steps.set]
 actor = "p1"
@@ -9909,12 +9329,6 @@ value = 255
 [[scenes.end_pose.steps]]
 pc = "$20D9"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 70
-
 [scenes.end_pose.steps.set]
 actor = "p3"
 field = "y"
@@ -9924,12 +9338,19 @@ value = 0
 
 [[scenes.end_pose.steps]]
 pc = "$4815"
+label = "past_70"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "drunk"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 85
+
+[[scenes.end_pose.steps]]
+pc = "$4815"
 
 [scenes.end_pose.steps.set]
 actor = "p1"
@@ -9941,12 +9362,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$4815"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
-
 [scenes.end_pose.steps.set]
 actor = "p2"
 field = "y"
@@ -9956,12 +9371,6 @@ value = 0
 
 [[scenes.end_pose.steps]]
 pc = "$4815"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
 
 [scenes.end_pose.steps.set]
 actor = "p3"
@@ -9973,12 +9382,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$4822"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b3"
@@ -9989,12 +9392,6 @@ imm = "$4822"
 [[scenes.end_pose.steps]]
 pc = "$4839"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b1"
@@ -10004,12 +9401,6 @@ imm = "$4839"
 
 [[scenes.end_pose.steps]]
 pc = "$483D"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -10041,12 +9432,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$482B"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "x"
@@ -10063,12 +9448,6 @@ value = 255
 
 [[scenes.end_pose.steps]]
 pc = "$4844"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -10094,12 +9473,6 @@ to = "drunk"
 pc = "$482B"
 label = "drink_right"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "x"
@@ -10116,12 +9489,6 @@ value = 255
 
 [[scenes.end_pose.steps]]
 pc = "$4844"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 85
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -10141,11 +9508,17 @@ value = 255
 pc = "$4687"
 label = "drunk"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "past_109"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 109
+
+[[scenes.end_pose.steps]]
+pc = "$4687"
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -10157,12 +9530,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$468E"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 109
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b3"
@@ -10172,6 +9539,7 @@ imm = "$468E"
 
 [[scenes.end_pose.steps]]
 pc = "$46CF"
+label = "past_109"
 
 [scenes.end_pose.steps.when]
 counter = "end_n"
@@ -10236,11 +9604,17 @@ to = "scripts"
 pc = "$470B"
 label = "arm_out"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "scripts"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 172
+
+[[scenes.end_pose.steps]]
+pc = "$470B"
 
 [scenes.end_pose.steps.set]
 actor = "me"
@@ -10252,12 +9626,6 @@ imm = "$470B"
 [[scenes.end_pose.steps]]
 pc = "$470F"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "word0.b1"
@@ -10268,12 +9636,6 @@ imm = "$470F"
 [[scenes.end_pose.steps]]
 pc = "$4713"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b1"
@@ -10283,12 +9645,6 @@ imm = "$4713"
 
 [[scenes.end_pose.steps]]
 pc = "$4717"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -10314,12 +9670,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$4730"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "x"
@@ -10337,12 +9687,6 @@ value = 255
 [[scenes.end_pose.steps]]
 pc = "$473B"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b0"
@@ -10352,12 +9696,6 @@ imm = "$473B"
 
 [[scenes.end_pose.steps]]
 pc = "$4730"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -10383,12 +9721,6 @@ to = "scripts"
 pc = "$471F"
 label = "arm_right"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "x"
@@ -10405,12 +9737,6 @@ value = 255
 
 [[scenes.end_pose.steps]]
 pc = "$471F"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 172
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -10478,11 +9804,17 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$4881"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "past_184"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 184
+
+[[scenes.end_pose.steps]]
+pc = "$4881"
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -10506,12 +9838,6 @@ value = 0
 
 [[scenes.end_pose.steps]]
 pc = "$4881"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 184
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -10537,12 +9863,6 @@ to = "s0_pic"
 pc = "$4881"
 label = "s0_head"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 184
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "x"
@@ -10561,12 +9881,6 @@ value = 255
 pc = "$4910"
 label = "s0_pic"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 184
-
 [scenes.end_pose.steps.set]
 actor = "me"
 field = "word2.b3"
@@ -10577,12 +9891,6 @@ imm = "$4910"
 [[scenes.end_pose.steps]]
 pc = "$4914"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 184
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "word0.b1"
@@ -10592,6 +9900,7 @@ imm = "$4914"
 
 [[scenes.end_pose.steps]]
 pc = "$491E"
+label = "past_184"
 
 [scenes.end_pose.steps.when]
 counter = "end_n"
@@ -10648,11 +9957,17 @@ to = "tap"
 pc = "$48A3"
 label = "s1"
 
-[scenes.end_pose.steps.when]
+[scenes.end_pose.steps.goto]
+to = "s1_gone"
+
+[scenes.end_pose.steps.goto.when]
 counter = "end_n"
 
-[scenes.end_pose.steps.when.equals]
+[scenes.end_pose.steps.goto.when.not_equals]
 value = 170
+
+[[scenes.end_pose.steps]]
+pc = "$48A3"
 
 [scenes.end_pose.steps.set]
 actor = "me"
@@ -10664,12 +9979,6 @@ imm = "$48A3"
 [[scenes.end_pose.steps]]
 pc = "$48A7"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 170
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "word0.b1"
@@ -10680,12 +9989,6 @@ imm = "$48A7"
 [[scenes.end_pose.steps]]
 pc = "$48AB"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 170
-
 [scenes.end_pose.steps.set]
 actor = "p0"
 field = "word0.b1"
@@ -10695,12 +9998,6 @@ imm = "$48AB"
 
 [[scenes.end_pose.steps]]
 pc = "$48AF"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 170
 
 [scenes.end_pose.steps.set]
 actor = "p0"
@@ -10726,12 +10023,6 @@ value = 0
 [[scenes.end_pose.steps]]
 pc = "$48B3"
 
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 170
-
 [scenes.end_pose.steps.set]
 actor = "p4"
 field = "x"
@@ -10755,12 +10046,6 @@ to = "s1_gone"
 [[scenes.end_pose.steps]]
 pc = "$48B3"
 label = "s1_head"
-
-[scenes.end_pose.steps.when]
-counter = "end_n"
-
-[scenes.end_pose.steps.when.equals]
-value = 170
 
 [scenes.end_pose.steps.set]
 actor = "p4"
@@ -14733,8 +14018,67 @@ field = "word1"
 [scenes.instr_object.steps.set.from]
 counter = "instr_key"
 
+[scenes.intro_bartender]
+description = "The bartender above GET READY TO SERVE ($5404): on each frame of the level's intro, counter intro_count the intro's frames left as tapper_bars counts them (the flow's count in its sub 5, -1 out of it), intro_pose 35 frames before the stage (count 36, after the wait of 2), intro_pose_late 30 frames on (count 6), and intro_pose_go as the stage comes (count 2 and below)"
+routine = "$5404"
+
+[[scenes.intro_bartender.while_counters]]
+counter = "intro_count"
+
+[scenes.intro_bartender.while_counters.at_least]
+value = 0
+
+[[scenes.intro_bartender.steps]]
+pc = "$543D"
+label = "frame"
+
+[scenes.intro_bartender.steps.when]
+counter = "intro_count"
+
+[scenes.intro_bartender.steps.when.equals]
+value = 36
+
+[scenes.intro_bartender.steps.call]
+scene = "intro_pose"
+
+[[scenes.intro_bartender.steps]]
+pc = "$5489"
+
+[scenes.intro_bartender.steps.when]
+counter = "intro_count"
+
+[scenes.intro_bartender.steps.when.equals]
+value = 6
+
+[scenes.intro_bartender.steps.call]
+scene = "intro_pose_late"
+
+[[scenes.intro_bartender.steps]]
+pc = "$54DB"
+
+[scenes.intro_bartender.steps.when]
+counter = "intro_count"
+
+[scenes.intro_bartender.steps.when.below]
+value = 3
+
+[scenes.intro_bartender.steps.call]
+scene = "intro_pose_go"
+
+[[scenes.intro_bartender.steps]]
+pc = "$5404"
+
+[scenes.intro_bartender.steps.wait.frames]
+value = 0
+
+[[scenes.intro_bartender.steps]]
+pc = "$5404"
+
+[scenes.intro_bartender.steps.goto]
+to = "frame"
+
 [scenes.intro_pose]
-description = "The bartender above GET READY TO SERVE ($5404, after its wait of 2): his pose at the tap as $543D sets it, his own object (the player's word 2 bytes 2 and 3 his flags and picture) and his parts 0, 1 and 4 (bartender_part, word 1 their place from E2EA plus 1), parts 2 and 3 hidden; a part with no body yet (a start inside the intro) is made. tapper_bars runs it 35 frames before the stage, last in its step"
+description = "The bartender above GET READY TO SERVE ($5404, after its wait of 2): his pose at the tap as $543D sets it, his own object (the player's word 2 bytes 2 and 3 his flags and picture) and his parts 0, 1 and 4 (bartender_part, word 1 their place from E2EA plus 1), parts 2 and 3 hidden; a part with no body yet (a start inside the intro) is made. The scene intro_bartender calls it 35 frames before the stage"
 routine = "$543D"
 code = ["intro_pose"]
 
@@ -15008,7 +14352,7 @@ field = "y"
 value = 0
 
 [scenes.intro_pose_go]
-description = "The intro's bartender emptied as the stage comes ($54DB's $5F31): his own object and every part at y 0. tapper_bars runs it on the intro's last frame and on the stage's draw, last in its step"
+description = "The intro's bartender emptied as the stage comes ($54DB's $5F31): his own object and every part at y 0. The scene intro_bartender calls it on the intro's last frame and on the stage's draw"
 routine = "$54DB"
 
 [scenes.intro_pose_go.actors.me]
@@ -15043,7 +14387,7 @@ all = true
 value = 0
 
 [scenes.intro_pose_late]
-description = "The bartender above GET READY TO SERVE 30 frames on ($5489): the pour's last pose, his own object and his parts 0, 1 and 4 as $5489 sets them, parts 2 and 3 hidden, a part with no body made. tapper_bars runs it 5 frames before the stage, last in its step"
+description = "The bartender above GET READY TO SERVE 30 frames on ($5489): the pour's last pose, his own object and his parts 0, 1 and 4 as $5489 sets them, parts 2 and 3 hidden, a part with no body made. The scene intro_bartender calls it 5 frames before the stage"
 routine = "$5489"
 code = ["intro_pose"]
 
@@ -15314,11 +14658,18 @@ field = "y"
 value = 0
 
 [scenes.loose_objects_go]
-description = "The objects from E18E no scene keeps go: a clip's start loads them as bonus_object bodies with word 2 0, and the instruction scene's are such too (instr_object); out of the scene and the bonus round's last wait none stays. The scene's customers (scene_customer) go with them"
+description = "The objects from E18E no scene keeps go, on each frame counter loose_go is 1 (tapper_bars sets it but in the instruction scene and the bonus round's last wait from a clip's start): a clip's start loads them as bonus_object bodies with word 2 0, and the instruction scene's are such too (instr_object). The scene's customers (scene_customer) go with them"
 routine = "$5F31"
+
+[[scenes.loose_objects_go.while_counters]]
+counter = "loose_go"
+
+[scenes.loose_objects_go.while_counters.equals]
+value = 1
 
 [[scenes.loose_objects_go.steps]]
 pc = "$5F31"
+label = "frame"
 
 [scenes.loose_objects_go.steps.clear]
 entity = "bonus_object"
@@ -15334,6 +14685,18 @@ pc = "$5F31"
 
 [scenes.loose_objects_go.steps.clear]
 entity = "scene_customer"
+
+[[scenes.loose_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.loose_objects_go.steps.wait.frames]
+value = 0
+
+[[scenes.loose_objects_go.steps]]
+pc = "$5F31"
+
+[scenes.loose_objects_go.steps.goto]
+to = "frame"
 
 [scenes.lost_pose_fall]
 description = "A life lost to a fallen mug ($2389 from $23B5 to $23D9): his picture $23BC's (the player's word 2 byte 3), his head (bartender_part word 1 5) at his x and $23C5's above him (the add's byte) with $23C0's picture, his other four parts hidden, and the tap of his bar put back ($0679, its y from the bar's row of bar_objects). tapper_bars runs it on the state's first frame"
@@ -16247,11 +15610,18 @@ counter = "dancers_on"
 value = 1
 
 [scenes.show_picture]
-description = "A picture of the show copied over the dancers' 9 objects from E23E (ldir, $150F or $0C62): the pickup's first picture of the bar shown (show_src 0, the words at $15F5) or the bar's next (show_src 1, the words at $0C99 naming a list of eight). An object whose y is 0 is none. The last object is the tip's, E25E: a tip ($0B8C, picture $4D) while it holds one. Sets dancers_on. tapper_bars runs it at the end of its step"
+description = "A picture of the show copied over the dancers' 9 objects from E23E (ldir, $150F or $0C62): the pickup's first picture of the bar shown (show_src 0, the words at $15F5) or the bar's next (show_src 1, the words at $0C99 naming a list of eight). An object whose y is 0 is none. The last object is the tip's, E25E: a tip ($0B8C, picture $4D) while it holds one. Sets dancers_on. It runs on each frame counter show_set is 2, which tapper_bars sets at the end of a step that copies a picture"
 routine = "$14E7"
+
+[[scenes.show_picture.while_counters]]
+counter = "show_set"
+
+[scenes.show_picture.while_counters.equals]
+value = 2
 
 [[scenes.show_picture.steps]]
 pc = "$150F"
+label = "frame"
 
 [scenes.show_picture.steps.set]
 counter = "dancers_on"
@@ -16603,6 +15973,18 @@ counter = "show_row"
 [scenes.show_picture.steps.set.from]
 value = 0
 
+[[scenes.show_picture.steps]]
+pc = "$14E7"
+
+[scenes.show_picture.steps.wait.frames]
+value = 0
+
+[[scenes.show_picture.steps]]
+pc = "$14E7"
+
+[scenes.show_picture.steps.goto]
+to = "frame"
+
 [scenes.show_tip]
 description = "The tip the show's last object holds ($0B8C: its picture $4D), at that object's place (show_x, show_y)"
 routine = "$14E7"
@@ -16634,8 +16016,14 @@ field = "y"
 counter = "show_y"
 
 [scenes.show_tip_dancer]
-description = "$0C25 in the show: a tip a customer left on the bar ($20F4) is the last dancer's object (E25E) until the next picture is copied over it, at the tip's place with picture $4D"
+description = "$0C25 in the show, on each frame counter show_tip is 1 (tapper_bars sets it at the end of a step that puts a tip there, after its picture's copy, which show_picture makes first): a tip a customer left on the bar ($20F4) is the last dancer's object (E25E) until the next picture is copied over it, at the tip's place with picture $4D"
 routine = "$0C25"
+
+[[scenes.show_tip_dancer.while_counters]]
+counter = "show_tip"
+
+[scenes.show_tip_dancer.while_counters.equals]
+value = 1
 
 [scenes.show_tip_dancer.actors.d]
 entity = "dancer"
@@ -16656,6 +16044,7 @@ entity = "tip"
 
 [[scenes.show_tip_dancer.steps]]
 pc = "$20F4"
+label = "frame"
 
 [scenes.show_tip_dancer.steps.set]
 actor = "d"
@@ -16694,6 +16083,18 @@ counter = "dancers_on"
 
 [scenes.show_tip_dancer.steps.set.from]
 value = 1
+
+[[scenes.show_tip_dancer.steps]]
+pc = "$0C25"
+
+[scenes.show_tip_dancer.steps.wait.frames]
+value = 0
+
+[[scenes.show_tip_dancer.steps]]
+pc = "$0C25"
+
+[scenes.show_tip_dancer.steps.goto]
+to = "frame"
 
 [scenes.slide_pose_taken]
 description = "A customer's slide ($1CE1) as he is taken ($1D72 to $1DD8): his picture $1D75's, his head's (part 4) $1D79's and his arm's (part 0) $1D7D's; his and his head's flags $1DBC's, or $1DD7's at a bar whose tap is on the left, his arm's $1D89's or $1DCE's; parts 1 to 3 hidden. Set while his picture isn't $1D75's, so a start inside the slide's waits has them too. The bartender's hook runs it on the slide's frames 36 to 50, after his own pose"

@@ -4903,7 +4903,7 @@ description = "The bonus round's bandit's first sprite (E226): its y, 0 for none
 description = "The bonus round's bandit's second sprite (E22A): its y, 0 for none"
 
 [counters.bn_c]
-description = "The bonus round's frame (bonus_round's count), which tapper_bars sets before it runs the scene bonus_round_objects"
+description = "The bonus round's frame (bonus_round's count) on a frame it draws, else 0 (-1 on a step that sets none), which tapper_bars sets last in its step: the scene bonus_round runs bonus_round_objects from 23, bonus_objects_go below"
 
 [counters.bn_cx]
 description = "The scenes bonus_round_objects, bonus_opened, bonus_spray and bonus_burst_objects: the x of the first object of the can pointed at"
@@ -4991,9 +4991,6 @@ description = "The bonus round's bandit's hand (E35A): its y, 0 for none"
 
 [counters.bn_i]
 description = "The scenes bonus_round_objects and bonus_can: an object of the 16 from E262"
-
-[counters.bn_j]
-description = "The scene bonus_burst_objects: a step counted"
 
 [counters.bn_key]
 description = "The scenes bonus_place and bonus_put: the object's word 1, its place from E18E plus 1"
@@ -5437,8 +5434,8 @@ description = "The scenes customer_bubbles and bubble_place: the customer's slot
 [counters.bub_state]
 description = "The game's state E397 as the play routine reads it this frame, set by tapper_bars before it runs the scene customer_bubbles: in state 11 (a level's end, $133C) the bubbles are a line lower"
 
-[counters.bub_t]
-description = "The scene customer_bubbles: the bytes of a block counted, 4 an object"
+[counters.cheer_up]
+description = "Whether the high scores' cheerleader is up, which tapper_bars sets each frame it decides: 1 for the scene cheerleader, 0 for cheerleader_go, -1 on a step that decides neither"
 
 [counters.cleared]
 description = "Levels cleared, E4A8: 0 at a game's start, one more at each level's end ($5681), bonus rounds included"
@@ -5491,6 +5488,9 @@ description = "E3C3: the place of the demo's next press in the list it picks ($5
 
 [counters.demo_press]
 description = "E38E: the presses the play routine reads, bit 0 right, 1 left, 2 down, 3 up and 4 the tap ($06FE): in a game the stick and the tap as $2B3A reads them, in the demo the byte $59DD picks"
+
+[counters.end_at]
+description = "The scene end_objects: a level's end's frame as tapper_bars counts it for $4742's pour (a second run, a draw, puts frames back), 0 out of the end and -1 on a step that sets none: end_objects runs from 16, end_objects_go from 0 to 15"
 
 [counters.end_drop]
 description = "The scene end_pose: script 4's frame $4546 starts its drop, after $594D's lift, by the bartender's height (tapper_bartender)"
@@ -5643,6 +5643,9 @@ description = "The scene instr's tap being copied, from 1 ($2F0D's E34A)"
 [counters.intro]
 description = "The level's intro ($5404), counted by tapper_bars from the setup: 1 on the setup's frame (2 in a game's first level and after a life lost, whose screen is cleared on the setup's frame), then the frames since plus 1 while the screen is cleared and its lines are up, one past its count on the frame the screen keeps it after the stage is drawn ($5DF6, counter stage_late), then 0"
 
+[counters.intro_count]
+description = "The level's intro's frames left as tapper_bars counts them (the flow's count in its sub 5), -1 out of it: the scene intro_bartender poses him by it"
+
 [counters.iy_set]
 description = "1 once the program has set IY since power-on: the attract mode's demo screen ($2F08, ld iy,$E346, on its first frame: after the logo, or after the boot with a credit in) or play ($067C). 0 from power-on to then, when $232B keeps IY as $FFFF (E3A6). tapper_flow sets it on the attract's screen 2 and tapper_bars at the first level's intro's $5489, whose write it decides (counter pen_63_dark)"
 
@@ -5661,6 +5664,9 @@ description = "The extra lives given, E3F3: $6143 gives one more each time the s
 [counters.lives_shown]
 description = "The lives the HUD shows: E4A7 as the copy of a screen ($5CED) last drew them ($5D21, one fewer mug for player 1), at a level's setup ($4B6E's $5DF6) and the tip show's end ($0C95), so a life lost shows only from the next setup; -1 until the hooks first set it"
 start = -1
+
+[counters.loose_go]
+description = "1 on a frame tapper_bars takes the objects from E18E no scene keeps (the scene loose_objects_go): but in the instruction scene and the bonus round's last wait from a clip's start"
 
 [counters.mode]
 description = "E3BD: 0 in a game, 1 in attract mode ($4AB8, $4E3D), 2 at game over"
@@ -5719,11 +5725,17 @@ description = "The scene show_picture's object's picture"
 [counters.show_row]
 description = "The scene show_picture's object's place among the lifted bytes"
 
+[counters.show_set]
+description = "What a step of tapper_bars did last to all the dancers' objects, set at its end: 1 they went (the scene dancers_go), 2 a picture was copied over them (show_picture), 0 neither"
+
 [counters.show_slot]
 description = "The scene show_picture's object, 0 to 8 (E23E on, 4 bytes each)"
 
 [counters.show_src]
 description = "Which copy the scene show_picture plays: 0 the pickup's first picture ($14F1 to $1515), 1 the bar's next picture ($0C38 to $0C68); set by tapper_bars"
+
+[counters.show_tip]
+description = "1 on a step of tapper_bars that put a tip in the last dancer's object after its last copy (the scene show_tip_dancer), else 0"
 
 [counters.show_x]
 description = "The scene show_picture's object's x"

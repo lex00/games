@@ -2129,26 +2129,31 @@ enum DancerOp {
     TipOver,
 }
 
-/// Runs the scenes for this step's dancer ops: from the last that sets
-/// every object (a Go or a Picture), the tip copies after it. `tip_kept`:
-/// the step left a tip it wrote after its last picture, which stays.
+/// This step's dancer ops as the counters the model's scenes run by:
+/// from the last that sets every object, show_set 1 for a Go (dancers_go)
+/// or 2 for a Picture (show_picture, with its counters), and show_tip 1
+/// when a tip copies after it (show_tip_dancer). `tip_kept`: the step
+/// left a tip it wrote after its last picture, which stays.
 fn run_dancer_ops(cx: &mut ExtCx<'_>, ops: &[DancerOp], tip_kept: bool) {
     let from = ops.iter().rposition(|o| !matches!(o, DancerOp::TipOver)).unwrap_or(0);
+    let mut set = 0;
+    let mut tip = 0;
     for op in &ops[from..] {
         match *op {
-            DancerOp::Go => {
-                cx.run_scene("dancers_go");
-            }
+            DancerOp::Go => set = 1,
             DancerOp::Picture { bar, n } => {
+                set = 2;
                 cx.set_counter("show_bar", bar & 3);
                 cx.set_counter("show_src", i64::from(n.is_some()));
                 cx.set_counter("show_n", n.unwrap_or(0) & 7);
                 cx.set_counter("show_keep_tip", i64::from(tip_kept));
-                cx.run_scene("show_picture");
             }
-            DancerOp::TipOver => {
-                cx.run_scene("show_tip_dancer");
-            }
+            DancerOp::TipOver => tip = 1,
+        }
+    }
+    for (name, v) in [("show_set", set), ("show_tip", tip)] {
+        if cx.counter(name) != Some(v) {
+            cx.set_counter(name, v);
         }
     }
 }
@@ -2726,39 +2731,44 @@ fn round_draws(fb: &gp_sim::world::Body, done: bool) -> Round {
     Round::Draw([c, field(55), field(40), field(43), field(46), at])
 }
 
-/// The round's objects as the model's scenes place them, run last in a
-/// step: bonus_round_objects on a frame it draws (with its counters), else
-/// bonus_objects_go when any of its objects is up; and loose_objects_go
-/// for the objects from E18E no scene keeps (a start's, the instruction
-/// scene's) but in the round's last wait from a clip's start.
+/// The round's objects, as the model's scenes place them, by counters
+/// set last in a step: bn_c the round's frame on a frame it draws (with
+/// the counters its draws and the stick chose), for the scene
+/// bonus_round, which runs bonus_round_objects while it is 23 or more;
+/// else 0, for bonus_objects_go. loose_go 1 for loose_objects_go, which
+/// takes the objects from E18E no scene keeps (a start's, the instruction
+/// scene's), but in the round's last wait from a clip's start. A step
+/// that doesn't come here leaves them as scenes_idle put them: -1 and 0,
+/// none of the scenes.
 fn run_round(cx: &mut ExtCx<'_>, round: Round) {
-    let Some(ok) = cx.kind("bonus_object") else { return };
-    let up = |cx: &ExtCx<'_>, word2: i64| cx.world.bodies.iter().any(|b| b.alive && b.kind == ok && b.ext[2] == word2);
-    match round {
+    let v = match round {
         Round::Hold => return,
-        Round::Draw(v) => {
-            for (name, v) in ["bn_c", "bn_shaking", "bn_unshaken", "bn_pick", "bn_ptr", "bn_at"].into_iter().zip(v) {
-                if cx.counter(name) != Some(v) {
-                    cx.set_counter(name, v);
-                }
-            }
-            cx.run_scene("bonus_round_objects");
-        }
-        Round::Off | Round::Idle => {
-            if up(cx, ROUND_OBJECT) {
-                cx.run_scene("bonus_objects_go");
-            }
+        Round::Draw(v) => v,
+        Round::Off | Round::Idle => [0, 0, 0, 0, 0, 0],
+    };
+    let names: &[&str] = if v[0] == 0 { &["bn_c"] } else { &["bn_c", "bn_shaking", "bn_unshaken", "bn_pick", "bn_ptr", "bn_at"] };
+    for (name, v) in names.iter().zip(v) {
+        if cx.counter(name) != Some(v) {
+            cx.set_counter(name, v);
         }
     }
-    let loose = up(cx, 0) || cx.kind("scene_customer").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k));
-    if loose {
-        cx.run_scene("loose_objects_go");
+    if cx.counter("loose_go") != Some(1) {
+        cx.set_counter("loose_go", 1);
     }
 }
 
-/// Word 2 of the bonus round's objects (bonus_object bodies the scene
-/// bonus_round_objects makes).
-const ROUND_OBJECT: i64 = 3;
+/// The counters the scenes that tapper_bars sets going read, as on a step
+/// that sets none: no level end (end_at -1), no bonus round (bn_c -1),
+/// no loose objects to take (loose_go 0), no cheerleader decided
+/// (cheer_up -1), nothing done to the dancers (show_set and show_tip 0), no
+/// level's intro (intro_count -1). A step sets them again where it decides.
+fn scenes_idle(cx: &mut ExtCx<'_>) {
+    for (name, v) in [("end_at", -1), ("bn_c", -1), ("loose_go", 0), ("cheer_up", -1), ("show_set", 0), ("show_tip", 0), ("intro_count", -1)] {
+        if cx.counter(name) != Some(v) {
+            cx.set_counter(name, v);
+        }
+    }
+}
 
 /// Each tap's word 3: its bar plus 1, so present.sprite_order gives bar
 /// k's tap the sprite RAM entry of its object E346 + 4k (111 + k) whichever
@@ -2979,30 +2989,23 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (bool, Option<i64>) {
     (true, None)
 }
 
-/// The level end's layers, bubbles and glass: on its frame `end` (from
-/// 16, as pour_layers counts it) the model's scenes end_layers,
-/// end_bubbles and end_glass with counter end_n at it; else end_objects_go when any is up. Run last
-/// in a step, after every spawn it asked for.
-fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>) {
-    match end {
-        Some(n) => {
-            cx.set_counter("end_n", n);
-            cx.run_scene("end_layers");
-            cx.run_scene("end_bubbles");
-            cx.run_scene("end_glass");
-        }
-        None => {
-            if cx.kind("bonus_object").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k && b.ext[2] == END_OBJECT)) {
-                cx.run_scene("end_objects_go");
-            }
+/// The level end's frame from 16 (as pour_layers counts it) in counter
+/// end_at, 0 out of the end: the model's scene end_objects runs
+/// end_layers, end_bubbles and end_glass while it is 16 or more, and
+/// end_objects_go takes their objects away otherwise. `load`: a start's
+/// state, whose first frame is drawn before any step, so the three run
+/// at once.
+fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>, load: bool) {
+    let n = end.unwrap_or(0);
+    if cx.counter("end_at") != Some(n) {
+        cx.set_counter("end_at", n);
+    }
+    if load && end.is_some() {
+        for name in ["end_layers", "end_bubbles", "end_glass"] {
+            cx.run_scene(name);
         }
     }
 }
-
-/// Word 2 of the level end's layers and bubbles (bonus_object bodies the
-/// scenes end_layers, end_bubbles and end_glass make): end_objects_go
-/// takes them away out of the end.
-const END_OBJECT: i64 = 2;
 
 /// The play pour's layers in the mug at the tap: the model's scene
 /// pour_layers on a frame they show (`on`, pour_layers), by E715 and E714
@@ -3165,24 +3168,14 @@ fn initials_screen(cx: &mut ExtCx<'_>) -> bool {
     count + 1 < wait
 }
 
-/// The cheerleader's bodies: bonus_object ones that the model's scene
-/// cheerleader marks with word 2 1; the other scenes leave them to it.
-fn is_cheerleader(b: &gp_sim::world::Body) -> bool {
-    b.ext[2] == 1
-}
-
-/// The model's scene cheerleader places her (`up`, [`initials_screen`]'s
-/// answer) where $2CB1 and $2B0C put her objects, at counter
-/// initials_place; once she isn't up, cheerleader_go takes her away. Run
-/// after the step's other bodies are asked for, as the scene makes hers
-/// at once.
+/// Whether the cheerleader is up ([`initials_screen`]'s answer), in
+/// counter cheer_up: the model's scene cheerleader places her where $2CB1
+/// and $2B0C put her objects, at counter initials_place, while it is 1,
+/// and cheerleader_go takes her away while it is 0.
 fn cheerleader(cx: &mut ExtCx<'_>, up: bool) {
-    if up {
-        cx.run_scene("cheerleader");
-    } else if let Some(ok) = cx.kind("bonus_object")
-        && cx.world.bodies.iter().any(|b| b.alive && b.kind == ok && is_cheerleader(b))
-    {
-        cx.run_scene("cheerleader_go");
+    let v = i64::from(up);
+    if cx.counter("cheer_up") != Some(v) {
+        cx.set_counter("cheer_up", v);
     }
 }
 
@@ -4128,7 +4121,7 @@ impl Ext for Bars {
             run_layers(cx, true);
         }
         if end_at.is_some() {
-            run_end_objects(cx, end_at);
+            run_end_objects(cx, end_at, true);
         }
         let level_timers = cx
             .kind("timer")
@@ -4195,6 +4188,7 @@ impl Ext for Bars {
         // The frame before's GONE_NEXT is spent: the board drew this
         // frame's sprites from it.
         gone_next(cx, false);
+        scenes_idle(cx);
         set_screen(cx);
         palette_cycles(cx);
         tap_entries(cx);
@@ -4936,9 +4930,8 @@ impl Ext for Bars {
         // 3 ($2441): state 9, the level's setup again ($22F7, $4B3F), whose
         // $5F31 empties the objects on the next frame.
         let mut end_spawn: Vec<Body> = Vec::new();
-        // The level intro's bartender ($5404): the model's scenes
-        // intro_pose, intro_pose_late and intro_pose_go, run last.
-        let mut intro_scene: Option<&str> = None;
+        // The level intro's bartender ($5404): the model's scene
+        // intro_bartender, by counter intro_count.
         // The intro's screen past the stage's draw (below, at the intro's
         // end): the screen shows the stage only from the next frame, the
         // one the setup places the bartender on (tapper.l1.001 and l5.001
@@ -5256,12 +5249,11 @@ impl Ext for Bars {
                     cx.set_counter("iy_set", 1);
                 }
             }
-            intro_scene = match left {
-                35 => Some("intro_pose"),
-                5 => Some("intro_pose_late"),
-                l if l <= 1 => Some("intro_pose_go"),
-                _ => None,
-            };
+            // The model's scene intro_bartender poses him on its frames
+            // by the count: intro_pose, intro_pose_late, intro_pose_go.
+            if cx.counter("intro_count") != Some(left + 1) {
+                cx.set_counter("intro_count", left + 1);
+            }
             // The screen shows the objects as they stand a frame on: on the
             // stage's draw the original's shows the taps $4D13 puts up and
             // not the intro's bartender (tapper.start.001 frame 138,
@@ -7087,12 +7079,9 @@ impl Ext for Bars {
         // scene makes take no id a request above counted on.
         run_bubbles(cx, bubbles_on, state);
         run_layers(cx, layers_on);
-        run_end_objects(cx, end_on);
+        run_end_objects(cx, end_on, false);
         run_round(cx, round);
         cheerleader(cx, cheering);
-        if let Some(name) = intro_scene {
-            cx.run_scene(name);
-        }
     }
 
     fn describe(&self) -> Vec<Record> {

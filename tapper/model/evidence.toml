@@ -2489,6 +2489,14 @@ note = "The round's objects (y, flags, picture, x) as bodies by their place. Wri
 [[evidence."scenes.bonus_put".refs]]
 at = "clip:tapper.bonus.001"
 
+[evidence."scenes.bonus_round"]
+source = "observed"
+confidence = 70
+note = "The round's objects each frame from its frame 23 while it draws, as tapper_bars ran bonus_round_objects with run_scene, which it replaces: the hook now only counts the round's frame and keeps its draws and the stick (counter bn_c and the others)"
+
+[[evidence."scenes.bonus_round".refs]]
+at = "clip:tapper.bonus.001"
+
 [evidence."scenes.bonus_round_objects"]
 source = "observed"
 confidence = 70
@@ -2640,6 +2648,14 @@ at = "clip:tapper.l1.001"
 [[evidence."scenes.end_layers".refs]]
 at = "clip:tapper.l2.001"
 
+[evidence."scenes.end_objects"]
+source = "observed"
+confidence = 70
+note = "The end's pour, bubbles and glass each frame from the end's frame 16, as tapper_bars ran end_layers, end_bubbles and end_glass with run_scene, which it replaces: the hook now only counts the end's frame (counter end_at)"
+
+[[evidence."scenes.end_objects".refs]]
+at = "clip:tapper.l1.001"
+
 [evidence."scenes.end_objects_go"]
 source = "observed"
 confidence = 70
@@ -2688,6 +2704,14 @@ note = "As tapper_bars's place_objects and place_cast made them: a body for an o
 
 [[evidence."scenes.instr_object".refs]]
 at = "clip:tapper.demo.001"
+
+[evidence."scenes.intro_bartender"]
+source = "observed"
+confidence = 70
+note = "$5404's poses at their frames of the intro (tapper.l5.001 5642, 5672 and 5677), as tapper_bars ran intro_pose, intro_pose_late and intro_pose_go with run_scene at those counts, which it replaces: the hook now only counts the intro's frames (counter intro_count)"
+
+[[evidence."scenes.intro_bartender".refs]]
+at = "clip:tapper.l5.001"
 
 [evidence."scenes.intro_pose"]
 source = "observed"
