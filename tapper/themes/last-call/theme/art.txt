@@ -23,7 +23,7 @@ pic sprite-bonus_object-10 art/obj/mug-10.png 32 32 0 0
 pic sprite-bonus_object-14 art/obj/mug-14.png 32 32 0 0
 pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 # The empty mug the round-eyed alien throws back, behind his arm and legs while it passes them (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'): a picture for each place it stands right of his throwing half. In play the mug is the mug entity's (sprite-mug-17).
-#+ with sprite-customer-e6@0*1+0 pic sprite-mug-17 art/drink/mug-17-behind-bank0-0.png 32 32 0 0
+#+ with sprite-customer-e6@0*1-0 pic sprite-mug-17 art/drink/mug-17-behind-bank0-0.png 32 32 0 0
 #+ with sprite-customer-e6@0*1-2 pic sprite-mug-17 art/drink/mug-17-behind-bank0-2.png 32 32 0 0
 #+ with sprite-customer-e6@0*1-4 pic sprite-mug-17 art/drink/mug-17-behind-bank0-4.png 32 32 0 0
 #+ with sprite-customer-e6@0*1-6 pic sprite-mug-17 art/drink/mug-17-behind-bank0-6.png 32 32 0 0
@@ -42,7 +42,7 @@ pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 #+ with sprite-customer-e6@0*1-32 pic sprite-mug-17 art/drink/mug-17-behind-bank0-32.png 32 32 0 0
 #+ with sprite-customer-e6@0*1-34 pic sprite-mug-17 art/drink/mug-17-behind-bank0-34.png 32 32 0 0
 #+ with sprite-customer-e6@0*1-36 pic sprite-mug-17 art/drink/mug-17-behind-bank0-36.png 32 32 0 0
-#+ with sprite-customer-e6@1*1+0 pic sprite-mug-17 art/drink/mug-17-behind-bank1-0.png 32 32 0 0
+#+ with sprite-customer-e6@1*1-0 pic sprite-mug-17 art/drink/mug-17-behind-bank1-0.png 32 32 0 0
 #+ with sprite-customer-e6@1*1-2 pic sprite-mug-17 art/drink/mug-17-behind-bank1-2.png 32 32 0 0
 #+ with sprite-customer-e6@1*1-4 pic sprite-mug-17 art/drink/mug-17-behind-bank1-4.png 32 32 0 0
 #+ with sprite-customer-e6@1*1-6 pic sprite-mug-17 art/drink/mug-17-behind-bank1-6.png 32 32 0 0
@@ -61,7 +61,7 @@ pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 #+ with sprite-customer-e6@1*1-32 pic sprite-mug-17 art/drink/mug-17-behind-bank1-32.png 32 32 0 0
 #+ with sprite-customer-e6@1*1-34 pic sprite-mug-17 art/drink/mug-17-behind-bank1-34.png 32 32 0 0
 #+ with sprite-customer-e6@1*1-36 pic sprite-mug-17 art/drink/mug-17-behind-bank1-36.png 32 32 0 0
-#+ with sprite-customer-e6@3*1+0 pic sprite-mug-17 art/drink/mug-17-behind-bank3-0.png 32 32 0 0
+#+ with sprite-customer-e6@3*1-0 pic sprite-mug-17 art/drink/mug-17-behind-bank3-0.png 32 32 0 0
 #+ with sprite-customer-e6@3*1-2 pic sprite-mug-17 art/drink/mug-17-behind-bank3-2.png 32 32 0 0
 #+ with sprite-customer-e6@3*1-4 pic sprite-mug-17 art/drink/mug-17-behind-bank3-4.png 32 32 0 0
 #+ with sprite-customer-e6@3*1-6 pic sprite-mug-17 art/drink/mug-17-behind-bank3-6.png 32 32 0 0
@@ -81,6 +81,7 @@ pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 #+ with sprite-customer-e6@3*1-34 pic sprite-mug-17 art/drink/mug-17-behind-bank3-34.png 32 32 0 0
 #+ with sprite-customer-e6@3*1-36 pic sprite-mug-17 art/drink/mug-17-behind-bank3-36.png 32 32 0 0
 pic sprite-legend-17 art/obj/mug-17.png 32 32 0 0
+#+ on screen_69a1 pic sprite-bonus_object-17 art/obj/mug-17.png 32 32 0 0
 # A dropped or missed glass breaks in our own pictures (gp theme generate --picture break-shatter, break-burst and
 # break-fall, our mug as the reference), bigger than the board's box: centred across it and standing on its bottom
 # row, where the board's own break stands, so the shards fly up from where the glass hits and land back there. The
@@ -124,6 +125,14 @@ pic letter-x340 pieces/space/none.png 16 16 0 0
 pic letter-x341 pieces/space/none.png 16 16 0 0
 pic sprite-bar_end-74 pieces/card/none.png 32 32 0 0
 pic sprite-bar_end-7b pieces/card/none.png 32 32 0 0
+# The original's door masks: these two pictures draw nothing, and where the board draws one (at a bar's door end,
+# while a guest comes out of the doorway or the bartender or a mug is there) its mask pixels hide the sprites drawn
+# before it. The room is drawn again over the figures drawn before the mask, in the mask's own pixels, on those
+# frames only: a guest standing in the doorway shows whole when the original shows him whole. With edge=art,
+# within a game pixel of a mask's edge only the room's top piece there (the bar ends laid over the finished room)
+# is drawn again, so its own clear pixels cut a guest at a bar's end at the art's scale, not in steps of a game pixel
+# (gameprinter issue 272).
+#+ mask_sprite sprite-bar_end-74 sprite-bar_end-7b edge=art
 pic counter-table_1_b-0 art/font/letter-0.png 16 16 0 0
 pic counter-table_2_b-0 art/font/letter-0.png 16 16 0 0
 pic letter-Z art/font/letter-Z.png 16 16 0 0
@@ -1072,6 +1081,11 @@ pic sprite-player-35 art/sprite-player-35.png 32 32 0 0
 #+ sprite_slot server-drink beer server-beer frame age 4
 # The drink's bands, which the board stacks in the mug and takes away as he drinks: our amber.
 pic sprite-bonus_object-15 art/drink/band.png 32 32 0 0
+# Where he drinks at a keg at a bar's left end he faces left, and the board puts the bands at the glass's left end: every
+# keg in the ballpark and the sports bar, and the left-hand kegs (x=0-255, the screen's left half) in the loud club, the
+# second and third saloons and the space bar, whose bars alternate sides too (owner, 2026-12-08: at the first space level's
+# lower left keg the bottom half of his glass was empty).
+#+ on screen_69a1 screen_7121 screen_78a1 screen_9e21 screen_a5a1 screen_8021 screen_87a1 screen_8f21 screen_96a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
 # A guest's own bands stay at his glass's right end wherever he drinks: the left-end bands above are the bartender's
 # at a keg, and on the second and third saloons they took a guest's bands in the screen's left half out of his glass
 # (level 14, the grey hat by the door). A band 12 right of a guest's drinking picture (every guest's drink in the clips,
@@ -5924,6 +5938,8 @@ stage_piece bonus_space_ship pieces/space/bonus_ship.png 1536 680
 stage_piece bonus_space_front pieces/space/bonus_front.png 4096 3840
 stage_piece cardnavy pieces/card/navy.png 128 128
 stage_piece sign pieces/saloon/sign.png 1152 896
+# The ballpark bar (levels 3 to 5), built back to front. So far: the sky with its clouds as one painting across the
+# top, the mown field as one painting, and the airship. Everything else is still the board's own.
 #+ room screen_69a1 sets=tapper,tapperg,tappera
 #+ room_cells sky tile=0x006 tile=0x349 tile=0x34e tile=0x2c8 tile=0x2c9 tile=0x36d-0x36f tile=0x371-0x373 tile=0x376 tile=0x378-0x37a tile=0x37c-0x383 tile=0x385-0x386
 #+ room_cells turf tile=0x00a
@@ -5941,14 +5957,26 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_cells not_cart !cart
 #+ room_cells cart_top row=0-3 !not_cart
 #+ room_fill sky sky
+# The sky moves: the clouds drift right and the airship crosses to the left, each behind the stand, the hoods and the
+# umbrellas, and wraps round (the airship's strip is wider than the screen, so it leaves wholly first).
 #+ room_fill sky clouds
+# The airship's strip is only the top four rows of cells tall (the airship flies there), so each layer of it
+# is laid on just those rows of its class: the cells not in the class, then rows 0 to 3 that are not those.
 #+ room_fill sky_top blimp_strip
 #+ room_fill turf turf
+# The stands on the right: one painting of a grandstand laid over the stand's own shape (every pixel of its cells
+# that is not field or sky), the field and the sky carried on under its edge, and a tunnel with its striped awning
+# at each bar's end, placed whole.
+# Under the stand, the sky and the field; over them the stand's painting on everything that is not sky, clear left
+# of the stand's own edge so the field runs up to the first step.
 #+ room_fill stand backdrop
 #+ room_mask stand sky b>r+150
 #+ room_mask stand clouds b>r+150
 #+ room_mask stand_top blimp_strip b>r+150
 #+ room_mask stand bleachers r>b-150
+# What is not redrawn yet (the bars, the taps' crates and umbrellas) keeps the board's own colours for now: each of
+# its colours laid as a flat swatch on the pixels the player's own romset draws in it, with the field and the sky
+# under them. These lines go as each thing gets its own picture.
 #+ room_fill rest dk
 #+ room_mask rest turf g>r+60 g>b+60
 #+ room_mask rest sky b>r+150 g>r+80
@@ -5965,13 +5993,18 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_mask rest sw0024b6 r>0-1 0>r-1 g>0+35 0>g-37 b>0+181 0>b-183
 #+ room_mask rest sw494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
 #+ room_mask rest swff6d00 r>0+254 0>r-256 g>0+108 0>g-110 b>0-1 0>b-1
+# The stand shows through a bar's last cells where the board draws its grey there.
 #+ room_mask barend turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
 #+ room_mask barend bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
+# The bars: one painting of a bar's rows (runway/bar.py) laid on every pixel the board draws its bar in, so the bar
+# keeps the board's exact shape: red painted planks on top, a frame, a shelf, a footrest. The legs are their own
+# wood. The field and the stand show where the board draws them in a bar's cells.
 #+ room_fill bar bar_all
 #+ room_mask bar turf g>r+60 g>b+60
 #+ room_mask bar turf r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
 #+ room_mask bar bleachers r>0+60 0>r-120 b>0+60 0>b-120 g>0+60
 #+ room_mask bar bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+# A bar's last pixels lie in cells of the stand: the bar's colours there are the bar too.
 #+ room_mask stand bar_all r>0+254 0>r-256 g>0-1 0>g-1 b>0-1 0>b-1
 #+ room_mask stand bar_all r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
 #+ room_mask stand bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
@@ -5981,12 +6014,19 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_mask barend bar_all r>0+145 0>r-147 g>0+35 0>g-37 b>0-1 0>b-1
 #+ room_mask barend bar_all 0>max-20
 #+ room_mask barend bar_leg r>0+108 0>r-110 g>0+35 0>g-37 b>0-1 0>b-1
+# The bars' ends made smooth: one picture the screen's size, clear but for a few pixels at each bar's end, where
+# the board's staircase of steps becomes a slope and its square corners round ones (runway/bar_ends.py makes it
+# from the built room; the owner, 2026-12-05: 'all the bars should have smooth corners and edges at the ends').
 #+ room_fill bar bar_ends
 #+ room_fill barend bar_ends
 #+ room_fill stand bar_ends
 #+ room_fill turf bar_ends
 #+ room_fill rest bar_ends
+# The tunnels' anchor cells are ones the board mirrors: the picture is stored turned round and its offset given from
+# the cell's other side, so each comes out facing the field at its bar's end.
 #+ room_at tunnel_at tunnel -68 -100
+# The carts on the left: under each, the sky and the field; then its umbrella and the cart itself, with its barrel
+# in ice and its wheel, placed whole, one at each bar's end.
 #+ room_fill cart backdrop
 #+ room_fill cart clouds
 #+ room_fill cart_top blimp_strip
@@ -5998,6 +6038,7 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_at blimp_top cart -222 245
 #+ room_at blimp_top umbrella -282 318
 #+ room_at blimp_top cart -254 341
+# Things the crowd left on the steps, in the stand's open spaces clear of the hoods.
 #+ room_at blimp_top prop_towel 226 30
 #+ room_at blimp_top prop_cooler 240 1
 #+ room_at blimp_top prop_hand 244 56
@@ -6093,6 +6134,13 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_at blimp_top prop_dog 256 112
 #+ room_scroll clouds 1 2
 #+ room_scroll blimp_strip -4 3
+# The space bar's four screens have the same rules, one block each, since each has its doors on sides of its own.
+# A door end hides the bartender and a mug by the original's door masks (mask_sprite, near the top). The masks stand, top bar
+# to bottom, at x 370 62 30 466 on level 10's screen, 94 402 434 0 on 11's, 370 62 434 0 on 12's and 94 402 30 466
+# on 13's (gp theme look where, clips tapper.l10.001 to l13.001).
+# Level 10's screen is screen_87a1 and level 11's screen_8021 (the level number each screen of the kit shows); 12's is
+# screen_8f21 and 13's screen_96a1. A box at a keg's end redraws the keg's pipe over the tap's brass disc: on
+# 2026-12-09 the first two had each other's boxes and the owner saw the base of the tap missing.
 #+ room screen_8021 sets=tapper,tapperg,tappera
 #+ room_cells svoid tile=0x000
 #+ room_cells sship tile=0x377 tile=0x375 tile=0x38d tile=0x38e tile=0x2e8 tile=0x320 tile=0x36a tile=0x36b tile=0x38b tile=0x394 tile=0x300 tile=0x374 tile=0x370 tile=0x36c tile=0x38f tile=0x395 tile=0x388 tile=0x387 tile=0x390 tile=0x391
@@ -6142,8 +6190,11 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_cells srest !svoid !sship !sbar !sbay !skeg !spad !spylon !sjoint !srail
 #+ room_fill svoid stars_far
 #+ room_fill svoid stars_near
+# where the board's own ship stands: the stars, laid before anything that moves, so nothing covers the moving ship
 #+ room_fill sship stars_far
 #+ room_fill sship stars_near
+# The galaxy on every other cell too, before anything flies through it: the cells of the tunnels, kegs, pad, pylons
+# and rails whole, and the void's black wherever else it shows.
 #+ room_fill sbay stars_far
 #+ room_fill skeg stars_far
 #+ room_fill spad stars_far
@@ -6152,10 +6203,21 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill sjoint stars_far
 #+ room_fill srest dk
 #+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+# Things moving in the void, each a strip wider than the screen that slides inside its own box and comes round again
+# only after it has left the screen wholly: far planets creeping left, a comet, a far convoy flying right, and the ship
+# crossing to the left as the airship does over the ballpark. They stand before the lines below, so whatever of the
+# room lies over them is drawn after them and they pass behind it.
 #+ room_at sship_at planets -240 148
 #+ room_at sship_at comet -240 254
 #+ room_at sship_at convoy -240 348
 #+ room_at sship_at ship_strip -240 12
+# The bays the bars reach out from, and their openings: the void behind, then each tile's own picture, in which every
+# one of the board's slanted bars is a separate ribbed tube and an opening's lines a ridge of the same stuff. The bars
+# stay apart with the void between them, as the board has them.
+# The bartender's pad and the pylons: the galaxy where the board has them. Nothing upright holds anything up here;
+# where a pylon met the rail, the rail runs on.
+# The bars: a metal counter, mirror-bright on top with a lit orange strip along its edge, one painting with a bar's
+# rows at each bar's height.
 #+ room_fill sbar sbarpaint
 #+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
 #+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
@@ -6165,12 +6227,24 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
 #+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
 #+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+# The ship at the top is a Last Call ship: the stars behind it, then the ship whole where the board's flies.
+# Stars that twinkle: four pictures of the same stars a step apart, only where every room is plain void and off the
+# lanes things fly along, so a twinkle never lands on anything.
 #+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+# The tunnel itself, one painted piece on the board's own shapes, placed whole at each bay by the top of its opening
+# and mirrored with it. It is laid after everything else of the room, so none of the board's own cells there (its
+# black gaps, the rails, the bar's first cell) is drawn across it; the bar comes out of its black port.
 #+ room_at sbay_at sbaypic -246 0
+# The bar's first cell lies inside the tunnel's port, so it is laid after the tunnel: the bar comes out of the middle
+# of the opening. Its far end keeps the board's rounded shape, the painting on the bar's own colours there.
 #+ room_fill sbarin sbarpaint
 #+ room_fill sbarcap sbarpaint
 #+ room_fill sbar sbarpaint
+# In front of each port, after the bars: the bar carried back into the port's dark, darker the deeper it lies, and a
+# docking collar where it leaves, so the bar comes out of the tunnel and does not start at a line.
 #+ room_at sbay_at sportfront -246 0
+# The tunnels' red lamps come on and go off, each group on a cycle of its own length (the lengths share no factor),
+# so no pattern shows; by the game's frame number, so a clip replays the same.
 #+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
 #+ room_react_stagger 41
 #+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
@@ -6181,11 +6255,26 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_react_stagger 79
 #+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
 #+ room_react_stagger 37
+# The bars' light swells and fades, and each bar keeps the board's own colour for it: the bars the romset
+# draws blue glow blue and the others white, so they alternate down the screen as the original's do. A bar
+# is half a swell from the next of its colour, and the white bars a quarter from the blue.
 #+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
 #+ room_react_stagger 35 rows
 #+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
 #+ room_react_stagger 35 rows
+# The port's front again, over the bars' light: the light is laid on the bar's first cell too, which lies inside
+# the port, and covered half of the docking collar (the owner, 2026-12-05: 'the top layer of the space bar is
+# covering up part of the joint where it comes out'). One frame, so it never changes.
 #+ room_react sbay_at -246 0 sportfront:60
+# The floating kegs: a steel keg on a ring of thrusters, held up by blue jets that never stop flickering (three
+# pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
+# The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
+# bottom bar); the kegs at the left ends (the middle two) use the mirrored frames (r), which open to the right, since
+# the board draws all four with the same unmirrored tile.
+# The jets flicker slowly and unevenly, and no two kegs together: each step is held 7 to 13 frames (it was 4,
+# all four kegs in step, and the whole screen pulsed with them; the owner, 2026-12-05: 'their flames should be
+# slower and more random'). The left kegs' cycle is 78 frames and the right kegs' 79, so the two pairs slide
+# past each other, and the second keg of each pair is 31 or 43 frames on from the first.
 #+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
 #+ room_react_stagger 31
 #+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
@@ -6383,8 +6472,11 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_cells srest !svoid !sship !sbar !sbay !skeg !spad !spylon !sjoint !srail
 #+ room_fill svoid stars_far
 #+ room_fill svoid stars_near
+# where the board's own ship stands: the stars, laid before anything that moves, so nothing covers the moving ship
 #+ room_fill sship stars_far
 #+ room_fill sship stars_near
+# The galaxy on every other cell too, before anything flies through it: the cells of the tunnels, kegs, pad, pylons
+# and rails whole, and the void's black wherever else it shows.
 #+ room_fill sbay stars_far
 #+ room_fill skeg stars_far
 #+ room_fill spad stars_far
@@ -6393,10 +6485,21 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill sjoint stars_far
 #+ room_fill srest dk
 #+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+# Things moving in the void, each a strip wider than the screen that slides inside its own box and comes round again
+# only after it has left the screen wholly: far planets creeping left, a comet, a far convoy flying right, and the ship
+# crossing to the left as the airship does over the ballpark. They stand before the lines below, so whatever of the
+# room lies over them is drawn after them and they pass behind it.
 #+ room_at sship_at planets -240 148
 #+ room_at sship_at comet -240 254
 #+ room_at sship_at convoy -240 348
 #+ room_at sship_at ship_strip -240 12
+# The bays the bars reach out from, and their openings: the void behind, then each tile's own picture, in which every
+# one of the board's slanted bars is a separate ribbed tube and an opening's lines a ridge of the same stuff. The bars
+# stay apart with the void between them, as the board has them.
+# The bartender's pad and the pylons: the galaxy where the board has them. Nothing upright holds anything up here;
+# where a pylon met the rail, the rail runs on.
+# The bars: a metal counter, mirror-bright on top with a lit orange strip along its edge, one painting with a bar's
+# rows at each bar's height.
 #+ room_fill sbar sbarpaint
 #+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
 #+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
@@ -6406,12 +6509,24 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
 #+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
 #+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+# The ship at the top is a Last Call ship: the stars behind it, then the ship whole where the board's flies.
+# Stars that twinkle: four pictures of the same stars a step apart, only where every room is plain void and off the
+# lanes things fly along, so a twinkle never lands on anything.
 #+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+# The tunnel itself, one painted piece on the board's own shapes, placed whole at each bay by the top of its opening
+# and mirrored with it. It is laid after everything else of the room, so none of the board's own cells there (its
+# black gaps, the rails, the bar's first cell) is drawn across it; the bar comes out of its black port.
 #+ room_at sbay_at sbaypic -246 0
+# The bar's first cell lies inside the tunnel's port, so it is laid after the tunnel: the bar comes out of the middle
+# of the opening. Its far end keeps the board's rounded shape, the painting on the bar's own colours there.
 #+ room_fill sbarin sbarpaint
 #+ room_fill sbarcap sbarpaint
 #+ room_fill sbar sbarpaint
+# In front of each port, after the bars: the bar carried back into the port's dark, darker the deeper it lies, and a
+# docking collar where it leaves, so the bar comes out of the tunnel and does not start at a line.
 #+ room_at sbay_at sportfront -246 0
+# The tunnels' red lamps come on and go off, each group on a cycle of its own length (the lengths share no factor),
+# so no pattern shows; by the game's frame number, so a clip replays the same.
 #+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
 #+ room_react_stagger 41
 #+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
@@ -6422,11 +6537,26 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_react_stagger 79
 #+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
 #+ room_react_stagger 37
+# The bars' light swells and fades, and each bar keeps the board's own colour for it: the bars the romset
+# draws blue glow blue and the others white, so they alternate down the screen as the original's do. A bar
+# is half a swell from the next of its colour, and the white bars a quarter from the blue.
 #+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
 #+ room_react_stagger 35 rows
 #+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
 #+ room_react_stagger 35 rows
+# The port's front again, over the bars' light: the light is laid on the bar's first cell too, which lies inside
+# the port, and covered half of the docking collar (the owner, 2026-12-05: 'the top layer of the space bar is
+# covering up part of the joint where it comes out'). One frame, so it never changes.
 #+ room_react sbay_at -246 0 sportfront:60
+# The floating kegs: a steel keg on a ring of thrusters, held up by blue jets that never stop flickering (three
+# pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
+# The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
+# bottom bar); the kegs at the left ends (the middle two) use the mirrored frames (r), which open to the right, since
+# the board draws all four with the same unmirrored tile.
+# The jets flicker slowly and unevenly, and no two kegs together: each step is held 7 to 13 frames (it was 4,
+# all four kegs in step, and the whole screen pulsed with them; the owner, 2026-12-05: 'their flames should be
+# slower and more random'). The left kegs' cycle is 78 frames and the right kegs' 79, so the two pairs slide
+# past each other, and the second keg of each pair is 31 or 43 frames on from the first.
 #+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
 #+ room_react_stagger 31
 #+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
@@ -6627,8 +6757,11 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_cells srest !svoid !sship !sbar !sbay !skeg !spad !spylon !sjoint !srail
 #+ room_fill svoid stars_far
 #+ room_fill svoid stars_near
+# where the board's own ship stands: the stars, laid before anything that moves, so nothing covers the moving ship
 #+ room_fill sship stars_far
 #+ room_fill sship stars_near
+# The galaxy on every other cell too, before anything flies through it: the cells of the tunnels, kegs, pad, pylons
+# and rails whole, and the void's black wherever else it shows.
 #+ room_fill sbay stars_far
 #+ room_fill skeg stars_far
 #+ room_fill spad stars_far
@@ -6637,10 +6770,21 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill sjoint stars_far
 #+ room_fill srest dk
 #+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+# Things moving in the void, each a strip wider than the screen that slides inside its own box and comes round again
+# only after it has left the screen wholly: far planets creeping left, a comet, a far convoy flying right, and the ship
+# crossing to the left as the airship does over the ballpark. They stand before the lines below, so whatever of the
+# room lies over them is drawn after them and they pass behind it.
 #+ room_at sship_at planets -240 148
 #+ room_at sship_at comet -240 254
 #+ room_at sship_at convoy -240 348
 #+ room_at sship_at ship_strip -240 12
+# The bays the bars reach out from, and their openings: the void behind, then each tile's own picture, in which every
+# one of the board's slanted bars is a separate ribbed tube and an opening's lines a ridge of the same stuff. The bars
+# stay apart with the void between them, as the board has them.
+# The bartender's pad and the pylons: the galaxy where the board has them. Nothing upright holds anything up here;
+# where a pylon met the rail, the rail runs on.
+# The bars: a metal counter, mirror-bright on top with a lit orange strip along its edge, one painting with a bar's
+# rows at each bar's height.
 #+ room_fill sbar sbarpaint
 #+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
 #+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
@@ -6650,12 +6794,24 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
 #+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
 #+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+# The ship at the top is a Last Call ship: the stars behind it, then the ship whole where the board's flies.
+# Stars that twinkle: four pictures of the same stars a step apart, only where every room is plain void and off the
+# lanes things fly along, so a twinkle never lands on anything.
 #+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+# The tunnel itself, one painted piece on the board's own shapes, placed whole at each bay by the top of its opening
+# and mirrored with it. It is laid after everything else of the room, so none of the board's own cells there (its
+# black gaps, the rails, the bar's first cell) is drawn across it; the bar comes out of its black port.
 #+ room_at sbay_at sbaypic -246 0
+# The bar's first cell lies inside the tunnel's port, so it is laid after the tunnel: the bar comes out of the middle
+# of the opening. Its far end keeps the board's rounded shape, the painting on the bar's own colours there.
 #+ room_fill sbarin sbarpaint
 #+ room_fill sbarcap sbarpaint
 #+ room_fill sbar sbarpaint
+# In front of each port, after the bars: the bar carried back into the port's dark, darker the deeper it lies, and a
+# docking collar where it leaves, so the bar comes out of the tunnel and does not start at a line.
 #+ room_at sbay_at sportfront -246 0
+# The tunnels' red lamps come on and go off, each group on a cycle of its own length (the lengths share no factor),
+# so no pattern shows; by the game's frame number, so a clip replays the same.
 #+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
 #+ room_react_stagger 41
 #+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
@@ -6666,11 +6822,26 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_react_stagger 79
 #+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
 #+ room_react_stagger 37
+# The bars' light swells and fades, and each bar keeps the board's own colour for it: the bars the romset
+# draws blue glow blue and the others white, so they alternate down the screen as the original's do. A bar
+# is half a swell from the next of its colour, and the white bars a quarter from the blue.
 #+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
 #+ room_react_stagger 35 rows
 #+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
 #+ room_react_stagger 35 rows
+# The port's front again, over the bars' light: the light is laid on the bar's first cell too, which lies inside
+# the port, and covered half of the docking collar (the owner, 2026-12-05: 'the top layer of the space bar is
+# covering up part of the joint where it comes out'). One frame, so it never changes.
 #+ room_react sbay_at -246 0 sportfront:60
+# The floating kegs: a steel keg on a ring of thrusters, held up by blue jets that never stop flickering (three
+# pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
+# The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
+# bottom bar); the kegs at the left ends (the middle two) use the mirrored frames (r), which open to the right, since
+# the board draws all four with the same unmirrored tile.
+# The jets flicker slowly and unevenly, and no two kegs together: each step is held 7 to 13 frames (it was 4,
+# all four kegs in step, and the whole screen pulsed with them; the owner, 2026-12-05: 'their flames should be
+# slower and more random'). The left kegs' cycle is 78 frames and the right kegs' 79, so the two pairs slide
+# past each other, and the second keg of each pair is 31 or 43 frames on from the first.
 #+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
 #+ room_react_stagger 31
 #+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
@@ -6868,8 +7039,11 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_cells srest !svoid !sship !sbar !sbay !skeg !spad !spylon !sjoint !srail
 #+ room_fill svoid stars_far
 #+ room_fill svoid stars_near
+# where the board's own ship stands: the stars, laid before anything that moves, so nothing covers the moving ship
 #+ room_fill sship stars_far
 #+ room_fill sship stars_near
+# The galaxy on every other cell too, before anything flies through it: the cells of the tunnels, kegs, pad, pylons
+# and rails whole, and the void's black wherever else it shows.
 #+ room_fill sbay stars_far
 #+ room_fill skeg stars_far
 #+ room_fill spad stars_far
@@ -6878,10 +7052,21 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill sjoint stars_far
 #+ room_fill srest dk
 #+ room_mask srest stars_far r>0-1 0>r-1 g>0-1 0>g-1 b>0-1 0>b-1
+# Things moving in the void, each a strip wider than the screen that slides inside its own box and comes round again
+# only after it has left the screen wholly: far planets creeping left, a comet, a far convoy flying right, and the ship
+# crossing to the left as the airship does over the ballpark. They stand before the lines below, so whatever of the
+# room lies over them is drawn after them and they pass behind it.
 #+ room_at sship_at planets -240 148
 #+ room_at sship_at comet -240 254
 #+ room_at sship_at convoy -240 348
 #+ room_at sship_at ship_strip -240 12
+# The bays the bars reach out from, and their openings: the void behind, then each tile's own picture, in which every
+# one of the board's slanted bars is a separate ribbed tube and an opening's lines a ridge of the same stuff. The bars
+# stay apart with the void between them, as the board has them.
+# The bartender's pad and the pylons: the galaxy where the board has them. Nothing upright holds anything up here;
+# where a pylon met the rail, the rail runs on.
+# The bars: a metal counter, mirror-bright on top with a lit orange strip along its edge, one painting with a bar's
+# rows at each bar's height.
 #+ room_fill sbar sbarpaint
 #+ room_mask srest sp6d6d6d r>0+108 0>r-110 g>0+108 0>g-110 b>0+108 0>b-110
 #+ room_mask srest sp494949 r>0+72 0>r-74 g>0+72 0>g-74 b>0+72 0>b-74
@@ -6891,12 +7076,24 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_mask srest spdb9200 r>0+218 0>r-220 g>0+145 0>g-147 b>0-1 0>b-1
 #+ room_mask srest spffffff r>0+254 0>r-256 g>0+254 0>g-256 b>0+254 0>b-256
 #+ room_mask srest sp492400 r>0+72 0>r-74 g>0+35 0>g-37 b>0-1 0>b-1
+# The ship at the top is a Last Call ship: the stars behind it, then the ship whole where the board's flies.
+# Stars that twinkle: four pictures of the same stars a step apart, only where every room is plain void and off the
+# lanes things fly along, so a twinkle never lands on anything.
 #+ room_react sship_at -240 -16 twinkle0:10 twinkle1:10 twinkle2:10 twinkle3:10
+# The tunnel itself, one painted piece on the board's own shapes, placed whole at each bay by the top of its opening
+# and mirrored with it. It is laid after everything else of the room, so none of the board's own cells there (its
+# black gaps, the rails, the bar's first cell) is drawn across it; the bar comes out of its black port.
 #+ room_at sbay_at sbaypic -246 0
+# The bar's first cell lies inside the tunnel's port, so it is laid after the tunnel: the bar comes out of the middle
+# of the opening. Its far end keeps the board's rounded shape, the painting on the bar's own colours there.
 #+ room_fill sbarin sbarpaint
 #+ room_fill sbarcap sbarpaint
 #+ room_fill sbar sbarpaint
+# In front of each port, after the bars: the bar carried back into the port's dark, darker the deeper it lies, and a
+# docking collar where it leaves, so the bar comes out of the tunnel and does not start at a line.
 #+ room_at sbay_at sportfront -246 0
+# The tunnels' red lamps come on and go off, each group on a cycle of its own length (the lengths share no factor),
+# so no pattern shows; by the game's frame number, so a clip replays the same.
 #+ room_react sbay_at -246 0 lamps0:9 snone:61 lamps0:5 snone:113
 #+ room_react_stagger 41
 #+ room_react sbay_at -246 0 snone:37 lamps1:11 snone:89 lamps1:6 snone:47
@@ -6907,11 +7104,26 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_react_stagger 79
 #+ room_react sbay_at -246 0 snone:103 lamps4:12 snone:67 lamps4:5 snone:29
 #+ room_react_stagger 37
+# The bars' light swells and fades, and each bar keeps the board's own colour for it: the bars the romset
+# draws blue glow blue and the others white, so they alternate down the screen as the original's do. A bar
+# is half a swell from the next of its colour, and the white bars a quarter from the blue.
 #+ room_react sbarblue 0 0 glow_blue0:12 glow_blue1:7 glow_blue2:7 glow_blue3:7 glow_blue4:16 glow_blue3:7 glow_blue2:7 glow_blue1:7
 #+ room_react_stagger 35 rows
 #+ room_react sbarwhite 0 0 glow_white2:7 glow_white3:7 glow_white4:16 glow_white3:7 glow_white2:7 glow_white1:7 glow_white0:12 glow_white1:7
 #+ room_react_stagger 35 rows
+# The port's front again, over the bars' light: the light is laid on the bar's first cell too, which lies inside
+# the port, and covered half of the docking collar (the owner, 2026-12-05: 'the top layer of the space bar is
+# covering up part of the joint where it comes out'). One frame, so it never changes.
 #+ room_react sbay_at -246 0 sportfront:60
+# The floating kegs: a steel keg on a ring of thrusters, held up by blue jets that never stop flickering (three
+# pictures of the same keg, the jets short, medium and long), where the board has its floating pod, and larger.
+# The keg's own pictures open the pipe to the left, toward the bar, for the kegs at the bars' right ends (top and
+# bottom bar); the kegs at the left ends (the middle two) use the mirrored frames (r), which open to the right, since
+# the board draws all four with the same unmirrored tile.
+# The jets flicker slowly and unevenly, and no two kegs together: each step is held 7 to 13 frames (it was 4,
+# all four kegs in step, and the whole screen pulsed with them; the owner, 2026-12-05: 'their flames should be
+# slower and more random'). The left kegs' cycle is 78 frames and the right kegs' 79, so the two pairs slide
+# past each other, and the second keg of each pair is 31 or 43 frames on from the first.
 #+ room_react skeg_left -2 -26 hoverkeg0r:11 hoverkeg1r:8 hoverkeg2r:13 hoverkeg1r:7 hoverkeg0r:9 hoverkeg1r:12 hoverkeg2r:8 hoverkeg1r:10
 #+ room_react_stagger 31
 #+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
@@ -7121,6 +7333,9 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill t014 wall64
 #+ room_fill t014 e014
 #+ room_fill door wall64
+# The floor behind each door's upper leaf, to the floor's own left line
+# (down the post, then the slant, with the edge's dark border). The top
+# door's upper leaf stands on the back wall, so its cell is wall again.
 #+ room_fill fl027 fl027
 #+ room_fill fl05c fl05c
 #+ room_fill fl05d fl05d
@@ -7131,12 +7346,18 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill door_ctop t001
 #+ room_fill door_cfront t01b
 #+ room_fill door_cfoot t01a
+# The bar begins at the door's frame, as the original's does: the cell left
+# of it is the doorway's dark behind the lower leaf, then floor with the
+# post's shadow at the bar's foot.
 #+ room_fill b02b dk
 #+ room_fill b02c dk
 #+ room_fill b02d ft02d
 #+ room_fill cask wall64
+# The floor's corner in the cell under each cask, where the edge passes.
 #+ room_fill cask_corner wall64
 #+ room_fill cask_corner e024
+# The floor's edge through the door and cask cells, on the original's own
+# floor pixels (grey), over the wall laid there.
 #+ room_mask door_grey t004 min>0+50 r>b-20 b>r-20 r>g-20
 #+ room_mask cask_edge t004 min>0+50 r>b-20 b>r-20 r>g-20
 #+ room_fill picture wall64
@@ -7144,8 +7365,16 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill panel panel
 #+ room_at door_top door -16 0
 #+ room_at cask_top cask -3 0
+# No tap is painted on this screen's barrels: the game draws each tap as a sprite here whenever the instructions play, and a painted one stood upright behind his pulled handle (the owner, 2026-12-09).
+# The LAST CALL sign on the left wall where the wall painting hung, as in the playing rooms (the back wall is the
+# instruction board edge to edge, so no painting or lamps).
 #+ room_at picture_top sign_wall -44 14
+# The mounted buck on the right wall, as on the bars.
 #+ room_at picture_top buck_right 382 -8
+# The bonus round's room: the saloon's walls and floor, one of its paintings
+# front on, on the back wall, the sign on the left wall, and the round's one
+# wide counter built from the bar's pieces.
+# This screen's bars with smooth ends (runway/bar_ends.py), over the finished room.
 #+ room_fill bar_ends_cells bar_ends_attract_demo
 #+ room screen_attract_demo sets=rbtapper
 #+ room_cells t007__x1 tile=7 col=24 row=10
@@ -7313,10 +7542,12 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill brail wall64
 #+ room_at logo_top wide00|wide01|wide02|wide03|wide04|wide05|wide06|wide07|wide08|wide09|wide10|wide11|wide12 -5 -10
 #+ room_at logo_top sign_left -120 8
+# On the right wall a mounted buck, and a brass lamp each side of the painting.
 #+ room_at logo_top buck 290 10
 #+ room_at logo_top lamp_l -28 32
 #+ room_at logo_top lamp_r 248 32
 #+ room_fill bfloor t004
+# The floor's ends behind the counter and the two near rails, on straight lines.
 #+ room_fill bgap bgap
 #+ room_fill br185 br185
 #+ room_fill br186 br186
@@ -7334,6 +7565,7 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_fill bfront bfront
 #+ room_fill bside bside
 #+ room_fill bside_lip bside_lip
+# The right side's wall pieces again, unmirrored, so the wall's seams run true there too.
 #+ room_at logo_top bwedge_r 320 192
 #+ room_at logo_top bwedge_r 336 208
 #+ room_at logo_top bside_lip_r 336 224
@@ -7342,8 +7574,13 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_at logo_top bside_r 336 272
 #+ room_at logo_top bside_r 336 288
 #+ room_at logo_top bside_r 336 304
+# After the punk bar (the bar shown is 2) the round is in the punk club: one picture of its walls, sign, floor and
+# red bar over the whole room (last-call-src/scripts/bonus-scenes/punk-bonus-room.py).
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_punk shown == 2
+# After the ballpark (the bar shown is 1) the round is outside at one of its bars, in three layers over the whole
+# room: the sky, the airship drifting left high up (a game pixel every 6 frames, round again once it has left),
+# then the outfield fence, the grass and the red plank bar (last-call-src/scripts/bonus-scenes/sports-bonus.py).
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_sports_sky shown == 1
 #+ room_react logo_top 72 -16 snone:1
@@ -7351,6 +7588,10 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_react_drift -1 0 6
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_sports_front shown == 1
+# After the space port (the bar shown is 3) the round is at one of its bars, in three layers over the whole room:
+# the stars, a planet and a pale band of nebula, the starship drifting left behind the counter (a game pixel
+# every 2 frames, round again once it has left), then the deck and the port's metal bar, with nothing behind
+# the counter (last-call-src/scripts/bonus-scenes/space-bonus.py).
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_space_back shown == 3
 #+ room_react logo_top 32 24 snone:1
@@ -7597,6 +7838,7 @@ stage_piece sign pieces/saloon/sign.png 1152 896
 #+ room_react_drift -1 0 2
 #+ room_react logo_top -128 -32 snone:1
 #+ room_react_when bonus_space_front shown == 3
+# The bonus round's card: a navy card with the Last Call sign in its middle, where the board shows its logo.
 #+ room screen_bonus_card sets=tapper,tapperg,tappera
 #+ room_cells call tile=0x000-0x3ff
 #+ room_cells card_at tile=0x179

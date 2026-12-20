@@ -37,7 +37,7 @@ size = [32, 32]
 name = "mug-17-behind-bank0-0"
 
 [[pose.with]]
-shows = [[{ body = "plumround", pose = "customer-e6-bank0", count = 1, dx = 0 }]]
+shows = [[{ body = "plumround", pose = "customer-e6-bank0", count = 1, dx = 0, minus_zero = ["dx"] }]]
 note = "The empty mug the round-eyed alien throws back, behind his arm and legs while it passes them (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'): a picture for each place it stands right of his throwing half. In play the mug is the mug entity's (sprite-mug-17)."
 
 [pose.with.draw]
@@ -171,7 +171,7 @@ art = "art/drink/mug-17-behind-bank0-36.png"
 size = [32, 32]
 
 [[pose.with]]
-shows = [[{ body = "blueround", pose = "customer-e6-bank1", count = 1, dx = 0 }]]
+shows = [[{ body = "blueround", pose = "customer-e6-bank1", count = 1, dx = 0, minus_zero = ["dx"] }]]
 
 [pose.with.draw]
 art = "art/drink/mug-17-behind-bank1-0.png"
@@ -304,7 +304,7 @@ art = "art/drink/mug-17-behind-bank1-36.png"
 size = [32, 32]
 
 [[pose.with]]
-shows = [[{ body = "redfin", pose = "customer-e6-bank3", count = 1, dx = 0 }]]
+shows = [[{ body = "redfin", pose = "customer-e6-bank3", count = 1, dx = 0, minus_zero = ["dx"] }]]
 
 [pose.with.draw]
 art = "art/drink/mug-17-behind-bank3-0.png"
@@ -441,6 +441,14 @@ name = "mug-17-3"
 art = "art/obj/mug-17.png"
 size = [32, 32]
 placed = true
+
+[[pose]]
+name = "mug-17-4"
+art = "art/obj/mug-17.png"
+size = [32, 32]
+
+[pose.on]
+rooms = ["screen_69a1"]
 
 [[pose]]
 name = "bonus_object-7f"

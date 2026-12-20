@@ -2,13 +2,25 @@ format = "gp-actor 2"
 name = "card"
 pictures = ["card"]
 body = "card"
+mask_note = """
+The original's door masks: these two pictures draw nothing, and where the board draws one (at a bar's door end,
+while a guest comes out of the doorway or the bartender or a mug is there) its mask pixels hide the sprites drawn
+before it. The room is drawn again over the figures drawn before the mask, in the mask's own pixels, on those
+frames only: a guest standing in the doorway shows whole when the original shows him whole. With edge=art,
+within a game pixel of a mask's edge only the room's top piece there (the bar ends laid over the finished room)
+is drawn again, so its own clear pixels cut a guest at a bar's end at the art's scale, not in steps of a game pixel
+(gameprinter issue 272)."""
 
 [[pose]]
 name = "none"
 art = "pieces/card/none.png"
 size = [32, 32]
+mask = true
+mask_edge = "art"
 
 [[pose]]
 name = "none-2"
 art = "pieces/card/none.png"
 size = [32, 32]
+mask = true
+mask_edge = "art"
