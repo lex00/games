@@ -2277,35 +2277,40 @@ impl Show {
     }
 }
 
-/// A little-endian word of a lifted table.
-fn word_at(t: &[i64], at: usize) -> i64 {
-    t.get(at).copied().unwrap_or(0) + 256 * t.get(at + 1).copied().unwrap_or(0)
+/// What a step of tapper_bars did to the dancers' 9 objects from E23E, in
+/// order; the model's scenes do it when the step ends.
+#[derive(Clone, Copy)]
+enum DancerOp {
+    /// They go (scene dancers_go).
+    Go,
+    /// A picture of the bar shown copied over them (scene show_picture):
+    /// the first ($150F) when `n` is None, else the n-th of the bar's list
+    /// ($0C62).
+    Picture { bar: i64, n: Option<i64> },
+    /// The tip is the last one's object (scene show_tip_dancer).
+    TipOver,
 }
 
-/// A picture of the dancers, 36 bytes (9 objects of y, flags, picture, x)
-/// for bar shown `bar`: the show's first ($1500 to $1515, through the
-/// words at $15F5 by E3B8) when `n` is None, else the n-th of the bar's
-/// list ($0C38 to $0C68, through the words at $0C99 by E3B8 to a list of
-/// eight words). Each table is the program's, lifted from the player's
-/// romset; a word is an address, taken from the first word of its table
-/// to find the bytes lifted from there on.
-fn show_picture(cx: &ExtCx<'_>, bar: i64, n: Option<i64>) -> Option<Vec<i64>> {
-    let bar = usize::try_from(bar & 3).ok()?;
-    let at = |ptrs: &[i64], bytes: &[i64], addr: i64| -> Option<Vec<i64>> {
-        let off = usize::try_from(addr - word_at(ptrs, 0)).ok()?;
-        bytes.get(off..off + 36).map(<[i64]>::to_vec)
-    };
-    match n {
-        None => {
-            let ptrs = cx.table("show_first_ptrs");
-            at(ptrs, cx.table("show_first"), word_at(ptrs, 2 * bar))
-        }
-        Some(n) => {
-            let ptrs = cx.table("show_lists");
-            let bytes = cx.table("show_pictures");
-            let list = usize::try_from(word_at(ptrs, 2 * bar) - word_at(ptrs, 0)).ok()?;
-            let addr = word_at(bytes, list + 2 * usize::try_from(n & 7).ok()?);
-            at(ptrs, bytes, addr)
+/// Runs the scenes for this step's dancer ops: from the last that sets
+/// every object (a Go or a Picture), the tip copies after it. `tip_kept`:
+/// the step left a tip it wrote after its last picture, which stays.
+fn run_dancer_ops(cx: &mut ExtCx<'_>, ops: &[DancerOp], tip_kept: bool) {
+    let from = ops.iter().rposition(|o| !matches!(o, DancerOp::TipOver)).unwrap_or(0);
+    for op in &ops[from..] {
+        match *op {
+            DancerOp::Go => {
+                cx.run_scene("dancers_go");
+            }
+            DancerOp::Picture { bar, n } => {
+                cx.set_counter("show_bar", bar & 3);
+                cx.set_counter("show_src", i64::from(n.is_some()));
+                cx.set_counter("show_n", n.unwrap_or(0) & 7);
+                cx.set_counter("show_keep_tip", i64::from(tip_kept));
+                cx.run_scene("show_picture");
+            }
+            DancerOp::TipOver => {
+                cx.run_scene("show_tip_dancer");
+            }
         }
     }
 }
@@ -5191,46 +5196,6 @@ impl Bars {
             (false, false) => lo >= h,
         }
     }
-    /// A picture copied over the dancers' 9 objects ($150F or $0C62,
-    /// ldir): an object whose y is 0 is none.
-    fn put_picture(cx: &ExtCx<'_>, dk: usize, dancers: &mut [Option<gp_sim::world::Body>; 9], pic: &[i64]) {
-        for (s, d) in dancers.iter_mut().enumerate() {
-            let Some(o) = pic.get(s * 4..s * 4 + 4) else { continue };
-            if o[0] == 0 {
-                *d = None;
-                continue;
-            }
-            let (x, y) = (Fx::from_int(o[3]), Fx::from_int(o[0]));
-            let mut b = d.unwrap_or_else(|| gp_sim::systems::new_body(cx.spec, cx.world, dk, x, y, false));
-            b.x = x;
-            b.y = y;
-            b.ext[0] = s as i64 + 1;
-            b.ext[1] = o[1];
-            b.ext[2] = o[2];
-            *d = Some(b);
-        }
-    }
-
-    /// The last dancer is the tip's object, E25E: once a picture is
-    /// copied over it, the tip is what it holds, a tip only while its
-    /// picture is $4D ($0B8C).
-    fn tip_from_dancers(
-        cx: &ExtCx<'_>,
-        tip_k: Option<usize>,
-        dancers: &[Option<gp_sim::world::Body>; 9],
-        tip: &mut Option<(Option<usize>, gp_sim::world::Body)>,
-        tips_gone: &mut Vec<usize>,
-    ) {
-        if let Some((Some(id), _)) = tip.take() {
-            tips_gone.push(id);
-        }
-        if let (Some(d), Some(tk)) = (dancers[8], tip_k)
-            && d.ext[2] == 0x4D
-        {
-            *tip = Some((None, gp_sim::systems::new_body(cx.spec, cx.world, tk, d.x, d.y, false)));
-        }
-    }
-
     /// A start in an end script's last wait when a bonus round comes next
     /// (`count` the levels cleared with this one, as $5681 counts it, at 2,
     /// 5 or 9 mod 13, or 0): script 0's last of $48FC's waits of 10 (B at
@@ -5730,22 +5695,14 @@ impl Ext for Bars {
             tick: (cx.me.ext[1] >> 24) & 0xff,
             picture: (cx.me.ext[1] >> 32) & 0xff,
         };
-        // The dancers, the 9 objects from E23E (y, flags, picture, x), by
-        // slot; the last is the tip's object, E25E.
+        // What this step does to the dancers, the 9 objects from E23E (y,
+        // flags, picture, x), the last the tip's object E25E: the model's
+        // scenes do it as the step ends (run_dancer_ops).
         let dancer_k = cx.kind("dancer");
-        let mut dancer_ids: [Option<usize>; 9] = [None; 9];
+        let mut dancer_ops: Vec<DancerOp> = Vec::new();
         // The bonus round's pictures this frame (bonus_scene), with its line
         // of text; None out of the round.
         let mut bonus_objs: Option<(Vec<BonusObj>, i64)> = None;
-        let mut dancers: [Option<Body>; 9] = [None; 9];
-        if let Some(dk) = dancer_k {
-            for (i, b) in cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == dk) {
-                if let Some(n) = usize::try_from(b.ext[0] - 1).ok().filter(|&n| n < 9) {
-                    dancer_ids[n] = Some(i);
-                    dancers[n] = Some(*b);
-                }
-            }
-        }
         // Word 0 above the walk: E72E (customers' throws left to the next
         // tip), E72F (tips left this level) and E006 (the tips setting,
         // copied from the program's defaults at boot by $0517).
@@ -6513,7 +6470,7 @@ impl Ext for Bars {
                     }
                     tip = None;
                     // $238C to $2398: the 9 objects from E23E, the dancers.
-                    dancers = [None; 9];
+                    dancer_ops.push(DancerOp::Go);
                     e706 = 13;
                     next_sub = 1;
                     // $23B5 to $23DC: his hands to his head.
@@ -6630,7 +6587,7 @@ impl Ext for Bars {
                 tips_gone.push(id);
             }
             tip = None;
-            dancers = [None; 9];
+            dancer_ops.push(DancerOp::Go);
             bar_ends_go(cx);
             // The taps go with the other objects, until the stage's $4D13
             // puts them back (tapper_flow).
@@ -7497,7 +7454,7 @@ impl Ext for Bars {
                     tips_gone.push(id);
                 }
                 tip = None;
-                dancers = [None; 9];
+                dancer_ops.push(DancerOp::Go);
                 bar_ends_go(cx);
                 if let Some(tk) = cx.kind("tap") {
                     let taps: Vec<(usize, Body)> =
@@ -7675,7 +7632,7 @@ impl Ext for Bars {
             // ($5604), $1CE1 and $2389 do too, and the setup's $5F31 every
             // object: the dancers are gone, and the show stands still
             // until the setup clears it with the level's RAM ($4B65).
-            dancers = [None; 9];
+            dancer_ops.push(DancerOp::Go);
         }
         let mut throws: Vec<Body> = Vec::new();
         // $1CE1 started this frame: its $1D3C emptied the bubbles.
@@ -7759,12 +7716,12 @@ impl Ext for Bars {
                 // dancers' next picture in 6, and their first picture,
                 // the bar shown's, over the 9 objects from E23E.
                 show = Show { on: true, left: 0xFF, tick: 6, picture: show.picture };
+                // The copy takes the tip's object: the tip goes, and is
+                // what the picture's last object holds (scene show_picture).
                 let shown = flow.map_or(0, |(_, b)| (b.ext[3] >> 8) & 3);
-                if let Some(dk) = dancer_k
-                    && let Some(pic) = show_picture(cx, shown, None)
-                {
-                    Self::put_picture(cx, dk, &mut dancers, &pic);
-                    Self::tip_from_dancers(cx, tip_k, &dancers, &mut tip, &mut tips_gone);
+                dancer_ops.push(DancerOp::Picture { bar: shown, n: None });
+                if let Some((Some(id), _)) = tip.take() {
+                    tips_gone.push(id);
                 }
             }
         }
@@ -8210,23 +8167,17 @@ impl Ext for Bars {
         // the main loop, $22A3), so a frame that starts it doesn't count.
         if show.on
             && reach_end.is_none()
-            && let Some(dk) = dancer_k
+            && dancer_k.is_some()
         {
-            if let Some((_, t)) = tip {
-                let mut d = dancers[8]
-                    .unwrap_or_else(|| gp_sim::systems::new_body(cx.spec, cx.world, dk, t.x, t.y, false));
-                d.x = t.x;
-                d.y = t.y;
-                d.ext[0] = 9;
-                d.ext[2] = 0x4D;
-                dancers[8] = Some(d);
+            if tip.is_some() {
+                dancer_ops.push(DancerOp::TipOver);
             }
             show.left = (show.left - 1) & 0xff;
             if show.left == 0 {
                 // $0C71 to $0C81: the show ends, the 9 objects' y 0, the
                 // tip's with them.
                 show.on = false;
-                dancers = [None; 9];
+                dancer_ops.push(DancerOp::Go);
                 // $0C83 asks for 2, then $0C91 for the bar shown's byte of
                 // the table at $4C71, as a level's setup does.
                 ask_ld(cx, "sound_catch", &[0xB5]);
@@ -8248,9 +8199,9 @@ impl Ext for Bars {
                     // frames, its place in the list counting 0 to 7.
                     show.picture = (show.picture + 1) & 7;
                     let shown = flow.map_or(0, |(_, b)| (b.ext[3] >> 8) & 3);
-                    if let Some(pic) = show_picture(cx, shown, Some(show.picture)) {
-                        Self::put_picture(cx, dk, &mut dancers, &pic);
-                        Self::tip_from_dancers(cx, tip_k, &dancers, &mut tip, &mut tips_gone);
+                    dancer_ops.push(DancerOp::Picture { bar: shown, n: Some(show.picture) });
+                    if let Some((Some(id), _)) = tip.take() {
+                        tips_gone.push(id);
                     }
                     show.tick = 6;
                 }
@@ -8273,7 +8224,7 @@ impl Ext for Bars {
                 tips_gone.push(id);
             }
             tip = None;
-            dancers = [None; 9];
+            dancer_ops.push(DancerOp::Go);
             // $1CE4: it asks for 2 as it starts (the `sound_lost` rows are
             // the program from $1CE4).
             ask(cx, "sound_lost", &[1]);
@@ -8527,30 +8478,21 @@ impl Ext for Bars {
             cx.remove(id);
         }
         // Bodies spawned this step take their ids in order from here.
-        let mut n = first + spawned.len();
+        let n = first + spawned.len();
+        let tip_kept = tip.is_some();
         match tip {
             Some((Some(id), t)) => cx.set_body(id, t),
             Some((None, t)) => {
                 cx.spawn(t.kind, t.x, t.y, t.facing_left);
                 cx.set_body(n, t);
-                n += 1;
             }
             None => {}
         }
-        // The dancers, by slot: an object kept is the same body, one whose
-        // y became 0 goes. The counter dancers_on says whether any is up.
-        cx.set_counter("dancers_on", i64::from(dancers.iter().any(Option::is_some)));
-        for (id, d) in dancer_ids.iter().zip(dancers.iter()) {
-            match (id, d) {
-                (Some(id), Some(b)) => cx.set_body(*id, *b),
-                (Some(id), None) => cx.remove(*id),
-                (None, Some(b)) => {
-                    cx.spawn(b.kind, b.x, b.y, b.facing_left);
-                    cx.set_body(n, *b);
-                    n += 1;
-                }
-                (None, None) => {}
-            }
+        // The counter dancers_on says whether any dancer is up; a step
+        // that changes them leaves it to the scenes.
+        if dancer_ops.is_empty() {
+            let on = dancer_k.is_some_and(|dk| cx.world.bodies.iter().any(|b| b.alive && b.kind == dk));
+            cx.set_counter("dancers_on", i64::from(on));
         }
         game_over_text(cx);
         room_moments(cx);
@@ -8631,6 +8573,9 @@ impl Ext for Bars {
         if sprites_gone_next {
             gone_next(cx, true);
         }
+        // The dancers last, after every body this step spawns and over
+        // GONE_NEXT, so the ids counted above hold.
+        run_dancer_ops(cx, &dancer_ops, tip_kept);
     }
 
     fn describe(&self) -> Vec<Record> {

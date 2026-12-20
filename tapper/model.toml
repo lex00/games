@@ -3388,7 +3388,7 @@ x = 0
 y = 0
 
 [entities.dancer]
-description = "A dancer of the show a tip starts: one of the 9 objects from E23E (y, flags, picture, x), the last the tip's object E25E. The pickup copies the bar shown's first picture over them ($150F), $0C25 the bar's next every 6 frames ($0C62), and they go when the show ends 255 frames on ($0C75) or when a level's end, a slide, a life lost or a setup empties the objects. Word 0 is the slot plus 1, word 1 the flags, word 2 the picture; tapper_bars moves them"
+description = "A dancer of the show a tip starts: one of the 9 objects from E23E (y, flags, picture, x), the last the tip's object E25E. The pickup copies the bar shown's first picture over them ($150F), $0C25 the bar's next every 6 frames ($0C62), and they go when the show ends 255 frames on ($0C75) or when a level's end, a slide, a life lost or a setup empties the objects. Word 0 is the slot plus 1, word 1 the flags, word 2 the picture; the scenes show_picture, show_tip_dancer and dancers_go place them, run by tapper_bars at the end of its step"
 role = "npc"
 size = [16, 16]
 
@@ -39366,6 +39366,42 @@ description = "Player 2's score, 0 in a one-player game: $05D5 draws it from E3E
 [counters.screen]
 description = "The stage's screen, 0 to 9: the place of the word $5DF6 takes for the stage (counter stage) among the words at $61ED, by address, as the screens are listed; tapper_bars sets it each frame from the lifted words. The looks pick the screen by it and the bar's colours ($570C) by the bar shown"
 
+[counters.show_bar]
+description = "The bar shown (E3B8) as the show's picture copy reads it ($1500, $0C38), set by tapper_bars before it runs the scene show_picture"
+
+[counters.show_base]
+description = "The scene show_picture's base: the first word of the pointer table it reads, the address the lifted bytes start at"
+
+[counters.show_flags]
+description = "The scene show_picture's object's flags"
+
+[counters.show_keep_tip]
+description = "1 when a customer's throw wrote the tip's object (E25E) after this frame's picture: the scene show_picture then leaves the tip as the throw put it; set by tapper_bars"
+
+[counters.show_n]
+description = "The next picture's place in the bar's list, 0 to 7 (E710), for the scene show_picture when show_src is 1; set by tapper_bars"
+
+[counters.show_off]
+description = "The scene show_picture's picture: its place among the lifted bytes"
+
+[counters.show_pic]
+description = "The scene show_picture's object's picture"
+
+[counters.show_row]
+description = "The scene show_picture's object's place among the lifted bytes"
+
+[counters.show_slot]
+description = "The scene show_picture's object, 0 to 8 (E23E on, 4 bytes each)"
+
+[counters.show_src]
+description = "Which copy the scene show_picture plays: 0 the pickup's first picture ($14F1 to $1515), 1 the bar's next picture ($0C38 to $0C68); set by tapper_bars"
+
+[counters.show_x]
+description = "The scene show_picture's object's x"
+
+[counters.show_y]
+description = "The scene show_picture's object's y; 0 is no object"
+
 [counters.shown]
 description = "The bar shown, E3B8: 0 the saloon, 1 the sports bar, 2 the punk bar, 3 the space bar, set at each level's start from the levels cleared ($3C60 to $3C78)"
 
@@ -40790,6 +40826,668 @@ counter = "bo_far"
 
 [scenes.bar_tap.steps.set.from.and]
 value = 255
+
+[scenes.dancers_go]
+description = "The dancers go: the show's end ($0C71 to $0C81), a level's end ($5604), a slide ($1CE9), a mug's fall ($238C) and a setup's $5F31 set the 9 objects from E23E to y 0"
+routine = "$0C25"
+
+[[scenes.dancers_go.steps]]
+pc = "$0C75"
+
+[scenes.dancers_go.steps.clear]
+entity = "dancer"
+
+[[scenes.dancers_go.steps]]
+pc = "$0C75"
+
+[scenes.dancers_go.steps.set]
+counter = "dancers_on"
+
+[scenes.dancers_go.steps.set.from]
+value = 0
+
+[scenes.show_dancer]
+description = "One object of the show's picture (show_slot, its y show_y, not 0) as the dancer whose word 0 is its slot plus 1, made when none is: its flags in word 1, its picture in word 2"
+routine = "$14E7"
+
+[scenes.show_dancer.actors.d]
+entity = "dancer"
+
+[scenes.show_dancer.actors.d.bind]
+make = true
+
+[scenes.show_dancer.actors.d.bind.where]
+field = "word0"
+
+[scenes.show_dancer.actors.d.bind.where.equals]
+counter = "show_slot"
+
+[[scenes.show_dancer.actors.d.bind.where.equals.plus]]
+value = 1
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.when]
+counter = "show_src"
+
+[scenes.show_dancer.steps.when.equals]
+value = 0
+
+[scenes.show_dancer.steps.set]
+counter = "show_flags"
+
+[scenes.show_dancer.steps.set.from]
+table = "show_first"
+
+[scenes.show_dancer.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_dancer.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.show_dancer.steps]]
+pc = "$0C62"
+
+[scenes.show_dancer.steps.when]
+counter = "show_src"
+
+[scenes.show_dancer.steps.when.equals]
+value = 1
+
+[scenes.show_dancer.steps.set]
+counter = "show_flags"
+
+[scenes.show_dancer.steps.set.from]
+table = "show_pictures"
+
+[scenes.show_dancer.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_dancer.steps.set.from.row_from.plus]]
+value = 1
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.when]
+counter = "show_src"
+
+[scenes.show_dancer.steps.when.equals]
+value = 0
+
+[scenes.show_dancer.steps.set]
+counter = "show_pic"
+
+[scenes.show_dancer.steps.set.from]
+table = "show_first"
+
+[scenes.show_dancer.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_dancer.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.show_dancer.steps]]
+pc = "$0C62"
+
+[scenes.show_dancer.steps.when]
+counter = "show_src"
+
+[scenes.show_dancer.steps.when.equals]
+value = 1
+
+[scenes.show_dancer.steps.set]
+counter = "show_pic"
+
+[scenes.show_dancer.steps.set.from]
+table = "show_pictures"
+
+[scenes.show_dancer.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_dancer.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.when]
+counter = "show_src"
+
+[scenes.show_dancer.steps.when.equals]
+value = 0
+
+[scenes.show_dancer.steps.set]
+counter = "show_x"
+
+[scenes.show_dancer.steps.set.from]
+table = "show_first"
+
+[scenes.show_dancer.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_dancer.steps.set.from.row_from.plus]]
+value = 3
+
+[[scenes.show_dancer.steps]]
+pc = "$0C62"
+
+[scenes.show_dancer.steps.when]
+counter = "show_src"
+
+[scenes.show_dancer.steps.when.equals]
+value = 1
+
+[scenes.show_dancer.steps.set]
+counter = "show_x"
+
+[scenes.show_dancer.steps.set.from]
+table = "show_pictures"
+
+[scenes.show_dancer.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_dancer.steps.set.from.row_from.plus]]
+value = 3
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.set]
+actor = "d"
+field = "x"
+
+[scenes.show_dancer.steps.set.from]
+counter = "show_x"
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.set]
+actor = "d"
+field = "y"
+
+[scenes.show_dancer.steps.set.from]
+counter = "show_y"
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.set]
+actor = "d"
+field = "word1"
+
+[scenes.show_dancer.steps.set.from]
+counter = "show_flags"
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.set]
+actor = "d"
+field = "word2"
+
+[scenes.show_dancer.steps.set.from]
+counter = "show_pic"
+
+[[scenes.show_dancer.steps]]
+pc = "$150F"
+
+[scenes.show_dancer.steps.set]
+counter = "dancers_on"
+
+[scenes.show_dancer.steps.set.from]
+value = 1
+
+[scenes.show_picture]
+description = "A picture of the show copied over the dancers' 9 objects from E23E (ldir, $150F or $0C62): the pickup's first picture of the bar shown (show_src 0, the words at $15F5) or the bar's next (show_src 1, the words at $0C99 naming a list of eight). An object whose y is 0 is none. The last object is the tip's, E25E: a tip ($0B8C, picture $4D) while it holds one. Sets dancers_on. tapper_bars runs it at the end of its step"
+routine = "$14E7"
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.set]
+counter = "dancers_on"
+
+[scenes.show_picture.steps.set.from]
+value = 0
+
+[[scenes.show_picture.steps]]
+pc = "$1500"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 0
+
+[scenes.show_picture.steps.set]
+counter = "show_base"
+
+[scenes.show_picture.steps.set.from]
+table = "show_first_ptrs"
+row = 0
+
+[[scenes.show_picture.steps.set.from.plus]]
+table = "show_first_ptrs"
+row = 1
+
+[scenes.show_picture.steps.set.from.plus.times]
+value = 256
+
+[[scenes.show_picture.steps]]
+pc = "$1500"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 0
+
+[scenes.show_picture.steps.set]
+counter = "show_off"
+
+[scenes.show_picture.steps.set.from]
+table = "show_first_ptrs"
+
+[scenes.show_picture.steps.set.from.row_from]
+counter = "show_bar"
+
+[scenes.show_picture.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.show_picture.steps.set.from.plus]]
+table = "show_first_ptrs"
+
+[scenes.show_picture.steps.set.from.plus.row_from]
+counter = "show_bar"
+
+[scenes.show_picture.steps.set.from.plus.row_from.times]
+value = 2
+
+[[scenes.show_picture.steps.set.from.plus.row_from.plus]]
+value = 1
+
+[scenes.show_picture.steps.set.from.plus.times]
+value = 256
+
+[[scenes.show_picture.steps.set.from.minus]]
+counter = "show_base"
+
+[[scenes.show_picture.steps]]
+pc = "$0C38"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 1
+
+[scenes.show_picture.steps.set]
+counter = "show_base"
+
+[scenes.show_picture.steps.set.from]
+table = "show_lists"
+row = 0
+
+[[scenes.show_picture.steps.set.from.plus]]
+table = "show_lists"
+row = 1
+
+[scenes.show_picture.steps.set.from.plus.times]
+value = 256
+
+[[scenes.show_picture.steps]]
+pc = "$0C38"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 1
+
+[scenes.show_picture.steps.set]
+counter = "show_off"
+
+[scenes.show_picture.steps.set.from]
+table = "show_lists"
+
+[scenes.show_picture.steps.set.from.row_from]
+counter = "show_bar"
+
+[scenes.show_picture.steps.set.from.row_from.times]
+value = 2
+
+[[scenes.show_picture.steps.set.from.plus]]
+table = "show_lists"
+
+[scenes.show_picture.steps.set.from.plus.row_from]
+counter = "show_bar"
+
+[scenes.show_picture.steps.set.from.plus.row_from.times]
+value = 2
+
+[[scenes.show_picture.steps.set.from.plus.row_from.plus]]
+value = 1
+
+[scenes.show_picture.steps.set.from.plus.times]
+value = 256
+
+[[scenes.show_picture.steps.set.from.minus]]
+counter = "show_base"
+
+[[scenes.show_picture.steps]]
+pc = "$0C46"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 1
+
+[scenes.show_picture.steps.set]
+counter = "show_off"
+
+[scenes.show_picture.steps.set.from]
+table = "show_pictures"
+
+[scenes.show_picture.steps.set.from.row_from]
+counter = "show_off"
+
+[[scenes.show_picture.steps.set.from.row_from.plus]]
+counter = "show_n"
+
+[scenes.show_picture.steps.set.from.row_from.plus.times]
+value = 2
+
+[[scenes.show_picture.steps.set.from.plus]]
+table = "show_pictures"
+
+[scenes.show_picture.steps.set.from.plus.row_from]
+counter = "show_off"
+
+[[scenes.show_picture.steps.set.from.plus.row_from.plus]]
+counter = "show_n"
+
+[scenes.show_picture.steps.set.from.plus.row_from.plus.times]
+value = 2
+
+[[scenes.show_picture.steps.set.from.plus.row_from.plus]]
+value = 1
+
+[scenes.show_picture.steps.set.from.plus.times]
+value = 256
+
+[[scenes.show_picture.steps.set.from.minus]]
+counter = "show_base"
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.set]
+counter = "show_slot"
+
+[scenes.show_picture.steps.set.from]
+value = 0
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+label = "slot"
+
+[scenes.show_picture.steps.set]
+counter = "show_row"
+
+[scenes.show_picture.steps.set.from]
+counter = "show_slot"
+
+[scenes.show_picture.steps.set.from.times]
+value = 4
+
+[[scenes.show_picture.steps.set.from.plus]]
+counter = "show_off"
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 0
+
+[scenes.show_picture.steps.set]
+counter = "show_y"
+
+[scenes.show_picture.steps.set.from]
+table = "show_first"
+
+[scenes.show_picture.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_picture.steps]]
+pc = "$0C62"
+
+[scenes.show_picture.steps.when]
+counter = "show_src"
+
+[scenes.show_picture.steps.when.equals]
+value = 1
+
+[scenes.show_picture.steps.set]
+counter = "show_y"
+
+[scenes.show_picture.steps.set.from]
+table = "show_pictures"
+
+[scenes.show_picture.steps.set.from.row_from]
+counter = "show_row"
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.goto]
+to = "none"
+
+[scenes.show_picture.steps.goto.when]
+counter = "show_y"
+
+[scenes.show_picture.steps.goto.when.equals]
+value = 0
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.call]
+scene = "show_dancer"
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.goto]
+to = "next"
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+label = "none"
+
+[scenes.show_picture.steps.clear]
+entity = "dancer"
+
+[scenes.show_picture.steps.clear.where]
+field = "word0"
+
+[scenes.show_picture.steps.clear.where.equals]
+counter = "show_slot"
+
+[[scenes.show_picture.steps.clear.where.equals.plus]]
+value = 1
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+label = "next"
+
+[scenes.show_picture.steps.set]
+counter = "show_slot"
+
+[scenes.show_picture.steps.set.add]
+value = 1
+
+[[scenes.show_picture.steps]]
+pc = "$150F"
+
+[scenes.show_picture.steps.goto]
+to = "slot"
+
+[scenes.show_picture.steps.goto.when]
+counter = "show_slot"
+
+[scenes.show_picture.steps.goto.when.below]
+value = 9
+
+[[scenes.show_picture.steps]]
+pc = "$0B8C"
+
+[scenes.show_picture.steps.goto]
+to = "end"
+
+[scenes.show_picture.steps.goto.when]
+counter = "show_keep_tip"
+
+[scenes.show_picture.steps.goto.when.equals]
+value = 1
+
+[[scenes.show_picture.steps]]
+pc = "$0B8C"
+
+[scenes.show_picture.steps.goto]
+to = "end"
+
+[scenes.show_picture.steps.goto.when]
+counter = "show_y"
+
+[scenes.show_picture.steps.goto.when.equals]
+value = 0
+
+[[scenes.show_picture.steps]]
+pc = "$0B8C"
+
+[scenes.show_picture.steps.goto]
+to = "end"
+
+[scenes.show_picture.steps.goto.when]
+counter = "show_pic"
+
+[scenes.show_picture.steps.goto.when.not_equals]
+value = 77
+
+[[scenes.show_picture.steps]]
+pc = "$0B8C"
+
+[scenes.show_picture.steps.call]
+scene = "show_tip"
+
+[[scenes.show_picture.steps]]
+pc = "$0B8C"
+label = "end"
+
+[scenes.show_picture.steps.set]
+counter = "show_row"
+
+[scenes.show_picture.steps.set.from]
+value = 0
+
+[scenes.show_tip]
+description = "The tip the show's last object holds ($0B8C: its picture $4D), at that object's place (show_x, show_y)"
+routine = "$14E7"
+
+[scenes.show_tip.actors.t]
+entity = "tip"
+
+[scenes.show_tip.actors.t.bind]
+make = true
+
+[[scenes.show_tip.steps]]
+pc = "$0B8C"
+
+[scenes.show_tip.steps.set]
+actor = "t"
+field = "x"
+
+[scenes.show_tip.steps.set.from]
+counter = "show_x"
+
+[[scenes.show_tip.steps]]
+pc = "$0B8C"
+
+[scenes.show_tip.steps.set]
+actor = "t"
+field = "y"
+
+[scenes.show_tip.steps.set.from]
+counter = "show_y"
+
+[scenes.show_tip_dancer]
+description = "$0C25 in the show: a tip a customer left on the bar ($20F4) is the last dancer's object (E25E) until the next picture is copied over it, at the tip's place with picture $4D"
+routine = "$0C25"
+
+[scenes.show_tip_dancer.actors.d]
+entity = "dancer"
+
+[scenes.show_tip_dancer.actors.d.bind]
+make = true
+
+[scenes.show_tip_dancer.actors.d.bind.where]
+field = "word0"
+
+[scenes.show_tip_dancer.actors.d.bind.where.equals]
+value = 9
+
+[scenes.show_tip_dancer.actors.t]
+entity = "tip"
+
+[scenes.show_tip_dancer.actors.t.bind]
+
+[[scenes.show_tip_dancer.steps]]
+pc = "$20F4"
+
+[scenes.show_tip_dancer.steps.set]
+actor = "d"
+field = "x"
+
+[scenes.show_tip_dancer.steps.set.from]
+actor = "t"
+field = "x"
+
+[[scenes.show_tip_dancer.steps]]
+pc = "$20F4"
+
+[scenes.show_tip_dancer.steps.set]
+actor = "d"
+field = "y"
+
+[scenes.show_tip_dancer.steps.set.from]
+actor = "t"
+field = "y"
+
+[[scenes.show_tip_dancer.steps]]
+pc = "$20F4"
+
+[scenes.show_tip_dancer.steps.set]
+actor = "d"
+field = "word2"
+
+[scenes.show_tip_dancer.steps.set.from]
+value = 77
+
+[[scenes.show_tip_dancer.steps]]
+pc = "$20F4"
+
+[scenes.show_tip_dancer.steps.set]
+counter = "dancers_on"
+
+[scenes.show_tip_dancer.steps.set.from]
+value = 1
 
 [present.screen]
 size = [512, 480]
@@ -43196,4 +43894,44 @@ confidence = 70
 note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from $4DCC (48 bytes a side, 4 an object) by the layout's bits, and $4D89 to $4DBE move the far ends in the sports and the space bar; written from tapper_flow's place_bar_objects, which it replaces. The numbers 13, 225 and 16 are the flow's tap_left, tap_right and tap_step; 7, 2, $4E and $74 the code's immediates"
 
 [[evidence."scenes.bar_tap".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.dancers_go"]
+source = "observed"
+confidence = 70
+note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first picture over the 9 objects from E23E ($14F1 to $1515, the words at $15F5), and $0C25 the bar's next every 6 frames ($0C38 to $0C68, the words at $0C99 naming a list of eight); E25E, the last, is the tip's object, a tip while its picture is $4D ($0B8C). Written from tapper_bars' put_picture and tip_from_dancers, which it replaces. 9 is the copy's 36 bytes at 4 an object, 77 the picture $4D the tip entity draws, 256 a word's high byte"
+
+[[evidence."scenes.dancers_go".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.show_dancer"]
+source = "observed"
+confidence = 70
+note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first picture over the 9 objects from E23E ($14F1 to $1515, the words at $15F5), and $0C25 the bar's next every 6 frames ($0C38 to $0C68, the words at $0C99 naming a list of eight); E25E, the last, is the tip's object, a tip while its picture is $4D ($0B8C). Written from tapper_bars' put_picture and tip_from_dancers, which it replaces. 9 is the copy's 36 bytes at 4 an object, 77 the picture $4D the tip entity draws, 256 a word's high byte"
+
+[[evidence."scenes.show_dancer".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.show_picture"]
+source = "observed"
+confidence = 70
+note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first picture over the 9 objects from E23E ($14F1 to $1515, the words at $15F5), and $0C25 the bar's next every 6 frames ($0C38 to $0C68, the words at $0C99 naming a list of eight); E25E, the last, is the tip's object, a tip while its picture is $4D ($0B8C). Written from tapper_bars' put_picture and tip_from_dancers, which it replaces. 9 is the copy's 36 bytes at 4 an object, 77 the picture $4D the tip entity draws, 256 a word's high byte"
+
+[[evidence."scenes.show_picture".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.show_tip"]
+source = "observed"
+confidence = 70
+note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first picture over the 9 objects from E23E ($14F1 to $1515, the words at $15F5), and $0C25 the bar's next every 6 frames ($0C38 to $0C68, the words at $0C99 naming a list of eight); E25E, the last, is the tip's object, a tip while its picture is $4D ($0B8C). Written from tapper_bars' put_picture and tip_from_dancers, which it replaces. 9 is the copy's 36 bytes at 4 an object, 77 the picture $4D the tip entity draws, 256 a word's high byte"
+
+[[evidence."scenes.show_tip".refs]]
+at = "ext/src/lib.rs:1"
+
+[evidence."scenes.show_tip_dancer"]
+source = "observed"
+confidence = 70
+note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first picture over the 9 objects from E23E ($14F1 to $1515, the words at $15F5), and $0C25 the bar's next every 6 frames ($0C38 to $0C68, the words at $0C99 naming a list of eight); E25E, the last, is the tip's object, a tip while its picture is $4D ($0B8C). Written from tapper_bars' put_picture and tip_from_dancers, which it replaces. 9 is the copy's 36 bytes at 4 an object, 77 the picture $4D the tip entity draws, 256 a word's high byte"
+
+[[evidence."scenes.show_tip_dancer".refs]]
 at = "ext/src/lib.rs:1"
