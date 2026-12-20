@@ -4050,3 +4050,2383 @@ name = "card_at"
 tiles = ["0"]
 cols = ["9"]
 rows = ["9"]
+
+[[room]]
+name = "screen_8021"
+screen = "screen_8021"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0x000"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["0x377", "0x375", "0x38d", "0x38e", "0x2e8", "0x320", "0x36a", "0x36b", "0x38b", "0x394", "0x300", "0x374", "0x370", "0x36c", "0x38f", "0x395", "0x388", "0x387", "0x390", "0x391"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["0x377"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["0x0f4", "0x0f5", "0x0fa", "0x0fb"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["0x0fd", "0x0fc"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["0x0be", "0x0bf", "0x0c0", "0x0c1", "0x0c2", "0x0c3", "0x0c4", "0x0c5", "0x0c6", "0x0cd", "0x0ce", "0x0b7", "0x0b8", "0x0b9", "0x0ba", "0x0bb", "0x0bc", "0x0bd", "0x0c7", "0x0c8", "0x0ca", "0x0cb", "0x0f7", "0x0f6", "0x0db", "0x0de", "0x0df", "0x0e0"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["0x0d3", "0x0d4", "0x0d5", "0x0d6", "0x0d7", "0x0d8", "0x0d9", "0x0da"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["0x0d8"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["0x0d8"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["0x0d8"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["0x0f7"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["0x0f6"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["0x0be"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["0x0bf"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["0x0c0"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["0x0c1"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["0x0c2"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["0x0c3"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["0x0c4"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["0x0c5"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["0x0c6"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["0x0cd"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["0x0ce"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["0x0b7"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["0x0b8"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["0x0b9"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["0x0ba"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["0x0bb"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["0x0bc"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["0x0c7"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["0x0c8"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["0x0ca"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["0x0cb"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["0x0e8", "0x0e5", "0x0e4", "0x0e7", "0x0e6", "0x0e3"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["0x0e8"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["0x0e9"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["0x0ee"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["0x0f1"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_8021"
+screen = "screen_8021"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "svoid__x1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "svoid__x2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x9"
+tiles = ["0"]
+cols = ["23"]
+rows = ["11"]
+
+[[room.cells]]
+name = "svoid__x10"
+tiles = ["0"]
+cols = ["23"]
+rows = ["12"]
+
+[[room.cells]]
+name = "svoid__x11"
+tiles = ["0"]
+cols = ["25"]
+rows = ["17"]
+
+[[room.cells]]
+name = "svoid__x12"
+tiles = ["0"]
+cols = ["27"]
+rows = ["23"]
+
+[[room.cells]]
+name = "svoid__x13"
+tiles = ["0"]
+cols = ["1"]
+rows = ["29"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0", "925-930", "934"]
+not = ["svoid__x1", "svoid__x2", "svoid__x3", "svoid__x4", "svoid__x5", "svoid__x6", "svoid__x7", "svoid__x8", "svoid__x9", "svoid__x10", "svoid__x11", "svoid__x12", "svoid__x13"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["931-933", "935-943"]
+
+[[room.cells]]
+name = "sship__1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sship__2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["931"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["223-224", "229-230"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["223", "226-229", "232"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["223", "226-229", "232"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["223", "226-229", "232"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["231-232"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["187-189", "192-193", "201-216", "225-226", "233-239"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["178-185"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["182"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["182"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["182"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["226"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["225"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["208"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["213"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["214"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["209"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["212"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["215"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["210"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["211"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["216"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["238"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["239"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["204"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["203"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["202"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["201"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["205"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["206"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["233"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["234"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["235"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["236"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["194-199"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["194"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["200"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["217", "220"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["218-219"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sship__1", "sship__2", "sship__3", "sship__4", "sship__5", "sship__6", "sship__7", "sship__8", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_87a1"
+screen = "screen_87a1"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0x000"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["0x377", "0x375", "0x38d", "0x38e", "0x2e8", "0x320", "0x36a", "0x36b", "0x38b", "0x394", "0x300", "0x374", "0x370", "0x36c", "0x38f", "0x395", "0x388", "0x387", "0x390", "0x391"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["0x377"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["0x0f4", "0x0f5", "0x0fa", "0x0fb"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["0x0fd", "0x0fc"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["0x0be", "0x0bf", "0x0c0", "0x0c1", "0x0c2", "0x0c3", "0x0c4", "0x0c5", "0x0c6", "0x0cd", "0x0ce", "0x0b7", "0x0b8", "0x0b9", "0x0ba", "0x0bb", "0x0bc", "0x0bd", "0x0c7", "0x0c8", "0x0ca", "0x0cb", "0x0f7", "0x0f6", "0x0db", "0x0de", "0x0df", "0x0e0"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["0x0d3", "0x0d4", "0x0d5", "0x0d6", "0x0d7", "0x0d8", "0x0d9", "0x0da"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["0x0d8"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["0x0d8"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["0x0d8"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["0x0f7"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["0x0f6"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["0x0be"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["0x0bf"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["0x0c0"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["0x0c1"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["0x0c2"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["0x0c3"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["0x0c4"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["0x0c5"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["0x0c6"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["0x0cd"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["0x0ce"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["0x0b7"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["0x0b8"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["0x0b9"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["0x0ba"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["0x0bb"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["0x0bc"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["0x0c7"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["0x0c8"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["0x0ca"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["0x0cb"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["0x0e8", "0x0e5", "0x0e4", "0x0e7", "0x0e6", "0x0e3"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["0x0e8"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["0x0e9"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["0x0ee"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["0x0f1"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_87a1"
+screen = "screen_87a1"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "svoid__x1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "svoid__x2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x9"
+tiles = ["0"]
+cols = ["7"]
+rows = ["11"]
+
+[[room.cells]]
+name = "svoid__x10"
+tiles = ["0"]
+cols = ["7"]
+rows = ["12"]
+
+[[room.cells]]
+name = "svoid__x11"
+tiles = ["0"]
+cols = ["5"]
+rows = ["17"]
+
+[[room.cells]]
+name = "svoid__x12"
+tiles = ["0"]
+cols = ["3"]
+rows = ["23"]
+
+[[room.cells]]
+name = "svoid__x13"
+tiles = ["0"]
+cols = ["29"]
+rows = ["29"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0", "925-930", "934"]
+not = ["svoid__x1", "svoid__x2", "svoid__x3", "svoid__x4", "svoid__x5", "svoid__x6", "svoid__x7", "svoid__x8", "svoid__x9", "svoid__x10", "svoid__x11", "svoid__x12", "svoid__x13"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["931-933", "935-943"]
+
+[[room.cells]]
+name = "sship__1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sship__2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["931"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["223-224", "229-230"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["223", "226-229", "232"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["223", "226-229", "232"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["223", "226-229", "232"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["231-232"]
+
+[[room.cells]]
+name = "sbay__x1"
+tiles = ["238"]
+cols = ["31"]
+rows = ["29"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["187-193", "201-216", "225-226", "233-239"]
+not = ["sbay__x1"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["178-185"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["182"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["182"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["182"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["226"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["225"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["208"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["213"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["214"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["209"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["212"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["215"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["210"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["211"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["216"]
+
+[[room.cells]]
+name = "sb0cd__x1"
+tiles = ["238"]
+cols = ["31"]
+rows = ["28"]
+
+[[room.cells]]
+name = "sb0cd__x2"
+tiles = ["238"]
+cols = ["31"]
+rows = ["29"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["238"]
+not = ["sb0cd__x1", "sb0cd__x2"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["239"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["204"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["203"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["202"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["201"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["205"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["206"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["233"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["234"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["235"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["236"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["194-199"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["194"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["200"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["217", "220"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["218-219"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sship__1", "sship__2", "sship__3", "sship__4", "sship__5", "sship__6", "sship__7", "sship__8", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_8f21"
+screen = "screen_8f21"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0x000"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["0x377", "0x375", "0x38d", "0x38e", "0x2e8", "0x320", "0x36a", "0x36b", "0x38b", "0x394", "0x300", "0x374", "0x370", "0x36c", "0x38f", "0x395", "0x388", "0x387", "0x390", "0x391"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["0x377"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["0x0f4", "0x0f5", "0x0fa", "0x0fb"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["0x0fd", "0x0fc"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["0x0be", "0x0bf", "0x0c0", "0x0c1", "0x0c2", "0x0c3", "0x0c4", "0x0c5", "0x0c6", "0x0cd", "0x0ce", "0x0b7", "0x0b8", "0x0b9", "0x0ba", "0x0bb", "0x0bc", "0x0bd", "0x0c7", "0x0c8", "0x0ca", "0x0cb", "0x0f7", "0x0f6", "0x0db", "0x0de", "0x0df", "0x0e0"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["0x0d3", "0x0d4", "0x0d5", "0x0d6", "0x0d7", "0x0d8", "0x0d9", "0x0da"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["0x0d8"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["0x0d8"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["0x0d8"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["0x0f7"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["0x0f6"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["0x0be"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["0x0bf"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["0x0c0"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["0x0c1"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["0x0c2"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["0x0c3"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["0x0c4"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["0x0c5"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["0x0c6"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["0x0cd"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["0x0ce"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["0x0b7"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["0x0b8"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["0x0b9"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["0x0ba"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["0x0bb"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["0x0bc"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["0x0c7"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["0x0c8"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["0x0ca"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["0x0cb"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["0x0e8", "0x0e5", "0x0e4", "0x0e7", "0x0e6", "0x0e3"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["0x0e8"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["0x0e9"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["0x0ee"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["0x0f1"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_8f21"
+screen = "screen_8f21"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "svoid__x1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "svoid__x2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x9"
+tiles = ["0"]
+cols = ["7"]
+rows = ["11"]
+
+[[room.cells]]
+name = "svoid__x10"
+tiles = ["0"]
+cols = ["7"]
+rows = ["12"]
+
+[[room.cells]]
+name = "svoid__x11"
+tiles = ["0"]
+cols = ["25"]
+rows = ["17"]
+
+[[room.cells]]
+name = "svoid__x12"
+tiles = ["0"]
+cols = ["27"]
+rows = ["23"]
+
+[[room.cells]]
+name = "svoid__x13"
+tiles = ["0"]
+cols = ["1"]
+rows = ["29"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0", "925-930", "934"]
+not = ["svoid__x1", "svoid__x2", "svoid__x3", "svoid__x4", "svoid__x5", "svoid__x6", "svoid__x7", "svoid__x8", "svoid__x9", "svoid__x10", "svoid__x11", "svoid__x12", "svoid__x13"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["931-933", "935-943"]
+
+[[room.cells]]
+name = "sship__1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sship__2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["931"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["223-224", "229-230"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["223", "226-229", "232"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["223", "226-229", "232"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["223", "226-229", "232"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["231-232"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["187-189", "192-193", "201-216", "225-226", "233-239"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["178-185"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["182"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["182"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["182"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["226"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["225"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["208"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["213"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["214"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["209"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["212"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["215"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["210"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["211"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["216"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["238"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["239"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["204"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["203"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["202"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["201"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["205"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["206"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["233"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["234"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["235"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["236"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["194-199"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["194"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["200"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["217", "220"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["218-219"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sship__1", "sship__2", "sship__3", "sship__4", "sship__5", "sship__6", "sship__7", "sship__8", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_96a1"
+screen = "screen_96a1"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0x000"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["0x377", "0x375", "0x38d", "0x38e", "0x2e8", "0x320", "0x36a", "0x36b", "0x38b", "0x394", "0x300", "0x374", "0x370", "0x36c", "0x38f", "0x395", "0x388", "0x387", "0x390", "0x391"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["0x377"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["0x0f4", "0x0f5", "0x0fa", "0x0fb"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["0x0f4", "0x0f7", "0x0fa", "0x0fd"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["0x0fd", "0x0fc"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["0x0be", "0x0bf", "0x0c0", "0x0c1", "0x0c2", "0x0c3", "0x0c4", "0x0c5", "0x0c6", "0x0cd", "0x0ce", "0x0b7", "0x0b8", "0x0b9", "0x0ba", "0x0bb", "0x0bc", "0x0bd", "0x0c7", "0x0c8", "0x0ca", "0x0cb", "0x0f7", "0x0f6", "0x0db", "0x0de", "0x0df", "0x0e0"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["0x0d3", "0x0d4", "0x0d5", "0x0d6", "0x0d7", "0x0d8", "0x0d9", "0x0da"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["0x0d8"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["0x0d8"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["0x0d8"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["0x0f7"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["0x0f6"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["0x0f7", "0x0f6"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["0x0be"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["0x0bf"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["0x0c0"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["0x0c1"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["0x0c2"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["0x0c3"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["0x0c4"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["0x0c5"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["0x0c6"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["0x0cd"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["0x0ce"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["0x0b7"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["0x0b8"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["0x0b9"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["0x0ba"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["0x0bb"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["0x0bc"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["0x0bd"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["0x0c7"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["0x0c8"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["0x0ca"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["0x0cb"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["0x0e8", "0x0e5", "0x0e4", "0x0e7", "0x0e6", "0x0e3"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["0x0e8"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["0x0e9"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["0x0ee"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["0x0f1"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
+
+[[room]]
+name = "screen_96a1"
+screen = "screen_96a1"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "svoid__x1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "svoid__x2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "svoid__x5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "svoid__x9"
+tiles = ["0"]
+cols = ["23"]
+rows = ["11"]
+
+[[room.cells]]
+name = "svoid__x10"
+tiles = ["0"]
+cols = ["23"]
+rows = ["12"]
+
+[[room.cells]]
+name = "svoid__x11"
+tiles = ["0"]
+cols = ["5"]
+rows = ["17"]
+
+[[room.cells]]
+name = "svoid__x12"
+tiles = ["0"]
+cols = ["3"]
+rows = ["23"]
+
+[[room.cells]]
+name = "svoid__x13"
+tiles = ["0"]
+cols = ["29"]
+rows = ["29"]
+
+[[room.cells]]
+name = "svoid"
+tiles = ["0", "925-930", "934"]
+not = ["svoid__x1", "svoid__x2", "svoid__x3", "svoid__x4", "svoid__x5", "svoid__x6", "svoid__x7", "svoid__x8", "svoid__x9", "svoid__x10", "svoid__x11", "svoid__x12", "svoid__x13"]
+
+[[room.cells]]
+name = "sship"
+tiles = ["931-933", "935-943"]
+
+[[room.cells]]
+name = "sship__1"
+tiles = ["0"]
+cols = ["18"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sship__2"
+tiles = ["0"]
+cols = ["13"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__3"
+tiles = ["0"]
+cols = ["14"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__4"
+tiles = ["0"]
+cols = ["18"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sship__5"
+tiles = ["0"]
+cols = ["15"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__6"
+tiles = ["0"]
+cols = ["16"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__7"
+tiles = ["0"]
+cols = ["17"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship__8"
+tiles = ["0"]
+cols = ["18"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sship_at"
+tiles = ["931"]
+
+[[room.cells]]
+name = "sbar"
+tiles = ["223-224", "229-230"]
+
+[[room.cells]]
+name = "sbarin"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sbartopa"
+tiles = ["223", "226-229", "232"]
+
+[[room.cells]]
+name = "sbarblue"
+tiles = ["223", "226-229", "232"]
+colors = ["b>r+60"]
+
+[[room.cells]]
+name = "sbarwhite"
+tiles = ["223", "226-229", "232"]
+not = ["sbarblue"]
+
+[[room.cells]]
+name = "sbarcap"
+tiles = ["231-232"]
+
+[[room.cells]]
+name = "sbay__x1"
+tiles = ["238"]
+cols = ["31"]
+rows = ["29"]
+
+[[room.cells]]
+name = "sbay"
+tiles = ["187-193", "201-216", "225-226", "233-239"]
+not = ["sbay__x1"]
+
+[[room.cells]]
+name = "skeg"
+tiles = ["178-185"]
+
+[[room.cells]]
+name = "skeg_at"
+tiles = ["182"]
+
+[[room.cells]]
+name = "skeg_left"
+tiles = ["182"]
+cols = ["0-15"]
+
+[[room.cells]]
+name = "skeg_right"
+tiles = ["182"]
+cols = ["16-31"]
+
+[[room.cells]]
+name = "sb0f7"
+tiles = ["226"]
+
+[[room.cells]]
+name = "sb0f6"
+tiles = ["225"]
+
+[[room.cells]]
+name = "sbay_at"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sbarend"
+tiles = ["225-226"]
+
+[[room.cells]]
+name = "sb0be"
+tiles = ["208"]
+
+[[room.cells]]
+name = "sb0bf"
+tiles = ["213"]
+
+[[room.cells]]
+name = "sb0c0"
+tiles = ["214"]
+
+[[room.cells]]
+name = "sb0c1"
+tiles = ["209"]
+
+[[room.cells]]
+name = "sb0c2"
+tiles = ["212"]
+
+[[room.cells]]
+name = "sb0c3"
+tiles = ["215"]
+
+[[room.cells]]
+name = "sb0c4"
+tiles = ["210"]
+
+[[room.cells]]
+name = "sb0c5"
+tiles = ["211"]
+
+[[room.cells]]
+name = "sb0c6"
+tiles = ["216"]
+
+[[room.cells]]
+name = "sb0cd__x1"
+tiles = ["238"]
+cols = ["31"]
+rows = ["28"]
+
+[[room.cells]]
+name = "sb0cd__x2"
+tiles = ["238"]
+cols = ["31"]
+rows = ["29"]
+
+[[room.cells]]
+name = "sb0cd"
+tiles = ["238"]
+not = ["sb0cd__x1", "sb0cd__x2"]
+
+[[room.cells]]
+name = "sb0ce"
+tiles = ["239"]
+
+[[room.cells]]
+name = "sb0b7"
+tiles = ["204"]
+
+[[room.cells]]
+name = "sb0b8"
+tiles = ["203"]
+
+[[room.cells]]
+name = "sb0b9"
+tiles = ["202"]
+
+[[room.cells]]
+name = "sb0ba"
+tiles = ["201"]
+
+[[room.cells]]
+name = "sb0bb"
+tiles = ["205"]
+
+[[room.cells]]
+name = "sb0bc"
+tiles = ["206"]
+
+[[room.cells]]
+name = "sb0bd"
+tiles = ["207"]
+
+[[room.cells]]
+name = "sb0c7"
+tiles = ["233"]
+
+[[room.cells]]
+name = "sb0c8"
+tiles = ["234"]
+
+[[room.cells]]
+name = "sb0ca"
+tiles = ["235"]
+
+[[room.cells]]
+name = "sb0cb"
+tiles = ["236"]
+
+[[room.cells]]
+name = "spad"
+tiles = ["194-199"]
+
+[[room.cells]]
+name = "spad_at"
+tiles = ["194"]
+
+[[room.cells]]
+name = "spylon"
+tiles = ["200"]
+
+[[room.cells]]
+name = "sjoint"
+tiles = ["217", "220"]
+
+[[room.cells]]
+name = "srail"
+tiles = ["218-219"]
+
+[[room.cells]]
+name = "srest"
+not = ["svoid", "sship", "sship__1", "sship__2", "sship__3", "sship__4", "sship__5", "sship__6", "sship__7", "sship__8", "sbar", "sbay", "skeg", "spad", "spylon", "sjoint", "srail"]
+
+[[room.mask]]
+name = "stars_far"
+colors = ["r>0-1", "0>r-1", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "sp6d6d6d"
+colors = ["r>0+108", "0>r-110", "g>0+108", "0>g-110", "b>0+108", "0>b-110"]
+
+[[room.mask]]
+name = "sp494949"
+colors = ["r>0+72", "0>r-74", "g>0+72", "0>g-74", "b>0+72", "0>b-74"]
+
+[[room.mask]]
+name = "sp242424"
+colors = ["r>0+35", "0>r-37", "g>0+35", "0>g-37", "b>0+35", "0>b-37"]
+
+[[room.mask]]
+name = "spff6d00"
+colors = ["r>0+254", "0>r-256", "g>0+108", "0>g-110", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spff0000"
+colors = ["r>0+254", "0>r-256", "g>0-1", "0>g-1", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spdb9200"
+colors = ["r>0+218", "0>r-220", "g>0+145", "0>g-147", "b>0-1", "0>b-1"]
+
+[[room.mask]]
+name = "spffffff"
+colors = ["r>0+254", "0>r-256", "g>0+254", "0>g-256", "b>0+254", "0>b-256"]
+
+[[room.mask]]
+name = "sp492400"
+colors = ["r>0+72", "0>r-74", "g>0+35", "0>g-37", "b>0-1", "0>b-1"]
