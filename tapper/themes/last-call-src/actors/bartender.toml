@@ -1,11 +1,11 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "bartender"
 identity = "bartender"
 pictures = ["A04", "A05", "A06", "A07", "HJ01", "HJ05", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R16", "S01", "S02", "S03", "W02", "W03"]
+body = "bartender"
 
 [[figure]]
 name = "server-drink"
-anchors = ["sprite-player-41"]
 
 [[figure.slot]]
 name = "glass"
@@ -64,348 +64,918 @@ art = "art/drink/beer-player-41-1.png"
 size = [48, 32]
 at = [0, 0]
 
-[[art]]
-lines = """
-# His drink is a sprite of his (gameprinter issue 169): his glass, then its beer from his face to the bands, a
-# picture for each count of bands on the frames the game shows it (runway/player_beer.py), four frames each from
-# the frame he takes his drinking picture, the last held (`frame age 4`). It draws as the six timed `also` lines
-# drew before."""
+[[pose]]
+name = "tap-06"
 
-[[art]]
-lines = """
-# The tap is one design in every picture the board shows it in (runway/tap16.py): at rest its own sprite, and in a
-# pour a part of his sprites, where the original's tap is hidden box by box and ours laid there. His hand and arm
-# stay the board's. 06: his hand reaching, the handle up. 03: the handle pulled. 02 and 05: the spout's end, over
-# our mug with its handle behind his fist (each cut to his approved picture: only the handle's two ends show).
-also sprite-bartender_part-06 art/obj/tap-06.png 32 32 0 0
-also sprite-bartender_part-03 art/obj/tap-03.png 32 32 0 0
-also sprite-bartender_part-02 art/obj/pour-02.png 32 32 0 0
-# fit-cut recolor sprite-player-41 box=22,0,31,8 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-bartender_part-06 box=11,11,16,17 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-bartender_part-06 box=12,18,31,31 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-bartender_part-03 box=0,13,7,20 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-bartender_part-03 box=12,24,31,31 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-bartender_part-02 box=7,6,22,31 9=- 4=- 2=- 10=-
-# fit-cut recolor sprite-bartender_part-02 box=11,0,31,5 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-bartender_part-05 box=7,6,22,31 9=- 4=- 2=- 10=-
-# fit-cut recolor sprite-bartender_part-05 box=11,0,31,5 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-also sprite-bartender_part-05 art/obj/pour-05.png 32 32 0 0"""
+[[pose.also]]
+art = "art/obj/tap-06.png"
+size = [32, 32]
+note = """
+His drink is a sprite of his (gameprinter issue 169): his glass, then its beer from his face to the bands, a
+picture for each count of bands on the frames the game shows it (runway/player_beer.py), four frames each from
+the frame he takes his drinking picture, the last held (`frame age 4`). It draws as the six timed `also` lines
+drew before.
+The tap is one design in every picture the board shows it in (runway/tap16.py): at rest its own sprite, and in a
+pour a part of his sprites, where the original's tap is hidden box by box and ours laid there. His hand and arm
+stay the board's. 06: his hand reaching, the handle up. 03: the handle pulled. 02 and 05: the spout's end, over
+our mug with its handle behind his fist (each cut to his approved picture: only the handle's two ends show)."""
 
-[[art]]
-lines = """
+[[pose]]
+name = "tap-03"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.also]]
+art = "art/obj/tap-03.png"
+size = [32, 32]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose]]
+name = "pour-02"
 
-# The bonus round's close-up bartender (A04 at a can, A05 opening it, A06 cheering, A07 sprayed), one picture a pose
-# (runway/close_up.py, from the approved poses). The board draws him as a top piece at x 0 and again at x 32 flipped,
-# over a lower-left and a lower-right piece; a flipped copy can't have its own picture, so a head fitted as halves
-# showed his left half mirrored on his right and his neck stepped where it met the body. The whole figure hangs on
-# the lower-left piece (drawn once, never flipped, before the cans in the board's list), 32 up; the rest draw nothing.
-pic sprite-bonus_object-5d art/close/bartender-A04.png 64 64 0 -32
-pic sprite-bonus_object-5c art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-5e art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-60 art/close/bartender-A05.png 64 64 0 -32
-pic sprite-bonus_object-5f art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-61 art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-63 art/close/bartender-A06.png 64 64 0 -32
-pic sprite-bonus_object-62 art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-64 art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-66 art/close/bartender-A07.png 64 64 0 -32
-pic sprite-bonus_object-65 art/obj/blank.png 32 32 0 0
-pic sprite-bonus_object-67 art/obj/blank.png 32 32 0 0
-# His first frame of the round, before he goes to a can (cells W02 over W03), one picture too (the record
-# close-up-first, from the one-piece picture the owner approved on 2026-12-07: 'he needs to be rendered as one piece
-# like the others are now'). The board draws his head (5a) and, at the same x and 32 lower, his middle (5b), neither
-# flipped and never one without the other (theme look where, clips tapper.bonus.001, .002 and tapper.poweron.001: 5a
-# then 5b, after the cans in the sprite list). Fitted as two pictures the halves did not meet at his shoulder. The whole
-# figure, 32 by 64 game pixels, hangs on his middle, 32 up, so its bottom row is the sprite's; the head draws nothing.
-# Nothing else is drawn in that box: the nearest can ends 16 game pixels to its left. art/sprite-bonus_object-5a.png
-# and -5b.png stay as the fits of W02 and W03, drawn by no line.
-pic sprite-bonus_object-5b art/close/bartender-first.png 32 64 0 -32
-pic sprite-bonus_object-5a art/obj/blank.png 32 32 0 0"""
+[[pose.also]]
+art = "art/obj/pour-02.png"
+size = [32, 32]
 
-[[art]]
-lines = "pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0"
+[[pose]]
+name = "pour-05"
 
-[[art]]
-lines = """
+[[pose.also]]
+art = "art/obj/pour-05.png"
+size = [32, 32]
+note = """
+fit-cut recolor sprite-player-41 box=22,0,31,8 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-bartender_part-06 box=11,11,16,17 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-bartender_part-06 box=12,18,31,31 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-bartender_part-03 box=0,13,7,20 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-bartender_part-03 box=12,24,31,31 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-bartender_part-02 box=7,6,22,31 9=- 4=- 2=- 10=-
+fit-cut recolor sprite-bartender_part-02 box=11,0,31,5 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-bartender_part-05 box=7,6,22,31 9=- 4=- 2=- 10=-
+fit-cut recolor sprite-bartender_part-05 box=11,0,31,5 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-"""
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-08 art/sprite-bartender_part-08.png 32 32 0 0
-pic sprite-bartender_part-25 art/sprite-bartender_part-25.png 32 32 0 0
-pic sprite-player-07 art/sprite-player-07.png 32 32 0 0
+[[pose]]
+name = "bartender-a04"
+art = "art/close/bartender-A04.png"
+size = [64, 64]
+at = [0, -32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+The bonus round's close-up bartender (A04 at a can, A05 opening it, A06 cheering, A07 sprayed), one picture a pose
+(runway/close_up.py, from the approved poses). The board draws him as a top piece at x 0 and again at x 32 flipped,
+over a lower-left and a lower-right piece; a flipped copy can't have its own picture, so a head fitted as halves
+showed his left half mirrored on his right and his neck stepped where it met the body. The whole figure hangs on
+the lower-left piece (drawn once, never flipped, before the cans in the board's list), 32 up; the rest draw nothing."""
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[pose.check]
+picture = "A04"
+sha256 = "4a575f435f6cb83a58945f1458d9571589d52db29dbd4f6c51e8caad99a2d1b8"
+says = "pens: 301 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31 | pocket: 3 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 9,17-10,19"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-36 art/sprite-bartender_part-36.png 32 32 0 0
-pic sprite-player-34 art/sprite-player-34.png 32 32 0 0
+[[pose]]
+name = "blank"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# The running figure (sprite-player-44 and the legs 45 to 4c, and the three `#+ with` lines of 44 below) is drawn 4 rows below the board's, so his feet land on the floor under the bar front (scripts/run_figure_down.py, owner 2026-12-11).
-pic sprite-bartender_part-45 art/sprite-bartender_part-45.png 32 33 0 3
-pic sprite-bartender_part-46 art/sprite-bartender_part-46.png 32 32 0 4
-pic sprite-player-44 art/sprite-player-44.png 32 32 0 4
+[pose.check]
+picture = "A04"
+sha256 = "8ba2f6f40a6df86e1e01752662b65245b421c2455f3eb0cbfaabd1f90d82ac10"
+says = "pens: 33 of the original's game pixels left clear (a part gone), in 16,1-27,15; 185 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 11,1-31,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-47 art/sprite-bartender_part-47.png 32 33 0 3
-pic sprite-bartender_part-48 art/sprite-bartender_part-48.png 32 32 0 4
+[[pose]]
+name = "blank-2"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-49 art/sprite-bartender_part-49.png 32 36 0 0
-pic sprite-bartender_part-4a art/sprite-bartender_part-4a.png 32 32 0 4
+[pose.check]
+picture = "A04"
+sha256 = "e63b2c8cafb32be78dbc283c18340e232d24c8801ba92a92f3012306a57c6a4f"
+says = "pens: 225 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-29,30; 41 drawn where the original is clear (a part added), in 3,5-28,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-4b art/sprite-bartender_part-4b.png 32 33 0 3
-pic sprite-bartender_part-4c art/sprite-bartender_part-4c.png 32 32 0 4
+[[pose]]
+name = "bartender-a05"
+art = "art/close/bartender-A05.png"
+size = [64, 64]
+at = [0, -32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-02 art/sprite-bartender_part-02.png 32 32 0 0
-pic sprite-bartender_part-03 art/sprite-bartender_part-03.png 32 32 0 0
-pic sprite-bartender_part-0f art/sprite-bartender_part-0f.png 32 32 0 0
-pic sprite-player-01 art/sprite-player-01.png 32 34 0 -2
+[pose.check]
+picture = "A05"
+sha256 = "bc062b02584fef8a6c4844264ae687c467a7051fee64510bf951d2b8b226d322"
+says = "pens: 295 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-05 art/sprite-bartender_part-05.png 32 32 0 0
-pic sprite-bartender_part-06 art/sprite-bartender_part-06.png 32 32 0 0
-pic sprite-player-04 art/sprite-player-04.png 32 32 0 0
+[[pose]]
+name = "blank-3"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-27 art/sprite-bartender_part-27.png 32 32 0 0
-pic sprite-player-26 art/sprite-player-26.png 32 32 0 0
+[pose.check]
+picture = "A05"
+sha256 = "2c1a242c6d5caa706ca4bb50a52b88aded1d012a7f1a8e74c4e39c8d9aaa738c"
+says = "pens: 33 of the original's game pixels left clear (a part gone), in 16,0-29,14; 250 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 9,0-31,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-40 art/sprite-player-40.png 32 32 0 0
+[[pose]]
+name = "blank-4"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-#+ with sprite-bartender_part-0f sprite-player-41 pic sprite-bartender_part-24 art/sprite-bartender_part-24.png 32 32 0 0
-pic sprite-player-41 art/sprite-player-41.png 32 33 0 0"""
+[pose.check]
+picture = "A05"
+sha256 = "e08c656a9f39a4e3417a8bbab25c03a55df965c28b1904eccfb36d1f0969bfa8"
+says = "pens: 223 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,30"
 
-[[art]]
-lines = """
+[[pose]]
+name = "bartender-a06"
+art = "art/close/bartender-A06.png"
+size = [64, 64]
+at = [0, -32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-42 art/sprite-player-42.png 32 32 0 0
+[pose.check]
+picture = "A06"
+sha256 = "37f8dcd8582f50f1bdfea636b5b1eae107229d67e485637253f3bf02458ddba1"
+says = "pens: 50 of the original's game pixels left clear (a part gone), in 0,3-14,30; 371 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-player-43 art/sprite-player-43.png 32 32 0 0
+[[pose]]
+name = "blank-5"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-72 art/sprite-bartender_part-72.png 32 32 0 0
-pic sprite-player-71 art/sprite-player-71.png 32 32 0 0
+[pose.check]
+picture = "A06"
+sha256 = "0196780a075de84b98eb84abebad09257f579eec179e873752dc73fb3b92bd25"
+says = "outline: 77% of the original's outline as fitted, under 80% | pens: 59 of the original's game pixels left clear (a part gone), in 12,1-28,30; 182 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 11,1-31,31; 57 drawn where the original is clear (a part added), in 1,13-19,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-a2 art/sprite-bartender_part-a2.png 32 32 0 0
-pic sprite-player-a1 art/sprite-player-a1.png 32 32 0 0
+[[pose]]
+name = "blank-6"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-a4 art/sprite-bartender_part-a4.png 32 32 0 0
-pic sprite-player-a3 art/sprite-player-a3.png 32 32 0 0
+[pose.check]
+picture = "A06"
+sha256 = "ee02bb5a34f0146f186b47b3f19e7cbad6771ed92acd2b2a2068d0b82404a583"
+says = "pens: 304 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose]]
+name = "bartender-a07"
+art = "art/close/bartender-A07.png"
+size = [64, 64]
+at = [0, -32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose]]
+name = "blank-7"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-19 art/sprite-bartender_part-19.png 32 32 0 0
-pic sprite-player-18 art/sprite-player-18.png 32 32 0 0
+[[pose]]
+name = "blank-8"
+art = "art/obj/blank.png"
+size = [32, 32]
+placed = true
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-3f art/sprite-bartender_part-3f.png 32 32 0 0
-pic sprite-player-33 art/sprite-player-33.png 32 32 0 0"""
+[[pose]]
+name = "bartender-first"
+art = "art/close/bartender-first.png"
+size = [32, 64]
+at = [0, -32]
+note = """
+His first frame of the round, before he goes to a can (cells W02 over W03), one picture too (the record
+close-up-first, from the one-piece picture the owner approved on 2026-12-07: 'he needs to be rendered as one piece
+like the others are now'). The board draws his head (5a) and, at the same x and 32 lower, his middle (5b), neither
+flipped and never one without the other (theme look where, clips tapper.bonus.001, .002 and tapper.poweron.001: 5a
+then 5b, after the cans in the sprite list). Fitted as two pictures the halves did not meet at his shoulder. The whole
+figure, 32 by 64 game pixels, hangs on his middle, 32 up, so its bottom row is the sprite's; the head draws nothing.
+Nothing else is drawn in that box: the nearest can ends 16 game pixels to its left. art/sprite-bonus_object-5a.png
+and -5b.png stay as the fits of W02 and W03, drawn by no line."""
+picture = "W03"
+fit = "model"
 
-[[art]]
-lines = """
+[pose.check]
+sha256 = "3d233ebd271162b722461ef59d4a91ff61003a5e2c1a88e01e8c76e1d20ffbbe"
+says = "pens: 252 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-bartender_part-37 art/sprite-bartender_part-37.png 32 32 0 0
-pic sprite-player-35 art/sprite-player-35.png 32 32 0 0"""
+[[pose]]
+name = "blank-9"
+art = "art/obj/blank.png"
+size = [32, 32]
+picture = "W02"
+fit = "model"
 
-[[art]]
-lines = "#+ with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-3d@3 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-85@1 sprite-customer-85@3 sprite-customer-8d@0 sprite-customer-8d@1 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-95@1 sprite-customer-95@3 sprite-customer-9d@0 sprite-customer-9d@1 sprite-customer-9d@3 sprite-customer-b1@0 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@0 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@0 sprite-customer-e3@1 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1 sprite-customer-f7@3 pic sprite-bartender_part-24 art/sprite-bartender_part-24-with-customer-1f-bank0.png 32 32 0 0"
+[pose.check]
+sha256 = "976ad3873cabf21aa1c377f0bc4d39c7d55660bc1e1dbddfa686b817baaa074c"
+says = "pens: 69 of the original's game pixels left clear (a part gone), in 3,5-30,30; 256 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,9-29,31"
 
-[[art]]
-lines = """
-#+ with sprite-bartender_part-47 sprite-bartender_part-48 pic sprite-player-44 art/sprite-player-44-with-bartender_part-47.png 32 32 0 4
-#+ with sprite-bartender_part-49 sprite-bartender_part-4a pic sprite-player-44 art/sprite-player-44-with-bartender_part-49.png 32 32 0 4
-#+ with sprite-bartender_part-4b sprite-bartender_part-4c pic sprite-player-44 art/sprite-player-44-with-bartender_part-4b.png 32 32 0 4
-#+ with sprite-bartender_part-05 sprite-bartender_part-06 sprite-player-04 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-bartender_part-05.png 32 32 0 0
-#+ with sprite-player-40 pic sprite-bartender_part-25 art/sprite-bartender_part-25-with-player-40.png 32 32 0 0
-#+ with sprite-bartender_part-24 sprite-player-41 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-bartender_part-24.png 32 32 0 0
-#+ with sprite-player-42 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-player-42.png 32 32 0 0
-#+ with sprite-player-43 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-player-43.png 32 32 0 0
-# --- kick legs (runway/kick_legs.py)
-# His legs in the kick at a level's end: both on part 46, 4 pixels toward his torso and at the board's rows;
-# part 45 draws nothing. runway/kick_legs.py says why.
-#+ with sprite-player-43 sprite-bonus_object-17 sprite-bonus_object-10 sprite-bonus_object-11 sprite-bonus_object-12 sprite-bonus_object-13 pic sprite-bartender_part-46 art/sprite-bartender_part-46-kick.png 112 33 -40 -1
-#+ with sprite-player-43 sprite-bonus_object-17 sprite-bonus_object-10 sprite-bonus_object-11 sprite-bonus_object-12 sprite-bonus_object-13 pic sprite-bartender_part-45 art/obj/blank.png 32 32 0 0
-# --- end kick legs
-#+ with sprite-bartender_part-45 sprite-bartender_part-46 pic sprite-player-43 art/sprite-player-43-with-bartender_part-45.png 32 32 0 0
-#+ with sprite-bartender_part-0f pic sprite-player-40 art/sprite-player-40-with-bartender_part-0f.png 32 32 0 0
-#+ with sprite-player-40 pic sprite-bartender_part-0f art/sprite-bartender_part-0f-with-player-40.png 32 32 0 0"""
+[[pose]]
+name = "bartender_part-24"
+art = "art/sprite-bartender_part-24.png"
+size = [32, 32]
+picture = "R14"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-18 R07 sprite-player-01@3 sprite-bartender_part-02@3 sprite-bartender_part-03@3
-fit model sprite-bartender_part-02@3 sprite-bartender_part-03@3 sprite-player-01@3
-cell sheet-18 R08 sprite-player-04@3 sprite-bartender_part-05@3 sprite-bartender_part-06@3 sprite-bartender_part-0f@3
-fit model sprite-bartender_part-05@3 sprite-bartender_part-06@3 sprite-bartender_part-0f@3 sprite-player-04@3"""
+[pose.check]
+sha256 = "d42442e86deda4b43ad8c8a1a4dedba5d49ef68b26d6f3559e09e35d38024aba"
+says = "outline: 1% of the original's outline as fitted, under 80% | pens: 82 of the original's game pixels left clear (a part gone), in 0,3-9,21"
 
-[[made_from]]
-lines = """
-cell sheet-18 R09 sprite-player-07 sprite-bartender_part-08 sprite-bartender_part-25
-fit model sprite-bartender_part-08 sprite-bartender_part-25 sprite-player-07
-cell sheet-18 R01 sprite-player-34 sprite-bartender_part-36
-fit model sprite-bartender_part-36 sprite-player-34
-cell sheet-18 R03 sprite-player-44 sprite-bartender_part-45 sprite-bartender_part-46
-fit model sprite-bartender_part-45 sprite-bartender_part-46 sprite-player-44
-kept sprite-player-44 (R03's; R04 shares it)
-cell sheet-18 R04 sprite-bartender_part-47 sprite-bartender_part-48
-fit model sprite-bartender_part-47 sprite-bartender_part-48
-kept sprite-player-44 (R03's; R05 shares it)
-cell sheet-18 R05 sprite-bartender_part-49 sprite-bartender_part-4a
-fit model sprite-bartender_part-49 sprite-bartender_part-4a
-kept sprite-player-44 (R03's; R06 shares it)
-cell sheet-18 R06 sprite-bartender_part-4b sprite-bartender_part-4c
-fit model sprite-bartender_part-4b sprite-bartender_part-4c
-cell sheet-18 R07 sprite-player-01 sprite-bartender_part-02 sprite-bartender_part-03 sprite-bartender_part-0f
-fit model sprite-bartender_part-02 sprite-bartender_part-03 sprite-bartender_part-0f sprite-player-01
-kept sprite-bartender_part-0f (R07's; R08 shares it)
-cell sheet-18 R08 sprite-player-04 sprite-bartender_part-05 sprite-bartender_part-06
-fit model sprite-bartender_part-05 sprite-bartender_part-06 sprite-player-04
-cell sheet-18 R10 sprite-player-26 sprite-bartender_part-27
-fit model sprite-bartender_part-27 sprite-player-26
-kept sprite-bartender_part-25 (R09's; R13 shares it)
-cell sheet-18 R13 sprite-player-40
-fit model sprite-player-40
-kept sprite-bartender_part-0f (R07's; R14 shares it)
-cell sheet-18 R14 sprite-player-41 sprite-bartender_part-24"""
+[[pose]]
+name = "bartender_part-08"
+art = "art/sprite-bartender_part-08.png"
+size = [32, 32]
+note = """
 
-[[made_from]]
-lines = """
-fit model sprite-bartender_part-24 sprite-player-41 sprite-scene_customer-24
-kept sprite-bartender_part-0f (R07's; R15 shares it)
-cell sheet-18 R15 sprite-player-42
-fit model sprite-player-42
-kept sprite-bartender_part-0f (R07's; R16 shares it)
-cell sheet-18 R16 sprite-player-43
-fit model sprite-player-43
-cell sheet-19 S01 sprite-player-71 sprite-bartender_part-72
-fit model sprite-bartender_part-72 sprite-player-71
-cell sheet-19 S02 sprite-player-a1 sprite-bartender_part-a2
-fit model sprite-bartender_part-a2 sprite-player-a1
-cell sheet-19 S03 sprite-player-a3 sprite-bartender_part-a4
-fit model sprite-bartender_part-a4 sprite-player-a3
-cell sheet-23 W02 sprite-bonus_object-5a
-fit model sprite-bonus_object-5a
-cell sheet-23 W03 sprite-bonus_object-5b
-fit model sprite-bonus_object-5b
-cell sheet-18 R12 sprite-player-18 sprite-bartender_part-19
-fit model sprite-bartender_part-19 sprite-player-18
-cell sheet-18 R11 sprite-player-33 sprite-bartender_part-3f
-fit model sprite-bartender_part-3f sprite-player-33"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R09"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-18 R02 sprite-player-35 sprite-bartender_part-37
-fit model sprite-bartender_part-37 sprite-player-35"""
+[pose.check]
+sha256 = "7b3ad579d7858ee173320a3c9078965a1bdd4b62b281ae4c8aa93a8c9d943b4a"
+says = "pens: 66 of the original's game pixels left clear (a part gone), in 0,0-22,31; 156 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,1-22,31"
 
-[[made_from]]
-lines = """
-placed sprite-bartender_part-24 with sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-7e@0 sprite-customer-85@0 sprite-customer-8d@3 sprite-customer-9d@1 sprite-customer-b1@3 sprite-customer-b9@3 sprite-customer-c1@3 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1
-placed sprite-bartender_part-24 with sprite-customer-1f@0 sprite-customer-1f@1 sprite-customer-1f@3 sprite-customer-31@0 sprite-customer-31@1 sprite-customer-31@3 sprite-customer-3d@0 sprite-customer-3d@1 sprite-customer-7e@0 sprite-customer-7e@1 sprite-customer-7e@3 sprite-customer-85@0 sprite-customer-8d@3 sprite-customer-95@0 sprite-customer-9d@1 sprite-customer-b1@1 sprite-customer-b1@3 sprite-customer-b9@0 sprite-customer-b9@1 sprite-customer-b9@3 sprite-customer-c1@1 sprite-customer-c1@3 sprite-customer-c9@0 sprite-customer-c9@1 sprite-customer-c9@3 sprite-customer-d9@0 sprite-customer-d9@1 sprite-customer-d9@3 sprite-customer-e3@3 sprite-customer-ed@0 sprite-customer-ed@1 sprite-customer-ed@3 sprite-customer-f7@0 sprite-customer-f7@1"""
+[[pose]]
+name = "bartender_part-25"
+art = "art/sprite-bartender_part-25.png"
+size = [32, 32]
+picture = "R09"
+fit = "model"
 
-[[made_from]]
-lines = "placed sprite-bonus_object-5c sprite-bonus_object-5d sprite-bonus_object-5e sprite-bonus_object-5f sprite-bonus_object-60 sprite-bonus_object-61 sprite-bonus_object-62 sprite-bonus_object-63 sprite-bonus_object-64 sprite-bonus_object-65 sprite-bonus_object-66 sprite-bonus_object-67"
+[pose.check]
+sha256 = "e2eb944ac7604abf81d9381e6b7c69eb1a3a7d313884528c60feeb06f9501f3f"
+says = "pens: 94 of the original's game pixels left clear (a part gone), in 1,0-31,31; 39 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-28,30"
 
-[[made_from]]
-lines = """
-placed sprite-player-44 with sprite-bartender_part-47 sprite-bartender_part-48
-placed sprite-player-44 with sprite-bartender_part-49 sprite-bartender_part-4a
-placed sprite-player-44 with sprite-bartender_part-4b sprite-bartender_part-4c
-placed sprite-bartender_part-0f with sprite-bartender_part-05 sprite-bartender_part-06 sprite-player-04
-placed sprite-bartender_part-25 with sprite-player-40
-placed sprite-bartender_part-0f with sprite-bartender_part-24 sprite-player-41
-placed sprite-bartender_part-0f with sprite-player-42
-placed sprite-bartender_part-0f with sprite-player-43
-placed sprite-player-43 with sprite-bartender_part-45 sprite-bartender_part-46
-kept sprite-bartender_part-45 (R03's; HJ01 shares it)
-kept sprite-bartender_part-46 (R03's; HJ01 shares it)
-placed sprite-player-40 with sprite-bartender_part-0f
-placed sprite-bartender_part-0f with sprite-player-40"""
+[[pose]]
+name = "player-07"
+art = "art/sprite-player-07.png"
+size = [32, 32]
+picture = "R09"
+fit = "model"
 
-[[frame_checks]]
-lines = """
-# The frame checks `gp theme fit --large` ran on each picture it fitted from a cell
-# (`gp theme look check` reads it): PICTURE CELL SHA256 then `ok` or what each failed check saw.
-sprite-bartender_part-02 R07 fd27c79622896b8d192d0de30687ab380e0cae3f0ab737c58ead5667804d8b1f outline: 22% of the original's outline as fitted, under 80% | pens: 298 of the original's game pixels left clear (a part gone), in 0,0-28,31
-sprite-bartender_part-03 R07 73b759f576561bcaf2283f0efe437a3f35de789c3dd4f5b8f27ab446af6b1a3d outline: 31% of the original's outline as fitted, under 80% | pens: 161 of the original's game pixels left clear (a part gone), in 0,13-28,31
-sprite-bartender_part-05 R08 3fceedb571407edf4a9ac6abf1e079604c0a7689978c3eaf6397d181d39fd168 outline: 25% of the original's outline as fitted, under 80% | pens: 301 of the original's game pixels left clear (a part gone), in 0,0-28,31; 18 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-5,23
-sprite-bartender_part-06 R08 c95239eb3162665e2700de903ef9c958218fca9a0d32b8da093d5abc5ada3131 outline: 23% of the original's outline as fitted, under 80% | pens: 182 of the original's game pixels left clear (a part gone), in 3,11-28,31
-sprite-bartender_part-08 R09 7b3ad579d7858ee173320a3c9078965a1bdd4b62b281ae4c8aa93a8c9d943b4a pens: 66 of the original's game pixels left clear (a part gone), in 0,0-22,31; 156 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,1-22,31
-sprite-bartender_part-0f R07 189223cb3869c4948c4c1ed4bc052b5953d147972931a940c127dc2f279681aa pens: 58 of the original's game pixels left clear (a part gone), in 11,0-31,31
-sprite-bartender_part-19 R12 eedbc182e6851fe911e752c5ebcb2a128fdec5471411e05aa7ea6c558d790bfc pens: 60 of the original's game pixels left clear (a part gone), in 8,0-28,31; 55 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 9,0-28,29
-sprite-bartender_part-24 R14 d42442e86deda4b43ad8c8a1a4dedba5d49ef68b26d6f3559e09e35d38024aba outline: 1% of the original's outline as fitted, under 80% | pens: 82 of the original's game pixels left clear (a part gone), in 0,3-9,21
-sprite-bartender_part-25 R09 e2eb944ac7604abf81d9381e6b7c69eb1a3a7d313884528c60feeb06f9501f3f pens: 94 of the original's game pixels left clear (a part gone), in 1,0-31,31; 39 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-28,30
-sprite-bartender_part-27 R10 3e2df1ad532b05f7cf899f635e316d63d5da0a8b032a64b3ce920eb5ed8fa10b pens: 70 of the original's game pixels left clear (a part gone), in 0,0-27,31; 29 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,2-18,30
-sprite-bartender_part-36 R01 a96d0db6b790a0a1de3d6920ce3377a09b6ec12a724bae16caf1c39aaddb658d pens: 77 of the original's game pixels left clear (a part gone), in 1,0-29,31; 53 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,0-29,29
-sprite-bartender_part-37 R02 19167677d35a2e99d621ae356ea98b6090acc05f1b03dec46c0ed8127afeadcc pens: 82 of the original's game pixels left clear (a part gone), in 2,0-31,31; 52 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 3,0-29,30
-sprite-bartender_part-3f R11 d2e4f2652e24c3f8f5b1e4ddc4d101de652179230a90f594b3df4eae709d901d pens: 44 of the original's game pixels left clear (a part gone), in 0,15-31,31
-sprite-bartender_part-45 R03 beb43f1a5ff268cea7fd0063bf5c33656c769f76db262a553227e6ac2643c1bb outline: 79% of the original's outline as fitted, under 80% | pens: 41 of the original's game pixels left clear (a part gone), in 15,0-31,27
-sprite-bartender_part-46 R03 4e9ffe2a2726083fd8dd87afe834e3124c6d6f5242cdcabfd9a244537ed71196 pens: 24 of the original's game pixels left clear (a part gone), in 1,0-16,27
-sprite-bartender_part-47 R04 6434bb66e9004a4927307df78f837e969f6cfe24b0936d88c47bb597c2cc3b02 pens: 30 of the original's game pixels left clear (a part gone), in 20,0-31,28
-sprite-bartender_part-48 R04 69024b3a4310495042f934a2df8755a6528f8f9e7751882ab5907e9870ca9ae3 pens: 16 of the original's game pixels left clear (a part gone), in 0,0-16,28
-sprite-bartender_part-49 R05 d60aa6ee7b06d5964477e07a6f4b51ea8e0d657293d25654f0fe322a3c99f1fa pens: 27 of the original's game pixels left clear (a part gone), in 11,1-31,18
-sprite-bartender_part-4a R05 9cf01bc2d1bab32687bf66869464308acb092a9aba6715019cd218c0987cb39a pens: 24 of the original's game pixels left clear (a part gone), in 2,0-21,14
-sprite-bartender_part-4b R06 ce60a5d4822a68cee2ff15255b714248fb1bef7dfebaf77137f217c6c02006c3 pens: 25 of the original's game pixels left clear (a part gone), in 10,0-29,11
-sprite-bartender_part-4c R06 f5c2def370531982cc4a9829f7ca5d0d0485f308afe11148ec056a2628fe4f46 pens: 33 of the original's game pixels left clear (a part gone), in 0,0-28,21
-sprite-bartender_part-72 S01 2542d76ea8338daa1ed1464f92d17a9f4dd58368dd75b2638b25ea1f1710b6a5 pens: 27 of the original's game pixels left clear (a part gone), in 0,0-23,31; 57 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,0-23,30
-sprite-bartender_part-a2 S02 7738632e4605239c71be882535cde5ea6a92aaba63dbce87980ccf684e6b1b01 pens: 62 of the original's game pixels left clear (a part gone), in 2,0-25,31; 30 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-20,28
-sprite-bartender_part-a4 S03 dcce37a7c1975209024ea34cad2ba536f04b2212162d172720b85801bd592605 pens: 99 of the original's game pixels left clear (a part gone), in 0,0-31,31; 39 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-29,27"""
+[pose.check]
+sha256 = "3650b385ca8e647746af02f0de3b386b6d2688e72e30b342705cdbe23846db1f"
+says = "pens: 63 of the original's game pixels left clear (a part gone), in 0,0-31,29; 162 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,2-31,31"
 
-[[frame_checks]]
-lines = """
-sprite-bonus_object-5a W02 976ad3873cabf21aa1c377f0bc4d39c7d55660bc1e1dbddfa686b817baaa074c pens: 69 of the original's game pixels left clear (a part gone), in 3,5-30,30; 256 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,9-29,31
-sprite-bonus_object-5b W03 3d233ebd271162b722461ef59d4a91ff61003a5e2c1a88e01e8c76e1d20ffbbe pens: 252 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31
-sprite-bonus_object-5c A04 8ba2f6f40a6df86e1e01752662b65245b421c2455f3eb0cbfaabd1f90d82ac10 pens: 33 of the original's game pixels left clear (a part gone), in 16,1-27,15; 185 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 11,1-31,31
-sprite-bonus_object-5d A04 4a575f435f6cb83a58945f1458d9571589d52db29dbd4f6c51e8caad99a2d1b8 pens: 301 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31 | pocket: 3 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 9,17-10,19
-sprite-bonus_object-5e A04 e63b2c8cafb32be78dbc283c18340e232d24c8801ba92a92f3012306a57c6a4f pens: 225 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-29,30; 41 drawn where the original is clear (a part added), in 3,5-28,31
-sprite-bonus_object-5f A05 2c1a242c6d5caa706ca4bb50a52b88aded1d012a7f1a8e74c4e39c8d9aaa738c pens: 33 of the original's game pixels left clear (a part gone), in 16,0-29,14; 250 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 9,0-31,31
-sprite-bonus_object-60 A05 bc062b02584fef8a6c4844264ae687c467a7051fee64510bf951d2b8b226d322 pens: 295 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31
-sprite-bonus_object-61 A05 e08c656a9f39a4e3417a8bbab25c03a55df965c28b1904eccfb36d1f0969bfa8 pens: 223 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,30
-sprite-bonus_object-62 A06 0196780a075de84b98eb84abebad09257f579eec179e873752dc73fb3b92bd25 outline: 77% of the original's outline as fitted, under 80% | pens: 59 of the original's game pixels left clear (a part gone), in 12,1-28,30; 182 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 11,1-31,31; 57 drawn where the original is clear (a part added), in 1,13-19,31
-sprite-bonus_object-63 A06 37f8dcd8582f50f1bdfea636b5b1eae107229d67e485637253f3bf02458ddba1 pens: 50 of the original's game pixels left clear (a part gone), in 0,3-14,30; 371 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31
-sprite-bonus_object-64 A06 ee02bb5a34f0146f186b47b3f19e7cbad6771ed92acd2b2a2068d0b82404a583 pens: 304 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,31"""
+[[pose]]
+name = "bartender_part-36"
+art = "art/sprite-bartender_part-36.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = """
-sprite-player-01 R07 545f8ec2dffb407ad49911e2c3c4eda9a9d1e9752b8a2f280e8a7485a970ebff pens: 34 of the original's game pixels left clear (a part gone), in 7,0-31,31; 298 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 8,0-31,31
-sprite-player-04 R08 d22b41e82722a946724e943c662ef7e40d4390c41051e265ca1e6a18cda6b6bc pens: 351 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 8,0-31,31
-sprite-player-07 R09 3650b385ca8e647746af02f0de3b386b6d2688e72e30b342705cdbe23846db1f pens: 63 of the original's game pixels left clear (a part gone), in 0,0-31,29; 162 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,2-31,31
-sprite-player-18 R12 de3d4a2bbd80ec6f3a1e5a6ec8128e28e27c84c65ce57421edd84d10ec9ab455 pens: 64 of the original's game pixels left clear (a part gone), in 4,4-31,31; 320 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,4-31,31
-sprite-player-26 R10 22e383db8df0b1df0f4aa3f5c35b4bbe57516866ce22e936251ddb84360b95b7 pens: 95 of the original's game pixels left clear (a part gone), in 0,0-31,31; 332 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31 | pocket: 25 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 7,13-7,13"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = """
-sprite-player-33 R11 ab6c911d0436a1a952ea819ce391784233bec3b558d9fe7e88db0bcf78030348 pens: 75 of the original's game pixels left clear (a part gone), in 0,8-31,31; 271 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,9-31,30
-sprite-player-34 R01 8c23af2d000c9059d81805249b13f45c7e24735309779464d580d9e14121819b pens: 66 of the original's game pixels left clear (a part gone), in 0,3-31,31; 339 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,1-31,31
-sprite-player-35 R02 58cbea79a89a82c4c136bcc45069ad674f94273631fe4357de752056bb045d10 pens: 69 of the original's game pixels left clear (a part gone), in 4,0-31,30; 288 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,1-31,31
-sprite-player-40 R13 52c10fd49f5260d6ed48b3d8d0abf8dfef3147f889aa36578b975bb39a461da4 pens: 110 of the original's game pixels left clear (a part gone), in 0,0-31,31; 357 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,31
-sprite-player-41 R14 e687f2bd4e5e4f4b7032200868864dc030c29daabebc6ffc0d1c5a5e9a43f32c pens: 62 of the original's game pixels left clear (a part gone), in 5,1-31,31; 405 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,1-31,31 | pocket: 65 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 23,15-23,17
-sprite-player-42 R15 53ebf973667494b9f88ebd1bc53023fd27c4a2e67ae8cce8c80b8ddb1330a384 outline: 51% of the original's outline as fitted, under 80% | pens: 222 of the original's game pixels left clear (a part gone), in 11,1-31,31; 278 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,2-29,31; 144 drawn where the original is clear (a part added), in 0,2-8,31
-sprite-player-43 R16 54bcdb70a7e597dee2c82c8efb4c32fc83300935e246b57928772eb03152af9a pens: 95 of the original's game pixels left clear (a part gone), in 2,0-31,31; 280 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 3,1-30,31
-sprite-player-44 R03 f128f97ce7cb9c380a566ab923c8d1f7d9ee78fd3defc3dae9ad46b2fd0ab411 pens: 97 of the original's game pixels left clear (a part gone), in 0,0-31,30; 295 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,1-31,31"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = """
-sprite-player-71 S01 b8bf84d2cd16f10c36743cdba1858d6da13294ad68e6ad5e9536df94cfe50b7f pens: 56 of the original's game pixels left clear (a part gone), in 2,0-28,31; 348 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,1-27,31
-sprite-player-a1 S02 ba0a7d96ed908f5700522a9b672d8f27f88d824537c3e600ca816acc22603fd6 pens: 67 of the original's game pixels left clear (a part gone), in 0,0-31,29; 349 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31
-sprite-player-a3 S03 3561d4ecebf96d2f9c1ca8f6626942ddc79e95231292ac617bca912808314f26 pens: 107 of the original's game pixels left clear (a part gone), in 1,0-31,31; 331 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-31,31"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R01"
+fit = "model"
+
+[pose.check]
+sha256 = "a96d0db6b790a0a1de3d6920ce3377a09b6ec12a724bae16caf1c39aaddb658d"
+says = "pens: 77 of the original's game pixels left clear (a part gone), in 1,0-29,31; 53 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,0-29,29"
+
+[[pose]]
+name = "player-34"
+art = "art/sprite-player-34.png"
+size = [32, 32]
+picture = "R01"
+fit = "model"
+
+[pose.check]
+sha256 = "8c23af2d000c9059d81805249b13f45c7e24735309779464d580d9e14121819b"
+says = "pens: 66 of the original's game pixels left clear (a part gone), in 0,3-31,31; 339 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,1-31,31"
+
+[[pose]]
+name = "bartender_part-45"
+art = "art/sprite-bartender_part-45.png"
+size = [32, 33]
+at = [0, 3]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+The running figure (sprite-player-44 and the legs 45 to 4c, and the three `#+ with` lines of 44 below) is drawn 4 rows below the board's, so his feet land on the floor under the bar front (scripts/run_figure_down.py, owner 2026-12-11)."""
+picture = "R03"
+fit = "model"
+
+[pose.check]
+sha256 = "beb43f1a5ff268cea7fd0063bf5c33656c769f76db262a553227e6ac2643c1bb"
+says = "outline: 79% of the original's outline as fitted, under 80% | pens: 41 of the original's game pixels left clear (a part gone), in 15,0-31,27"
+
+[[pose]]
+name = "bartender_part-46"
+art = "art/sprite-bartender_part-46.png"
+size = [32, 32]
+at = [0, 4]
+picture = "R03"
+fit = "model"
+
+[pose.check]
+sha256 = "4e9ffe2a2726083fd8dd87afe834e3124c6d6f5242cdcabfd9a244537ed71196"
+says = "pens: 24 of the original's game pixels left clear (a part gone), in 1,0-16,27"
+
+[[pose]]
+name = "player-44"
+art = "art/sprite-player-44.png"
+size = [32, 32]
+at = [0, 4]
+picture = "R03"
+fit = "model"
+
+[pose.check]
+sha256 = "f128f97ce7cb9c380a566ab923c8d1f7d9ee78fd3defc3dae9ad46b2fd0ab411"
+says = "pens: 97 of the original's game pixels left clear (a part gone), in 0,0-31,30; 295 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,1-31,31"
+
+[[pose]]
+name = "bartender_part-47"
+art = "art/sprite-bartender_part-47.png"
+size = [32, 33]
+at = [0, 3]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R04"
+fit = "model"
+
+[pose.check]
+sha256 = "6434bb66e9004a4927307df78f837e969f6cfe24b0936d88c47bb597c2cc3b02"
+says = "pens: 30 of the original's game pixels left clear (a part gone), in 20,0-31,28"
+
+[[pose]]
+name = "bartender_part-48"
+art = "art/sprite-bartender_part-48.png"
+size = [32, 32]
+at = [0, 4]
+picture = "R04"
+fit = "model"
+
+[pose.check]
+sha256 = "69024b3a4310495042f934a2df8755a6528f8f9e7751882ab5907e9870ca9ae3"
+says = "pens: 16 of the original's game pixels left clear (a part gone), in 0,0-16,28"
+
+[[pose]]
+name = "bartender_part-49"
+art = "art/sprite-bartender_part-49.png"
+size = [32, 36]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R05"
+fit = "model"
+
+[pose.check]
+sha256 = "d60aa6ee7b06d5964477e07a6f4b51ea8e0d657293d25654f0fe322a3c99f1fa"
+says = "pens: 27 of the original's game pixels left clear (a part gone), in 11,1-31,18"
+
+[[pose]]
+name = "bartender_part-4a"
+art = "art/sprite-bartender_part-4a.png"
+size = [32, 32]
+at = [0, 4]
+picture = "R05"
+fit = "model"
+
+[pose.check]
+sha256 = "9cf01bc2d1bab32687bf66869464308acb092a9aba6715019cd218c0987cb39a"
+says = "pens: 24 of the original's game pixels left clear (a part gone), in 2,0-21,14"
+
+[[pose]]
+name = "bartender_part-4b"
+art = "art/sprite-bartender_part-4b.png"
+size = [32, 33]
+at = [0, 3]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R06"
+fit = "model"
+
+[pose.check]
+sha256 = "ce60a5d4822a68cee2ff15255b714248fb1bef7dfebaf77137f217c6c02006c3"
+says = "pens: 25 of the original's game pixels left clear (a part gone), in 10,0-29,11"
+
+[[pose]]
+name = "bartender_part-4c"
+art = "art/sprite-bartender_part-4c.png"
+size = [32, 32]
+at = [0, 4]
+picture = "R06"
+fit = "model"
+
+[pose.check]
+sha256 = "f5c2def370531982cc4a9829f7ca5d0d0485f308afe11148ec056a2628fe4f46"
+says = "pens: 33 of the original's game pixels left clear (a part gone), in 0,0-28,21"
+
+[[pose]]
+name = "bartender_part-02"
+art = "art/sprite-bartender_part-02.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R07"
+fit = "model"
+
+[pose.check]
+sha256 = "fd27c79622896b8d192d0de30687ab380e0cae3f0ab737c58ead5667804d8b1f"
+says = "outline: 22% of the original's outline as fitted, under 80% | pens: 298 of the original's game pixels left clear (a part gone), in 0,0-28,31"
+
+[[pose]]
+name = "bartender_part-03"
+art = "art/sprite-bartender_part-03.png"
+size = [32, 32]
+picture = "R07"
+fit = "model"
+
+[pose.check]
+sha256 = "73b759f576561bcaf2283f0efe437a3f35de789c3dd4f5b8f27ab446af6b1a3d"
+says = "outline: 31% of the original's outline as fitted, under 80% | pens: 161 of the original's game pixels left clear (a part gone), in 0,13-28,31"
+
+[[pose]]
+name = "bartender_part-0f"
+art = "art/sprite-bartender_part-0f.png"
+size = [32, 32]
+picture = "R07"
+fit = "model"
+
+[pose.check]
+sha256 = "189223cb3869c4948c4c1ed4bc052b5953d147972931a940c127dc2f279681aa"
+says = "pens: 58 of the original's game pixels left clear (a part gone), in 11,0-31,31"
+
+[[pose]]
+name = "player-01"
+art = "art/sprite-player-01.png"
+size = [32, 34]
+at = [0, -2]
+picture = "R07"
+fit = "model"
+
+[pose.check]
+sha256 = "545f8ec2dffb407ad49911e2c3c4eda9a9d1e9752b8a2f280e8a7485a970ebff"
+says = "pens: 34 of the original's game pixels left clear (a part gone), in 7,0-31,31; 298 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 8,0-31,31"
+
+[[pose]]
+name = "bartender_part-05"
+art = "art/sprite-bartender_part-05.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R08"
+fit = "model"
+
+[pose.check]
+sha256 = "3fceedb571407edf4a9ac6abf1e079604c0a7689978c3eaf6397d181d39fd168"
+says = "outline: 25% of the original's outline as fitted, under 80% | pens: 301 of the original's game pixels left clear (a part gone), in 0,0-28,31; 18 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-5,23"
+
+[[pose]]
+name = "bartender_part-06"
+art = "art/sprite-bartender_part-06.png"
+size = [32, 32]
+picture = "R08"
+fit = "model"
+
+[pose.check]
+sha256 = "c95239eb3162665e2700de903ef9c958218fca9a0d32b8da093d5abc5ada3131"
+says = "outline: 23% of the original's outline as fitted, under 80% | pens: 182 of the original's game pixels left clear (a part gone), in 3,11-28,31"
+
+[[pose]]
+name = "player-04"
+art = "art/sprite-player-04.png"
+size = [32, 32]
+picture = "R08"
+fit = "model"
+
+[pose.check]
+sha256 = "d22b41e82722a946724e943c662ef7e40d4390c41051e265ca1e6a18cda6b6bc"
+says = "pens: 351 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 8,0-31,31"
+
+[[pose]]
+name = "bartender_part-27"
+art = "art/sprite-bartender_part-27.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R10"
+fit = "model"
+
+[pose.check]
+sha256 = "3e2df1ad532b05f7cf899f635e316d63d5da0a8b032a64b3ce920eb5ed8fa10b"
+says = "pens: 70 of the original's game pixels left clear (a part gone), in 0,0-27,31; 29 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,2-18,30"
+
+[[pose]]
+name = "player-26"
+art = "art/sprite-player-26.png"
+size = [32, 32]
+picture = "R10"
+fit = "model"
+
+[pose.check]
+sha256 = "22e383db8df0b1df0f4aa3f5c35b4bbe57516866ce22e936251ddb84360b95b7"
+says = "pens: 95 of the original's game pixels left clear (a part gone), in 0,0-31,31; 332 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31 | pocket: 25 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 7,13-7,13"
+
+[[pose]]
+name = "player-40"
+art = "art/sprite-player-40.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R13"
+fit = "model"
+
+[pose.check]
+sha256 = "52c10fd49f5260d6ed48b3d8d0abf8dfef3147f889aa36578b975bb39a461da4"
+says = "pens: 110 of the original's game pixels left clear (a part gone), in 0,0-31,31; 357 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-30,31"
+
+[[pose]]
+name = "bartender_part-24-2"
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-0f" }], [{ pose = "player-41" }]]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-24.png"
+size = [32, 32]
+
+[[pose]]
+name = "player-41"
+art = "art/sprite-player-41.png"
+size = [32, 33]
+picture = "R14"
+fit = "model"
+
+[pose.check]
+sha256 = "e687f2bd4e5e4f4b7032200868864dc030c29daabebc6ffc0d1c5a5e9a43f32c"
+says = "pens: 62 of the original's game pixels left clear (a part gone), in 5,1-31,31; 405 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,1-31,31 | pocket: 65 near-white pixels where the original is clear and closed round by the figure (the backdrop left in a pocket), in game pixels 23,15-23,17"
+
+[[pose]]
+name = "player-42"
+art = "art/sprite-player-42.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R15"
+fit = "model"
+
+[pose.check]
+sha256 = "53ebf973667494b9f88ebd1bc53023fd27c4a2e67ae8cce8c80b8ddb1330a384"
+says = "outline: 51% of the original's outline as fitted, under 80% | pens: 222 of the original's game pixels left clear (a part gone), in 11,1-31,31; 278 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,2-29,31; 144 drawn where the original is clear (a part added), in 0,2-8,31"
+
+[[pose]]
+name = "player-43"
+art = "art/sprite-player-43.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R16"
+fit = "model"
+
+[pose.check]
+sha256 = "54bcdb70a7e597dee2c82c8efb4c32fc83300935e246b57928772eb03152af9a"
+says = "pens: 95 of the original's game pixels left clear (a part gone), in 2,0-31,31; 280 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 3,1-30,31"
+
+[[pose]]
+name = "bartender_part-72"
+art = "art/sprite-bartender_part-72.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "S01"
+fit = "model"
+
+[pose.check]
+sha256 = "2542d76ea8338daa1ed1464f92d17a9f4dd58368dd75b2638b25ea1f1710b6a5"
+says = "pens: 27 of the original's game pixels left clear (a part gone), in 0,0-23,31; 57 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 1,0-23,30"
+
+[[pose]]
+name = "player-71"
+art = "art/sprite-player-71.png"
+size = [32, 32]
+picture = "S01"
+fit = "model"
+
+[pose.check]
+sha256 = "b8bf84d2cd16f10c36743cdba1858d6da13294ad68e6ad5e9536df94cfe50b7f"
+says = "pens: 56 of the original's game pixels left clear (a part gone), in 2,0-28,31; 348 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,1-27,31"
+
+[[pose]]
+name = "bartender_part-a2"
+art = "art/sprite-bartender_part-a2.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "S02"
+fit = "model"
+
+[pose.check]
+sha256 = "7738632e4605239c71be882535cde5ea6a92aaba63dbce87980ccf684e6b1b01"
+says = "pens: 62 of the original's game pixels left clear (a part gone), in 2,0-25,31; 30 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-20,28"
+
+[[pose]]
+name = "player-a1"
+art = "art/sprite-player-a1.png"
+size = [32, 32]
+picture = "S02"
+fit = "model"
+
+[pose.check]
+sha256 = "ba0a7d96ed908f5700522a9b672d8f27f88d824537c3e600ca816acc22603fd6"
+says = "pens: 67 of the original's game pixels left clear (a part gone), in 0,0-31,29; 349 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31"
+
+[[pose]]
+name = "bartender_part-a4"
+art = "art/sprite-bartender_part-a4.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "S03"
+fit = "model"
+
+[pose.check]
+sha256 = "dcce37a7c1975209024ea34cad2ba536f04b2212162d172720b85801bd592605"
+says = "pens: 99 of the original's game pixels left clear (a part gone), in 0,0-31,31; 39 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-29,27"
+
+[[pose]]
+name = "player-a3"
+art = "art/sprite-player-a3.png"
+size = [32, 32]
+picture = "S03"
+fit = "model"
+
+[pose.check]
+sha256 = "3561d4ecebf96d2f9c1ca8f6626942ddc79e95231292ac617bca912808314f26"
+says = "pens: 107 of the original's game pixels left clear (a part gone), in 1,0-31,31; 331 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-31,31"
+
+[[pose]]
+name = "bartender_part-19"
+art = "art/sprite-bartender_part-19.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R12"
+fit = "model"
+
+[pose.check]
+sha256 = "eedbc182e6851fe911e752c5ebcb2a128fdec5471411e05aa7ea6c558d790bfc"
+says = "pens: 60 of the original's game pixels left clear (a part gone), in 8,0-28,31; 55 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 9,0-28,29"
+
+[[pose]]
+name = "player-18"
+art = "art/sprite-player-18.png"
+size = [32, 32]
+picture = "R12"
+fit = "model"
+
+[pose.check]
+sha256 = "de3d4a2bbd80ec6f3a1e5a6ec8128e28e27c84c65ce57421edd84d10ec9ab455"
+says = "pens: 64 of the original's game pixels left clear (a part gone), in 4,4-31,31; 320 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 4,4-31,31"
+
+[[pose]]
+name = "bartender_part-3f"
+art = "art/sprite-bartender_part-3f.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R11"
+fit = "model"
+
+[pose.check]
+sha256 = "d2e4f2652e24c3f8f5b1e4ddc4d101de652179230a90f594b3df4eae709d901d"
+says = "pens: 44 of the original's game pixels left clear (a part gone), in 0,15-31,31"
+
+[[pose]]
+name = "player-33"
+art = "art/sprite-player-33.png"
+size = [32, 32]
+picture = "R11"
+fit = "model"
+
+[pose.check]
+sha256 = "ab6c911d0436a1a952ea819ce391784233bec3b558d9fe7e88db0bcf78030348"
+says = "pens: 75 of the original's game pixels left clear (a part gone), in 0,8-31,31; 271 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,9-31,30"
+
+[[pose]]
+name = "bartender_part-37"
+art = "art/sprite-bartender_part-37.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "R02"
+fit = "model"
+
+[pose.check]
+sha256 = "19167677d35a2e99d621ae356ea98b6090acc05f1b03dec46c0ed8127afeadcc"
+says = "pens: 82 of the original's game pixels left clear (a part gone), in 2,0-31,31; 52 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 3,0-29,30"
+
+[[pose]]
+name = "player-35"
+art = "art/sprite-player-35.png"
+size = [32, 32]
+picture = "R02"
+fit = "model"
+
+[pose.check]
+sha256 = "58cbea79a89a82c4c136bcc45069ad674f94273631fe4357de752056bb045d10"
+says = "pens: 69 of the original's game pixels left clear (a part gone), in 4,0-31,30; 288 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,1-31,31"
+
+[[pose]]
+name = "bartender_part-24-with-customer-1f-bank0"
+
+[[pose.with]]
+shows = [[{ body = "rusthat", pose = "customer-1f-bank0" }], [{ body = "orangehat", pose = "customer-1f-bank1" }], [{ body = "cowboy", pose = "customer-1f-bank3" }], [{ body = "bighat", pose = "customer-31-bank0" }], [{ body = "greyhat", pose = "customer-31-bank1" }], [{ body = "bluehat", pose = "customer-31-bank3" }], [{ body = "redhat", pose = "customer-3d-bank0" }], [{ body = "ashslugger", pose = "customer-3d-1" }], [{ body = "purplehat", pose = "customer-3d-bank3" }], [{ body = "bighat", pose = "customer-7e-0" }], [{ body = "navyhat", pose = "customer-7e-bank1" }], [{ body = "scarlethat", pose = "customer-7e-bank3" }], [{ body = "flattop", pose = "customer-85-bank0" }], [{ body = "greenmohawk", pose = "customer-85-bank1" }], [{ body = "purplemohawk", pose = "customer-85-bank3" }], [{ body = "goldpin", pose = "customer-8d-bank0" }], [{ body = "redpin", pose = "customer-8d-bank1" }], [{ body = "safetypin", pose = "customer-8d-bank3" }], [{ body = "spikes", pose = "customer-95-bank0" }], [{ body = "greyjacket", pose = "customer-95-bank1" }], [{ body = "bluejacket", pose = "customer-95-bank3" }], [{ body = "plummop", pose = "customer-9d-bank0" }], [{ body = "mop", pose = "customer-9d-bank1" }], [{ body = "redmop", pose = "customer-9d-bank3" }], [{ body = "greenslugger", pose = "customer-b1-bank0" }], [{ body = "ashslugger", pose = "customer-b1-bank1" }], [{ body = "navyslugger", pose = "customer-b1-bank3" }], [{ body = "plumtackle", pose = "customer-b9-bank0" }], [{ body = "cobalttackle", pose = "customer-b9-bank1" }], [{ body = "crimsontackle", pose = "customer-b9-bank3" }], [{ body = "plumhoop", pose = "customer-c1-bank0" }], [{ body = "bluehoop", pose = "customer-c1-bank1" }], [{ body = "redhoop", pose = "customer-c1-bank3" }], [{ body = "goldracket", pose = "customer-c9-bank0" }], [{ body = "curlracket", pose = "customer-c9-bank1" }], [{ body = "auburnracket", pose = "customer-c9-bank3" }], [{ body = "redstalk", pose = "customer-d9-bank0" }], [{ body = "greenstalk", pose = "customer-d9-bank1" }], [{ body = "stalkeye", pose = "customer-d9-bank3" }], [{ body = "plumround", pose = "customer-e3-bank0" }], [{ body = "blueround", pose = "customer-e3-bank1" }], [{ body = "redfin", pose = "customer-e3-bank3" }], [{ body = "greengrin", pose = "customer-ed-bank0" }], [{ body = "greygrin", pose = "customer-ed-bank1" }], [{ body = "bigmouth", pose = "customer-ed-bank3" }], [{ body = "greencrest", pose = "customer-f7-bank0" }], [{ body = "crested", pose = "customer-f7-bank1" }], [{ body = "bluecrest", pose = "customer-f7-bank3" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-24-with-customer-1f-bank0.png"
+size = [32, 32]
+
+[[pose]]
+name = "player-44-with-bartender_part-47"
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-47" }], [{ pose = "bartender_part-48" }]]
+
+[pose.with.draw]
+art = "art/sprite-player-44-with-bartender_part-47.png"
+size = [32, 32]
+at = [0, 4]
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-49" }], [{ pose = "bartender_part-4a" }]]
+
+[pose.with.draw]
+art = "art/sprite-player-44-with-bartender_part-49.png"
+size = [32, 32]
+at = [0, 4]
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-4b" }], [{ pose = "bartender_part-4c" }]]
+
+[pose.with.draw]
+art = "art/sprite-player-44-with-bartender_part-4b.png"
+size = [32, 32]
+at = [0, 4]
+
+[[pose]]
+name = "bartender_part-0f-with-bartender_part-05"
+
+[[pose.with]]
+shows = [[{ pose = "pour-05" }], [{ pose = "tap-06" }], [{ pose = "player-04" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-0f-with-bartender_part-05.png"
+size = [32, 32]
+
+[[pose]]
+name = "bartender_part-25-with-player-40"
+
+[[pose.with]]
+shows = [[{ pose = "player-40" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-25-with-player-40.png"
+size = [32, 32]
+
+[[pose]]
+name = "bartender_part-0f-with-bartender_part-24"
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-24" }], [{ pose = "player-41" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-0f-with-bartender_part-24.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ pose = "player-42" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-0f-with-player-42.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ pose = "player-43" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-0f-with-player-43.png"
+size = [32, 32]
+
+[[pose]]
+name = "bartender_part-46-kick"
+
+[[pose.with]]
+shows = [[{ pose = "player-43" }], [{ body = "ashslugger", pose = "bonus_object-17" }], [{ body = "ashslugger", pose = "bonus_object-10" }], [{ body = "break-shatter", pose = "break-shatter-4" }], [{ body = "break-burst", pose = "break-burst-2" }], [{ body = "break-shatter", pose = "break-shatter-3" }]]
+note = """
+--- kick legs (runway/kick_legs.py)
+His legs in the kick at a level's end: both on part 46, 4 pixels toward his torso and at the board's rows;
+part 45 draws nothing. runway/kick_legs.py says why."""
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-46-kick.png"
+size = [112, 33]
+at = [-40, -1]
+
+[[pose]]
+name = "blank-10"
+
+[[pose.with]]
+shows = [[{ pose = "player-43" }], [{ body = "ashslugger", pose = "bonus_object-17" }], [{ body = "ashslugger", pose = "bonus_object-10" }], [{ body = "break-shatter", pose = "break-shatter-4" }], [{ body = "break-burst", pose = "break-burst-2" }], [{ body = "break-shatter", pose = "break-shatter-3" }]]
+
+[pose.with.draw]
+art = "art/obj/blank.png"
+size = [32, 32]
+
+[[pose]]
+name = "player-43-with-bartender_part-45"
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-45" }], [{ pose = "bartender_part-46" }]]
+note = "--- end kick legs"
+
+[pose.with.draw]
+art = "art/sprite-player-43-with-bartender_part-45.png"
+size = [32, 32]
+
+[[pose]]
+name = "player-40-with-bartender_part-0f"
+
+[[pose.with]]
+shows = [[{ pose = "bartender_part-0f" }]]
+
+[pose.with.draw]
+art = "art/sprite-player-40-with-bartender_part-0f.png"
+size = [32, 32]
+
+[[pose]]
+name = "bartender_part-0f-with-player-40"
+
+[[pose.with]]
+shows = [[{ pose = "player-40" }]]
+
+[pose.with.draw]
+art = "art/sprite-bartender_part-0f-with-player-40.png"
+size = [32, 32]
+
+[[pose]]
+name = "player-01-3"
+picture = "R07"
+fit = "model"
+
+[[pose]]
+name = "bartender_part-02-3"
+picture = "R07"
+fit = "model"
+
+[[pose]]
+name = "bartender_part-03-3"
+picture = "R07"
+fit = "model"
+
+[[pose]]
+name = "player-04-3"
+picture = "R08"
+fit = "model"
+
+[[pose]]
+name = "bartender_part-05-3"
+picture = "R08"
+fit = "model"
+
+[[pose]]
+name = "bartender_part-06-3"
+picture = "R08"
+fit = "model"
+
+[[pose]]
+name = "bartender_part-0f-3"
+picture = "R08"
+fit = "model"
+
+[[pose]]
+name = "scene_customer-24"
+fit = "model"

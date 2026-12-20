@@ -1,195 +1,216 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "plumhoop"
 identity = "plumhoop"
-shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
 pictures = ["GB01", "GB02", "GG01", "GG02", "GG03", "GG04", "GG05", "HC05"]
+body = "plumhoop"
 
-[[art]]
-lines = """
+[[pose]]
+name = "legend-be-bank0"
+art = "art/sprite-legend-be-bank0.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# The thumbs-up hand the board draws as bonus_object 22 beside a pushed-back old man (customer 1e): each bank's own,
-# his customer-22 picture (rusthat bank 0, orangehat bank 1, the cowboy bank 3), not one bank's for all three.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+The thumbs-up hand the board draws as bonus_object 22 beside a pushed-back old man (customer 1e): each bank's own,
+his customer-22 picture (rusthat bank 0, orangehat bank 1, the cowboy bank 3), not one bank's for all three.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# fit-cut recolor sprite-customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-# fit-cut recolor sprite-scene_customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+fit-cut recolor sprite-customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
+fit-cut recolor sprite-scene_customer-24@1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# The get-ready screen draws him in bank 0: his bank 3 picture with the shirt magenta (runway/legend_player_bank0.py).
-pic sprite-legend-be@0 art/sprite-legend-be-bank0.png 32 32 0 0"""
-
-[[art]]
-lines = """
-pic sprite-customer-c1@0 art/sprite-customer-c1-bank0.png 32 32 0 0
-pic sprite-customer-c0@0 art/sprite-customer-c0-bank0.png 32 33 0 0"""
-
-[[art]]
-lines = "pic sprite-customer-c3@0 art/sprite-customer-c3-bank0.png 32 32 0 0"
-
-[[art]]
-lines = """
-pic sprite-customer-bc@0 art/sprite-customer-bc-bank0.png 32 32 0 0
-pic sprite-customer-bd@0 art/sprite-customer-bd-bank0.png 32 32 0 0
-pic sprite-customer-be@0 art/sprite-customer-be-bank0.png 32 32 0 0
-pic sprite-customer-bf@0 art/sprite-customer-bf-bank0.png 32 32 0 0
-pic sprite-customer-c2@0 art/sprite-customer-c2-bank0.png 32 32 0 0"""
-
-[[made_from]]
-lines = "placed sprite-legend-be@0"
-
-[[made_from]]
-lines = """
-cell sheet-184 GB01 sprite-customer-c1@0
-fit model sprite-customer-c1@0"""
-
-[[made_from]]
-lines = """
-cell sheet-184 GB02 sprite-customer-c0@0
-fit model sprite-customer-c0@0"""
-
-[[made_from]]
-lines = """
-cell sheet-211 HC05 sprite-customer-c3@0
-fit model sprite-customer-c3@0"""
-
-[[made_from]]
-lines = """
-cell sheet-189 GG01 sprite-customer-bc@0
-fit model sprite-customer-bc@0
-cell sheet-189 GG02 sprite-customer-bd@0
-fit model sprite-customer-bd@0
-cell sheet-189 GG03 sprite-customer-be@0
-fit model sprite-customer-be@0 sprite-legend-be@0
-cell sheet-189 GG04 sprite-customer-bf@0
-fit model sprite-customer-bf@0
-cell sheet-189 GG05 sprite-customer-c2@0
-fit model sprite-customer-c2@0"""
-
-[[frame_checks]]
-lines = "sprite-customer-bc@0 GG01 04ac25d316df745011a3191926ce54017afdd7e2f28d15bfb7198565b0ec09b8 ok"
-
-[[frame_checks]]
-lines = "sprite-customer-bd@0 GG02 b987d1ef98ad27ef7fec9e45217b316ce6b89be0614e913289dc87c695496998 ok"
-
-[[frame_checks]]
-lines = "sprite-customer-be@0 GG03 dd48c2c714cdeae2a157d1a252b25a13ae9568c73a2f7956832bd7c4653dd6cb ok"
-
-[[frame_checks]]
-lines = "sprite-customer-bf@0 GG04 aa1744148d1fe46d6df7c13e37d4259b249590aeff4a622292bf528dc9562ff3 ok"
-
-[[frame_checks]]
-lines = "sprite-customer-c0@0 GB02 22ee769200208e224a7df3e692edd3208bd2a9627bf95a7657866f1d99ee7ea8 ok"
-
-[[frame_checks]]
-lines = "sprite-customer-c1@0 GB01 030636a26095f7d71aa1ecaec9c4d910119fb5611aadfca8fa81bca1daaac09c ok"
-
-[[frame_checks]]
-lines = "sprite-customer-c2@0 GG05 cf39959329c90d15a7405c4b50f4b2ce3883426bbf5b6e660dbc51ef296febab ok"
-
-[[frame_checks]]
-lines = "sprite-customer-c3@0 HC05 e6aea429ff4caf0ba2f860534c2d47c8c3cc63d18bc48fc2bef062a4ec6f3e2d ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+The get-ready screen draws him in bank 0: his bank 3 picture with the shirt magenta (runway/legend_player_bank0.py)."""
+fit = "model"
+placed = true
+
+[[pose]]
+name = "customer-c1-bank0"
+art = "art/sprite-customer-c1-bank0.png"
+size = [32, 32]
+picture = "GB01"
+fit = "model"
+
+[pose.check]
+sha256 = "030636a26095f7d71aa1ecaec9c4d910119fb5611aadfca8fa81bca1daaac09c"
+says = "ok"
+
+[[pose]]
+name = "customer-c0-bank0"
+art = "art/sprite-customer-c0-bank0.png"
+size = [32, 33]
+picture = "GB02"
+fit = "model"
+
+[pose.check]
+sha256 = "22ee769200208e224a7df3e692edd3208bd2a9627bf95a7657866f1d99ee7ea8"
+says = "ok"
+
+[[pose]]
+name = "customer-c3-bank0"
+art = "art/sprite-customer-c3-bank0.png"
+size = [32, 32]
+picture = "HC05"
+fit = "model"
+
+[pose.check]
+sha256 = "e6aea429ff4caf0ba2f860534c2d47c8c3cc63d18bc48fc2bef062a4ec6f3e2d"
+says = "ok"
+
+[[pose]]
+name = "customer-bc-bank0"
+art = "art/sprite-customer-bc-bank0.png"
+size = [32, 32]
+picture = "GG01"
+fit = "model"
+
+[pose.check]
+sha256 = "04ac25d316df745011a3191926ce54017afdd7e2f28d15bfb7198565b0ec09b8"
+says = "ok"
+
+[[pose]]
+name = "customer-bd-bank0"
+art = "art/sprite-customer-bd-bank0.png"
+size = [32, 32]
+picture = "GG02"
+fit = "model"
+
+[pose.check]
+sha256 = "b987d1ef98ad27ef7fec9e45217b316ce6b89be0614e913289dc87c695496998"
+says = "ok"
+
+[[pose]]
+name = "customer-be-bank0"
+art = "art/sprite-customer-be-bank0.png"
+size = [32, 32]
+picture = "GG03"
+fit = "model"
+
+[pose.check]
+sha256 = "dd48c2c714cdeae2a157d1a252b25a13ae9568c73a2f7956832bd7c4653dd6cb"
+says = "ok"
+
+[[pose]]
+name = "customer-bf-bank0"
+art = "art/sprite-customer-bf-bank0.png"
+size = [32, 32]
+picture = "GG04"
+fit = "model"
+
+[pose.check]
+sha256 = "aa1744148d1fe46d6df7c13e37d4259b249590aeff4a622292bf528dc9562ff3"
+says = "ok"
+
+[[pose]]
+name = "customer-c2-bank0"
+art = "art/sprite-customer-c2-bank0.png"
+size = [32, 32]
+picture = "GG05"
+fit = "model"
+
+[pose.check]
+sha256 = "cf39959329c90d15a7405c4b50f4b2ce3883426bbf5b6e660dbc51ef296febab"
+says = "ok"

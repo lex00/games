@@ -1,8 +1,8 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "orangehat"
 identity = "orangehat"
-shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
 pictures = ["DE01", "DE02", "DE03", "EJ01", "EJ02", "EJ03", "EJ04", "EJ05", "GO01"]
+body = "orangehat"
 
 [[figure]]
 name = "beer-orangehat"
@@ -46,12 +46,10 @@ at = [0, 0]
 [[figure]]
 name = "guest-drink-1f-bank1"
 depth = 1
-anchors = ["sprite-customer-1f@1"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -59,7 +57,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -85,174 +82,300 @@ child = "arm-sprite-customer-24-bank1"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = "# The old man with the orange hat (colour bank 1, cells DE/EJ), drinking as customer 1f@1: guest_beer.py orangehat."
+[[pose]]
+name = "glass-1f"
 
-[[art]]
-lines = """
+[[pose.also]]
+art = "art/drink/glass-1f.png"
+size = [48, 32]
+note = """
+The old man with the orange hat (colour bank 1, cells DE/EJ), drinking as customer 1f@1: guest_beer.py orangehat.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-scene_customer-1f@1 art/drink/glass-1f.png 48 32 0 0"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
 
-[[art]]
-lines = """
+[[pose]]
+name = "customer-1a-bank1"
+art = "art/sprite-customer-1a-bank1.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1a@1 art/sprite-customer-1a-bank1.png 32 32 0 0
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "EJ01"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1b@1 art/sprite-customer-1b-bank1.png 32 32 0 0
+[pose.check]
+sha256 = "347d91ee7b4389235333b111113fa7bbb1d186603ec7fb94ff62044288f4ac76"
+says = "ok"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1d@1 art/sprite-customer-1d-bank1.png 32 32 0 0
+[[pose]]
+name = "customer-1b-bank1"
+art = "art/sprite-customer-1b-bank1.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-20@1 art/sprite-customer-20-bank1.png 32 32 0 0
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "EJ02"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1f@1 art/sprite-customer-1f-bank1.png 32 32 0 0
-pic sprite-scene_customer-1f@1 art/sprite-scene_customer-1f-bank1.png 32 32 0 0
+[pose.check]
+sha256 = "430ff5074cf3b76a49e151fbfce2ef93cd8bca2258a61827061555db96aee2ca"
+says = "ok"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1e@1 art/sprite-customer-1e-bank1.png 32 32 0 0
-pic sprite-scene_customer-1e@1 art/sprite-scene_customer-1e-bank1.png 32 32 0 0
+[[pose]]
+name = "customer-1d-bank1"
+art = "art/sprite-customer-1d-bank1.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 pic sprite-customer-22@1 art/sprite-customer-22-bank1.png 32 32 0 0
-#+ with sprite-customer-1e@0 sprite-customer-1e@1 sprite-customer-1e@3 sprite-scene_customer-1e@1 sprite-scene_customer-1e@1 sprite-scene_customer-1e@1 pic sprite-scene_customer-22@1 art/sprite-scene_customer-22-bank1.png 32 32 0 0"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "EJ04"
+fit = "model"
 
-[[art]]
-lines = """
+[pose.check]
+sha256 = "1bdaa6f36c6654dad07036dbee291feed14677c97b36925d924638627c187d40"
+says = "ok"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-1c@1 art/sprite-customer-1c-bank1.png 32 32 0 0"""
+[[pose]]
+name = "customer-20-bank1"
+art = "art/sprite-customer-20-bank1.png"
+size = [32, 32]
+note = """
 
-[[art]]
-lines = """
-# thumbs-up hands: begin (scripts/thumbs_up_hands.py writes this block; do not edit by hand)
-#+ with sprite-customer-30@1*1-32 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-30-bank1.png 32 32 0 0
-#+ with sprite-customer-1e@1*1+32 pic sprite-customer-22@1 art/sprite-customer-22-bank1.png 32 32 0 0"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "EJ05"
+fit = "model"
 
-[[art]]
-lines = "#+ with sprite-customer-1e@1*1-32 pic sprite-customer-22@1 art/sprite-customer-22-bank1.png 32 32 0 0"
+[pose.check]
+sha256 = "e86eb0a94fdae71445949802687a34c26caacba77c659d310672bfa4ccdb6f18"
+says = "ok"
 
-[[art]]
-lines = "#+ with sprite-scene_customer-1e@1*1-32 pic sprite-scene_customer-22@1 art/sprite-scene_customer-22-bank1.png 32 32 0 0"
+[[pose]]
+name = "customer-1f-bank1"
+art = "art/sprite-customer-1f-bank1.png"
+size = [32, 32]
+note = """
 
-[[art]]
-lines = "#+ with sprite-customer-3c@1 pic sprite-customer-22@1 art/sprite-customer-22-bank1.png 32 32 0 0"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "DE01"
+fit = "model"
 
-[[art]]
-lines = "#+ with sprite-customer-30@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-30-bank1.png 32 32 0 0"
+[pose.check]
+sha256 = "2f9f931df972ab64056f0983520fa8b65492854e293cc15badd41c5c2c74d88c"
+says = "ok"
 
-[[art]]
-lines = "#+ with sprite-customer-7a@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-7a-bank1.png 32 32 0 0"
+[[pose]]
+name = "scene_customer-1f-bank1"
+art = "art/sprite-scene_customer-1f-bank1.png"
+size = [32, 32]
+fit = "model"
+placed = true
 
-[[art]]
-lines = "#+ with sprite-customer-84@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-84-bank1.png 32 32 0 0"
+[[pose]]
+name = "customer-1e-bank1"
+art = "art/sprite-customer-1e-bank1.png"
+size = [32, 32]
+note = """
 
-[[art]]
-lines = "#+ with sprite-customer-8c@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-8c-bank1.png 32 32 0 0"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "DE02"
+fit = "model"
 
-[[art]]
-lines = "#+ with sprite-customer-94@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-94-bank1.png 32 32 0 0"
+[pose.check]
+sha256 = "6b2c14585e6c326e576d559df05887fb2aae9e7fa56938751c146d68939e9b06"
+says = "ok"
 
-[[art]]
-lines = "#+ with sprite-customer-9c@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-9c-bank1.png 32 32 0 0"
+[[pose]]
+name = "scene_customer-1e-bank1"
+art = "art/sprite-scene_customer-1e-bank1.png"
+size = [32, 32]
+fit = "model"
+placed = true
 
-[[art]]
-lines = "#+ with sprite-customer-b0@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-b0-bank1.png 32 32 0 0"
+[[pose]]
+name = "customer-22-bank1"
+picture = "DE03"
+fit = "model"
 
-[[art]]
-lines = "#+ with sprite-customer-b8@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-b8-bank1.png 32 32 0 0"
+[pose.check]
+sha256 = "d2a951d52db1aa108e3dbff7c2784afa1ae65a9a51449fc3229498f562121319"
+says = "ok"
 
-[[art]]
-lines = "#+ with sprite-customer-c0@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-c0-bank1.png 32 32 0 0"
+[[pose.with]]
+shows = [[{ body = "rusthat", pose = "customer-1e-bank0" }], [{ pose = "customer-1e-bank1" }], [{ body = "cowboy", pose = "customer-1e-bank3" }]]
+note = """
 
-[[art]]
-lines = "#+ with sprite-customer-c8@1 pic sprite-customer-22@1 art/hands/sprite-customer-22-with-c8-bank1.png 32 32 0 0"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
 
-[[art]]
-lines = "pic sprite-customer-6e@1 art/sprite-customer-6e-bank1.png 32 32 0 0"
+[pose.with.draw]
+art = "art/sprite-customer-22-bank1.png"
+size = [32, 32]
 
-[[made_from]]
-lines = """
-cell sheet-140 EJ01 sprite-customer-1a@1
-fit model sprite-customer-1a@1
-cell sheet-140 EJ02 sprite-customer-1b@1
-fit model sprite-customer-1b@1
-cell sheet-140 EJ04 sprite-customer-1d@1
-fit model sprite-customer-1d@1
-cell sheet-140 EJ05 sprite-customer-20@1
-fit model sprite-customer-20@1"""
+[[pose]]
+name = "scene_customer-22-bank1"
+fit = "model"
+placed = true
 
-[[made_from]]
-lines = """
-cell sheet-109 DE01 sprite-customer-1f@1
-placed sprite-scene_customer-1f@1
-fit model sprite-customer-1f@1 sprite-scene_customer-1f@1"""
+[[pose.with]]
+shows = [[{ body = "rusthat", pose = "customer-1e-bank0" }], [{ pose = "customer-1e-bank1" }], [{ body = "cowboy", pose = "customer-1e-bank3" }], [{ pose = "scene_customer-1e-bank1" }], [{ pose = "scene_customer-1e-bank1" }], [{ pose = "scene_customer-1e-bank1" }]]
 
-[[made_from]]
-lines = """
-cell sheet-109 DE02 sprite-customer-1e@1
-placed sprite-scene_customer-1e@1
-fit model sprite-customer-1e@1 sprite-scene_customer-1e@1
-kept sprite-customer-1e@1 (DE02's; DE03 shares it)
-cell sheet-109 DE03 sprite-customer-22@1
-placed sprite-scene_customer-22@1
-fit model sprite-customer-22@1 sprite-scene_customer-22@1"""
+[pose.with.draw]
+art = "art/sprite-scene_customer-22-bank1.png"
+size = [32, 32]
 
-[[made_from]]
-lines = """
-cell sheet-140 EJ03 sprite-customer-1c@1
-fit model sprite-customer-1c@1"""
+[[pose]]
+name = "customer-1c-bank1"
+art = "art/sprite-customer-1c-bank1.png"
+size = [32, 32]
+note = """
 
-[[made_from]]
-lines = """
-cell sheet-197 GO01 sprite-customer-6e@1
-fit model sprite-customer-6e@1"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "EJ03"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-1a@1 EJ01 347d91ee7b4389235333b111113fa7bbb1d186603ec7fb94ff62044288f4ac76 ok"
+[pose.check]
+sha256 = "11b8b7fa2991ab834eeafd590962ac6498e717d3110147addda1247b91df1411"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-1b@1 EJ02 430ff5074cf3b76a49e151fbfce2ef93cd8bca2258a61827061555db96aee2ca ok"
+[[pose]]
+name = "customer-22-with-30-bank1"
 
-[[frame_checks]]
-lines = "sprite-customer-1c@1 EJ03 11b8b7fa2991ab834eeafd590962ac6498e717d3110147addda1247b91df1411 ok"
+[[pose.with]]
+shows = [[{ body = "greyhat", pose = "customer-30-bank1", count = 1, dx = -32 }]]
+note = "thumbs-up hands: begin (scripts/thumbs_up_hands.py writes this block; do not edit by hand)"
 
-[[frame_checks]]
-lines = "sprite-customer-1d@1 EJ04 1bdaa6f36c6654dad07036dbee291feed14677c97b36925d924638627c187d40 ok"
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-30-bank1.png"
+size = [32, 32]
 
-[[frame_checks]]
-lines = "sprite-customer-1e@1 DE02 6b2c14585e6c326e576d559df05887fb2aae9e7fa56938751c146d68939e9b06 ok"
+[[pose.with]]
+shows = [[{ pose = "customer-1e-bank1", count = 1, dx = 32 }]]
 
-[[frame_checks]]
-lines = "sprite-customer-1f@1 DE01 2f9f931df972ab64056f0983520fa8b65492854e293cc15badd41c5c2c74d88c ok"
+[pose.with.draw]
+art = "art/sprite-customer-22-bank1.png"
+size = [32, 32]
 
-[[frame_checks]]
-lines = "sprite-customer-20@1 EJ05 e86eb0a94fdae71445949802687a34c26caacba77c659d310672bfa4ccdb6f18 ok"
+[[pose.with]]
+shows = [[{ pose = "customer-1e-bank1", count = 1, dx = -32 }]]
 
-[[frame_checks]]
-lines = "sprite-customer-22@1 DE03 d2a951d52db1aa108e3dbff7c2784afa1ae65a9a51449fc3229498f562121319 ok"
+[pose.with.draw]
+art = "art/sprite-customer-22-bank1.png"
+size = [32, 32]
 
-[[frame_checks]]
-lines = "sprite-customer-6e@1 GO01 18cceffc5835be48ec321169b045d2d427f803405a0fe4c3a453cd216884f32b ok"
+[[pose]]
+name = "scene_customer-22-bank1-2"
+
+[[pose.with]]
+shows = [[{ pose = "scene_customer-1e-bank1", count = 1, dx = -32 }]]
+
+[pose.with.draw]
+art = "art/sprite-scene_customer-22-bank1.png"
+size = [32, 32]
+
+[[pose]]
+name = "customer-22-bank1-2"
+
+[[pose.with]]
+shows = [[{ body = "ashslugger", pose = "customer-3c-1" }]]
+
+[pose.with.draw]
+art = "art/sprite-customer-22-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "greyhat", pose = "customer-30-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-30-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "navyhat", pose = "customer-7a-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-7a-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "greenmohawk", pose = "customer-84-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-84-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "redpin", pose = "customer-8c-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-8c-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "greyjacket", pose = "customer-94-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-94-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "mop", pose = "customer-9c-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-9c-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "ashslugger", pose = "customer-b0-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-b0-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "cobalttackle", pose = "customer-b8-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-b8-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "bluehoop", pose = "customer-c0-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-c0-bank1.png"
+size = [32, 32]
+
+[[pose.with]]
+shows = [[{ body = "curlracket", pose = "customer-c8-bank1" }]]
+
+[pose.with.draw]
+art = "art/hands/sprite-customer-22-with-c8-bank1.png"
+size = [32, 32]
+
+[[pose]]
+name = "customer-6e-bank1"
+art = "art/sprite-customer-6e-bank1.png"
+size = [32, 32]
+picture = "GO01"
+fit = "model"
+
+[pose.check]
+sha256 = "18cceffc5835be48ec321169b045d2d427f803405a0fe4c3a453cd216884f32b"
+says = "ok"

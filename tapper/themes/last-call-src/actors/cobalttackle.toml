@@ -1,8 +1,8 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "cobalttackle"
 identity = "cobalttackle"
-shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
 pictures = ["DO01", "DO02", "ES01", "ES02", "ES03", "ES04", "GF05", "HB11"]
+body = "cobalttackle"
 
 [[figure]]
 name = "beer-helmet-bank1"
@@ -46,12 +46,10 @@ at = [0, 0]
 [[figure]]
 name = "guest-drink-b9-bank1"
 depth = 1
-anchors = ["sprite-customer-b9@1"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -59,7 +57,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -85,95 +82,120 @@ child = "arm-sprite-customer-24-bank1"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = """
-#+ recolor sprite-customer-b9 box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-b9 box=23,13,27,16 2=- 10=-"""
+[[pose]]
+name = "recolor"
 
-[[art]]
-lines = "# The second room's helmeted player, bank 1, drinking as customer-b9@1: guest_beer.py helmet-bank1."
+[[pose.recolor]]
+box = [22, 3, 31, 11]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-[[art]]
-lines = """
+[[pose.recolor]]
+box = [23, 13, 27, 16]
+clear = [2, 10]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b8@1 art/sprite-customer-b8-bank1.png 32 32 0 0
+[[pose]]
+name = "customer-b8-bank1"
+art = "art/sprite-customer-b8-bank1.png"
+size = [32, 32]
+note = """
+The second room's helmeted player, bank 1, drinking as customer-b9@1: guest_beer.py helmet-bank1.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b9@1 art/sprite-customer-b9-bank1.png 32 32 0 0
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "DO02"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b4@1 art/sprite-customer-b4-bank1.png 32 32 0 0
+[pose.check]
+sha256 = "70fbde137e72bdbc6923fc443d6c39d3ae7bb088280e6001f1fe1b24ae55a132"
+says = "ok"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b5@1 art/sprite-customer-b5-bank1.png 32 32 0 0
+[[pose]]
+name = "customer-b9-bank1"
+art = "art/sprite-customer-b9-bank1.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b7@1 art/sprite-customer-b7-bank1.png 32 32 0 0"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "DO01"
+fit = "model"
 
-[[art]]
-lines = """
+[pose.check]
+sha256 = "c4f7abbeaf541b7edb18ffbfe7d031fb380284f71188fe1a276c5e020fa403d9"
+says = "ok"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-b6@1 art/sprite-customer-b6-bank1.png 32 32 0 0"""
+[[pose]]
+name = "customer-b4-bank1"
+art = "art/sprite-customer-b4-bank1.png"
+size = [32, 32]
+note = """
 
-[[art]]
-lines = "pic sprite-customer-bb@1 art/sprite-customer-bb-bank1.png 32 32 0 0"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "ES01"
+fit = "model"
 
-[[art]]
-lines = "pic sprite-customer-ba@1 art/sprite-customer-ba-bank1.png 32 32 0 0"
+[pose.check]
+sha256 = "8b81ccf3a9234cc05b70f2f7d8eac594a4aa7f7b4c6ee6bf4578f5a7b6589463"
+says = "ok"
 
-[[made_from]]
-lines = """
-cell sheet-119 DO02 sprite-customer-b8@1
-fit model sprite-customer-b8@1"""
+[[pose]]
+name = "customer-b5-bank1"
+art = "art/sprite-customer-b5-bank1.png"
+size = [32, 32]
+note = """
 
-[[made_from]]
-lines = """
-cell sheet-119 DO01 sprite-customer-b9@1
-fit model sprite-customer-b9@1
-cell sheet-149 ES01 sprite-customer-b4@1
-fit model sprite-customer-b4@1
-cell sheet-149 ES02 sprite-customer-b5@1
-fit model sprite-customer-b5@1
-cell sheet-149 ES04 sprite-customer-b7@1
-fit model sprite-customer-b7@1"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "ES02"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-149 ES03 sprite-customer-b6@1
-fit model sprite-customer-b6@1"""
+[pose.check]
+sha256 = "d3a75bc3241486487702e11ae2f931dc8e61933dc6191c315b281bf16796b479"
+says = "ok"
 
-[[made_from]]
-lines = """
-cell sheet-210 HB11 sprite-customer-bb@1
-fit model sprite-customer-bb@1"""
+[[pose]]
+name = "customer-b7-bank1"
+art = "art/sprite-customer-b7-bank1.png"
+size = [32, 32]
+note = """
 
-[[made_from]]
-lines = """
-cell sheet-188 GF05 sprite-customer-ba@1
-fit model sprite-customer-ba@1"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "ES04"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-b4@1 ES01 8b81ccf3a9234cc05b70f2f7d8eac594a4aa7f7b4c6ee6bf4578f5a7b6589463 ok"
+[pose.check]
+sha256 = "ba343e4a1c9b9102025bfd353dfbd2a238613539586345be00310a6ad91f357a"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-b5@1 ES02 d3a75bc3241486487702e11ae2f931dc8e61933dc6191c315b281bf16796b479 ok"
+[[pose]]
+name = "customer-b6-bank1"
+art = "art/sprite-customer-b6-bank1.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-b6@1 ES03 dba8ffd72679f83c2d469ac5eb2ea0012424843ba38c27ef3ce8fdb8e3ad722f ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "ES03"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-b7@1 ES04 ba343e4a1c9b9102025bfd353dfbd2a238613539586345be00310a6ad91f357a ok"
+[pose.check]
+sha256 = "dba8ffd72679f83c2d469ac5eb2ea0012424843ba38c27ef3ce8fdb8e3ad722f"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-b8@1 DO02 70fbde137e72bdbc6923fc443d6c39d3ae7bb088280e6001f1fe1b24ae55a132 ok"
+[[pose]]
+name = "customer-bb-bank1"
+art = "art/sprite-customer-bb-bank1.png"
+size = [32, 32]
+picture = "HB11"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-b9@1 DO01 c4f7abbeaf541b7edb18ffbfe7d031fb380284f71188fe1a276c5e020fa403d9 ok"
+[pose.check]
+sha256 = "50019e2faac127840a765aeca0bbe861e65bcabd5741ddca0383275145854467"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-ba@1 GF05 2e7c06191d35f0f2f91bd401006abfcf1476d03e17bda8ff57baf7aec92cd72a ok"
+[[pose]]
+name = "customer-ba-bank1"
+art = "art/sprite-customer-ba-bank1.png"
+size = [32, 32]
+picture = "GF05"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-bb@1 HB11 50019e2faac127840a765aeca0bbe861e65bcabd5741ddca0383275145854467 ok"
+[pose.check]
+sha256 = "2e7c06191d35f0f2f91bd401006abfcf1476d03e17bda8ff57baf7aec92cd72a"
+says = "ok"

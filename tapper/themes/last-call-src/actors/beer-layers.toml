@@ -1,14 +1,54 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "beer-layers"
 pictures = ["beer-layers"]
+body = "beer-layers"
 
-[[art]]
-lines = """
-pic sprite-bonus_object-7f art/obj/beer-7f.png 32 32 0 0
-pic sprite-bonus_object-21 art/obj/beer-21.png 32 32 0 0
-pic sprite-bonus_object-0b art/obj/beer-0b.png 32 32 0 0
-pic sprite-bonus_object-0c art/obj/beer-0c.png 32 32 0 0
-pic sprite-bartender_part-0d art/obj/foam-0d.png 32 32 0 0"""
+[[pose]]
+name = "beer-7f"
+art = "art/obj/beer-7f.png"
+size = [32, 32]
 
-[[made_from]]
-lines = "placed sprite-bartender_part-0d sprite-bonus_object-22 sprite-bonus_object-57 sprite-bonus_object-58 sprite-bonus_object-59 sprite-bonus_object-69 sprite-bartender_part-0a"
+[[pose]]
+name = "beer-21"
+art = "art/obj/beer-21.png"
+size = [32, 32]
+
+[[pose]]
+name = "beer-0b"
+art = "art/obj/beer-0b.png"
+size = [32, 32]
+
+[[pose]]
+name = "beer-0c"
+art = "art/obj/beer-0c.png"
+size = [32, 32]
+
+[[pose]]
+name = "foam-0d"
+art = "art/obj/foam-0d.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "bonus_object-22"
+placed = true
+
+[[pose]]
+name = "bonus_object-57"
+placed = true
+
+[[pose]]
+name = "bonus_object-58"
+placed = true
+
+[[pose]]
+name = "bonus_object-59"
+placed = true
+
+[[pose]]
+name = "bonus_object-69"
+placed = true
+
+[[pose]]
+name = "bartender_part-0a"
+placed = true

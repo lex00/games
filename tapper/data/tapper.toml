@@ -1,0 +1,4024 @@
+format = "gp-data 1"
+set = "tapper"
+
+[[body]]
+name = "arm-sprite-customer-24-bank0"
+
+[[body]]
+name = "arm-sprite-customer-24-bank1"
+
+[[body]]
+name = "arm-sprite-customer-24-bank3"
+
+[[body]]
+name = "ashslugger"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-23"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-23"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-scene_customer-23"]
+
+[[body.pose]]
+name = "mug-held-2"
+builds = ["sprite-scene_customer-23"]
+
+[[body.pose]]
+name = "recolor-3"
+builds = ["sprite-bonus_object-23"]
+
+[[body.pose]]
+name = "mug-held-3"
+builds = ["sprite-bonus_object-23"]
+
+[[body.pose]]
+name = "recolor-4"
+builds = ["sprite-customer-b1"]
+
+[[body.pose]]
+name = "glass-24"
+builds = ["sprite-customer-24"]
+
+[[body.pose]]
+name = "recolor-5"
+builds = ["sprite-customer-24@2"]
+
+[[body.pose]]
+name = "recolor-6"
+builds = ["sprite-bonus_object-24"]
+
+[[body.pose]]
+name = "mug-held-4"
+builds = ["sprite-customer-23@1"]
+
+[[body.pose]]
+name = "mug-held-5"
+builds = ["sprite-scene_customer-23@1"]
+
+[[body.pose]]
+name = "customer-23-with-b0-bank1"
+builds = ["sprite-customer-23@1"]
+
+[[body.pose]]
+name = "customer-24-with-85-bank1"
+builds = ["sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-b2-bank1"
+builds = ["sprite-customer-b2@1"]
+
+[[body.pose]]
+name = "customer-af-bank1"
+builds = ["sprite-customer-af@1"]
+
+[[body.pose]]
+name = "customer-ae-bank1"
+builds = ["sprite-customer-ae@1"]
+
+[[body.pose]]
+name = "customer-ad-bank1"
+builds = ["sprite-customer-ad@1"]
+
+[[body.pose]]
+name = "customer-ac-bank1"
+builds = ["sprite-customer-ac@1"]
+
+[[body.pose]]
+name = "customer-b1-bank1"
+builds = ["sprite-customer-b1@1"]
+
+[[body.pose]]
+name = "customer-b0-bank1"
+builds = ["sprite-customer-b0@1"]
+
+[[body.pose]]
+name = "scene_customer-24"
+builds = ["sprite-scene_customer-24"]
+
+[[body.pose]]
+name = "customer-23-bank1"
+builds = ["sprite-customer-23@1"]
+
+[[body.pose]]
+name = "scene_customer-23-bank1"
+builds = ["sprite-scene_customer-23@1"]
+
+[[body.pose]]
+name = "customer-24-bank1"
+builds = ["sprite-customer-24@1"]
+
+[[body.pose]]
+name = "scene_customer-24-bank1"
+builds = ["sprite-scene_customer-24@1"]
+
+[[body.pose]]
+name = "customer-b3-bank1"
+builds = ["sprite-customer-b3@1"]
+
+[[body.pose]]
+name = "bonus_object-1f"
+builds = ["sprite-bonus_object-1f"]
+
+[[body.pose]]
+name = "bonus_object-10"
+builds = ["sprite-bonus_object-10"]
+
+[[body.pose]]
+name = "bonus_object-14"
+builds = ["sprite-bonus_object-14"]
+
+[[body.pose]]
+name = "bonus_object-17"
+builds = ["sprite-bonus_object-17"]
+
+[[body.pose]]
+name = "customer-3c-1"
+builds = ["sprite-customer-3c@1"]
+
+[[body.pose]]
+name = "customer-3d-1"
+builds = ["sprite-customer-3d@1"]
+
+[[body.figure]]
+name = "guest-drink-b1-bank1"
+anchors = ["sprite-customer-b1@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body.figure]]
+name = "scene-drink"
+anchors = ["sprite-scene_customer-24"]
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "auburnracket"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-c9"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor-3"
+builds = ["sprite-scene_customer-24@3"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-23@3"]
+
+[[body.pose]]
+name = "mug-held-2"
+builds = ["sprite-scene_customer-23@3"]
+
+[[body.pose]]
+name = "scene_customer-24-bank3"
+builds = ["sprite-scene_customer-24@3"]
+
+[[body.pose]]
+name = "customer-24-bank3"
+builds = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-23-bank3"
+builds = ["sprite-customer-23@3"]
+
+[[body.pose]]
+name = "scene_customer-23-bank3"
+builds = ["sprite-scene_customer-23@3"]
+
+[[body.pose]]
+name = "customer-23-with-b0-bank3"
+builds = ["sprite-customer-23@3"]
+
+[[body.pose]]
+name = "customer-24-with-85-bank3"
+builds = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "scene_customer-24-bank3-2"
+builds = ["sprite-scene_customer-24@3"]
+
+[[body.pose]]
+name = "customer-23-bank3-2"
+builds = ["sprite-customer-23@3"]
+
+[[body.pose]]
+name = "scene_customer-23-bank3-2"
+builds = ["sprite-scene_customer-23@3"]
+
+[[body.pose]]
+name = "customer-c5-bank3"
+builds = ["sprite-customer-c5@3"]
+
+[[body.pose]]
+name = "customer-c9-bank3"
+builds = ["sprite-customer-c9@3"]
+
+[[body.pose]]
+name = "customer-c8-bank3"
+builds = ["sprite-customer-c8@3"]
+
+[[body.pose]]
+name = "customer-c4-bank3"
+builds = ["sprite-customer-c4@3"]
+
+[[body.pose]]
+name = "customer-c7-bank3"
+builds = ["sprite-customer-c7@3"]
+
+[[body.pose]]
+name = "customer-ca-bank3"
+builds = ["sprite-customer-ca@3"]
+
+[[body.pose]]
+name = "customer-cb-bank3"
+builds = ["sprite-customer-cb@3"]
+
+[[body.pose]]
+name = "customer-c6-bank3"
+builds = ["sprite-customer-c6@3"]
+
+[[body.figure]]
+name = "guest-drink-c9-bank3"
+anchors = ["sprite-customer-c9@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bartender"
+
+[[body.pose]]
+name = "tap-06"
+builds = ["sprite-bartender_part-06"]
+
+[[body.pose]]
+name = "tap-03"
+builds = ["sprite-bartender_part-03"]
+
+[[body.pose]]
+name = "pour-02"
+builds = ["sprite-bartender_part-02"]
+
+[[body.pose]]
+name = "pour-05"
+builds = ["sprite-bartender_part-05"]
+
+[[body.pose]]
+name = "bartender-a04"
+builds = ["sprite-bonus_object-5d"]
+
+[[body.pose]]
+name = "blank"
+builds = ["sprite-bonus_object-5c"]
+
+[[body.pose]]
+name = "blank-2"
+builds = ["sprite-bonus_object-5e"]
+
+[[body.pose]]
+name = "bartender-a05"
+builds = ["sprite-bonus_object-60"]
+
+[[body.pose]]
+name = "blank-3"
+builds = ["sprite-bonus_object-5f"]
+
+[[body.pose]]
+name = "blank-4"
+builds = ["sprite-bonus_object-61"]
+
+[[body.pose]]
+name = "bartender-a06"
+builds = ["sprite-bonus_object-63"]
+
+[[body.pose]]
+name = "blank-5"
+builds = ["sprite-bonus_object-62"]
+
+[[body.pose]]
+name = "blank-6"
+builds = ["sprite-bonus_object-64"]
+
+[[body.pose]]
+name = "bartender-a07"
+builds = ["sprite-bonus_object-66"]
+
+[[body.pose]]
+name = "blank-7"
+builds = ["sprite-bonus_object-65"]
+
+[[body.pose]]
+name = "blank-8"
+builds = ["sprite-bonus_object-67"]
+
+[[body.pose]]
+name = "bartender-first"
+builds = ["sprite-bonus_object-5b"]
+
+[[body.pose]]
+name = "blank-9"
+builds = ["sprite-bonus_object-5a"]
+
+[[body.pose]]
+name = "bartender_part-24"
+builds = ["sprite-bartender_part-24"]
+
+[[body.pose]]
+name = "bartender_part-08"
+builds = ["sprite-bartender_part-08"]
+
+[[body.pose]]
+name = "bartender_part-25"
+builds = ["sprite-bartender_part-25"]
+
+[[body.pose]]
+name = "player-07"
+builds = ["sprite-player-07"]
+
+[[body.pose]]
+name = "bartender_part-36"
+builds = ["sprite-bartender_part-36"]
+
+[[body.pose]]
+name = "player-34"
+builds = ["sprite-player-34"]
+
+[[body.pose]]
+name = "bartender_part-45"
+builds = ["sprite-bartender_part-45"]
+
+[[body.pose]]
+name = "bartender_part-46"
+builds = ["sprite-bartender_part-46"]
+
+[[body.pose]]
+name = "player-44"
+builds = ["sprite-player-44"]
+
+[[body.pose]]
+name = "bartender_part-47"
+builds = ["sprite-bartender_part-47"]
+
+[[body.pose]]
+name = "bartender_part-48"
+builds = ["sprite-bartender_part-48"]
+
+[[body.pose]]
+name = "bartender_part-49"
+builds = ["sprite-bartender_part-49"]
+
+[[body.pose]]
+name = "bartender_part-4a"
+builds = ["sprite-bartender_part-4a"]
+
+[[body.pose]]
+name = "bartender_part-4b"
+builds = ["sprite-bartender_part-4b"]
+
+[[body.pose]]
+name = "bartender_part-4c"
+builds = ["sprite-bartender_part-4c"]
+
+[[body.pose]]
+name = "bartender_part-02"
+builds = ["sprite-bartender_part-02"]
+
+[[body.pose]]
+name = "bartender_part-03"
+builds = ["sprite-bartender_part-03"]
+
+[[body.pose]]
+name = "bartender_part-0f"
+builds = ["sprite-bartender_part-0f"]
+
+[[body.pose]]
+name = "player-01"
+builds = ["sprite-player-01"]
+
+[[body.pose]]
+name = "bartender_part-05"
+builds = ["sprite-bartender_part-05"]
+
+[[body.pose]]
+name = "bartender_part-06"
+builds = ["sprite-bartender_part-06"]
+
+[[body.pose]]
+name = "player-04"
+builds = ["sprite-player-04"]
+
+[[body.pose]]
+name = "bartender_part-27"
+builds = ["sprite-bartender_part-27"]
+
+[[body.pose]]
+name = "player-26"
+builds = ["sprite-player-26"]
+
+[[body.pose]]
+name = "player-40"
+builds = ["sprite-player-40"]
+
+[[body.pose]]
+name = "bartender_part-24-2"
+builds = ["sprite-bartender_part-24"]
+
+[[body.pose]]
+name = "player-41"
+builds = ["sprite-player-41"]
+
+[[body.pose]]
+name = "player-42"
+builds = ["sprite-player-42"]
+
+[[body.pose]]
+name = "player-43"
+builds = ["sprite-player-43"]
+
+[[body.pose]]
+name = "bartender_part-72"
+builds = ["sprite-bartender_part-72"]
+
+[[body.pose]]
+name = "player-71"
+builds = ["sprite-player-71"]
+
+[[body.pose]]
+name = "bartender_part-a2"
+builds = ["sprite-bartender_part-a2"]
+
+[[body.pose]]
+name = "player-a1"
+builds = ["sprite-player-a1"]
+
+[[body.pose]]
+name = "bartender_part-a4"
+builds = ["sprite-bartender_part-a4"]
+
+[[body.pose]]
+name = "player-a3"
+builds = ["sprite-player-a3"]
+
+[[body.pose]]
+name = "bartender_part-19"
+builds = ["sprite-bartender_part-19"]
+
+[[body.pose]]
+name = "player-18"
+builds = ["sprite-player-18"]
+
+[[body.pose]]
+name = "bartender_part-3f"
+builds = ["sprite-bartender_part-3f"]
+
+[[body.pose]]
+name = "player-33"
+builds = ["sprite-player-33"]
+
+[[body.pose]]
+name = "bartender_part-37"
+builds = ["sprite-bartender_part-37"]
+
+[[body.pose]]
+name = "player-35"
+builds = ["sprite-player-35"]
+
+[[body.pose]]
+name = "bartender_part-24-with-customer-1f-bank0"
+builds = ["sprite-bartender_part-24"]
+
+[[body.pose]]
+name = "player-44-with-bartender_part-47"
+builds = ["sprite-player-44"]
+
+[[body.pose]]
+name = "bartender_part-0f-with-bartender_part-05"
+builds = ["sprite-bartender_part-0f"]
+
+[[body.pose]]
+name = "bartender_part-25-with-player-40"
+builds = ["sprite-bartender_part-25"]
+
+[[body.pose]]
+name = "bartender_part-0f-with-bartender_part-24"
+builds = ["sprite-bartender_part-0f"]
+
+[[body.pose]]
+name = "bartender_part-46-kick"
+builds = ["sprite-bartender_part-46"]
+
+[[body.pose]]
+name = "blank-10"
+builds = ["sprite-bartender_part-45"]
+
+[[body.pose]]
+name = "player-43-with-bartender_part-45"
+builds = ["sprite-player-43"]
+
+[[body.pose]]
+name = "player-40-with-bartender_part-0f"
+builds = ["sprite-player-40"]
+
+[[body.pose]]
+name = "bartender_part-0f-with-player-40"
+builds = ["sprite-bartender_part-0f"]
+
+[[body.pose]]
+name = "player-01-3"
+builds = ["sprite-player-01@3"]
+
+[[body.pose]]
+name = "bartender_part-02-3"
+builds = ["sprite-bartender_part-02@3"]
+
+[[body.pose]]
+name = "bartender_part-03-3"
+builds = ["sprite-bartender_part-03@3"]
+
+[[body.pose]]
+name = "player-04-3"
+builds = ["sprite-player-04@3"]
+
+[[body.pose]]
+name = "bartender_part-05-3"
+builds = ["sprite-bartender_part-05@3"]
+
+[[body.pose]]
+name = "bartender_part-06-3"
+builds = ["sprite-bartender_part-06@3"]
+
+[[body.pose]]
+name = "bartender_part-0f-3"
+builds = ["sprite-bartender_part-0f@3"]
+
+[[body.pose]]
+name = "scene_customer-24"
+builds = ["sprite-scene_customer-24"]
+
+[[body.figure]]
+name = "server-drink"
+anchors = ["sprite-player-41"]
+
+[[body]]
+name = "beer-bigmouth"
+
+[[body]]
+name = "beer-crested"
+
+[[body]]
+name = "beer-flattop"
+
+[[body]]
+name = "beer-layers"
+
+[[body.pose]]
+name = "beer-7f"
+builds = ["sprite-bonus_object-7f"]
+
+[[body.pose]]
+name = "beer-21"
+builds = ["sprite-bonus_object-21"]
+
+[[body.pose]]
+name = "beer-0b"
+builds = ["sprite-bonus_object-0b"]
+
+[[body.pose]]
+name = "beer-0c"
+builds = ["sprite-bonus_object-0c"]
+
+[[body.pose]]
+name = "foam-0d"
+builds = ["sprite-bartender_part-0d"]
+
+[[body.pose]]
+name = "bonus_object-22"
+builds = ["sprite-bonus_object-22"]
+
+[[body.pose]]
+name = "bonus_object-57"
+builds = ["sprite-bonus_object-57"]
+
+[[body.pose]]
+name = "bonus_object-58"
+builds = ["sprite-bonus_object-58"]
+
+[[body.pose]]
+name = "bonus_object-59"
+builds = ["sprite-bonus_object-59"]
+
+[[body.pose]]
+name = "bonus_object-69"
+builds = ["sprite-bonus_object-69"]
+
+[[body.pose]]
+name = "bartender_part-0a"
+builds = ["sprite-bartender_part-0a"]
+
+[[body]]
+name = "beer-mop"
+
+[[body]]
+name = "beer-redfin"
+
+[[body]]
+name = "beer-safetypin"
+
+[[body]]
+name = "beer-spikes"
+
+[[body]]
+name = "beer-stalkeye"
+
+[[body]]
+name = "bighat"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-31"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "recolor-3"
+builds = ["sprite-scene_customer-24@0"]
+
+[[body.pose]]
+name = "customer-23-with-c8-bank0"
+builds = ["sprite-customer-23@0"]
+
+[[body.pose]]
+name = "customer-24-with-8d-bank0"
+builds = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-23@0"]
+
+[[body.pose]]
+name = "mug-held-2"
+builds = ["sprite-scene_customer-23@0"]
+
+[[body.pose]]
+name = "customer-23-bank0"
+builds = ["sprite-customer-23@0"]
+
+[[body.pose]]
+name = "scene_customer-23-bank0"
+builds = ["sprite-scene_customer-23@0"]
+
+[[body.pose]]
+name = "customer-2c-bank0"
+builds = ["sprite-customer-2c@0"]
+
+[[body.pose]]
+name = "customer-2d-bank0"
+builds = ["sprite-customer-2d@0"]
+
+[[body.pose]]
+name = "customer-2e-bank0"
+builds = ["sprite-customer-2e@0"]
+
+[[body.pose]]
+name = "customer-2f-bank0"
+builds = ["sprite-customer-2f@0"]
+
+[[body.pose]]
+name = "customer-32-bank0"
+builds = ["sprite-customer-32@0"]
+
+[[body.pose]]
+name = "customer-6f-bank0"
+builds = ["sprite-customer-6f@0"]
+
+[[body.pose]]
+name = "customer-24-bank0"
+builds = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "scene_customer-24-bank0"
+builds = ["sprite-scene_customer-24@0"]
+
+[[body.pose]]
+name = "customer-30-bank0"
+builds = ["sprite-customer-30@0"]
+
+[[body.pose]]
+name = "customer-31-bank0"
+builds = ["sprite-customer-31@0"]
+
+[[body.pose]]
+name = "customer-7a-0"
+builds = ["sprite-customer-7a@0"]
+
+[[body.pose]]
+name = "customer-7e-0"
+builds = ["sprite-customer-7e@0"]
+
+[[body.figure]]
+name = "guest-drink-31-bank0"
+anchors = ["sprite-customer-31@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bigmouth"
+shares = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-f1"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-f1"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-customer-ed"]
+
+[[body.pose]]
+name = "mug-held-2"
+builds = ["sprite-customer-f1@3"]
+
+[[body.pose]]
+name = "customer-ef"
+builds = ["sprite-customer-ef"]
+
+[[body.pose]]
+name = "customer-ee-bank3"
+builds = ["sprite-customer-ee@3"]
+
+[[body.pose]]
+name = "customer-e8-bank3"
+builds = ["sprite-customer-e8@3"]
+
+[[body.pose]]
+name = "customer-e9-bank3"
+builds = ["sprite-customer-e9@3"]
+
+[[body.pose]]
+name = "customer-ea-bank3"
+builds = ["sprite-customer-ea@3"]
+
+[[body.pose]]
+name = "customer-eb-bank3"
+builds = ["sprite-customer-eb@3"]
+
+[[body.pose]]
+name = "customer-ed-bank3"
+builds = ["sprite-customer-ed@3"]
+
+[[body.pose]]
+name = "customer-ec-bank3"
+builds = ["sprite-customer-ec@3"]
+
+[[body.pose]]
+name = "customer-f1-bank3"
+builds = ["sprite-customer-f1@3"]
+
+[[body.pose]]
+name = "customer-f0-bank3"
+builds = ["sprite-customer-f0@3"]
+
+[[body.pose]]
+name = "customer-ef-bank3"
+builds = ["sprite-customer-ef@3"]
+
+[[body.figure]]
+name = "guest-drink-ed-bank3"
+anchors = ["sprite-customer-ed@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bigmouthback"
+
+[[body.pose]]
+name = "customer-ef-bank0"
+builds = ["sprite-customer-ef@0"]
+
+[[body]]
+name = "bluecrest"
+shares = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-fb"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-fb"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-customer-f7"]
+
+[[body.pose]]
+name = "customer-f5"
+builds = ["sprite-customer-f5"]
+
+[[body.pose]]
+name = "mug-held-2"
+builds = ["sprite-customer-fb@3"]
+
+[[body.pose]]
+name = "customer-f3-bank3"
+builds = ["sprite-customer-f3@3"]
+
+[[body.pose]]
+name = "customer-f2-bank3"
+builds = ["sprite-customer-f2@3"]
+
+[[body.pose]]
+name = "customer-f4-bank3"
+builds = ["sprite-customer-f4@3"]
+
+[[body.pose]]
+name = "customer-f5-bank3"
+builds = ["sprite-customer-f5@3"]
+
+[[body.pose]]
+name = "customer-f8-bank3"
+builds = ["sprite-customer-f8@3"]
+
+[[body.pose]]
+name = "customer-fa-bank3"
+builds = ["sprite-customer-fa@3"]
+
+[[body.pose]]
+name = "customer-f6-bank3"
+builds = ["sprite-customer-f6@3"]
+
+[[body.pose]]
+name = "customer-fb-bank3"
+builds = ["sprite-customer-fb@3"]
+
+[[body.pose]]
+name = "customer-f7-bank3"
+builds = ["sprite-customer-f7@3"]
+
+[[body.pose]]
+name = "legend-f5"
+builds = ["sprite-legend-f5"]
+
+[[body.pose]]
+name = "legend-f5-3"
+builds = ["sprite-legend-f5@3"]
+
+[[body.figure]]
+name = "guest-drink-f7-bank3"
+anchors = ["sprite-customer-f7@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bluehat"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-31-bank3"
+builds = ["sprite-customer-31@3"]
+
+[[body.pose]]
+name = "customer-2c-bank3"
+builds = ["sprite-customer-2c@3"]
+
+[[body.pose]]
+name = "customer-2f-bank3"
+builds = ["sprite-customer-2f@3"]
+
+[[body.pose]]
+name = "customer-30-bank3"
+builds = ["sprite-customer-30@3"]
+
+[[body.pose]]
+name = "customer-2e-bank3"
+builds = ["sprite-customer-2e@3"]
+
+[[body.pose]]
+name = "customer-32-bank3"
+builds = ["sprite-customer-32@3"]
+
+[[body.pose]]
+name = "customer-2d-bank3"
+builds = ["sprite-customer-2d@3"]
+
+[[body.pose]]
+name = "customer-6f-bank3"
+builds = ["sprite-customer-6f@3"]
+
+[[body.figure]]
+name = "guest-drink-31-bank3"
+anchors = ["sprite-customer-31@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bluehoop"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-c1"]
+
+[[body.pose]]
+name = "customer-c2"
+builds = ["sprite-customer-c2"]
+
+[[body.pose]]
+name = "customer-bc-bank1"
+builds = ["sprite-customer-bc@1"]
+
+[[body.pose]]
+name = "customer-bd-bank1"
+builds = ["sprite-customer-bd@1"]
+
+[[body.pose]]
+name = "customer-be-bank1"
+builds = ["sprite-customer-be@1"]
+
+[[body.pose]]
+name = "legend-be-bank1"
+builds = ["sprite-legend-be@1"]
+
+[[body.pose]]
+name = "customer-c1-bank1"
+builds = ["sprite-customer-c1@1"]
+
+[[body.pose]]
+name = "customer-c0-bank1"
+builds = ["sprite-customer-c0@1"]
+
+[[body.pose]]
+name = "customer-bf-bank1"
+builds = ["sprite-customer-bf@1"]
+
+[[body.pose]]
+name = "customer-c2-bank1"
+builds = ["sprite-customer-c2@1"]
+
+[[body.pose]]
+name = "customer-c3-bank1"
+builds = ["sprite-customer-c3@1"]
+
+[[body.figure]]
+name = "guest-drink-c1-bank1"
+anchors = ["sprite-customer-c1@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bluejacket"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-95"]
+
+[[body.pose]]
+name = "customer-90-bank3"
+builds = ["sprite-customer-90@3"]
+
+[[body.pose]]
+name = "customer-91-bank3"
+builds = ["sprite-customer-91@3"]
+
+[[body.pose]]
+name = "customer-92-bank3"
+builds = ["sprite-customer-92@3"]
+
+[[body.pose]]
+name = "customer-93-bank3"
+builds = ["sprite-customer-93@3"]
+
+[[body.pose]]
+name = "customer-96-bank3"
+builds = ["sprite-customer-96@3"]
+
+[[body.pose]]
+name = "customer-95-bank3"
+builds = ["sprite-customer-95@3"]
+
+[[body.pose]]
+name = "customer-94-bank3"
+builds = ["sprite-customer-94@3"]
+
+[[body.pose]]
+name = "customer-97-bank3"
+builds = ["sprite-customer-97@3"]
+
+[[body.figure]]
+name = "guest-drink-95-bank3"
+anchors = ["sprite-customer-95@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "blueround"
+shares = ["sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-e3"]
+
+[[body.pose]]
+name = "mug-23"
+builds = ["sprite-customer-e7@1"]
+
+[[body.pose]]
+name = "customer-e2-bank1-with-customer-e6-bank1"
+builds = ["sprite-customer-e2@1"]
+
+[[body.pose]]
+name = "customer-e2-bank1"
+builds = ["sprite-customer-e2@1"]
+
+[[body.pose]]
+name = "customer-e7-bank1"
+builds = ["sprite-customer-e7@1"]
+
+[[body.pose]]
+name = "customer-e6-bank1"
+builds = ["sprite-customer-e6@1"]
+
+[[body.pose]]
+name = "customer-de-bank1"
+builds = ["sprite-customer-de@1"]
+
+[[body.pose]]
+name = "customer-df-bank1"
+builds = ["sprite-customer-df@1"]
+
+[[body.pose]]
+name = "customer-e0-bank1"
+builds = ["sprite-customer-e0@1"]
+
+[[body.pose]]
+name = "customer-e1-bank1"
+builds = ["sprite-customer-e1@1"]
+
+[[body.pose]]
+name = "customer-e4-bank1"
+builds = ["sprite-customer-e4@1"]
+
+[[body.pose]]
+name = "customer-e3-bank1"
+builds = ["sprite-customer-e3@1"]
+
+[[body.pose]]
+name = "customer-e5-bank1"
+builds = ["sprite-customer-e5@1"]
+
+[[body.figure]]
+name = "guest-drink-e3-bank1"
+anchors = ["sprite-customer-e3@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "bonus-cans"
+shares = ["sprite-bonus_object-59"]
+
+[[body.pose]]
+name = "can-57"
+builds = ["sprite-bonus_object-57"]
+
+[[body.pose]]
+name = "can-58"
+builds = ["sprite-bonus_object-58"]
+
+[[body.pose]]
+name = "can-59"
+builds = ["sprite-bonus_object-59"]
+
+[[body]]
+name = "bonus-spray"
+shares = ["sprite-bonus_object-5c", "sprite-bonus_object-5e", "sprite-bonus_object-5f", "sprite-bonus_object-61", "sprite-bonus_object-62", "sprite-bonus_object-64", "sprite-bonus_object-65", "sprite-bonus_object-67"]
+
+[[body.pose]]
+name = "blank"
+builds = ["sprite-bonus_object-68"]
+
+[[body.pose]]
+name = "spray-69"
+builds = ["sprite-bonus_object-69"]
+
+[[body.pose]]
+name = "blank-2"
+builds = ["sprite-bartender_part-00"]
+
+[[body.pose]]
+name = "blank-3"
+builds = ["sprite-dancer-00"]
+
+[[body.pose]]
+name = "blank-4"
+builds = ["sprite-mug-00"]
+
+[[body.pose]]
+name = "blank-5"
+builds = ["sprite-player-00"]
+
+[[body.pose]]
+name = "blank-6"
+builds = ["sprite-tap-00"]
+
+[[body.pose]]
+name = "player-68"
+builds = ["sprite-player-68"]
+
+[[body]]
+name = "break-burst"
+
+[[body.pose]]
+name = "break-burst"
+builds = ["sprite-mug-12"]
+
+[[body.pose]]
+name = "break-burst-2"
+builds = ["sprite-bonus_object-12"]
+
+[[body]]
+name = "break-shatter"
+
+[[body.pose]]
+name = "break-shatter"
+builds = ["sprite-mug-13"]
+
+[[body.pose]]
+name = "break-shatter-2"
+builds = ["sprite-mug-11"]
+
+[[body.pose]]
+name = "break-fall-flipped"
+builds = ["sprite-mug-13"]
+
+[[body.pose]]
+name = "break-shatter-3"
+builds = ["sprite-bonus_object-13"]
+
+[[body.pose]]
+name = "break-shatter-4"
+builds = ["sprite-bonus_object-11"]
+
+[[body.pose]]
+name = "break-fall-flipped-2"
+builds = ["sprite-bonus_object-13"]
+
+[[body.pose]]
+name = "bonus_object-12"
+builds = ["sprite-bonus_object-12"]
+
+[[body]]
+name = "card"
+
+[[body.pose]]
+name = "none"
+builds = ["sprite-bar_end-74"]
+
+[[body.pose]]
+name = "none-2"
+builds = ["sprite-bar_end-7b"]
+
+[[body]]
+name = "cheerleader"
+
+[[body.pose]]
+name = "bonus_object-cc"
+builds = ["sprite-bonus_object-cc"]
+
+[[body.pose]]
+name = "bonus_object-cd"
+builds = ["sprite-bonus_object-cd"]
+
+[[body.pose]]
+name = "bonus_object-ce"
+builds = ["sprite-bonus_object-ce"]
+
+[[body.pose]]
+name = "dancer-cc"
+builds = ["sprite-dancer-cc"]
+
+[[body.pose]]
+name = "dancer-cd"
+builds = ["sprite-dancer-cd"]
+
+[[body.pose]]
+name = "dancer-ce"
+builds = ["sprite-dancer-ce"]
+
+[[body.pose]]
+name = "dancer-cf"
+builds = ["sprite-dancer-cf"]
+
+[[body.pose]]
+name = "dancer-d0"
+builds = ["sprite-dancer-d0"]
+
+[[body.pose]]
+name = "dancer-d1"
+builds = ["sprite-dancer-d1"]
+
+[[body.pose]]
+name = "dancer-d2"
+builds = ["sprite-dancer-d2"]
+
+[[body.pose]]
+name = "dancer-d3"
+builds = ["sprite-dancer-d3"]
+
+[[body]]
+name = "cobalttackle"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-b9"]
+
+[[body.pose]]
+name = "customer-b8-bank1"
+builds = ["sprite-customer-b8@1"]
+
+[[body.pose]]
+name = "customer-b9-bank1"
+builds = ["sprite-customer-b9@1"]
+
+[[body.pose]]
+name = "customer-b4-bank1"
+builds = ["sprite-customer-b4@1"]
+
+[[body.pose]]
+name = "customer-b5-bank1"
+builds = ["sprite-customer-b5@1"]
+
+[[body.pose]]
+name = "customer-b7-bank1"
+builds = ["sprite-customer-b7@1"]
+
+[[body.pose]]
+name = "customer-b6-bank1"
+builds = ["sprite-customer-b6@1"]
+
+[[body.pose]]
+name = "customer-bb-bank1"
+builds = ["sprite-customer-bb@1"]
+
+[[body.pose]]
+name = "customer-ba-bank1"
+builds = ["sprite-customer-ba@1"]
+
+[[body.figure]]
+name = "guest-drink-b9-bank1"
+anchors = ["sprite-customer-b9@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "cowboy"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-1f"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-scene_customer-1f"]
+
+[[body.pose]]
+name = "glass-1f"
+builds = ["sprite-scene_customer-1f"]
+
+[[body.pose]]
+name = "recolor-3"
+builds = ["sprite-bonus_object-1f"]
+
+[[body.pose]]
+name = "glass-1f-2"
+builds = ["sprite-bonus_object-1f"]
+
+[[body.pose]]
+name = "recolor-4"
+builds = ["sprite-scene_customer-24@2"]
+
+[[body.pose]]
+name = "glass-1f-3"
+builds = ["sprite-scene_customer-1f@3"]
+
+[[body.pose]]
+name = "customer-1f-bank3"
+builds = ["sprite-customer-1f@3"]
+
+[[body.pose]]
+name = "scene_customer-1f-bank3"
+builds = ["sprite-scene_customer-1f@3"]
+
+[[body.pose]]
+name = "customer-1e-bank3"
+builds = ["sprite-customer-1e@3"]
+
+[[body.pose]]
+name = "scene_customer-1e-bank3"
+builds = ["sprite-scene_customer-1e@3"]
+
+[[body.pose]]
+name = "customer-22-bank3"
+builds = ["sprite-customer-22@3"]
+
+[[body.pose]]
+name = "scene_customer-22-bank3"
+builds = ["sprite-scene_customer-22@3"]
+
+[[body.pose]]
+name = "customer-22-bank3-2"
+builds = ["sprite-customer-22@3"]
+
+[[body.pose]]
+name = "scene_customer-22-bank3-2"
+builds = ["sprite-scene_customer-22@3"]
+
+[[body.pose]]
+name = "customer-1a-bank3"
+builds = ["sprite-customer-1a@3"]
+
+[[body.pose]]
+name = "scene_customer-1a-bank3"
+builds = ["sprite-scene_customer-1a@3"]
+
+[[body.pose]]
+name = "customer-1b-bank3"
+builds = ["sprite-customer-1b@3"]
+
+[[body.pose]]
+name = "scene_customer-1b-bank3"
+builds = ["sprite-scene_customer-1b@3"]
+
+[[body.pose]]
+name = "customer-1c-bank3"
+builds = ["sprite-customer-1c@3"]
+
+[[body.pose]]
+name = "scene_customer-1c-bank3"
+builds = ["sprite-scene_customer-1c@3"]
+
+[[body.pose]]
+name = "customer-1d-bank3"
+builds = ["sprite-customer-1d@3"]
+
+[[body.pose]]
+name = "scene_customer-1d-bank3"
+builds = ["sprite-scene_customer-1d@3"]
+
+[[body.pose]]
+name = "customer-20-bank3"
+builds = ["sprite-customer-20@3"]
+
+[[body.pose]]
+name = "scene_customer-20-bank3"
+builds = ["sprite-scene_customer-20@3"]
+
+[[body.pose]]
+name = "customer-6e-bank3"
+builds = ["sprite-customer-6e@3"]
+
+[[body.pose]]
+name = "customer-24"
+builds = ["sprite-customer-24"]
+
+[[body.pose]]
+name = "customer-22"
+builds = ["sprite-customer-22"]
+
+[[body.pose]]
+name = "scene_customer-1e"
+builds = ["sprite-scene_customer-1e"]
+
+[[body.pose]]
+name = "scene_customer-22"
+builds = ["sprite-scene_customer-22"]
+
+[[body.pose]]
+name = "customer-1e"
+builds = ["sprite-customer-1e"]
+
+[[body.pose]]
+name = "customer-23"
+builds = ["sprite-customer-23"]
+
+[[body.pose]]
+name = "scene_customer-23"
+builds = ["sprite-scene_customer-23"]
+
+[[body.pose]]
+name = "customer-24-3"
+builds = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "scene_customer-24-3"
+builds = ["sprite-scene_customer-24@3"]
+
+[[body.pose]]
+name = "customer-23-3"
+builds = ["sprite-customer-23@3"]
+
+[[body.pose]]
+name = "scene_customer-23-3"
+builds = ["sprite-scene_customer-23@3"]
+
+[[body.figure]]
+name = "guest-drink-1f-bank3"
+anchors = ["sprite-customer-1f@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "crested"
+shares = ["sprite-customer-24@1"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-fb@1"]
+
+[[body.pose]]
+name = "customer-f9"
+builds = ["sprite-customer-f9"]
+
+[[body.pose]]
+name = "customer-f3-bank1"
+builds = ["sprite-customer-f3@1"]
+
+[[body.pose]]
+name = "customer-f2-bank1"
+builds = ["sprite-customer-f2@1"]
+
+[[body.pose]]
+name = "customer-f4-bank1"
+builds = ["sprite-customer-f4@1"]
+
+[[body.pose]]
+name = "customer-f5-bank1"
+builds = ["sprite-customer-f5@1"]
+
+[[body.pose]]
+name = "customer-f8-bank1"
+builds = ["sprite-customer-f8@1"]
+
+[[body.pose]]
+name = "customer-fa-bank1"
+builds = ["sprite-customer-fa@1"]
+
+[[body.pose]]
+name = "customer-f9-bank1"
+builds = ["sprite-customer-f9@1"]
+
+[[body.pose]]
+name = "customer-f6-bank1"
+builds = ["sprite-customer-f6@1"]
+
+[[body.pose]]
+name = "customer-fb-bank1"
+builds = ["sprite-customer-fb@1"]
+
+[[body.pose]]
+name = "customer-f7-bank1"
+builds = ["sprite-customer-f7@1"]
+
+[[body.pose]]
+name = "legend-f5-1"
+builds = ["sprite-legend-f5@1"]
+
+[[body.figure]]
+name = "guest-drink-f7-bank1"
+anchors = ["sprite-customer-f7@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "crestedback"
+
+[[body.pose]]
+name = "customer-f9-bank3"
+builds = ["sprite-customer-f9@3"]
+
+[[body]]
+name = "crestedlegend"
+
+[[body.pose]]
+name = "legend-f5-bank1"
+builds = ["sprite-legend-f5@1"]
+
+[[body.pose]]
+name = "legend-f5"
+builds = ["sprite-legend-f5"]
+
+[[body.pose]]
+name = "legend-f5-bank0"
+builds = ["sprite-legend-f5@0"]
+
+[[body.pose]]
+name = "legend-f5-bank3"
+builds = ["sprite-legend-f5@3"]
+
+[[body]]
+name = "crimsontackle"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-ba-bank3"
+builds = ["sprite-customer-ba@3"]
+
+[[body.pose]]
+name = "customer-b9-bank3"
+builds = ["sprite-customer-b9@3"]
+
+[[body.pose]]
+name = "customer-b8-bank3"
+builds = ["sprite-customer-b8@3"]
+
+[[body.pose]]
+name = "customer-b4-bank3"
+builds = ["sprite-customer-b4@3"]
+
+[[body.pose]]
+name = "customer-b5-bank3"
+builds = ["sprite-customer-b5@3"]
+
+[[body.pose]]
+name = "customer-b6-bank3"
+builds = ["sprite-customer-b6@3"]
+
+[[body.pose]]
+name = "customer-b7-bank3"
+builds = ["sprite-customer-b7@3"]
+
+[[body.pose]]
+name = "customer-bb-bank3"
+builds = ["sprite-customer-bb@3"]
+
+[[body.figure]]
+name = "guest-drink-b9-bank3"
+anchors = ["sprite-customer-b9@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "curlracket"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-c9-bank1"
+builds = ["sprite-customer-c9@1"]
+
+[[body.pose]]
+name = "customer-c4-bank1"
+builds = ["sprite-customer-c4@1"]
+
+[[body.pose]]
+name = "customer-c5-bank1"
+builds = ["sprite-customer-c5@1"]
+
+[[body.pose]]
+name = "customer-c7-bank1"
+builds = ["sprite-customer-c7@1"]
+
+[[body.pose]]
+name = "customer-ca-bank1"
+builds = ["sprite-customer-ca@1"]
+
+[[body.pose]]
+name = "customer-c6-bank1"
+builds = ["sprite-customer-c6@1"]
+
+[[body.pose]]
+name = "customer-c8-bank1"
+builds = ["sprite-customer-c8@1"]
+
+[[body.pose]]
+name = "customer-cb-bank1"
+builds = ["sprite-customer-cb@1"]
+
+[[body.figure]]
+name = "guest-drink-c9-bank1"
+anchors = ["sprite-customer-c9@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "dancer"
+
+[[body.pose]]
+name = "dancer-fc-bank3"
+builds = ["sprite-dancer-fc@3"]
+
+[[body.pose]]
+name = "dancer-fd-bank3"
+builds = ["sprite-dancer-fd@3"]
+
+[[body.pose]]
+name = "dancer-fe-bank3"
+builds = ["sprite-dancer-fe@3"]
+
+[[body.pose]]
+name = "dancer-ff-bank3"
+builds = ["sprite-dancer-ff@3"]
+
+[[body]]
+name = "drink-bands"
+
+[[body.pose]]
+name = "band"
+builds = ["sprite-bonus_object-15"]
+
+[[body.pose]]
+name = "letter-a"
+builds = ["letter-A"]
+
+[[body.pose]]
+name = "letter-b"
+builds = ["letter-B"]
+
+[[body.pose]]
+name = "letter-c"
+builds = ["letter-C"]
+
+[[body.pose]]
+name = "letter-d"
+builds = ["letter-D"]
+
+[[body.pose]]
+name = "letter-e"
+builds = ["letter-E"]
+
+[[body.pose]]
+name = "letter-f"
+builds = ["letter-F"]
+
+[[body.pose]]
+name = "letter-g"
+builds = ["letter-G"]
+
+[[body.pose]]
+name = "customer-1f-2"
+builds = ["sprite-customer-1f@2"]
+
+[[body.pose]]
+name = "customer-31-2"
+builds = ["sprite-customer-31@2"]
+
+[[body.pose]]
+name = "customer-3d-2"
+builds = ["sprite-customer-3d@2"]
+
+[[body.pose]]
+name = "customer-7e-2"
+builds = ["sprite-customer-7e@2"]
+
+[[body.pose]]
+name = "customer-85-2"
+builds = ["sprite-customer-85@2"]
+
+[[body.pose]]
+name = "customer-8d-2"
+builds = ["sprite-customer-8d@2"]
+
+[[body.pose]]
+name = "customer-95-2"
+builds = ["sprite-customer-95@2"]
+
+[[body.pose]]
+name = "customer-9d-2"
+builds = ["sprite-customer-9d@2"]
+
+[[body.pose]]
+name = "customer-b9-2"
+builds = ["sprite-customer-b9@2"]
+
+[[body.pose]]
+name = "customer-d9-2"
+builds = ["sprite-customer-d9@2"]
+
+[[body.pose]]
+name = "customer-e3-2"
+builds = ["sprite-customer-e3@2"]
+
+[[body.pose]]
+name = "customer-ed-2"
+builds = ["sprite-customer-ed@2"]
+
+[[body.pose]]
+name = "customer-f7-2"
+builds = ["sprite-customer-f7@2"]
+
+[[body]]
+name = "drops"
+
+[[body.pose]]
+name = "blank"
+builds = ["sprite-bonus_object-6d"]
+
+[[body]]
+name = "duck"
+
+[[body.pose]]
+name = "mug-73"
+builds = ["sprite-mug-73"]
+
+[[body.pose]]
+name = "mug-75"
+builds = ["sprite-mug-75"]
+
+[[body]]
+name = "flattop"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-85"]
+
+[[body.pose]]
+name = "customer-82-bank0"
+builds = ["sprite-customer-82@0"]
+
+[[body.pose]]
+name = "customer-86-bank0"
+builds = ["sprite-customer-86@0"]
+
+[[body.pose]]
+name = "customer-85-bank0"
+builds = ["sprite-customer-85@0"]
+
+[[body.pose]]
+name = "customer-84-bank0"
+builds = ["sprite-customer-84@0"]
+
+[[body.pose]]
+name = "customer-87-bank0"
+builds = ["sprite-customer-87@0"]
+
+[[body.pose]]
+name = "customer-80-bank0"
+builds = ["sprite-customer-80@0"]
+
+[[body.pose]]
+name = "customer-81-bank0"
+builds = ["sprite-customer-81@0"]
+
+[[body.pose]]
+name = "customer-83-bank0"
+builds = ["sprite-customer-83@0"]
+
+[[body.figure]]
+name = "guest-drink-85-bank0"
+anchors = ["sprite-customer-85@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "font"
+
+[[body]]
+name = "goldpin"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-8d"]
+
+[[body.pose]]
+name = "customer-8f"
+builds = ["sprite-customer-8f"]
+
+[[body.pose]]
+name = "customer-89"
+builds = ["sprite-customer-89"]
+
+[[body.pose]]
+name = "customer-88-bank0"
+builds = ["sprite-customer-88@0"]
+
+[[body.pose]]
+name = "customer-89-bank0"
+builds = ["sprite-customer-89@0"]
+
+[[body.pose]]
+name = "customer-8a-bank0"
+builds = ["sprite-customer-8a@0"]
+
+[[body.pose]]
+name = "customer-8b-bank0"
+builds = ["sprite-customer-8b@0"]
+
+[[body.pose]]
+name = "customer-8e-bank0"
+builds = ["sprite-customer-8e@0"]
+
+[[body.pose]]
+name = "customer-8d-bank0"
+builds = ["sprite-customer-8d@0"]
+
+[[body.pose]]
+name = "customer-8c-bank0"
+builds = ["sprite-customer-8c@0"]
+
+[[body.pose]]
+name = "customer-8f-bank0"
+builds = ["sprite-customer-8f@0"]
+
+[[body.pose]]
+name = "legend-89"
+builds = ["sprite-legend-89"]
+
+[[body.pose]]
+name = "legend-89-0"
+builds = ["sprite-legend-89@0"]
+
+[[body.figure]]
+name = "guest-drink-8d-bank0"
+anchors = ["sprite-customer-8d@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "goldracket"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-c5-bank0"
+builds = ["sprite-customer-c5@0"]
+
+[[body.pose]]
+name = "customer-c7-bank0"
+builds = ["sprite-customer-c7@0"]
+
+[[body.pose]]
+name = "customer-c4-bank0"
+builds = ["sprite-customer-c4@0"]
+
+[[body.pose]]
+name = "customer-c8-bank0"
+builds = ["sprite-customer-c8@0"]
+
+[[body.pose]]
+name = "customer-c6-bank0"
+builds = ["sprite-customer-c6@0"]
+
+[[body.pose]]
+name = "customer-c9-bank0"
+builds = ["sprite-customer-c9@0"]
+
+[[body.pose]]
+name = "customer-cb-bank0"
+builds = ["sprite-customer-cb@0"]
+
+[[body.pose]]
+name = "customer-ca-bank0"
+builds = ["sprite-customer-ca@0"]
+
+[[body]]
+name = "greencrest"
+shares = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-fb@0"]
+
+[[body.pose]]
+name = "customer-f3-bank0"
+builds = ["sprite-customer-f3@0"]
+
+[[body.pose]]
+name = "customer-f2-bank0"
+builds = ["sprite-customer-f2@0"]
+
+[[body.pose]]
+name = "customer-f4-bank0"
+builds = ["sprite-customer-f4@0"]
+
+[[body.pose]]
+name = "customer-f5-bank0"
+builds = ["sprite-customer-f5@0"]
+
+[[body.pose]]
+name = "customer-f8-bank0"
+builds = ["sprite-customer-f8@0"]
+
+[[body.pose]]
+name = "customer-fa-bank0"
+builds = ["sprite-customer-fa@0"]
+
+[[body.pose]]
+name = "customer-f6-bank0"
+builds = ["sprite-customer-f6@0"]
+
+[[body.pose]]
+name = "customer-fb-bank0"
+builds = ["sprite-customer-fb@0"]
+
+[[body.pose]]
+name = "customer-f7-bank0"
+builds = ["sprite-customer-f7@0"]
+
+[[body.pose]]
+name = "customer-f9-bank0"
+builds = ["sprite-customer-f9@0"]
+
+[[body.pose]]
+name = "legend-f5-0"
+builds = ["sprite-legend-f5@0"]
+
+[[body.figure]]
+name = "guest-drink-f7-bank0"
+anchors = ["sprite-customer-f7@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "greendancer"
+
+[[body.pose]]
+name = "dancer-fc-bank1"
+builds = ["sprite-dancer-fc@1"]
+
+[[body.pose]]
+name = "dancer-fd-bank1"
+builds = ["sprite-dancer-fd@1"]
+
+[[body.pose]]
+name = "dancer-fe-bank1"
+builds = ["sprite-dancer-fe@1"]
+
+[[body.pose]]
+name = "dancer-ff-bank1"
+builds = ["sprite-dancer-ff@1"]
+
+[[body]]
+name = "greengrin"
+shares = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-f1@0"]
+
+[[body.pose]]
+name = "customer-ee-bank0"
+builds = ["sprite-customer-ee@0"]
+
+[[body.pose]]
+name = "customer-e8-bank0"
+builds = ["sprite-customer-e8@0"]
+
+[[body.pose]]
+name = "customer-e9-bank0"
+builds = ["sprite-customer-e9@0"]
+
+[[body.pose]]
+name = "customer-ea-bank0"
+builds = ["sprite-customer-ea@0"]
+
+[[body.pose]]
+name = "customer-eb-bank0"
+builds = ["sprite-customer-eb@0"]
+
+[[body.pose]]
+name = "customer-ed-bank0"
+builds = ["sprite-customer-ed@0"]
+
+[[body.pose]]
+name = "customer-ec-bank0"
+builds = ["sprite-customer-ec@0"]
+
+[[body.pose]]
+name = "customer-f1-bank0"
+builds = ["sprite-customer-f1@0"]
+
+[[body.pose]]
+name = "customer-f0-bank0"
+builds = ["sprite-customer-f0@0"]
+
+[[body.figure]]
+name = "guest-drink-ed-bank0"
+anchors = ["sprite-customer-ed@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "greenmohawk"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-82-bank1"
+builds = ["sprite-customer-82@1"]
+
+[[body.pose]]
+name = "customer-86-bank1"
+builds = ["sprite-customer-86@1"]
+
+[[body.pose]]
+name = "customer-85-bank1"
+builds = ["sprite-customer-85@1"]
+
+[[body.pose]]
+name = "customer-84-bank1"
+builds = ["sprite-customer-84@1"]
+
+[[body.pose]]
+name = "customer-80-bank1"
+builds = ["sprite-customer-80@1"]
+
+[[body.pose]]
+name = "customer-81-bank1"
+builds = ["sprite-customer-81@1"]
+
+[[body.pose]]
+name = "customer-83-bank1"
+builds = ["sprite-customer-83@1"]
+
+[[body.pose]]
+name = "customer-87-bank1"
+builds = ["sprite-customer-87@1"]
+
+[[body.figure]]
+name = "guest-drink-85-bank1"
+anchors = ["sprite-customer-85@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "greenslugger"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-b1-bank0"
+builds = ["sprite-customer-b1@0"]
+
+[[body.pose]]
+name = "customer-b0-bank0"
+builds = ["sprite-customer-b0@0"]
+
+[[body.pose]]
+name = "customer-b3-bank0"
+builds = ["sprite-customer-b3@0"]
+
+[[body.pose]]
+name = "customer-ac-bank0"
+builds = ["sprite-customer-ac@0"]
+
+[[body.pose]]
+name = "customer-ad-bank0"
+builds = ["sprite-customer-ad@0"]
+
+[[body.pose]]
+name = "customer-ae-bank0"
+builds = ["sprite-customer-ae@0"]
+
+[[body.pose]]
+name = "customer-af-bank0"
+builds = ["sprite-customer-af@0"]
+
+[[body.pose]]
+name = "customer-b2-bank0"
+builds = ["sprite-customer-b2@0"]
+
+[[body]]
+name = "greenstalk"
+shares = ["sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-dd"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-dd"]
+
+[[body.pose]]
+name = "recolor-2"
+builds = ["sprite-customer-d9"]
+
+[[body.pose]]
+name = "mug-held-2"
+builds = ["sprite-customer-dd@1"]
+
+[[body.pose]]
+name = "customer-d4-bank1"
+builds = ["sprite-customer-d4@1"]
+
+[[body.pose]]
+name = "customer-d5-bank1"
+builds = ["sprite-customer-d5@1"]
+
+[[body.pose]]
+name = "customer-d6-bank1"
+builds = ["sprite-customer-d6@1"]
+
+[[body.pose]]
+name = "customer-d7-bank1"
+builds = ["sprite-customer-d7@1"]
+
+[[body.pose]]
+name = "customer-da-bank1"
+builds = ["sprite-customer-da@1"]
+
+[[body.pose]]
+name = "customer-d9-bank1"
+builds = ["sprite-customer-d9@1"]
+
+[[body.pose]]
+name = "customer-d8-bank1"
+builds = ["sprite-customer-d8@1"]
+
+[[body.pose]]
+name = "customer-dd-bank1"
+builds = ["sprite-customer-dd@1"]
+
+[[body.pose]]
+name = "customer-dc-bank1"
+builds = ["sprite-customer-dc@1"]
+
+[[body.pose]]
+name = "customer-db-bank1"
+builds = ["sprite-customer-db@1"]
+
+[[body.figure]]
+name = "guest-drink-d9-bank1"
+anchors = ["sprite-customer-d9@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "greygrin"
+shares = ["sprite-customer-24@1"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-f1@1"]
+
+[[body.pose]]
+name = "customer-ee-bank1"
+builds = ["sprite-customer-ee@1"]
+
+[[body.pose]]
+name = "customer-e8-bank1"
+builds = ["sprite-customer-e8@1"]
+
+[[body.pose]]
+name = "customer-e9-bank1"
+builds = ["sprite-customer-e9@1"]
+
+[[body.pose]]
+name = "customer-ea-bank1"
+builds = ["sprite-customer-ea@1"]
+
+[[body.pose]]
+name = "customer-eb-bank1"
+builds = ["sprite-customer-eb@1"]
+
+[[body.pose]]
+name = "customer-ed-bank1"
+builds = ["sprite-customer-ed@1"]
+
+[[body.pose]]
+name = "customer-ec-bank1"
+builds = ["sprite-customer-ec@1"]
+
+[[body.pose]]
+name = "customer-f1-bank1"
+builds = ["sprite-customer-f1@1"]
+
+[[body.pose]]
+name = "customer-f0-bank1"
+builds = ["sprite-customer-f0@1"]
+
+[[body.pose]]
+name = "customer-ef-bank1"
+builds = ["sprite-customer-ef@1"]
+
+[[body.figure]]
+name = "guest-drink-ed-bank1"
+anchors = ["sprite-customer-ed@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "greyhat"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-30-bank1"
+builds = ["sprite-customer-30@1"]
+
+[[body.pose]]
+name = "customer-2c-bank1"
+builds = ["sprite-customer-2c@1"]
+
+[[body.pose]]
+name = "customer-2f-bank1"
+builds = ["sprite-customer-2f@1"]
+
+[[body.pose]]
+name = "customer-32-bank1"
+builds = ["sprite-customer-32@1"]
+
+[[body.pose]]
+name = "customer-31-bank1"
+builds = ["sprite-customer-31@1"]
+
+[[body.pose]]
+name = "customer-2e-bank1"
+builds = ["sprite-customer-2e@1"]
+
+[[body.pose]]
+name = "customer-2d-bank1"
+builds = ["sprite-customer-2d@1"]
+
+[[body.pose]]
+name = "customer-6f-bank1"
+builds = ["sprite-customer-6f@1"]
+
+[[body.figure]]
+name = "guest-drink-31-bank1"
+anchors = ["sprite-customer-31@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "greyjacket"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-90-bank1"
+builds = ["sprite-customer-90@1"]
+
+[[body.pose]]
+name = "customer-91-bank1"
+builds = ["sprite-customer-91@1"]
+
+[[body.pose]]
+name = "customer-92-bank1"
+builds = ["sprite-customer-92@1"]
+
+[[body.pose]]
+name = "customer-93-bank1"
+builds = ["sprite-customer-93@1"]
+
+[[body.pose]]
+name = "customer-96-bank1"
+builds = ["sprite-customer-96@1"]
+
+[[body.pose]]
+name = "customer-95-bank1"
+builds = ["sprite-customer-95@1"]
+
+[[body.pose]]
+name = "customer-94-bank1"
+builds = ["sprite-customer-94@1"]
+
+[[body.pose]]
+name = "customer-97-bank1"
+builds = ["sprite-customer-97@1"]
+
+[[body.figure]]
+name = "guest-drink-95-bank1"
+anchors = ["sprite-customer-95@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "guest-glass"
+
+[[body]]
+name = "mop"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-9d"]
+
+[[body.pose]]
+name = "customer-98-bank1"
+builds = ["sprite-customer-98@1"]
+
+[[body.pose]]
+name = "customer-99-bank1"
+builds = ["sprite-customer-99@1"]
+
+[[body.pose]]
+name = "customer-9a-bank1"
+builds = ["sprite-customer-9a@1"]
+
+[[body.pose]]
+name = "customer-9b-bank1"
+builds = ["sprite-customer-9b@1"]
+
+[[body.pose]]
+name = "customer-9e-bank1"
+builds = ["sprite-customer-9e@1"]
+
+[[body.pose]]
+name = "customer-9d-bank1"
+builds = ["sprite-customer-9d@1"]
+
+[[body.pose]]
+name = "customer-9c-bank1"
+builds = ["sprite-customer-9c@1"]
+
+[[body.pose]]
+name = "customer-9f-bank1"
+builds = ["sprite-customer-9f@1"]
+
+[[body.figure]]
+name = "guest-drink-9d-bank1"
+anchors = ["sprite-customer-9d@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "mug-clear"
+
+[[body.pose]]
+name = "mug-14"
+builds = ["sprite-mug-14"]
+
+[[body.pose]]
+name = "mug-17"
+builds = ["sprite-mug-17"]
+
+[[body.pose]]
+name = "mug-10"
+builds = ["sprite-mug-10"]
+
+[[body.pose]]
+name = "mug-10-2"
+builds = ["sprite-bonus_object-10"]
+
+[[body.pose]]
+name = "mug-14-2"
+builds = ["sprite-bonus_object-14"]
+
+[[body.pose]]
+name = "mug-17-2"
+builds = ["sprite-bonus_object-17"]
+
+[[body.pose]]
+name = "mug-17-behind-bank0-0"
+builds = ["sprite-mug-17"]
+
+[[body.pose]]
+name = "mug-17-3"
+builds = ["sprite-legend-17"]
+
+[[body.pose]]
+name = "bonus_object-7f"
+builds = ["sprite-bonus_object-7f"]
+
+[[body.pose]]
+name = "bonus_object-21"
+builds = ["sprite-bonus_object-21"]
+
+[[body.pose]]
+name = "bonus_object-0b"
+builds = ["sprite-bonus_object-0b"]
+
+[[body.pose]]
+name = "bonus_object-0c"
+builds = ["sprite-bonus_object-0c"]
+
+[[body]]
+name = "mug-full"
+
+[[body.pose]]
+name = "mug-0e"
+builds = ["sprite-mug-0e"]
+
+[[body.pose]]
+name = "mug-16"
+builds = ["sprite-mug-16"]
+
+[[body.pose]]
+name = "mug-14"
+builds = ["sprite-mug-14"]
+
+[[body.pose]]
+name = "mug-17"
+builds = ["sprite-mug-17"]
+
+[[body.pose]]
+name = "mug-10"
+builds = ["sprite-mug-10"]
+
+[[body.pose]]
+name = "mug-11"
+builds = ["sprite-mug-11"]
+
+[[body.pose]]
+name = "mug-12"
+builds = ["sprite-mug-12"]
+
+[[body.pose]]
+name = "mug-13"
+builds = ["sprite-mug-13"]
+
+[[body]]
+name = "navyhat"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-7e"]
+
+[[body.pose]]
+name = "customer-78-bank1"
+builds = ["sprite-customer-78@1"]
+
+[[body.pose]]
+name = "legend-78-bank1"
+builds = ["sprite-legend-78@1"]
+
+[[body.pose]]
+name = "customer-79-bank1"
+builds = ["sprite-customer-79@1"]
+
+[[body.pose]]
+name = "customer-7e-bank1"
+builds = ["sprite-customer-7e@1"]
+
+[[body.pose]]
+name = "customer-7a-bank1"
+builds = ["sprite-customer-7a@1"]
+
+[[body.pose]]
+name = "customer-77-bank1"
+builds = ["sprite-customer-77@1"]
+
+[[body.pose]]
+name = "customer-76-bank1"
+builds = ["sprite-customer-76@1"]
+
+[[body.pose]]
+name = "customer-7c-bank1"
+builds = ["sprite-customer-7c@1"]
+
+[[body.pose]]
+name = "customer-7d-bank1"
+builds = ["sprite-customer-7d@1"]
+
+[[body.figure]]
+name = "guest-drink-7e-bank1"
+anchors = ["sprite-customer-7e@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "navyslugger"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-b3-bank3"
+builds = ["sprite-customer-b3@3"]
+
+[[body.pose]]
+name = "customer-b1-bank3"
+builds = ["sprite-customer-b1@3"]
+
+[[body.pose]]
+name = "customer-b0-bank3"
+builds = ["sprite-customer-b0@3"]
+
+[[body.pose]]
+name = "customer-ad-bank3"
+builds = ["sprite-customer-ad@3"]
+
+[[body.pose]]
+name = "customer-ae-bank3"
+builds = ["sprite-customer-ae@3"]
+
+[[body.pose]]
+name = "customer-af-bank3"
+builds = ["sprite-customer-af@3"]
+
+[[body.pose]]
+name = "customer-ac-bank3"
+builds = ["sprite-customer-ac@3"]
+
+[[body.pose]]
+name = "customer-b2-bank3"
+builds = ["sprite-customer-b2@3"]
+
+[[body.figure]]
+name = "guest-drink-b1-bank3"
+anchors = ["sprite-customer-b1@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "orangehat"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "glass-1f"
+builds = ["sprite-scene_customer-1f@1"]
+
+[[body.pose]]
+name = "customer-1a-bank1"
+builds = ["sprite-customer-1a@1"]
+
+[[body.pose]]
+name = "customer-1b-bank1"
+builds = ["sprite-customer-1b@1"]
+
+[[body.pose]]
+name = "customer-1d-bank1"
+builds = ["sprite-customer-1d@1"]
+
+[[body.pose]]
+name = "customer-20-bank1"
+builds = ["sprite-customer-20@1"]
+
+[[body.pose]]
+name = "customer-1f-bank1"
+builds = ["sprite-customer-1f@1"]
+
+[[body.pose]]
+name = "scene_customer-1f-bank1"
+builds = ["sprite-scene_customer-1f@1"]
+
+[[body.pose]]
+name = "customer-1e-bank1"
+builds = ["sprite-customer-1e@1"]
+
+[[body.pose]]
+name = "scene_customer-1e-bank1"
+builds = ["sprite-scene_customer-1e@1"]
+
+[[body.pose]]
+name = "customer-22-bank1"
+builds = ["sprite-customer-22@1"]
+
+[[body.pose]]
+name = "scene_customer-22-bank1"
+builds = ["sprite-scene_customer-22@1"]
+
+[[body.pose]]
+name = "customer-1c-bank1"
+builds = ["sprite-customer-1c@1"]
+
+[[body.pose]]
+name = "customer-22-with-30-bank1"
+builds = ["sprite-customer-22@1"]
+
+[[body.pose]]
+name = "scene_customer-22-bank1-2"
+builds = ["sprite-scene_customer-22@1"]
+
+[[body.pose]]
+name = "customer-22-bank1-2"
+builds = ["sprite-customer-22@1"]
+
+[[body.pose]]
+name = "customer-6e-bank1"
+builds = ["sprite-customer-6e@1"]
+
+[[body.figure]]
+name = "guest-drink-1f-bank1"
+anchors = ["sprite-customer-1f@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "plumhoop"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "legend-be-bank0"
+builds = ["sprite-legend-be@0"]
+
+[[body.pose]]
+name = "customer-c1-bank0"
+builds = ["sprite-customer-c1@0"]
+
+[[body.pose]]
+name = "customer-c0-bank0"
+builds = ["sprite-customer-c0@0"]
+
+[[body.pose]]
+name = "customer-c3-bank0"
+builds = ["sprite-customer-c3@0"]
+
+[[body.pose]]
+name = "customer-bc-bank0"
+builds = ["sprite-customer-bc@0"]
+
+[[body.pose]]
+name = "customer-bd-bank0"
+builds = ["sprite-customer-bd@0"]
+
+[[body.pose]]
+name = "customer-be-bank0"
+builds = ["sprite-customer-be@0"]
+
+[[body.pose]]
+name = "customer-bf-bank0"
+builds = ["sprite-customer-bf@0"]
+
+[[body.pose]]
+name = "customer-c2-bank0"
+builds = ["sprite-customer-c2@0"]
+
+[[body]]
+name = "plummop"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-9d-bank0"
+builds = ["sprite-customer-9d@0"]
+
+[[body.pose]]
+name = "customer-9c-bank0"
+builds = ["sprite-customer-9c@0"]
+
+[[body.pose]]
+name = "customer-98-bank0"
+builds = ["sprite-customer-98@0"]
+
+[[body.pose]]
+name = "customer-99-bank0"
+builds = ["sprite-customer-99@0"]
+
+[[body.pose]]
+name = "customer-9a-bank0"
+builds = ["sprite-customer-9a@0"]
+
+[[body.pose]]
+name = "customer-9b-bank0"
+builds = ["sprite-customer-9b@0"]
+
+[[body.pose]]
+name = "customer-9e-bank0"
+builds = ["sprite-customer-9e@0"]
+
+[[body.pose]]
+name = "customer-9f-bank0"
+builds = ["sprite-customer-9f@0"]
+
+[[body.figure]]
+name = "guest-drink-9d-bank0"
+anchors = ["sprite-customer-9d@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "plumround"
+shares = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "mug-23"
+builds = ["sprite-customer-e7@0"]
+
+[[body.pose]]
+name = "customer-e2-bank0-with-customer-e6-bank0"
+builds = ["sprite-customer-e2@0"]
+
+[[body.pose]]
+name = "customer-e2-bank0"
+builds = ["sprite-customer-e2@0"]
+
+[[body.pose]]
+name = "customer-e7-bank0"
+builds = ["sprite-customer-e7@0"]
+
+[[body.pose]]
+name = "customer-e6-bank0"
+builds = ["sprite-customer-e6@0"]
+
+[[body.pose]]
+name = "customer-de-bank0"
+builds = ["sprite-customer-de@0"]
+
+[[body.pose]]
+name = "customer-df-bank0"
+builds = ["sprite-customer-df@0"]
+
+[[body.pose]]
+name = "customer-e0-bank0"
+builds = ["sprite-customer-e0@0"]
+
+[[body.pose]]
+name = "customer-e1-bank0"
+builds = ["sprite-customer-e1@0"]
+
+[[body.pose]]
+name = "customer-e4-bank0"
+builds = ["sprite-customer-e4@0"]
+
+[[body.pose]]
+name = "customer-e3-bank0"
+builds = ["sprite-customer-e3@0"]
+
+[[body.pose]]
+name = "customer-e5-bank0"
+builds = ["sprite-customer-e5@0"]
+
+[[body.figure]]
+name = "guest-drink-e3-bank0"
+anchors = ["sprite-customer-e3@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "plumtackle"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-b8-bank0"
+builds = ["sprite-customer-b8@0"]
+
+[[body.pose]]
+name = "customer-b4-bank0"
+builds = ["sprite-customer-b4@0"]
+
+[[body.pose]]
+name = "customer-b9-bank0"
+builds = ["sprite-customer-b9@0"]
+
+[[body.pose]]
+name = "customer-b5-bank0"
+builds = ["sprite-customer-b5@0"]
+
+[[body.pose]]
+name = "customer-b6-bank0"
+builds = ["sprite-customer-b6@0"]
+
+[[body.pose]]
+name = "customer-b7-bank0"
+builds = ["sprite-customer-b7@0"]
+
+[[body.pose]]
+name = "customer-ba-bank0"
+builds = ["sprite-customer-ba@0"]
+
+[[body.pose]]
+name = "customer-bb-bank0"
+builds = ["sprite-customer-bb@0"]
+
+[[body.figure]]
+name = "guest-drink-b9-bank0"
+anchors = ["sprite-customer-b9@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "punkdancer"
+
+[[body.pose]]
+name = "dancer-a9"
+builds = ["sprite-dancer-a9"]
+
+[[body.pose]]
+name = "dancer-aa"
+builds = ["sprite-dancer-aa"]
+
+[[body.pose]]
+name = "dancer-a5"
+builds = ["sprite-dancer-a5"]
+
+[[body.pose]]
+name = "dancer-a6"
+builds = ["sprite-dancer-a6"]
+
+[[body.pose]]
+name = "dancer-a7"
+builds = ["sprite-dancer-a7"]
+
+[[body.pose]]
+name = "dancer-a8"
+builds = ["sprite-dancer-a8"]
+
+[[body]]
+name = "purplehat"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "recolor"
+builds = ["sprite-customer-3d"]
+
+[[body.pose]]
+name = "customer-3b-bank3"
+builds = ["sprite-customer-3b@3"]
+
+[[body.pose]]
+name = "customer-3e-bank3"
+builds = ["sprite-customer-3e@3"]
+
+[[body.pose]]
+name = "customer-3d-bank3"
+builds = ["sprite-customer-3d@3"]
+
+[[body.pose]]
+name = "customer-3c-bank3"
+builds = ["sprite-customer-3c@3"]
+
+[[body.pose]]
+name = "customer-3a-bank3"
+builds = ["sprite-customer-3a@3"]
+
+[[body.pose]]
+name = "customer-38-bank3"
+builds = ["sprite-customer-38@3"]
+
+[[body.pose]]
+name = "customer-39-bank3"
+builds = ["sprite-customer-39@3"]
+
+[[body.pose]]
+name = "customer-70-bank3"
+builds = ["sprite-customer-70@3"]
+
+[[body.figure]]
+name = "guest-drink-3d-bank3"
+anchors = ["sprite-customer-3d@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "purplemohawk"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-82-bank3"
+builds = ["sprite-customer-82@3"]
+
+[[body.pose]]
+name = "customer-86-bank3"
+builds = ["sprite-customer-86@3"]
+
+[[body.pose]]
+name = "customer-85-bank3"
+builds = ["sprite-customer-85@3"]
+
+[[body.pose]]
+name = "customer-84-bank3"
+builds = ["sprite-customer-84@3"]
+
+[[body.pose]]
+name = "customer-80-bank3"
+builds = ["sprite-customer-80@3"]
+
+[[body.pose]]
+name = "customer-81-bank3"
+builds = ["sprite-customer-81@3"]
+
+[[body.pose]]
+name = "customer-83-bank3"
+builds = ["sprite-customer-83@3"]
+
+[[body.pose]]
+name = "customer-87-bank3"
+builds = ["sprite-customer-87@3"]
+
+[[body.figure]]
+name = "guest-drink-85-bank3"
+anchors = ["sprite-customer-85@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "reddancer"
+
+[[body.pose]]
+name = "dancer-fc-bank0"
+builds = ["sprite-dancer-fc@0"]
+
+[[body.pose]]
+name = "dancer-fd-bank0"
+builds = ["sprite-dancer-fd@0"]
+
+[[body.pose]]
+name = "dancer-fe-bank0"
+builds = ["sprite-dancer-fe@0"]
+
+[[body.pose]]
+name = "dancer-ff-bank0"
+builds = ["sprite-dancer-ff@0"]
+
+[[body]]
+name = "redfin"
+shares = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "mug-23"
+builds = ["sprite-customer-e7@3"]
+
+[[body.pose]]
+name = "customer-e2-bank3-with-customer-e6-bank3"
+builds = ["sprite-customer-e2@3"]
+
+[[body.pose]]
+name = "customer-e2-bank3"
+builds = ["sprite-customer-e2@3"]
+
+[[body.pose]]
+name = "customer-e7-bank3"
+builds = ["sprite-customer-e7@3"]
+
+[[body.pose]]
+name = "customer-e6-bank3"
+builds = ["sprite-customer-e6@3"]
+
+[[body.pose]]
+name = "customer-de-bank3"
+builds = ["sprite-customer-de@3"]
+
+[[body.pose]]
+name = "customer-df-bank3"
+builds = ["sprite-customer-df@3"]
+
+[[body.pose]]
+name = "customer-e0-bank3"
+builds = ["sprite-customer-e0@3"]
+
+[[body.pose]]
+name = "customer-e1-bank3"
+builds = ["sprite-customer-e1@3"]
+
+[[body.pose]]
+name = "customer-e4-bank3"
+builds = ["sprite-customer-e4@3"]
+
+[[body.pose]]
+name = "customer-e3-bank3"
+builds = ["sprite-customer-e3@3"]
+
+[[body.pose]]
+name = "customer-e5-bank3"
+builds = ["sprite-customer-e5@3"]
+
+[[body.figure]]
+name = "guest-drink-e3-bank3"
+anchors = ["sprite-customer-e3@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "redhat"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-38-bank0"
+builds = ["sprite-customer-38@0"]
+
+[[body.pose]]
+name = "customer-39-bank0"
+builds = ["sprite-customer-39@0"]
+
+[[body.pose]]
+name = "customer-3d-bank0"
+builds = ["sprite-customer-3d@0"]
+
+[[body.pose]]
+name = "customer-3c-bank0"
+builds = ["sprite-customer-3c@0"]
+
+[[body.pose]]
+name = "customer-3a-bank0"
+builds = ["sprite-customer-3a@0"]
+
+[[body.pose]]
+name = "customer-3e-bank0"
+builds = ["sprite-customer-3e@0"]
+
+[[body.pose]]
+name = "customer-3b-bank0"
+builds = ["sprite-customer-3b@0"]
+
+[[body.pose]]
+name = "customer-70-bank0"
+builds = ["sprite-customer-70@0"]
+
+[[body.figure]]
+name = "guest-drink-3d-bank0"
+anchors = ["sprite-customer-3d@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "redhoop"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-c1-bank3"
+builds = ["sprite-customer-c1@3"]
+
+[[body.pose]]
+name = "customer-c0-bank3"
+builds = ["sprite-customer-c0@3"]
+
+[[body.pose]]
+name = "customer-bc-bank3"
+builds = ["sprite-customer-bc@3"]
+
+[[body.pose]]
+name = "customer-bd-bank3"
+builds = ["sprite-customer-bd@3"]
+
+[[body.pose]]
+name = "customer-be-bank3"
+builds = ["sprite-customer-be@3"]
+
+[[body.pose]]
+name = "legend-be-bank3"
+builds = ["sprite-legend-be@3"]
+
+[[body.pose]]
+name = "customer-bf-bank3"
+builds = ["sprite-customer-bf@3"]
+
+[[body.pose]]
+name = "customer-c3-bank3"
+builds = ["sprite-customer-c3@3"]
+
+[[body.pose]]
+name = "customer-c2-bank3"
+builds = ["sprite-customer-c2@3"]
+
+[[body.figure]]
+name = "guest-drink-c1-bank3"
+anchors = ["sprite-customer-c1@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "redmop"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-9d-bank3"
+builds = ["sprite-customer-9d@3"]
+
+[[body.pose]]
+name = "customer-9c-bank3"
+builds = ["sprite-customer-9c@3"]
+
+[[body.pose]]
+name = "customer-98-bank3"
+builds = ["sprite-customer-98@3"]
+
+[[body.pose]]
+name = "customer-99-bank3"
+builds = ["sprite-customer-99@3"]
+
+[[body.pose]]
+name = "customer-9a-bank3"
+builds = ["sprite-customer-9a@3"]
+
+[[body.pose]]
+name = "customer-9b-bank3"
+builds = ["sprite-customer-9b@3"]
+
+[[body.pose]]
+name = "customer-9e-bank3"
+builds = ["sprite-customer-9e@3"]
+
+[[body.pose]]
+name = "customer-9f-bank3"
+builds = ["sprite-customer-9f@3"]
+
+[[body.figure]]
+name = "guest-drink-9d-bank3"
+anchors = ["sprite-customer-9d@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "redpin"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-88-bank1"
+builds = ["sprite-customer-88@1"]
+
+[[body.pose]]
+name = "customer-89-bank1"
+builds = ["sprite-customer-89@1"]
+
+[[body.pose]]
+name = "customer-8a-bank1"
+builds = ["sprite-customer-8a@1"]
+
+[[body.pose]]
+name = "customer-8e-bank1"
+builds = ["sprite-customer-8e@1"]
+
+[[body.pose]]
+name = "customer-8d-bank1"
+builds = ["sprite-customer-8d@1"]
+
+[[body.pose]]
+name = "customer-8c-bank1"
+builds = ["sprite-customer-8c@1"]
+
+[[body.pose]]
+name = "customer-8f-bank1"
+builds = ["sprite-customer-8f@1"]
+
+[[body.pose]]
+name = "customer-8b-bank1"
+builds = ["sprite-customer-8b@1"]
+
+[[body.pose]]
+name = "legend-89-1"
+builds = ["sprite-legend-89@1"]
+
+[[body.figure]]
+name = "guest-drink-8d-bank1"
+anchors = ["sprite-customer-8d@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "redstalk"
+shares = ["sprite-customer-24@0"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-dd@0"]
+
+[[body.pose]]
+name = "customer-d4-bank0"
+builds = ["sprite-customer-d4@0"]
+
+[[body.pose]]
+name = "customer-d5-bank0"
+builds = ["sprite-customer-d5@0"]
+
+[[body.pose]]
+name = "customer-d6-bank0"
+builds = ["sprite-customer-d6@0"]
+
+[[body.pose]]
+name = "customer-d7-bank0"
+builds = ["sprite-customer-d7@0"]
+
+[[body.pose]]
+name = "customer-da-bank0"
+builds = ["sprite-customer-da@0"]
+
+[[body.pose]]
+name = "customer-d9-bank0"
+builds = ["sprite-customer-d9@0"]
+
+[[body.pose]]
+name = "customer-d8-bank0"
+builds = ["sprite-customer-d8@0"]
+
+[[body.pose]]
+name = "customer-dd-bank0"
+builds = ["sprite-customer-dd@0"]
+
+[[body.pose]]
+name = "customer-dc-bank0"
+builds = ["sprite-customer-dc@0"]
+
+[[body.pose]]
+name = "customer-db-bank0"
+builds = ["sprite-customer-db@0"]
+
+[[body.pose]]
+name = "customer-d9-1"
+builds = ["sprite-customer-d9@1"]
+
+[[body.pose]]
+name = "customer-ed-0"
+builds = ["sprite-customer-ed@0"]
+
+[[body.pose]]
+name = "customer-ed-1"
+builds = ["sprite-customer-ed@1"]
+
+[[body.pose]]
+name = "customer-f7-0"
+builds = ["sprite-customer-f7@0"]
+
+[[body.figure]]
+name = "guest-drink-d9-bank0"
+anchors = ["sprite-customer-d9@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "rosehat"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-7a-bank0"
+builds = ["sprite-customer-7a@0"]
+
+[[body.pose]]
+name = "customer-78-bank0"
+builds = ["sprite-customer-78@0"]
+
+[[body.pose]]
+name = "legend-78-bank0"
+builds = ["sprite-legend-78@0"]
+
+[[body.pose]]
+name = "customer-79-bank0"
+builds = ["sprite-customer-79@0"]
+
+[[body.pose]]
+name = "customer-7d-bank0"
+builds = ["sprite-customer-7d@0"]
+
+[[body.pose]]
+name = "customer-76-bank0"
+builds = ["sprite-customer-76@0"]
+
+[[body.pose]]
+name = "customer-7e-bank0"
+builds = ["sprite-customer-7e@0"]
+
+[[body.pose]]
+name = "customer-77-bank0"
+builds = ["sprite-customer-77@0"]
+
+[[body.pose]]
+name = "customer-7c-bank0"
+builds = ["sprite-customer-7c@0"]
+
+[[body.pose]]
+name = "customer-23-0"
+builds = ["sprite-customer-23@0"]
+
+[[body.pose]]
+name = "customer-24-0"
+builds = ["sprite-customer-24@0"]
+
+[[body.figure]]
+name = "guest-drink-7e-bank0"
+anchors = ["sprite-customer-7e@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "rusthat"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "glass-1f"
+builds = ["sprite-scene_customer-1f@0"]
+
+[[body.pose]]
+name = "customer-1a-bank0"
+builds = ["sprite-customer-1a@0"]
+
+[[body.pose]]
+name = "customer-1b-bank0"
+builds = ["sprite-customer-1b@0"]
+
+[[body.pose]]
+name = "customer-1c-bank0"
+builds = ["sprite-customer-1c@0"]
+
+[[body.pose]]
+name = "customer-1d-bank0"
+builds = ["sprite-customer-1d@0"]
+
+[[body.pose]]
+name = "customer-20-bank0"
+builds = ["sprite-customer-20@0"]
+
+[[body.pose]]
+name = "customer-1f-bank0"
+builds = ["sprite-customer-1f@0"]
+
+[[body.pose]]
+name = "scene_customer-1f-bank0"
+builds = ["sprite-scene_customer-1f@0"]
+
+[[body.pose]]
+name = "customer-1e-bank0"
+builds = ["sprite-customer-1e@0"]
+
+[[body.pose]]
+name = "scene_customer-1e-bank0"
+builds = ["sprite-scene_customer-1e@0"]
+
+[[body.pose]]
+name = "customer-22-bank0"
+builds = ["sprite-customer-22@0"]
+
+[[body.pose]]
+name = "scene_customer-22-bank0"
+builds = ["sprite-scene_customer-22@0"]
+
+[[body.pose]]
+name = "customer-22-bank0-2"
+builds = ["sprite-customer-22@0"]
+
+[[body.pose]]
+name = "scene_customer-22-bank0-2"
+builds = ["sprite-scene_customer-22@0"]
+
+[[body.pose]]
+name = "customer-22-bank0-3"
+builds = ["sprite-customer-22@0"]
+
+[[body.pose]]
+name = "customer-6e-bank0"
+builds = ["sprite-customer-6e@0"]
+
+[[body.figure]]
+name = "guest-drink-1f-bank0"
+anchors = ["sprite-customer-1f@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "safetypin"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-88-bank3"
+builds = ["sprite-customer-88@3"]
+
+[[body.pose]]
+name = "customer-89-bank3"
+builds = ["sprite-customer-89@3"]
+
+[[body.pose]]
+name = "legend-89-bank3"
+builds = ["sprite-legend-89@3"]
+
+[[body.pose]]
+name = "customer-8a-bank3"
+builds = ["sprite-customer-8a@3"]
+
+[[body.pose]]
+name = "customer-8b-bank3"
+builds = ["sprite-customer-8b@3"]
+
+[[body.pose]]
+name = "customer-8e-bank3"
+builds = ["sprite-customer-8e@3"]
+
+[[body.pose]]
+name = "legend-89"
+builds = ["sprite-legend-89"]
+
+[[body.pose]]
+name = "customer-8d-bank3"
+builds = ["sprite-customer-8d@3"]
+
+[[body.pose]]
+name = "customer-8c-bank3"
+builds = ["sprite-customer-8c@3"]
+
+[[body.pose]]
+name = "customer-8f-bank3"
+builds = ["sprite-customer-8f@3"]
+
+[[body.pose]]
+name = "legend-89-bank0"
+builds = ["sprite-legend-89@0"]
+
+[[body.pose]]
+name = "legend-89-bank1"
+builds = ["sprite-legend-89@1"]
+
+[[body.figure]]
+name = "guest-drink-8d-bank3"
+anchors = ["sprite-customer-8d@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "scarlethat"
+shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
+
+[[body.pose]]
+name = "customer-78-bank3"
+builds = ["sprite-customer-78@3"]
+
+[[body.pose]]
+name = "legend-78-bank3"
+builds = ["sprite-legend-78@3"]
+
+[[body.pose]]
+name = "customer-7e-bank3"
+builds = ["sprite-customer-7e@3"]
+
+[[body.pose]]
+name = "customer-7a-bank3"
+builds = ["sprite-customer-7a@3"]
+
+[[body.pose]]
+name = "customer-76-bank3"
+builds = ["sprite-customer-76@3"]
+
+[[body.pose]]
+name = "customer-77-bank3"
+builds = ["sprite-customer-77@3"]
+
+[[body.pose]]
+name = "customer-7c-bank3"
+builds = ["sprite-customer-7c@3"]
+
+[[body.pose]]
+name = "customer-79-bank3"
+builds = ["sprite-customer-79@3"]
+
+[[body.pose]]
+name = "customer-7d-bank3"
+builds = ["sprite-customer-7d@3"]
+
+[[body.figure]]
+name = "guest-drink-7e-bank3"
+anchors = ["sprite-customer-7e@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "scowler"
+shares = ["sprite-customer-23@1", "sprite-customer-24@1"]
+
+[[body.pose]]
+name = "customer-3e-bank1"
+builds = ["sprite-customer-3e@1"]
+
+[[body.pose]]
+name = "customer-38-bank1"
+builds = ["sprite-customer-38@1"]
+
+[[body.pose]]
+name = "customer-39-bank1"
+builds = ["sprite-customer-39@1"]
+
+[[body.pose]]
+name = "customer-3a-bank1"
+builds = ["sprite-customer-3a@1"]
+
+[[body.pose]]
+name = "customer-3b-bank1"
+builds = ["sprite-customer-3b@1"]
+
+[[body.pose]]
+name = "customer-70-bank1"
+builds = ["sprite-customer-70@1"]
+
+[[body.pose]]
+name = "customer-3c-bank1"
+builds = ["sprite-customer-3c@1"]
+
+[[body.pose]]
+name = "customer-3d-bank1"
+builds = ["sprite-customer-3d@1"]
+
+[[body.pose]]
+name = "customer-23-1"
+builds = ["sprite-customer-23@1"]
+
+[[body.pose]]
+name = "customer-24-1"
+builds = ["sprite-customer-24@1"]
+
+[[body.figure]]
+name = "guest-drink-3d-bank1"
+anchors = ["sprite-customer-3d@1"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "space-tunnel"
+
+[[body]]
+name = "spikes"
+shares = ["sprite-customer-23@0", "sprite-customer-24@0"]
+
+[[body.pose]]
+name = "customer-90-bank0"
+builds = ["sprite-customer-90@0"]
+
+[[body.pose]]
+name = "customer-91-bank0"
+builds = ["sprite-customer-91@0"]
+
+[[body.pose]]
+name = "customer-92-bank0"
+builds = ["sprite-customer-92@0"]
+
+[[body.pose]]
+name = "customer-93-bank0"
+builds = ["sprite-customer-93@0"]
+
+[[body.pose]]
+name = "customer-96-bank0"
+builds = ["sprite-customer-96@0"]
+
+[[body.pose]]
+name = "customer-95-bank0"
+builds = ["sprite-customer-95@0"]
+
+[[body.pose]]
+name = "customer-94-bank0"
+builds = ["sprite-customer-94@0"]
+
+[[body.pose]]
+name = "customer-97-bank0"
+builds = ["sprite-customer-97@0"]
+
+[[body.figure]]
+name = "guest-drink-95-bank0"
+anchors = ["sprite-customer-95@0"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "spray"
+
+[[body.pose]]
+name = "blank"
+builds = ["sprite-player-68"]
+
+[[body]]
+name = "stalkeye"
+shares = ["sprite-customer-24@3"]
+
+[[body.pose]]
+name = "mug-held"
+builds = ["sprite-customer-dd@3"]
+
+[[body.pose]]
+name = "customer-d4-bank3"
+builds = ["sprite-customer-d4@3"]
+
+[[body.pose]]
+name = "customer-d5-bank3"
+builds = ["sprite-customer-d5@3"]
+
+[[body.pose]]
+name = "customer-d6-bank3"
+builds = ["sprite-customer-d6@3"]
+
+[[body.pose]]
+name = "customer-d7-bank3"
+builds = ["sprite-customer-d7@3"]
+
+[[body.pose]]
+name = "customer-da-bank3"
+builds = ["sprite-customer-da@3"]
+
+[[body.pose]]
+name = "customer-d9-bank3"
+builds = ["sprite-customer-d9@3"]
+
+[[body.pose]]
+name = "customer-d8-bank3"
+builds = ["sprite-customer-d8@3"]
+
+[[body.pose]]
+name = "customer-dd-bank3"
+builds = ["sprite-customer-dd@3"]
+
+[[body.pose]]
+name = "customer-dc-bank3"
+builds = ["sprite-customer-dc@3"]
+
+[[body.pose]]
+name = "customer-db-bank3"
+builds = ["sprite-customer-db@3"]
+
+[[body.figure]]
+name = "guest-drink-d9-bank3"
+anchors = ["sprite-customer-d9@3"]
+
+[[body.figure.input]]
+name = "glass"
+build = "sprite-customer-24"
+
+[[body.figure.input]]
+name = "bands"
+build = "sprite-bonus_object-15"
+
+[[body]]
+name = "swoosh"
+
+[[body.pose]]
+name = "player-28"
+builds = ["sprite-player-28"]
+
+[[body.pose]]
+name = "player-29"
+builds = ["sprite-player-29"]
+
+[[body.pose]]
+name = "player-2a"
+builds = ["sprite-player-2a"]
+
+[[body.pose]]
+name = "player-2b"
+builds = ["sprite-player-2b"]
+
+[[body]]
+name = "tap-pour-stream"
+shares = ["sprite-bartender_part-0a"]
+
+[[body.pose]]
+name = "pour-3"
+builds = ["sprite-bartender_part-0a"]
+
+[[body.pose]]
+name = "pour-0"
+builds = ["sprite-bartender_part-0a"]
+
+[[body]]
+name = "tap-stream"
+shares = ["sprite-bartender_part-0a"]
+
+[[body]]
+name = "tap"
+
+[[body.pose]]
+name = "tap-09"
+builds = ["sprite-tap-09"]
+
+[[body]]
+name = "tip"
+
+[[body.pose]]
+name = "tip-4d"
+builds = ["sprite-tip-4d"]
+
+[[body.pose]]
+name = "tip-4d-2"
+builds = ["sprite-legend-4d"]
+
+[[body.pose]]
+name = "tip-4d-3"
+builds = ["sprite-mug-4d"]
+
+[[body.pose]]
+name = "tip-4d-4"
+builds = ["sprite-scene_customer-4d"]
+
+[[body.pose]]
+name = "tip-4d-5"
+builds = ["sprite-customer-4d"]
+
+[[body.pose]]
+name = "tip-4d-6"
+builds = ["sprite-bonus_object-4d"]
+
+[[body.pose]]
+name = "tip-4d-7"
+builds = ["sprite-dancer-4d"]
+
+[[body.pose]]
+name = "letter-x33c"
+builds = ["letter-x33c"]
+
+[[body.pose]]
+name = "letter-x33d"
+builds = ["letter-x33d"]
+
+[[body]]
+name = "trickster"
+
+[[body.pose]]
+name = "hand-22"
+builds = ["sprite-bonus_object-22"]
+
+[[body.pose]]
+name = "bar_end-4e"
+builds = ["sprite-bar_end-4e"]
+
+[[body.pose]]
+name = "counter-4e"
+builds = ["sprite-bonus_object-4e"]
+
+[[body.pose]]
+name = "bonus_object-6a"
+builds = ["sprite-bonus_object-6a"]
+
+[[body.pose]]
+name = "bonus_object-6c"
+builds = ["sprite-bonus_object-6c"]
+
+[[body.pose]]
+name = "bonus_object-22-with-customer-1e-bank0"
+builds = ["sprite-bonus_object-22"]
+
+[[body]]
+name = "womandancer"
+
+[[body.pose]]
+name = "dancer-4f"
+builds = ["sprite-dancer-4f"]
+
+[[body.pose]]
+name = "dancer-50"
+builds = ["sprite-dancer-50"]
+
+[[body.pose]]
+name = "dancer-51"
+builds = ["sprite-dancer-51"]
+
+[[body.pose]]
+name = "dancer-52"
+builds = ["sprite-dancer-52"]
+
+[[body.pose]]
+name = "dancer-53"
+builds = ["sprite-dancer-53"]
+
+[[body.pose]]
+name = "dancer-54"
+builds = ["sprite-dancer-54"]
+
+[[body.pose]]
+name = "dancer-55"
+builds = ["sprite-dancer-55"]
+
+[[body.pose]]
+name = "dancer-56"
+builds = ["sprite-dancer-56"]

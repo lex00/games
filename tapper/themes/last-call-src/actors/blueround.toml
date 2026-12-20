@@ -1,8 +1,8 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "blueround"
 identity = "blueround"
-shares = ["sprite-customer-24@1"]
 pictures = ["EG01", "EG02", "EG03", "FH01", "FH02", "FH03", "FH04", "FH05", "HI11"]
+body = "blueround"
 
 [[figure]]
 name = "front-drink-front-bank1"
@@ -16,12 +16,10 @@ at = [-32, 0]
 [[figure]]
 name = "guest-drink-e3-bank1"
 depth = 1
-anchors = ["sprite-customer-e3@1"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -29,7 +27,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -61,84 +58,152 @@ name = "front"
 child = "front-drink-front-bank1"
 at = [0, 0]
 
-[[art]]
-lines = """
-#+ recolor sprite-customer-e3 box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-e3 box=23,13,27,16 2=- 10=-"""
+[[pose]]
+name = "recolor"
 
-[[art]]
-lines = """
-# redfin in bank 1, recoloured from his bank 3 pictures.
-# The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug').
-also sprite-customer-e7@1 art/obj/mug-23.png 22 22 11 9
-also sprite-customer-e7@1 art/drink/catch-front-bank1.png 32 32 0 0
-#+ with sprite-customer-e6@1 pic sprite-customer-e2@1 art/sprite-customer-e2-bank1-with-customer-e6-bank1.png 32 32 0 0
-# The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
-# The catch's halves: the game draws e7 level with e2, and the sheet's cell (Q02, EF02, EG02) put it 8 lower, so the fit cut his picture for halves 8 out of step and his head showed a seam (2026-12-09). His left half is drawn 8 higher, which joins them with his feet on the bar.
-pic sprite-customer-e2@1 art/sprite-customer-e2-bank1.png 32 36 0 -8
-pic sprite-customer-e7@1 art/sprite-customer-e7-bank1.png 32 32 0 0
-pic sprite-customer-e6@1 art/sprite-customer-e6-bank1.png 32 32 0 0
-pic sprite-customer-de@1 art/sprite-customer-de-bank1.png 32 32 0 0
-pic sprite-customer-df@1 art/sprite-customer-df-bank1.png 32 32 0 0
-pic sprite-customer-e0@1 art/sprite-customer-e0-bank1.png 32 32 0 0
-pic sprite-customer-e1@1 art/sprite-customer-e1-bank1.png 32 32 0 0
-pic sprite-customer-e4@1 art/sprite-customer-e4-bank1.png 32 32 0 0
-pic sprite-customer-e3@1 art/sprite-customer-e3-bank1.png 32 32 0 0
-pic sprite-customer-e5@1 art/sprite-customer-e5-bank1.png 32 32 0 0"""
+[[pose.recolor]]
+box = [22, 3, 31, 11]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-[[made_from]]
-lines = """
-cell sheet-137 EG03 sprite-customer-e6@1
-fit model sprite-customer-e6@1
-cell sheet-164 FH02 sprite-customer-df@1
-fit model sprite-customer-df@1
-cell sheet-137 EG02 sprite-customer-e2@1 sprite-customer-e7@1
-fit model sprite-customer-e2@1 sprite-customer-e7@1
-cell sheet-164 FH04 sprite-customer-e1@1
-fit model sprite-customer-e1@1
-cell sheet-164 FH03 sprite-customer-e0@1
-fit model sprite-customer-e0@1
-cell sheet-164 FH05 sprite-customer-e4@1
-fit model sprite-customer-e4@1
-cell sheet-164 FH01 sprite-customer-de@1
-fit model sprite-customer-de@1"""
+[[pose.recolor]]
+box = [23, 13, 27, 16]
+clear = [2, 10]
 
-[[made_from]]
-lines = """
-cell sheet-137 EG01 sprite-customer-e3@1
-fit model sprite-customer-e3@1
-cell sheet-217 HI11 sprite-customer-e5@1
-fit model sprite-customer-e5@1"""
+[[pose]]
+name = "mug-23"
 
-[[made_from]]
-lines = "placed sprite-customer-e2@1 with sprite-customer-e6@1"
+[[pose.also]]
+art = "art/obj/mug-23.png"
+size = [22, 22]
+at = [11, 9]
+note = """
+redfin in bank 1, recoloured from his bank 3 pictures.
+The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug')."""
 
-[[frame_checks]]
-lines = "sprite-customer-de@1 FH01 a0b12541ced6e3762347bc54d8689d8cd3f47772b191009f99bbd1c910559d68 ok"
+[[pose.also]]
+art = "art/drink/catch-front-bank1.png"
+size = [32, 32]
 
-[[frame_checks]]
-lines = "sprite-customer-df@1 FH02 1b21cce7c03d1e82baa86d9eb7fe2ef217d9f15e16c143470c0b359d83da5e14 ok"
+[[pose]]
+name = "customer-e2-bank1-with-customer-e6-bank1"
 
-[[frame_checks]]
-lines = "sprite-customer-e0@1 FH03 c2e5712dd78c5923e4c3d9cb5564e81d1a9ff30377ff2dfce68d7f3a8683bf0f ok"
+[[pose.with]]
+shows = [[{ pose = "customer-e6-bank1" }]]
 
-[[frame_checks]]
-lines = "sprite-customer-e1@1 FH04 110fe270f2a7882f0ba146ae4d0c217ec3109b81dc4aa2fb6c4dce91535ba5d2 ok"
+[pose.with.draw]
+art = "art/sprite-customer-e2-bank1-with-customer-e6-bank1.png"
+size = [32, 32]
 
-[[frame_checks]]
-lines = "sprite-customer-e2@1 EG02 2adbc60cdf4f700dd0e017d59b590c69739cccf53207b432c2008a03c6e65a61 outline: 66% of the original's outline as fitted, under 80%"
+[[pose]]
+name = "customer-e2-bank1"
+art = "art/sprite-customer-e2-bank1.png"
+size = [32, 36]
+at = [0, -8]
+note = """
+The round-eyed alien drinking: his approved picture holds all of him in this sprite, so the older leg picture drawn 32 to its right is gone, and his raised arm and legs are drawn again after his glass, in front of it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug'). His glass is 32 right of him, its art drawn from his left.
+The catch's halves: the game draws e7 level with e2, and the sheet's cell (Q02, EF02, EG02) put it 8 lower, so the fit cut his picture for halves 8 out of step and his head showed a seam (2026-12-09). His left half is drawn 8 higher, which joins them with his feet on the bar."""
+picture = "EG02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-e3@1 EG01 97694ae395237e909eef201718aafa539d8e64e2bd99a5254b59146fa9ab4c7c outline: 72% of the original's outline as fitted, under 80%"
+[pose.check]
+sha256 = "2adbc60cdf4f700dd0e017d59b590c69739cccf53207b432c2008a03c6e65a61"
+says = "outline: 66% of the original's outline as fitted, under 80%"
 
-[[frame_checks]]
-lines = "sprite-customer-e4@1 FH05 a05bcba426775ae34eccbee75f07b33195b927182a5b14a78ae1734d1c826968 ok"
+[[pose]]
+name = "customer-e7-bank1"
+art = "art/sprite-customer-e7-bank1.png"
+size = [32, 32]
+picture = "EG02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-e5@1 HI11 66a4338d2dbfff9f339c430f6a770efb991eacb91c29a3223f12899614d58b35 ok"
+[pose.check]
+sha256 = "e5a2e252b86d1c8ef79706965040e24ed5e2b0568d7730db9f97101e20248183"
+says = "outline: 57% of the original's outline as fitted, under 80%"
 
-[[frame_checks]]
-lines = "sprite-customer-e6@1 EG03 4e6592cf06baf79cd8c2d73dc2cfe85ed6f44f345acf7f13ae86b426388c9898 ok"
+[[pose]]
+name = "customer-e6-bank1"
+art = "art/sprite-customer-e6-bank1.png"
+size = [32, 32]
+picture = "EG03"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-e7@1 EG02 e5a2e252b86d1c8ef79706965040e24ed5e2b0568d7730db9f97101e20248183 outline: 57% of the original's outline as fitted, under 80%"
+[pose.check]
+sha256 = "4e6592cf06baf79cd8c2d73dc2cfe85ed6f44f345acf7f13ae86b426388c9898"
+says = "ok"
+
+[[pose]]
+name = "customer-de-bank1"
+art = "art/sprite-customer-de-bank1.png"
+size = [32, 32]
+picture = "FH01"
+fit = "model"
+
+[pose.check]
+sha256 = "a0b12541ced6e3762347bc54d8689d8cd3f47772b191009f99bbd1c910559d68"
+says = "ok"
+
+[[pose]]
+name = "customer-df-bank1"
+art = "art/sprite-customer-df-bank1.png"
+size = [32, 32]
+picture = "FH02"
+fit = "model"
+
+[pose.check]
+sha256 = "1b21cce7c03d1e82baa86d9eb7fe2ef217d9f15e16c143470c0b359d83da5e14"
+says = "ok"
+
+[[pose]]
+name = "customer-e0-bank1"
+art = "art/sprite-customer-e0-bank1.png"
+size = [32, 32]
+picture = "FH03"
+fit = "model"
+
+[pose.check]
+sha256 = "c2e5712dd78c5923e4c3d9cb5564e81d1a9ff30377ff2dfce68d7f3a8683bf0f"
+says = "ok"
+
+[[pose]]
+name = "customer-e1-bank1"
+art = "art/sprite-customer-e1-bank1.png"
+size = [32, 32]
+picture = "FH04"
+fit = "model"
+
+[pose.check]
+sha256 = "110fe270f2a7882f0ba146ae4d0c217ec3109b81dc4aa2fb6c4dce91535ba5d2"
+says = "ok"
+
+[[pose]]
+name = "customer-e4-bank1"
+art = "art/sprite-customer-e4-bank1.png"
+size = [32, 32]
+picture = "FH05"
+fit = "model"
+
+[pose.check]
+sha256 = "a05bcba426775ae34eccbee75f07b33195b927182a5b14a78ae1734d1c826968"
+says = "ok"
+
+[[pose]]
+name = "customer-e3-bank1"
+art = "art/sprite-customer-e3-bank1.png"
+size = [32, 32]
+picture = "EG01"
+fit = "model"
+
+[pose.check]
+sha256 = "97694ae395237e909eef201718aafa539d8e64e2bd99a5254b59146fa9ab4c7c"
+says = "outline: 72% of the original's outline as fitted, under 80%"
+
+[[pose]]
+name = "customer-e5-bank1"
+art = "art/sprite-customer-e5-bank1.png"
+size = [32, 32]
+picture = "HI11"
+fit = "model"
+
+[pose.check]
+sha256 = "66a4338d2dbfff9f339c430f6a770efb991eacb91c29a3223f12899614d58b35"
+says = "ok"

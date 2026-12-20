@@ -1,18 +1,16 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "bluecrest"
 identity = "bluecrest"
-shares = ["sprite-customer-24@3"]
 pictures = ["EE01", "EE02", "EE03", "FL01", "FL02", "FL03", "FL04", "FL05"]
+body = "bluecrest"
 
 [[figure]]
 name = "guest-drink-f7-bank3"
 depth = 1
-anchors = ["sprite-customer-f7@3"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -20,7 +18,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -46,93 +43,163 @@ child = "arm-sprite-customer-24-bank3"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = """
-#+ recolor sprite-customer-fb 2=- 4=- 7=- 10=- 14=- 15=-
-#+ recolor sprite-customer-fb box=6,0,31,31 9=- 12=-
-#+ recolor sprite-customer-fb box=0,0,5,14 9=- 12=-
-#+ recolor sprite-customer-fb box=0,23,5,31 9=- 12=-
-also sprite-customer-fb art/obj/mug-held.png 32 32 0 0"""
+[[pose]]
+name = "recolor"
 
-[[art]]
-lines = """
-#+ recolor sprite-customer-f7 box=22,3,31,11 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-f7 box=23,13,27,16 2=- 10=-"""
+[[pose.recolor]]
+clear = [2, 4, 7, 10, 14, 15]
 
-[[art]]
-lines = """
+[[pose.recolor]]
+box = [6, 0, 31, 31]
+clear = [9, 12]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-f5 art/sprite-customer-f5.png 32 32 0 0"""
+[[pose.recolor]]
+box = [0, 0, 5, 14]
+clear = [9, 12]
 
-[[art]]
-lines = """
-# crested in bank 3, recoloured from his bank 1 pictures.
-also sprite-customer-fb@3 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-f3@3 art/sprite-customer-f3-bank3.png 32 32 0 0
-pic sprite-customer-f2@3 art/sprite-customer-f2-bank3.png 32 32 0 0
-pic sprite-customer-f4@3 art/sprite-customer-f4-bank3.png 32 32 0 0
-pic sprite-customer-f5@3 art/sprite-customer-f5-bank3.png 32 32 0 0
-pic sprite-customer-f8@3 art/sprite-customer-f8-bank3.png 32 32 0 0
-pic sprite-customer-fa@3 art/sprite-customer-fa-bank3.png 32 32 0 0
-pic sprite-customer-f6@3 art/sprite-customer-f6-bank3.png 32 32 0 0
-pic sprite-customer-fb@3 art/sprite-customer-fb-bank3.png 32 32 0 0
-pic sprite-customer-f7@3 art/sprite-customer-f7-bank3.png 32 32 0 0"""
+[[pose.recolor]]
+box = [0, 23, 5, 31]
+clear = [9, 12]
 
-[[made_from]]
-lines = """
-placed sprite-customer-f5
-fit model sprite-customer-f5 sprite-legend-f5"""
+[[pose]]
+name = "mug-held"
 
-[[made_from]]
-lines = """
-cell sheet-135 EE02 sprite-customer-f6@3 sprite-customer-fb@3
-fit model sprite-customer-f6@3 sprite-customer-fb@3
-kept sprite-customer-f6@3 (EE02's; EE03 shares it)
-cell sheet-135 EE03 sprite-customer-fa@3
-fit model sprite-customer-fa@3
-cell sheet-168 FL02 sprite-customer-f3@3
-fit model sprite-customer-f3@3
-cell sheet-168 FL01 sprite-customer-f2@3
-fit model sprite-customer-f2@3
-cell sheet-168 FL03 sprite-customer-f4@3
-fit model sprite-customer-f4@3"""
+[[pose.also]]
+art = "art/obj/mug-held.png"
+size = [32, 32]
 
-[[made_from]]
-lines = """
-cell sheet-135 EE01 sprite-customer-f7@3
-fit model sprite-customer-f7@3
-cell sheet-168 FL04 sprite-customer-f5@3"""
+[[pose]]
+name = "recolor-2"
 
-[[made_from]]
-lines = """
-fit model sprite-customer-f5@3 sprite-legend-f5@3
-cell sheet-168 FL05 sprite-customer-f8@3
-fit model sprite-customer-f8@3"""
+[[pose.recolor]]
+box = [22, 3, 31, 11]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-[[frame_checks]]
-lines = "sprite-customer-f2@3 FL01 86cd93208c567bbd4b4677dc115548f1472bf8b9ee4c2f777311c75a09e4f4ef ok"
+[[pose.recolor]]
+box = [23, 13, 27, 16]
+clear = [2, 10]
 
-[[frame_checks]]
-lines = "sprite-customer-f3@3 FL02 80da9d459adf6a500d324718e80b9f0c7d51b8110cbb65a56638f7484b5acb62 ok"
+[[pose]]
+name = "customer-f5"
+art = "art/sprite-customer-f5.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-f4@3 FL03 91bc111b4a4ee77a5c6d12b821d297bc74b4c69795e82fe19951258cb93c5e14 ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+fit = "model"
+placed = true
 
-[[frame_checks]]
-lines = "sprite-customer-f5@3 FL04 26ec94105f0bcb87b00b7c04161169e60bcfef15120929fc6454333665f9ae25 ok"
+[[pose]]
+name = "mug-held-2"
 
-[[frame_checks]]
-lines = "sprite-customer-f6@3 EE02 43e405dd399ce06262f328dbdc8617f1736c614c79975080b64a31ceb0b788f1 ok"
+[[pose.also]]
+art = "art/obj/mug-held.png"
+size = [32, 32]
+note = "crested in bank 3, recoloured from his bank 1 pictures."
 
-[[frame_checks]]
-lines = "sprite-customer-f7@3 EE01 4bc47ceec2af8d39cf4d6a431d95f19d2ed1c153f4f69e5712c0cfb52b0d676e ok"
+[[pose]]
+name = "customer-f3-bank3"
+art = "art/sprite-customer-f3-bank3.png"
+size = [32, 32]
+picture = "FL02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-f8@3 FL05 3dcdbecc617544ea01918581fc2070db8482e2fc8d7a34fbe53cff93e5eb5417 ok"
+[pose.check]
+sha256 = "80da9d459adf6a500d324718e80b9f0c7d51b8110cbb65a56638f7484b5acb62"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-fa@3 EE03 2f5ceca2bc74801ec226657235a9d893f5838321f77f66aee0334c287913d2b4 outline: 74% of the original's outline as fitted, under 80%"
+[[pose]]
+name = "customer-f2-bank3"
+art = "art/sprite-customer-f2-bank3.png"
+size = [32, 32]
+picture = "FL01"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-fb@3 EE02 6d53586f30945561c0fa332ba2b49a0cdde722d967cafe5ced73cb218668543e outline: 6% of the original's outline as fitted, under 80%"
+[pose.check]
+sha256 = "86cd93208c567bbd4b4677dc115548f1472bf8b9ee4c2f777311c75a09e4f4ef"
+says = "ok"
+
+[[pose]]
+name = "customer-f4-bank3"
+art = "art/sprite-customer-f4-bank3.png"
+size = [32, 32]
+picture = "FL03"
+fit = "model"
+
+[pose.check]
+sha256 = "91bc111b4a4ee77a5c6d12b821d297bc74b4c69795e82fe19951258cb93c5e14"
+says = "ok"
+
+[[pose]]
+name = "customer-f5-bank3"
+art = "art/sprite-customer-f5-bank3.png"
+size = [32, 32]
+picture = "FL04"
+fit = "model"
+
+[pose.check]
+sha256 = "26ec94105f0bcb87b00b7c04161169e60bcfef15120929fc6454333665f9ae25"
+says = "ok"
+
+[[pose]]
+name = "customer-f8-bank3"
+art = "art/sprite-customer-f8-bank3.png"
+size = [32, 32]
+picture = "FL05"
+fit = "model"
+
+[pose.check]
+sha256 = "3dcdbecc617544ea01918581fc2070db8482e2fc8d7a34fbe53cff93e5eb5417"
+says = "ok"
+
+[[pose]]
+name = "customer-fa-bank3"
+art = "art/sprite-customer-fa-bank3.png"
+size = [32, 32]
+picture = "EE03"
+fit = "model"
+
+[pose.check]
+sha256 = "2f5ceca2bc74801ec226657235a9d893f5838321f77f66aee0334c287913d2b4"
+says = "outline: 74% of the original's outline as fitted, under 80%"
+
+[[pose]]
+name = "customer-f6-bank3"
+art = "art/sprite-customer-f6-bank3.png"
+size = [32, 32]
+picture = "EE02"
+fit = "model"
+
+[pose.check]
+sha256 = "43e405dd399ce06262f328dbdc8617f1736c614c79975080b64a31ceb0b788f1"
+says = "ok"
+
+[[pose]]
+name = "customer-fb-bank3"
+art = "art/sprite-customer-fb-bank3.png"
+size = [32, 32]
+picture = "EE02"
+fit = "model"
+
+[pose.check]
+sha256 = "6d53586f30945561c0fa332ba2b49a0cdde722d967cafe5ced73cb218668543e"
+says = "outline: 6% of the original's outline as fitted, under 80%"
+
+[[pose]]
+name = "customer-f7-bank3"
+art = "art/sprite-customer-f7-bank3.png"
+size = [32, 32]
+picture = "EE01"
+fit = "model"
+
+[pose.check]
+sha256 = "4bc47ceec2af8d39cf4d6a431d95f19d2ed1c153f4f69e5712c0cfb52b0d676e"
+says = "ok"
+
+[[pose]]
+name = "legend-f5"
+fit = "model"
+
+[[pose]]
+name = "legend-f5-3"
+fit = "model"

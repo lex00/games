@@ -1,10 +1,19 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "bonus-cans"
-shares = ["sprite-bonus_object-59"]
 pictures = ["bonus-cans"]
+body = "bonus-cans"
 
-[[art]]
-lines = """
-pic sprite-bonus_object-57 art/obj/can-57.png 32 32 0 0
-pic sprite-bonus_object-58 art/obj/can-58.png 32 32 0 0
-pic sprite-bonus_object-59 art/obj/can-59.png 32 32 0 0"""
+[[pose]]
+name = "can-57"
+art = "art/obj/can-57.png"
+size = [32, 32]
+
+[[pose]]
+name = "can-58"
+art = "art/obj/can-58.png"
+size = [32, 32]
+
+[[pose]]
+name = "can-59"
+art = "art/obj/can-59.png"
+size = [32, 32]

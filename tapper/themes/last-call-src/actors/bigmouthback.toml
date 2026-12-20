@@ -1,18 +1,19 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "bigmouthback"
 identity = "bigmouthback"
 pictures = ["AL06"]
+body = "bigmouthback"
 
-[[art]]
-lines = """
+[[pose]]
+name = "customer-ef-bank0"
+art = "art/sprite-customer-ef-bank0.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ef@0 art/sprite-customer-ef-bank0.png 32 32 0 0"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AL06"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-38 AL06 sprite-customer-ef@0
-fit model sprite-customer-ef@0"""
-
-[[frame_checks]]
-lines = "sprite-customer-ef@0 AL06 97b6e092d297f6a6cf606f46995f32239706b71899f3e28ee46cdeba7137ca76 ok"
+[pose.check]
+sha256 = "97b6e092d297f6a6cf606f46995f32239706b71899f3e28ee46cdeba7137ca76"
+says = "ok"

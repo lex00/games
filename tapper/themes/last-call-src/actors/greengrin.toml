@@ -1,18 +1,16 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "greengrin"
 identity = "greengrin"
-shares = ["sprite-customer-24@0"]
 pictures = ["EB01", "EB02", "EB03", "FI01", "FI02", "FI03", "FI04", "FI05"]
+body = "greengrin"
 
 [[figure]]
 name = "guest-drink-ed-bank0"
 depth = 1
-anchors = ["sprite-customer-ed@0"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -20,7 +18,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -46,48 +43,88 @@ child = "arm-sprite-customer-24-bank0"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = """
-# bigmouth in bank 0, recoloured from his bank 3 pictures.
-also sprite-customer-f1@0 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-ee@0 art/sprite-customer-ee-bank0.png 32 32 0 0
-pic sprite-customer-e8@0 art/sprite-customer-e8-bank0.png 32 32 0 0
-pic sprite-customer-e9@0 art/sprite-customer-e9-bank0.png 32 32 0 0
-pic sprite-customer-ea@0 art/sprite-customer-ea-bank0.png 32 32 0 0
-pic sprite-customer-eb@0 art/sprite-customer-eb-bank0.png 32 32 0 0
-pic sprite-customer-ed@0 art/sprite-customer-ed-bank0.png 32 32 0 0
-pic sprite-customer-ec@0 art/sprite-customer-ec-bank0.png 32 32 0 0
-pic sprite-customer-f1@0 art/sprite-customer-f1-bank0.png 32 32 0 0
-pic sprite-customer-f0@0 art/sprite-customer-f0-bank0.png 32 32 0 0"""
+[[pose]]
+name = "mug-held"
 
-[[made_from]]
-lines = """
-cell sheet-165 FI01 sprite-customer-e8@0
-fit model sprite-customer-e8@0
-cell sheet-165 FI02 sprite-customer-e9@0
-fit model sprite-customer-e9@0
-cell sheet-165 FI03 sprite-customer-ea@0
-fit model sprite-customer-ea@0
-cell sheet-165 FI04 sprite-customer-eb@0
-fit model sprite-customer-eb@0
-placed sprite-customer-ec@0 sprite-customer-f1@0 sprite-customer-f0@0
-cell sheet-165 FI05 sprite-customer-ee@0
-fit model sprite-customer-ee@0"""
+[[pose.also]]
+art = "art/obj/mug-held.png"
+size = [32, 32]
+note = "bigmouth in bank 0, recoloured from his bank 3 pictures."
 
-[[made_from]]
-lines = "kept sprite-customer-ec@0 (EB02's; EB03 shares it)"
+[[pose]]
+name = "customer-ee-bank0"
+art = "art/sprite-customer-ee-bank0.png"
+size = [32, 32]
+picture = "FI05"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-e8@0 FI01 f37178d7e6f633cafea4467779f38d776052fab1de51fba02cc448780be7af89 ok"
+[pose.check]
+sha256 = "5c8a4436c3a2b4d6f70b704a29db7d46819e7e498e57cbf03b481488c04224f3"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-e9@0 FI02 faecc29db71eba30403ecd2da34b4e6e31db0ad494cee4dafe5a79f3f40daa0d ok"
+[[pose]]
+name = "customer-e8-bank0"
+art = "art/sprite-customer-e8-bank0.png"
+size = [32, 32]
+picture = "FI01"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-ea@0 FI03 b1659f6997708fc4b7528cfee73b0fa7d08bb8d9a58db041d43cd685bb9b592d ok"
+[pose.check]
+sha256 = "f37178d7e6f633cafea4467779f38d776052fab1de51fba02cc448780be7af89"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-eb@0 FI04 8483dabc8219510b8d6888019d855c54846304931675802d4becf19f54698000 ok"
+[[pose]]
+name = "customer-e9-bank0"
+art = "art/sprite-customer-e9-bank0.png"
+size = [32, 32]
+picture = "FI02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-ee@0 FI05 5c8a4436c3a2b4d6f70b704a29db7d46819e7e498e57cbf03b481488c04224f3 ok"
+[pose.check]
+sha256 = "faecc29db71eba30403ecd2da34b4e6e31db0ad494cee4dafe5a79f3f40daa0d"
+says = "ok"
+
+[[pose]]
+name = "customer-ea-bank0"
+art = "art/sprite-customer-ea-bank0.png"
+size = [32, 32]
+picture = "FI03"
+fit = "model"
+
+[pose.check]
+sha256 = "b1659f6997708fc4b7528cfee73b0fa7d08bb8d9a58db041d43cd685bb9b592d"
+says = "ok"
+
+[[pose]]
+name = "customer-eb-bank0"
+art = "art/sprite-customer-eb-bank0.png"
+size = [32, 32]
+picture = "FI04"
+fit = "model"
+
+[pose.check]
+sha256 = "8483dabc8219510b8d6888019d855c54846304931675802d4becf19f54698000"
+says = "ok"
+
+[[pose]]
+name = "customer-ed-bank0"
+art = "art/sprite-customer-ed-bank0.png"
+size = [32, 32]
+
+[[pose]]
+name = "customer-ec-bank0"
+art = "art/sprite-customer-ec-bank0.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "customer-f1-bank0"
+art = "art/sprite-customer-f1-bank0.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "customer-f0-bank0"
+art = "art/sprite-customer-f0-bank0.png"
+size = [32, 32]
+placed = true

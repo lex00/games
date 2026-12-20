@@ -1,31 +1,50 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "reddancer"
 identity = "reddancer"
 pictures = ["FN01", "FN02", "FN03", "FN04", "GQ10", "GQ11"]
+body = "reddancer"
 
-[[art]]
-lines = """
-# dancer in bank 0, recoloured from his bank 3 pictures.
-pic sprite-dancer-fc@0 art/sprite-dancer-fc-bank0.png 32 32 0 0
-pic sprite-dancer-fd@0 art/sprite-dancer-fd-bank0.png 32 32 0 0
-pic sprite-dancer-fe@0 art/sprite-dancer-fe-bank0.png 32 32 0 0
-pic sprite-dancer-ff@0 art/sprite-dancer-ff-bank0.png 32 32 0 0"""
+[[pose]]
+name = "dancer-fc-bank0"
+art = "art/sprite-dancer-fc-bank0.png"
+size = [32, 32]
+note = "dancer in bank 0, recoloured from his bank 3 pictures."
+picture = "GQ10"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-199 GQ10 sprite-dancer-fc@0 sprite-dancer-fd@0
-fit model sprite-dancer-fc@0 sprite-dancer-fd@0
-cell sheet-199 GQ11 sprite-dancer-fe@0 sprite-dancer-ff@0
-fit model sprite-dancer-fe@0 sprite-dancer-ff@0"""
+[pose.check]
+sha256 = "db669a9230e43d1e1c9ea973ac9573c6d636417e43415b2cb23e73c39681b77b"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-dancer-fc@0 GQ10 db669a9230e43d1e1c9ea973ac9573c6d636417e43415b2cb23e73c39681b77b ok"
+[[pose]]
+name = "dancer-fd-bank0"
+art = "art/sprite-dancer-fd-bank0.png"
+size = [32, 32]
+picture = "GQ10"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-dancer-fd@0 GQ10 b855324d29c4fce16219e27abe0ef518375a7b313aac3539dfe7f0534a812779 ok"
+[pose.check]
+sha256 = "b855324d29c4fce16219e27abe0ef518375a7b313aac3539dfe7f0534a812779"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-dancer-fe@0 GQ11 76300b74c9d738a9550a618d2ac30aab2ccca9bc8d5e1c1a70f090d4285427a6 ok"
+[[pose]]
+name = "dancer-fe-bank0"
+art = "art/sprite-dancer-fe-bank0.png"
+size = [32, 32]
+picture = "GQ11"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-dancer-ff@0 GQ11 b8331b7bd5850d1a8c7407378fff79e0eec1f1448a4658218f4870bb93a4646d ok"
+[pose.check]
+sha256 = "76300b74c9d738a9550a618d2ac30aab2ccca9bc8d5e1c1a70f090d4285427a6"
+says = "ok"
+
+[[pose]]
+name = "dancer-ff-bank0"
+art = "art/sprite-dancer-ff-bank0.png"
+size = [32, 32]
+picture = "GQ11"
+fit = "model"
+
+[pose.check]
+sha256 = "b8331b7bd5850d1a8c7407378fff79e0eec1f1448a4658218f4870bb93a4646d"
+says = "ok"

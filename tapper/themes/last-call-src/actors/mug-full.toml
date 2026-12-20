@@ -1,12 +1,41 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "mug-full"
 pictures = ["mug-full"]
+body = "mug-full"
 
-[[art]]
-lines = """
-# --- objects (runway/objects.py) ---
-pic sprite-mug-0e art/obj/mug-0e.png 32 32 0 0
-pic sprite-mug-16 art/obj/mug-16.png 32 32 0 0"""
+[[pose]]
+name = "mug-0e"
+art = "art/obj/mug-0e.png"
+size = [32, 32]
+note = "--- objects (runway/objects.py) ---"
+placed = true
 
-[[made_from]]
-lines = "placed sprite-mug-0e sprite-mug-16 sprite-mug-14 sprite-mug-17 sprite-mug-10 sprite-mug-11 sprite-mug-12 sprite-mug-13"
+[[pose]]
+name = "mug-16"
+art = "art/obj/mug-16.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "mug-14"
+placed = true
+
+[[pose]]
+name = "mug-17"
+placed = true
+
+[[pose]]
+name = "mug-10"
+placed = true
+
+[[pose]]
+name = "mug-11"
+placed = true
+
+[[pose]]
+name = "mug-12"
+placed = true
+
+[[pose]]
+name = "mug-13"
+placed = true

@@ -1,18 +1,57 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "tip"
 pictures = ["tip"]
+body = "tip"
 
-[[art]]
-lines = """
-pic sprite-tip-4d art/obj/tip-4d.png 32 32 0 0
-pic sprite-legend-4d art/obj/tip-4d.png 32 32 0 0
-# The same money wherever another kind of body shows it: the attract cycle's instruction scene lays its tip on the
-# bar as one of its own bodies.
-pic sprite-mug-4d art/obj/tip-4d.png 32 32 0 0
-pic sprite-scene_customer-4d art/obj/tip-4d.png 32 32 0 0
-pic sprite-customer-4d art/obj/tip-4d.png 32 32 0 0
-pic sprite-bonus_object-4d art/obj/tip-4d.png 32 32 0 0
-pic sprite-dancer-4d art/obj/tip-4d.png 32 32 0 0"""
+[[pose]]
+name = "tip-4d"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+placed = true
 
-[[made_from]]
-lines = "placed sprite-tip-4d sprite-legend-4d sprite-mug-4d sprite-scene_customer-4d sprite-customer-4d sprite-bonus_object-4d sprite-dancer-4d letter-x33c letter-x33d"
+[[pose]]
+name = "tip-4d-2"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "tip-4d-3"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+note = """
+The same money wherever another kind of body shows it: the attract cycle's instruction scene lays its tip on the
+bar as one of its own bodies."""
+placed = true
+
+[[pose]]
+name = "tip-4d-4"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "tip-4d-5"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "tip-4d-6"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "tip-4d-7"
+art = "art/obj/tip-4d.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "letter-x33c"
+placed = true
+
+[[pose]]
+name = "letter-x33d"
+placed = true

@@ -1,37 +1,80 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "punkdancer"
 identity = "punkdancer"
 pictures = ["GD04", "GD05", "GD06"]
+body = "punkdancer"
 
-[[art]]
-lines = """
+[[pose]]
+name = "dancer-a9"
+art = "art/sprite-dancer-a9.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a9 art/sprite-dancer-a9.png 32 32 0 0
-pic sprite-dancer-aa art/sprite-dancer-aa.png 32 32 0 0
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "GD06"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a5 art/sprite-dancer-a5.png 32 32 0 0
-pic sprite-dancer-a6 art/sprite-dancer-a6.png 32 32 0 0
+[pose.check]
+sha256 = "437c1a98c25b0fe4ecf0999f5972c02100c56d1666f6a80c9c00d5a44f2e8ba7"
+says = "outline: 80% of the original's outline as fitted, under 80% | pens: 148 of the original's game pixels left clear (a part gone), in 1,0-31,31; 146 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,2-30,31"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-dancer-a7 art/sprite-dancer-a7.png 32 32 0 0
-pic sprite-dancer-a8 art/sprite-dancer-a8.png 32 32 0 0"""
+[[pose]]
+name = "dancer-aa"
+art = "art/sprite-dancer-aa.png"
+size = [32, 32]
+picture = "GD06"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-dancers GD06 sprite-dancer-a9 sprite-dancer-aa
-fit model sprite-dancer-a9 sprite-dancer-aa
-cell sheet-dancers GD04 sprite-dancer-a5 sprite-dancer-a6
-fit model sprite-dancer-a5 sprite-dancer-a6
-cell sheet-dancers GD05 sprite-dancer-a7 sprite-dancer-a8
-fit model sprite-dancer-a7 sprite-dancer-a8"""
+[pose.check]
+sha256 = "131e0278a38f84d2b910fe13427830cb94f2ac05ec8280e3b55742dd8bd82734"
+says = "pens: 70 of the original's game pixels left clear (a part gone), in 1,0-29,31; 135 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-28,30"
 
-[[frame_checks]]
-lines = """
-sprite-dancer-a5 GD04 14586bf6f0a29a08dc55bb9490ef966eda4ae1fcc83bf1849f2d8e82c21c9321 pens: 125 of the original's game pixels left clear (a part gone), in 0,0-30,31; 132 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,2-26,31
-sprite-dancer-a6 GD04 11120454201340927472389590f44dfff06e4cc065a139cbe87ff833a1dcdbe0 pens: 68 of the original's game pixels left clear (a part gone), in 2,0-30,31; 127 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,0-29,29
-sprite-dancer-a7 GD05 ee5393d10aef1a3b487e171b5470bafe5e4e8215f1b32628c0f40e84b113d465 pens: 118 of the original's game pixels left clear (a part gone), in 0,0-31,31; 122 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,2-29,31
-sprite-dancer-a8 GD05 9b45597398db921d2cd671007cba424d85f9af10629475850736db06037d0be6 outline: 79% of the original's outline as fitted, under 80% | pens: 99 of the original's game pixels left clear (a part gone), in 0,0-31,31; 117 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31
-sprite-dancer-a9 GD06 437c1a98c25b0fe4ecf0999f5972c02100c56d1666f6a80c9c00d5a44f2e8ba7 outline: 80% of the original's outline as fitted, under 80% | pens: 148 of the original's game pixels left clear (a part gone), in 1,0-31,31; 146 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,2-30,31
-sprite-dancer-aa GD06 131e0278a38f84d2b910fe13427830cb94f2ac05ec8280e3b55742dd8bd82734 pens: 70 of the original's game pixels left clear (a part gone), in 1,0-29,31; 135 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,0-28,30"""
+[[pose]]
+name = "dancer-a5"
+art = "art/sprite-dancer-a5.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "GD04"
+fit = "model"
+
+[pose.check]
+sha256 = "14586bf6f0a29a08dc55bb9490ef966eda4ae1fcc83bf1849f2d8e82c21c9321"
+says = "pens: 125 of the original's game pixels left clear (a part gone), in 0,0-30,31; 132 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,2-26,31"
+
+[[pose]]
+name = "dancer-a6"
+art = "art/sprite-dancer-a6.png"
+size = [32, 32]
+picture = "GD04"
+fit = "model"
+
+[pose.check]
+sha256 = "11120454201340927472389590f44dfff06e4cc065a139cbe87ff833a1dcdbe0"
+says = "pens: 68 of the original's game pixels left clear (a part gone), in 2,0-30,31; 127 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 5,0-29,29"
+
+[[pose]]
+name = "dancer-a7"
+art = "art/sprite-dancer-a7.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "GD05"
+fit = "model"
+
+[pose.check]
+sha256 = "ee5393d10aef1a3b487e171b5470bafe5e4e8215f1b32628c0f40e84b113d465"
+says = "pens: 118 of the original's game pixels left clear (a part gone), in 0,0-31,31; 122 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 2,2-29,31"
+
+[[pose]]
+name = "dancer-a8"
+art = "art/sprite-dancer-a8.png"
+size = [32, 32]
+picture = "GD05"
+fit = "model"
+
+[pose.check]
+sha256 = "9b45597398db921d2cd671007cba424d85f9af10629475850736db06037d0be6"
+says = "outline: 79% of the original's outline as fitted, under 80% | pens: 99 of the original's game pixels left clear (a part gone), in 0,0-31,31; 117 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,0-31,31"

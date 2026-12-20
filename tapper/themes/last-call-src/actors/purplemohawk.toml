@@ -1,8 +1,8 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "purplemohawk"
 identity = "purplemohawk"
-shares = ["sprite-customer-23@3", "sprite-customer-24@3"]
 pictures = ["DY01", "DY02", "EX01", "EX02", "EX03", "EX04", "EX05", "GS15"]
+body = "purplemohawk"
 
 [[figure]]
 name = "arm-sprite-customer-24-with-85-bank3"
@@ -16,12 +16,10 @@ at = [0, 0]
 [[figure]]
 name = "guest-drink-85-bank3"
 depth = 1
-anchors = ["sprite-customer-85@3"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -29,7 +27,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -55,62 +52,91 @@ child = "arm-sprite-customer-24-with-85-bank3"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = """
-# flattop in bank 3, recoloured from his bank 0 pictures.
-pic sprite-customer-82@3 art/sprite-customer-82-bank3.png 32 32 0 0
-pic sprite-customer-86@3 art/sprite-customer-86-bank3.png 32 32 0 0
-pic sprite-customer-85@3 art/sprite-customer-85-bank3.png 32 32 0 0
-pic sprite-customer-84@3 art/sprite-customer-84-bank3.png 32 33 0 0
-pic sprite-customer-80@3 art/sprite-customer-80-bank3.png 32 32 0 0
-pic sprite-customer-81@3 art/sprite-customer-81-bank3.png 32 32 0 0
-pic sprite-customer-83@3 art/sprite-customer-83-bank3.png 32 32 0 0"""
+[[pose]]
+name = "customer-82-bank3"
+art = "art/sprite-customer-82-bank3.png"
+size = [32, 32]
+note = "flattop in bank 3, recoloured from his bank 0 pictures."
+picture = "EX03"
+fit = "model"
 
-[[art]]
-lines = "pic sprite-customer-87@3 art/sprite-customer-87-bank3.png 32 32 0 0"
+[pose.check]
+sha256 = "316821b1b53a9af3557eea3e5b233ebd3132ee2245ef47f0deda7d021cffcb1d"
+says = "ok"
 
-[[made_from]]
-lines = """
-cell sheet-129 DY01 sprite-customer-85@3
-fit model sprite-customer-85@3"""
+[[pose]]
+name = "customer-86-bank3"
+art = "art/sprite-customer-86-bank3.png"
+size = [32, 32]
+picture = "EX05"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-129 DY02 sprite-customer-84@3
-fit model sprite-customer-84@3
-cell sheet-154 EX01 sprite-customer-80@3
-fit model sprite-customer-80@3
-cell sheet-154 EX02 sprite-customer-81@3
-fit model sprite-customer-81@3
-cell sheet-154 EX03 sprite-customer-82@3
-fit model sprite-customer-82@3
-cell sheet-154 EX04 sprite-customer-83@3
-fit model sprite-customer-83@3
-cell sheet-154 EX05 sprite-customer-86@3
-fit model sprite-customer-86@3
-cell sheet-201 GS15 sprite-customer-87@3
-fit model sprite-customer-87@3"""
+[pose.check]
+sha256 = "cf535457b491d6b180b81222db0fcc207cf173140c85d73c79b02595865080c1"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-80@3 EX01 4ca68cadbe2350f21db71b6d1be78f1843b8611ae975c9e21297599ac33e5d26 ok"
+[[pose]]
+name = "customer-85-bank3"
+art = "art/sprite-customer-85-bank3.png"
+size = [32, 32]
+picture = "DY01"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-81@3 EX02 0ba4c66e536a5f377b1205c496320c1b61d5625e0c4393b04fb59834d91fe14b ok"
+[pose.check]
+sha256 = "c9c42788b0bdccfdd3bcec281e9d5ab468a6b26731573242b138ed4ab1fd2983"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-82@3 EX03 316821b1b53a9af3557eea3e5b233ebd3132ee2245ef47f0deda7d021cffcb1d ok"
+[[pose]]
+name = "customer-84-bank3"
+art = "art/sprite-customer-84-bank3.png"
+size = [32, 33]
+picture = "DY02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-83@3 EX04 3370a075eb25e8c0901adf97744f7bd5449263da48a09d76d69f00691893a827 ok"
+[pose.check]
+sha256 = "7db437a59cf6f90184b29c782371dd37b64cd60e283d02b26c0caf3bf8bead8f"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-84@3 DY02 7db437a59cf6f90184b29c782371dd37b64cd60e283d02b26c0caf3bf8bead8f ok"
+[[pose]]
+name = "customer-80-bank3"
+art = "art/sprite-customer-80-bank3.png"
+size = [32, 32]
+picture = "EX01"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-85@3 DY01 c9c42788b0bdccfdd3bcec281e9d5ab468a6b26731573242b138ed4ab1fd2983 ok"
+[pose.check]
+sha256 = "4ca68cadbe2350f21db71b6d1be78f1843b8611ae975c9e21297599ac33e5d26"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-86@3 EX05 cf535457b491d6b180b81222db0fcc207cf173140c85d73c79b02595865080c1 ok"
+[[pose]]
+name = "customer-81-bank3"
+art = "art/sprite-customer-81-bank3.png"
+size = [32, 32]
+picture = "EX02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-87@3 GS15 0f793e592bfeaade7a8b234084abaaa80816d5d3396cd1e47500078ef27a2ef2 ok"
+[pose.check]
+sha256 = "0ba4c66e536a5f377b1205c496320c1b61d5625e0c4393b04fb59834d91fe14b"
+says = "ok"
+
+[[pose]]
+name = "customer-83-bank3"
+art = "art/sprite-customer-83-bank3.png"
+size = [32, 32]
+picture = "EX04"
+fit = "model"
+
+[pose.check]
+sha256 = "3370a075eb25e8c0901adf97744f7bd5449263da48a09d76d69f00691893a827"
+says = "ok"
+
+[[pose]]
+name = "customer-87-bank3"
+art = "art/sprite-customer-87-bank3.png"
+size = [32, 32]
+picture = "GS15"
+fit = "model"
+
+[pose.check]
+sha256 = "0f793e592bfeaade7a8b234084abaaa80816d5d3396cd1e47500078ef27a2ef2"
+says = "ok"

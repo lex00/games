@@ -1,18 +1,16 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "greencrest"
 identity = "greencrest"
-shares = ["sprite-customer-24@0"]
 pictures = ["ED01", "ED02", "ED03", "FK01", "FK02", "FK03", "FK04", "FK05", "GL06"]
+body = "greencrest"
 
 [[figure]]
 name = "guest-drink-f7-bank0"
 depth = 1
-anchors = ["sprite-customer-f7@0"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -20,7 +18,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -46,61 +43,103 @@ child = "arm-sprite-customer-24-bank0"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = """
-# crested in bank 0, recoloured from his bank 1 pictures.
-also sprite-customer-fb@0 art/obj/mug-held.png 32 32 0 0
-pic sprite-customer-f3@0 art/sprite-customer-f3-bank0.png 32 32 0 0
-pic sprite-customer-f2@0 art/sprite-customer-f2-bank0.png 32 32 0 0
-pic sprite-customer-f4@0 art/sprite-customer-f4-bank0.png 32 32 0 0
-pic sprite-customer-f5@0 art/sprite-customer-f5-bank0.png 32 32 0 0
-pic sprite-customer-f8@0 art/sprite-customer-f8-bank0.png 32 32 0 0
-pic sprite-customer-fa@0 art/sprite-customer-fa-bank0.png 32 32 0 0
-pic sprite-customer-f6@0 art/sprite-customer-f6-bank0.png 32 32 0 0
-pic sprite-customer-fb@0 art/sprite-customer-fb-bank0.png 32 32 0 0
-pic sprite-customer-f7@0 art/sprite-customer-f7-bank0.png 32 32 0 0"""
+[[pose]]
+name = "mug-held"
 
-[[art]]
-lines = "pic sprite-customer-f9@0 art/sprite-customer-f9-bank0.png 32 32 0 0"
+[[pose.also]]
+art = "art/obj/mug-held.png"
+size = [32, 32]
+note = "crested in bank 0, recoloured from his bank 1 pictures."
 
-[[made_from]]
-lines = """
-cell sheet-167 FK01 sprite-customer-f2@0
-fit model sprite-customer-f2@0
-cell sheet-167 FK03 sprite-customer-f4@0
-fit model sprite-customer-f4@0
-cell sheet-167 FK05 sprite-customer-f8@0
-fit model sprite-customer-f8@0
-cell sheet-194 GL06 sprite-customer-f9@0
-fit model sprite-customer-f9@0"""
+[[pose]]
+name = "customer-f3-bank0"
+art = "art/sprite-customer-f3-bank0.png"
+size = [32, 32]
+picture = "FK02"
+fit = "model"
 
-[[made_from]]
-lines = "kept sprite-customer-f6@0 (ED02's; ED03 shares it)"
+[pose.check]
+sha256 = "9139154b72159e002ccb26e2bec212e9df2d37a903176c36de66cb1432608e2e"
+says = "ok"
 
-[[made_from]]
-lines = """
-cell sheet-167 FK02 sprite-customer-f3@0
-fit model sprite-customer-f3@0
-placed sprite-customer-f6@0 sprite-customer-fb@0 sprite-customer-fa@0
-cell sheet-167 FK04 sprite-customer-f5@0"""
+[[pose]]
+name = "customer-f2-bank0"
+art = "art/sprite-customer-f2-bank0.png"
+size = [32, 32]
+picture = "FK01"
+fit = "model"
 
-[[made_from]]
-lines = "fit model sprite-customer-f5@0 sprite-legend-f5@0"
+[pose.check]
+sha256 = "2b5a62e8b84c1beb2dd8e2b5cc37437188bced4abd14b2cb0f3c06257ad46368"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-f2@0 FK01 2b5a62e8b84c1beb2dd8e2b5cc37437188bced4abd14b2cb0f3c06257ad46368 ok"
+[[pose]]
+name = "customer-f4-bank0"
+art = "art/sprite-customer-f4-bank0.png"
+size = [32, 32]
+picture = "FK03"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-f3@0 FK02 9139154b72159e002ccb26e2bec212e9df2d37a903176c36de66cb1432608e2e ok"
+[pose.check]
+sha256 = "35f6111840ba962a5ae0695a952b6a6298d5754bae66dcebc6f827296e28920d"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-f4@0 FK03 35f6111840ba962a5ae0695a952b6a6298d5754bae66dcebc6f827296e28920d ok"
+[[pose]]
+name = "customer-f5-bank0"
+art = "art/sprite-customer-f5-bank0.png"
+size = [32, 32]
+picture = "FK04"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-f5@0 FK04 e5add61e2dcefe6d980d0f2e57e7331f906e604648ff6f71e1dade1fb31eae65 ok"
+[pose.check]
+sha256 = "e5add61e2dcefe6d980d0f2e57e7331f906e604648ff6f71e1dade1fb31eae65"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-f8@0 FK05 e759982b1c1efef55225f882b75fb1697c76ecf585794d54ef02a8d66a0384dd ok"
+[[pose]]
+name = "customer-f8-bank0"
+art = "art/sprite-customer-f8-bank0.png"
+size = [32, 32]
+picture = "FK05"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-f9@0 GL06 00b7d2556057187d3ff2027449006e7daa87c8f1d8f15b468fab775fbd20997a ok"
+[pose.check]
+sha256 = "e759982b1c1efef55225f882b75fb1697c76ecf585794d54ef02a8d66a0384dd"
+says = "ok"
+
+[[pose]]
+name = "customer-fa-bank0"
+art = "art/sprite-customer-fa-bank0.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "customer-f6-bank0"
+art = "art/sprite-customer-f6-bank0.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "customer-fb-bank0"
+art = "art/sprite-customer-fb-bank0.png"
+size = [32, 32]
+placed = true
+
+[[pose]]
+name = "customer-f7-bank0"
+art = "art/sprite-customer-f7-bank0.png"
+size = [32, 32]
+
+[[pose]]
+name = "customer-f9-bank0"
+art = "art/sprite-customer-f9-bank0.png"
+size = [32, 32]
+picture = "GL06"
+fit = "model"
+
+[pose.check]
+sha256 = "00b7d2556057187d3ff2027449006e7daa87c8f1d8f15b468fab775fbd20997a"
+says = "ok"
+
+[[pose]]
+name = "legend-f5-0"
+fit = "model"

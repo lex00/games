@@ -1,8 +1,8 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "redfin"
 identity = "redfin"
-shares = ["sprite-customer-24@3"]
 pictures = ["AK01", "AK02", "AK03", "AK04", "AK05", "HI12", "Q01", "Q02", "Q03"]
+body = "redfin"
 
 [[figure]]
 name = "front-drink-front-bank3"
@@ -16,12 +16,10 @@ at = [-32, 0]
 [[figure]]
 name = "guest-drink-e3-bank3"
 depth = 1
-anchors = ["sprite-customer-e3@3"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -29,7 +27,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -61,125 +58,184 @@ name = "front"
 child = "front-drink-front-bank3"
 at = [0, 0]
 
-[[art]]
-lines = "# The round big-eyed space alien, bank 3, drinking as customer-e3@3: guest_beer.py redfin."
+[[pose]]
+name = "mug-23"
 
-[[art]]
-lines = """
-# Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
+[[pose.also]]
+art = "art/obj/mug-23.png"
+size = [22, 22]
+at = [11, 9]
+note = """
+The round big-eyed space alien, bank 3, drinking as customer-e3@3: guest_beer.py redfin.
+Q01, the round-eyed alien drinking: its body lies across the join with the hand sprite every guest shares (sprite-customer-24). Its own right half, cut from Q01's approved picture as the fit cut its left half, is drawn with its body, 32 to the right. A `#+ with` picture on the hand sprite did not hold in a crowd: the hand is a board body of its own and went to the nearest guest (seen on the screen page, tapper.l10.001).
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# The round-eyed alien's catching picture holds the board's full glass too: Last Call's mug is drawn in its place.
-# The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug').
-also sprite-customer-e7@3 art/obj/mug-23.png 22 22 11 9
-also sprite-customer-e7@3 art/drink/catch-front-bank3.png 32 36 0 -4"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+The round-eyed alien's catching picture holds the board's full glass too: Last Call's mug is drawn in its place.
+The round-eyed alien's catch: the mug at his hand, as the original's is in this picture, and his arm and legs drawn over it (scripts/roundeyed-catch-front.py; the owner, 2026-12-09: 'arm and legs out which are rendered in FRONT of the mug')."""
 
-[[art]]
-lines = """
+[[pose.also]]
+art = "art/drink/catch-front-bank3.png"
+size = [32, 36]
+at = [0, -4]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose]]
+name = "customer-e2-bank3-with-customer-e6-bank3"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.with]]
+shows = [[{ pose = "customer-e6-bank3" }]]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# Q03, the round-eyed alien's throw-back: the game joins its right half (sprite-customer-e6) to the left half the catch, Q02, also uses (sprite-customer-e2), and the alien's body lies across the join. While e6 is beside it, e2 draws Q03's own left half, cut from Q03's approved picture as the fit cut its right half (the owner, 2026-12-05: 'can the game just draw him together?').
-#+ with sprite-customer-e6@3 pic sprite-customer-e2@3 art/sprite-customer-e2-bank3-with-customer-e6-bank3.png 32 32 0 0"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[art]]
-lines = """
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-# The catch's halves: the game draws e7 level with e2, and the sheet's cell (Q02, EF02, EG02) put it 8 lower, so the fit cut his picture for halves 8 out of step and his head showed a seam (2026-12-09). His left half is drawn 8 higher, which joins them with his feet on the bar.
-pic sprite-customer-e2@3 art/sprite-customer-e2-bank3.png 32 36 0 -8
-pic sprite-customer-e7@3 art/sprite-customer-e7-bank3.png 32 36 0 -4
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+Q03, the round-eyed alien's throw-back: the game joins its right half (sprite-customer-e6) to the left half the catch, Q02, also uses (sprite-customer-e2), and the alien's body lies across the join. While e6 is beside it, e2 draws Q03's own left half, cut from Q03's approved picture as the fit cut its right half (the owner, 2026-12-05: 'can the game just draw him together?')."""
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e6@3 art/sprite-customer-e6-bank3.png 32 32 0 0"""
+[pose.with.draw]
+art = "art/sprite-customer-e2-bank3-with-customer-e6-bank3.png"
+size = [32, 32]
 
-[[art]]
-lines = """
+[[pose]]
+name = "customer-e2-bank3"
+art = "art/sprite-customer-e2-bank3.png"
+size = [32, 36]
+at = [0, -8]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-de@3 art/sprite-customer-de-bank3.png 32 32 0 0
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+The catch's halves: the game draws e7 level with e2, and the sheet's cell (Q02, EF02, EG02) put it 8 lower, so the fit cut his picture for halves 8 out of step and his head showed a seam (2026-12-09). His left half is drawn 8 higher, which joins them with his feet on the bar."""
+picture = "Q02"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-df@3 art/sprite-customer-df-bank3.png 32 32 0 0
+[pose.check]
+sha256 = "6fe5915ae506270af1dc7f659404841d003e574071b520b7ffee4fc9af28d5dd"
+says = "outline: 59% of the original's outline as fitted, under 80%"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e0@3 art/sprite-customer-e0-bank3.png 32 32 0 0
+[[pose]]
+name = "customer-e7-bank3"
+art = "art/sprite-customer-e7-bank3.png"
+size = [32, 36]
+at = [0, -4]
+picture = "Q02"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e1@3 art/sprite-customer-e1-bank3.png 32 32 0 0
+[pose.check]
+sha256 = "d3b5d9b35cb90693f7cbb741423b8c3a7eb0b3d99a678fb035f04d70877c6612"
+says = "outline: 64% of the original's outline as fitted, under 80%"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e4@3 art/sprite-customer-e4-bank3.png 32 32 0 0
+[[pose]]
+name = "customer-e6-bank3"
+art = "art/sprite-customer-e6-bank3.png"
+size = [32, 32]
+note = """
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e3@3 art/sprite-customer-e3-bank3.png 32 32 0 0
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "Q03"
+fit = "model"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e5@3 art/sprite-customer-e5-bank3.png 32 32 0 0"""
+[pose.check]
+sha256 = "9e6d5a61eb1d776b5602036c6810c3767ddbb51213bd846456ef7bb8b527d8e0"
+says = "ok"
 
-[[made_from]]
-lines = """
-cell sheet-17 Q02 sprite-customer-e2@3 sprite-customer-e7@3
-fit model sprite-customer-e2@3 sprite-customer-e7@3
-cell sheet-17 Q03 sprite-customer-e6@3
-fit model sprite-customer-e6@3"""
+[[pose]]
+name = "customer-de-bank3"
+art = "art/sprite-customer-de-bank3.png"
+size = [32, 32]
+note = """
 
-[[made_from]]
-lines = """
-cell sheet-37 AK01 sprite-customer-de@3
-fit model sprite-customer-de@3
-cell sheet-37 AK02 sprite-customer-df@3
-fit model sprite-customer-df@3
-cell sheet-37 AK03 sprite-customer-e0@3
-fit model sprite-customer-e0@3
-cell sheet-37 AK04 sprite-customer-e1@3
-fit model sprite-customer-e1@3
-cell sheet-37 AK05 sprite-customer-e4@3
-fit model sprite-customer-e4@3"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AK01"
+fit = "model"
 
-[[made_from]]
-lines = """
-cell sheet-17 Q01 sprite-customer-e3@3
-fit model sprite-customer-e3@3
-cell sheet-217 HI12 sprite-customer-e5@3
-fit model sprite-customer-e5@3"""
+[pose.check]
+sha256 = "95e6612122f05567af20098b862e0a992c4e5e69eb5b8dcac6ad3bcf725a40e5"
+says = "ok"
 
-[[made_from]]
-lines = "placed sprite-customer-e2@3 with sprite-customer-e6@3"
+[[pose]]
+name = "customer-df-bank3"
+art = "art/sprite-customer-df-bank3.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-de@3 AK01 95e6612122f05567af20098b862e0a992c4e5e69eb5b8dcac6ad3bcf725a40e5 ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AK02"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-df@3 AK02 0bb3fd8689ca62194a0680461ac95b6d8a437b8396a6fadb55713a1901834a77 ok"
+[pose.check]
+sha256 = "0bb3fd8689ca62194a0680461ac95b6d8a437b8396a6fadb55713a1901834a77"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-e0@3 AK03 6947c7ae8898f155608d6448080a72df196a9501ba59ddcce65160a9dcac9258 ok"
+[[pose]]
+name = "customer-e0-bank3"
+art = "art/sprite-customer-e0-bank3.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-e1@3 AK04 30a3a3e6ee9b59b07f81633dfcdb70ca49d4b12dd8473c7764b4e0dce8e31318 ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AK03"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-e2@3 Q02 6fe5915ae506270af1dc7f659404841d003e574071b520b7ffee4fc9af28d5dd outline: 59% of the original's outline as fitted, under 80%"
+[pose.check]
+sha256 = "6947c7ae8898f155608d6448080a72df196a9501ba59ddcce65160a9dcac9258"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-e3@3 Q01 f6b6f27cbef92b34d8c44cfe8c12fbf3247edf08f82b306824019652d2860227 ok"
+[[pose]]
+name = "customer-e1-bank3"
+art = "art/sprite-customer-e1-bank3.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-e4@3 AK05 4fb3aa7fa7242a15b33a4243609a669448fc4aae693c66b463debe4c14aeaf37 ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AK04"
+fit = "model"
 
-[[frame_checks]]
-lines = "sprite-customer-e5@3 HI12 5f8487f030b08771291136d43a711bd3148c59e1c11ea29f67f936a3fadacfab ok"
+[pose.check]
+sha256 = "30a3a3e6ee9b59b07f81633dfcdb70ca49d4b12dd8473c7764b4e0dce8e31318"
+says = "ok"
 
-[[frame_checks]]
-lines = "sprite-customer-e6@3 Q03 9e6d5a61eb1d776b5602036c6810c3767ddbb51213bd846456ef7bb8b527d8e0 ok"
+[[pose]]
+name = "customer-e4-bank3"
+art = "art/sprite-customer-e4-bank3.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-e7@3 Q02 d3b5d9b35cb90693f7cbb741423b8c3a7eb0b3d99a678fb035f04d70877c6612 outline: 64% of the original's outline as fitted, under 80%"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AK05"
+fit = "model"
+
+[pose.check]
+sha256 = "4fb3aa7fa7242a15b33a4243609a669448fc4aae693c66b463debe4c14aeaf37"
+says = "ok"
+
+[[pose]]
+name = "customer-e3-bank3"
+art = "art/sprite-customer-e3-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "Q01"
+fit = "model"
+
+[pose.check]
+sha256 = "f6b6f27cbef92b34d8c44cfe8c12fbf3247edf08f82b306824019652d2860227"
+says = "ok"
+
+[[pose]]
+name = "customer-e5-bank3"
+art = "art/sprite-customer-e5-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "HI12"
+fit = "model"
+
+[pose.check]
+sha256 = "5f8487f030b08771291136d43a711bd3148c59e1c11ea29f67f936a3fadacfab"
+says = "ok"

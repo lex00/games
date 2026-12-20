@@ -1,18 +1,16 @@
-format = "gp-actor 1"
+format = "gp-actor 2"
 name = "bigmouth"
 identity = "bigmouth"
-shares = ["sprite-customer-24@3"]
 pictures = ["AL01", "AL02", "AL03", "AL04", "AL05", "GK06", "O01", "O02", "O03"]
+body = "bigmouth"
 
 [[figure]]
 name = "guest-drink-ed-bank3"
 depth = 1
-anchors = ["sprite-customer-ed@3"]
 
 [[figure.input]]
 name = "glass"
 kind = "claim"
-build = "sprite-customer-24"
 at = 32
 y = [0, 0]
 left = -32
@@ -20,7 +18,6 @@ left = -32
 [[figure.input]]
 name = "bands"
 kind = "count"
-build = "sprite-bonus_object-15"
 at = 12
 y = [-16, 0]
 left = -22
@@ -46,136 +43,253 @@ child = "arm-sprite-customer-24-bank3"
 under = true
 at = [0, 0]
 
-[[art]]
-lines = """
-#+ recolor sprite-customer-f1 2=- 4=- 7=- 10=- 14=- 15=-
-#+ recolor sprite-customer-f1 box=6,0,31,31 9=- 12=-
-#+ recolor sprite-customer-f1 box=0,0,5,14 9=- 12=-
-#+ recolor sprite-customer-f1 box=0,23,5,31 9=- 12=-
-also sprite-customer-f1 art/obj/mug-held.png 32 32 0 0"""
+[[pose]]
+name = "recolor"
 
-[[art]]
-lines = """
-#+ recolor sprite-customer-ed box=22,1,27,1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=31,1,31,1 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=22,2,26,2 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=22,3,25,3 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=31,3,31,3 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=22,4,22,4 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=30,4,31,4 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=29,5,31,5 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=28,6,31,6 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=26,7,31,7 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=25,8,27,8 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-
-#+ recolor sprite-customer-ed box=29,8,29,8 1=- 2=- 3=- 4=- 5=- 6=- 7=- 8=- 9=- 10=- 11=- 12=- 13=- 14=- 15=-"""
+[[pose.recolor]]
+clear = [2, 4, 7, 10, 14, 15]
 
-[[art]]
-lines = "# The big-mouthed space alien, bank 3, drinking as customer-ed@3: guest_beer.py bigmouth."
+[[pose.recolor]]
+box = [6, 0, 31, 31]
+clear = [9, 12]
 
-[[art]]
-lines = """
+[[pose.recolor]]
+box = [0, 0, 5, 14]
+clear = [9, 12]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.recolor]]
+box = [0, 23, 5, 31]
+clear = [9, 12]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-also sprite-customer-f1@3 art/obj/mug-held.png 32 32 0 0
+[[pose]]
+name = "mug-held"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.also]]
+art = "art/obj/mug-held.png"
+size = [32, 32]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose]]
+name = "recolor-2"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.recolor]]
+box = [22, 1, 27, 1]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.recolor]]
+box = [31, 1, 31, 1]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
+[[pose.recolor]]
+box = [22, 2, 26, 2]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ef art/sprite-customer-ef.png 32 32 0 0"""
+[[pose.recolor]]
+box = [22, 3, 25, 3]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-[[art]]
-lines = """
+[[pose.recolor]]
+box = [31, 3, 31, 3]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ee@3 art/sprite-customer-ee-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [22, 4, 22, 4]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e8@3 art/sprite-customer-e8-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [30, 4, 31, 4]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-e9@3 art/sprite-customer-e9-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [29, 5, 31, 5]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ea@3 art/sprite-customer-ea-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [28, 6, 31, 6]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-eb@3 art/sprite-customer-eb-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [26, 7, 31, 7]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ed@3 art/sprite-customer-ed-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [25, 8, 27, 8]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ec@3 art/sprite-customer-ec-bank3.png 32 32 0 0
-pic sprite-customer-f1@3 art/sprite-customer-f1-bank3.png 32 32 0 0
+[[pose.recolor]]
+box = [29, 8, 29, 8]
+clear = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-f0@3 art/sprite-customer-f0-bank3.png 32 32 0 0
+[[pose]]
+name = "mug-held-2"
 
-# Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
-pic sprite-customer-ef@3 art/sprite-customer-ef-bank3.png 32 32 0 0"""
+[[pose.also]]
+art = "art/obj/mug-held.png"
+size = [32, 32]
+note = """
+The big-mouthed space alien, bank 3, drinking as customer-ed@3: guest_beer.py bigmouth.
 
-[[made_from]]
-lines = """
-placed sprite-customer-ef
-fit model sprite-customer-ef"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[made_from]]
-lines = """
-cell sheet-38 AL05 sprite-customer-ee@3
-fit model sprite-customer-ee@3
-cell sheet-38 AL01 sprite-customer-e8@3
-fit model sprite-customer-e8@3
-cell sheet-38 AL02 sprite-customer-e9@3
-fit model sprite-customer-e9@3
-cell sheet-38 AL03 sprite-customer-ea@3
-fit model sprite-customer-ea@3
-cell sheet-38 AL04 sprite-customer-eb@3
-fit model sprite-customer-eb@3"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
 
-[[made_from]]
-lines = """
-cell sheet-15 O01 sprite-customer-ed@3
-fit model sprite-customer-ed@3
-cell sheet-15 O02 sprite-customer-ec@3 sprite-customer-f1@3
-fit model sprite-customer-ec@3 sprite-customer-f1@3
-kept sprite-customer-ec@3 (O02's; O03 shares it)
-cell sheet-15 O03 sprite-customer-f0@3
-fit model sprite-customer-f0@3
-cell sheet-193 GK06 sprite-customer-ef@3
-fit model sprite-customer-ef@3"""
+[[pose]]
+name = "customer-ef"
+art = "art/sprite-customer-ef.png"
+size = [32, 32]
+note = """
 
-[[frame_checks]]
-lines = "sprite-customer-e8@3 AL01 a9478fef9851ea26a23ac677c4e56bf7e3465b0f0015a1cc81a72525068a1b76 ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = "sprite-customer-e9@3 AL02 137a73102af3811aa1e7f1e80f5d93aabdd83c3d03fc45451a6fa2e3c6492398 ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = "sprite-customer-ea@3 AL03 3db8f2136c021a10c3a5202b8144600a796d3697eebeef124593ce23217e863d ok"
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = """
-sprite-customer-eb@3 AL04 9929bfbe7cb8f441d0fd44ce4e837b159f223e15b4889db3ab892bab9a91c896 ok
-sprite-customer-ec@3 O02 2266c3dcb3c0f33de6cc6da45a65540e1c3c892543bb1562436315564f094c5e ok
-sprite-customer-ed@3 O01 37f4c05508ffcc3a1b310c78f9e6907b6729ac344d1d5075fb1e74b240c44277 ok"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = """
-sprite-customer-ee@3 AL05 f19e01066c9af62625a39de406d451455e18d8898b8a3cd3921f27126e417aff ok
-sprite-customer-ef AL06 184d918064595c539c642d4a6ed73d503744a1befb253e2b8eccb038f1e79699 pens: 97 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,2-30,31"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body.
 
-[[frame_checks]]
-lines = """
-sprite-customer-ef@3 GK06 2aa6a71318d68dfb3d2b127cc5ecd18896489e10c3b71ace4070472540937e38 ok
-sprite-customer-f0@3 O03 99a971a6efaa88f166605c818c73c6a371ac804de263650a546a6cada9e6b1d2 ok
-sprite-customer-f1@3 O02 95db0b17e2cce21835e09479885e0218f6852a9d09a16bedfc3ffd4e160b89db outline: 10% of the original's outline as fitted, under 80%"""
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+fit = "model"
+placed = true
+
+[pose.check]
+picture = "AL06"
+sha256 = "184d918064595c539c642d4a6ed73d503744a1befb253e2b8eccb038f1e79699"
+says = "pens: 97 drawn unlike the rest of their part of the original (a part added over it, or it gone), in 0,2-30,31"
+
+[[pose]]
+name = "customer-ee-bank3"
+art = "art/sprite-customer-ee-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AL05"
+fit = "model"
+
+[pose.check]
+sha256 = "f19e01066c9af62625a39de406d451455e18d8898b8a3cd3921f27126e417aff"
+says = "ok"
+
+[[pose]]
+name = "customer-e8-bank3"
+art = "art/sprite-customer-e8-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AL01"
+fit = "model"
+
+[pose.check]
+sha256 = "a9478fef9851ea26a23ac677c4e56bf7e3465b0f0015a1cc81a72525068a1b76"
+says = "ok"
+
+[[pose]]
+name = "customer-e9-bank3"
+art = "art/sprite-customer-e9-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AL02"
+fit = "model"
+
+[pose.check]
+sha256 = "137a73102af3811aa1e7f1e80f5d93aabdd83c3d03fc45451a6fa2e3c6492398"
+says = "ok"
+
+[[pose]]
+name = "customer-ea-bank3"
+art = "art/sprite-customer-ea-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AL03"
+fit = "model"
+
+[pose.check]
+sha256 = "3db8f2136c021a10c3a5202b8144600a796d3697eebeef124593ce23217e863d"
+says = "ok"
+
+[[pose]]
+name = "customer-eb-bank3"
+art = "art/sprite-customer-eb-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "AL04"
+fit = "model"
+
+[pose.check]
+sha256 = "9929bfbe7cb8f441d0fd44ce4e837b159f223e15b4889db3ab892bab9a91c896"
+says = "ok"
+
+[[pose]]
+name = "customer-ed-bank3"
+art = "art/sprite-customer-ed-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "O01"
+fit = "model"
+
+[pose.check]
+sha256 = "37f4c05508ffcc3a1b310c78f9e6907b6729ac344d1d5075fb1e74b240c44277"
+says = "ok"
+
+[[pose]]
+name = "customer-ec-bank3"
+art = "art/sprite-customer-ec-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "O02"
+fit = "model"
+
+[pose.check]
+sha256 = "2266c3dcb3c0f33de6cc6da45a65540e1c3c892543bb1562436315564f094c5e"
+says = "ok"
+
+[[pose]]
+name = "customer-f1-bank3"
+art = "art/sprite-customer-f1-bank3.png"
+size = [32, 32]
+picture = "O02"
+fit = "model"
+
+[pose.check]
+sha256 = "95db0b17e2cce21835e09479885e0218f6852a9d09a16bedfc3ffd4e160b89db"
+says = "outline: 10% of the original's outline as fitted, under 80%"
+
+[[pose]]
+name = "customer-f0-bank3"
+art = "art/sprite-customer-f0-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "O03"
+fit = "model"
+
+[pose.check]
+sha256 = "99a971a6efaa88f166605c818c73c6a371ac804de263650a546a6cada9e6b1d2"
+says = "ok"
+
+[[pose]]
+name = "customer-ef-bank3"
+art = "art/sprite-customer-ef-bank3.png"
+size = [32, 32]
+note = """
+
+Fitted by `gp theme fit --large` from the sheets' cells: one line per game picture, placed by the original's body."""
+picture = "GK06"
+fit = "model"
+
+[pose.check]
+sha256 = "2aa6a71318d68dfb3d2b127cc5ecd18896489e10c3b71ace4070472540937e38"
+says = "ok"
