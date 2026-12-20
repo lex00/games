@@ -384,8 +384,8 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
     // $0679 puts the bar's tap back (its y from $4DCC), $1BD4 hides it
     // while he pours: his objects draw it then.
     let mut tap_y: Option<i64> = None;
-    let mut slide_scene: Option<&str> = None;
-    let mut end_scene: Option<[i64; 5]> = None;
+    let mut slide = 0;
+    let mut end_scene = false;
     let hide = out_of_play(cx) || me.y == 0;
     let hold = e714 & 2 != 0;
     e714 &= 1;
@@ -507,22 +507,20 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
                 let_go_pose(cx, &mut me, &mut parts, tap_x, tap_left);
             }
             // A customer's slide ($1CE1): his pictures as he is taken
-            // ($1D72) and 15 frames on ($1DF6), the model's scenes, run
-            // after his objects are written.
+            // ($1D72) and 15 frames on ($1DF6), the model's scenes by
+            // counter slide_pose, stepped after his objects are written.
             Pose::Slide { n, phase } => {
-                slide_scene = if (36..51).contains(&n) {
-                    Some("slide_pose_taken")
+                slide = if (36..51).contains(&n) {
+                    1
                 } else if n >= 51 && phase < 4 {
-                    Some("slide_pose_turned")
+                    2
                 } else {
-                    None
+                    0
                 };
             }
             // A level's end script's pictures: the model's scene end_pose,
-            // run after his objects are written.
-            Pose::End { n, script, interlude_b, drop, land } => {
-                end_scene = Some([n, script, i64::from(interlude_b), drop, land]);
-            }
+            // stepped after his objects are written.
+            Pose::End { .. } => end_scene = true,
             Pose::Sent | Pose::Rest => {
                 // $2231: standing, his picture and his head's changing
                 // every E706 frames.
@@ -641,22 +639,26 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
             None => {}
         }
     }
-    if let Some(name) = slide_scene {
-        cx.run_scene(name);
+    if cx.counter("slide_pose") != Some(slide) {
+        cx.set_counter("slide_pose", slide);
     }
-    if let Some(end) = end_scene {
-        run_end_pose(cx, end);
+    if slide != 0 {
+        cx.step_scene(if slide == 1 { "slide_pose_taken" } else { "slide_pose_turned" });
+    }
+    if end_scene {
+        cx.step_scene("end_pose");
     }
 }
 
-/// The model's scene end_pose at a level's end's frame: its counters
-/// end_n, end_script, end_interlude_b, end_drop and end_land, then the
-/// scene, which sets his pictures as the script does on that frame.
-fn run_end_pose(cx: &mut ExtCx<'_>, end: [i64; 5]) {
+/// The counters the model's scene end_pose runs by: end_n the level's
+/// end's frame (0 out of it), end_script, end_interlude_b, end_drop and
+/// end_land. The scene keeps its place; his hook steps it after his pose.
+fn end_pose_counters(cx: &mut ExtCx<'_>, end: [i64; 5]) {
     for (name, v) in ["end_n", "end_script", "end_interlude_b", "end_drop", "end_land"].into_iter().zip(end) {
-        cx.set_counter(name, v);
+        if cx.counter(name) != Some(v) {
+            cx.set_counter(name, v);
+        }
     }
-    cx.run_scene("end_pose");
 }
 
 /// One of the bartender's other five objects (E2EA on): tapper_bartender
@@ -754,6 +756,11 @@ impl Ext for Bartender {
         // instr places him, his parts and the taps.
         if !cx.state_at_start("attract_scene", "instructions") {
             Self::act(cx, &mut ev, &mut spawned);
+            let end = match ev {
+                Pose::End { n, script, interlude_b, drop, land } => [n, script, i64::from(interlude_b), drop, land],
+                _ => [0; 5],
+            };
+            end_pose_counters(cx, end);
             draw_pose(cx, ev, x_before, spawned);
         }
         // This hook runs before tapper_bars: the bonus round's frame this
@@ -2761,13 +2768,24 @@ fn run_round(cx: &mut ExtCx<'_>, round: Round) {
 /// that sets none: no level end (end_at -1), no bonus round (bn_c -1),
 /// no loose objects to take (loose_go 0), no cheerleader decided
 /// (cheer_up -1), nothing done to the dancers (show_set and show_tip 0), no
-/// level's intro (intro_count -1). A step sets them again where it decides.
+/// level's intro (intro_count -1), no pose of the bartender's (bartender_out
+/// 0). A step sets them again where it decides.
 fn scenes_idle(cx: &mut ExtCx<'_>) {
-    for (name, v) in [("end_at", -1), ("bn_c", -1), ("loose_go", 0), ("cheer_up", -1), ("show_set", 0), ("show_tip", 0), ("intro_count", -1)] {
+    for (name, v) in [("end_at", -1), ("bn_c", -1), ("loose_go", 0), ("cheer_up", -1), ("show_set", 0), ("show_tip", 0), ("intro_count", -1), ("bartender_out", 0)] {
         if cx.counter(name) != Some(v) {
             cx.set_counter(name, v);
         }
     }
+}
+
+/// One of the bartender's poses tapper_bars gives him at an event (the
+/// model's scenes lost_pose_fall 1, lost_pose_slide 2 and
+/// bartender_emptied 3): counter bartender_out set to `k` and the scene
+/// stepped in this turn, so the requests after it see his objects as it
+/// left them. scenes_idle puts the counter back to 0 at the next step.
+fn bartender_out(cx: &mut ExtCx<'_>, k: i64, scene: &str) {
+    cx.set_counter("bartender_out", k);
+    cx.step_scene(scene);
 }
 
 /// Each tap's word 3: its bar plus 1, so present.sprite_order gives bar
@@ -2993,17 +3011,15 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (bool, Option<i64>) {
 /// end_at, 0 out of the end: the model's scene end_objects runs
 /// end_layers, end_bubbles and end_glass while it is 16 or more, and
 /// end_objects_go takes their objects away otherwise. `load`: a start's
-/// state, whose first frame is drawn before any step, so the three run
-/// at once.
+/// state, whose first frame is drawn before any step, so end_objects runs
+/// at once (its place kept as it was).
 fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>, load: bool) {
     let n = end.unwrap_or(0);
     if cx.counter("end_at") != Some(n) {
         cx.set_counter("end_at", n);
     }
     if load && end.is_some() {
-        for name in ["end_layers", "end_bubbles", "end_glass"] {
-            cx.run_scene(name);
-        }
+        cx.run_scene("end_objects");
     }
 }
 
@@ -4083,6 +4099,42 @@ impl Ext for Bars {
             fb.ext[1] &= !(0xffff << 16);
             cx.set_body(fid, fb);
         }
+        // A start inside $51A9 (tapper.clear.004 starts in its wait at
+        // $521D): $232B's place (E3A9) and B (E39F) give its frame, as for
+        // $4603 above, counted as a level's end (sub 8) from $51A9's
+        // first, 172; the draws before it are taken. Set here, so the
+        // bartender's hook steps end_pose from it on the first step.
+        if let Some((fid, mut fb)) =
+            cx.kind("flow").and_then(|k| cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == k)).map(|(i, b)| (i, *b))
+            && let state = fb.ext[3] & 0xff
+            && (state == 15 || state == 16)
+            && (fb.ext[3] >> 16) & 0xff != 8
+            && let ret = (fb.ext[1] >> 16) & 0xffff
+            && let Some(k) = (1..=5).find(|&k| wait_return(cx, "interlude_code", "interlude_start", k) == Some(ret))
+        {
+            let b = (fb.ext[1] >> 32) & 0xff;
+            // The interlude's five waits, in order: a loop of 2 a step,
+            // then 22, 24, 28, and a loop of 5 a step.
+            let m = match k {
+                1 => 2 * (10 - b + 1),
+                2 => 22,
+                3 => 24,
+                4 => 28,
+                _ => 28 + 5 * (10 - b + 1),
+            };
+            let left = if state == 16 {
+                0
+            } else {
+                cx.kind("timer")
+                    .and_then(|k| cx.world.bodies.iter().find(|t| t.alive && t.kind == k && t.ext[1] == 0x2346))
+                    .map_or(0, |t| t.ext[0])
+            };
+            let n = (172 + m - 1 - left).max(0);
+            fb.ext[3] = (fb.ext[3] & 0xff00) | state | (8 << 16) | (n << 24) | END_TWICE_KNOWN | END_INTERLUDE_KNOWN | END_INTERLUDE_B | END_SOUNDS;
+            // The place is read once, at the start.
+            fb.ext[1] &= !(0xffff << 16);
+            cx.set_body(fid, fb);
+        }
         let flow = cx.kind("flow").and_then(|k| cx.world.bodies.iter().find(|b| b.kind == k)).map(|fb| fb.ext);
         // A start in end script 0's last wait, the second of $48FC's waits
         // of 10 with B at 1: the wait runs out on this frame and $492F
@@ -4682,43 +4734,6 @@ impl Ext for Bars {
                 flow = Some((fid, fb));
             }
         }
-        // A start inside $51A9 (tapper.clear.004 starts in its wait at
-        // $521D): $232B's place (E3A9) and B (E39F) give its frame, as for
-        // $1CE1 above, counted as a level's end (sub 8) from $51A9's
-        // first, 172; the draws before it are taken.
-        if (state == 15 || state == 16)
-            && let Some((fid, mut fb)) = flow
-            && (fb.ext[3] >> 16) & 0xff != 8
-            && let ret = (fb.ext[1] >> 16) & 0xffff
-            && let Some(k) = (1..=5).find(|&k| wait_return(cx, "interlude_code", "interlude_start", k) == Some(ret))
-        {
-            let b = (fb.ext[1] >> 32) & 0xff;
-            // The interlude's five waits, in order: a loop of 2 a step,
-            // then 22, 24, 28, and a loop of 5 a step.
-            let resume = match k {
-                1 => Some(2 * (10 - b + 1)),
-                2 => Some(22),
-                3 => Some(24),
-                4 => Some(28),
-                _ => Some(28 + 5 * (10 - b + 1)),
-            };
-            if let Some(m) = resume {
-                let left = timers.iter().find(|(_, t)| t.ext[1] == 0x2346).map_or(0, |(_, t)| t.ext[0]);
-                let n = (172 + m - 1 - left).max(0);
-                fb.ext[3] = (fb.ext[3] & 0xff00)
-                    | state
-                    | (8 << 16)
-                    | (n << 24)
-                    | END_TWICE_KNOWN
-                    | END_INTERLUDE_KNOWN
-                    | END_INTERLUDE_B
-                    | END_SOUNDS;
-                // The place is read once, at the start.
-                fb.ext[1] &= !(0xffff << 16);
-                cx.set_body(fid, fb);
-                flow = Some((fid, fb));
-            }
-        }
         // A start inside the level's intro ($5404): $232B's place (E3A9)
         // is one of its four waits, $5404's of 2, 30 and 5 (returning to
         // $543D, $5489 and $54D5) or, before a game's first level, $5512's
@@ -4865,7 +4880,7 @@ impl Ext for Bars {
                 }
                 // $5F31: he and his parts emptied (the model's scene
                 // bartender_emptied).
-                cx.run_scene("bartender_emptied");
+                bartender_out(cx, 3, "bartender_emptied");
                 bar_ends_go(cx);
             }
             state = 15;
@@ -5036,7 +5051,7 @@ impl Ext for Bars {
                     next_sub = 1;
                     // $23B5 to $23DC: his hands to his head (the model's
                     // scene lost_pose_fall).
-                    cx.run_scene("lost_pose_fall");
+                    bartender_out(cx, 1, "lost_pose_fall");
                     // $23B0 to $23E6, $2407 and $242A: the fallen mug's
                     // pictures are the model's, the mug's board sprite's
                     // clips by its flags and the flow's E6FF and E709.
@@ -5144,7 +5159,7 @@ impl Ext for Bars {
             }
             // $5F31: he and his parts emptied (the model's scene
             // bartender_emptied).
-            cx.run_scene("bartender_emptied");
+            bartender_out(cx, 3, "bartender_emptied");
             let wait = 2 + 30 + 5 + if cleared == 0 { 100 } else { 0 };
             // $4B44's $3C48: the bar shown by the levels cleared, counted
             // in 13s ($3C55 to $3C76: 0 and 1 the saloon, 2 to 4 the sports
@@ -5683,64 +5698,8 @@ impl Ext for Bars {
             if fb.ext[3] & END_SOUNDS != 0 {
                 Self::end_sounds(cx, h, script, interlude_b);
             }
-            // $51A9, from 172: 10 waits of 2 for the other object (E356),
-            // then the bartender's pictures turn; 2 frames on ($5220) he
-            // is 5 higher and 5 along, away from the tap (E3AD); 2 more
-            // ($5249) he is where that object is, 16 above it, which is 9
-            // lower than before and 14 further along; 4 more ($5263) he
-            // hops 10 times, 5 frames apart: 5 up, then 5 down, and along
-            // by the hop_steps rows ($5286), as in $50EF
-            // (tapper.clear.004: $51A9 on 3286, the hops from 3314).
-            if script == 3
-                && interlude_b
-                && let Some(pk) = player_k
-                && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == pk)
-            {
-                let m = n - 172;
-                let left = Self::tap_left(cx, pb.ext[0]);
-                let away = if left { 1 } else { -1 };
-                let (dx, dy) = if m == 22 {
-                    (5 * away, 5)
-                } else if m == 24 {
-                    (14 * away, -9)
-                } else if m >= 28 && (m - 28) % 5 == 0 && (m - 28) / 5 < 10 {
-                    let k = (m - 28) / 5;
-                    let steps = cx.table("hop_steps").to_vec();
-                    let dx = steps.get(usize::try_from(k).unwrap_or(0)).map_or(0, |&v| if v >= 0x80 { v - 0x100 } else { v });
-                    (dx, if k % 2 == 0 { 5 } else { -5 })
-                } else {
-                    (0, 0)
-                };
-                if (dx, dy) != (0, 0) {
-                    let mut pb = *pb;
-                    pb.x = Fx::from_int((pb.x.floor() + dx) & 0xff);
-                    pb.y = Fx::from_int(pb.y.floor() + dy);
-                    cx.set_body(pid, pb);
-                    // $5228, $5255, $5279: his head 16 above him (the model's
-                    // scene end_hop_head).
-                    cx.run_scene("end_hop_head");
-                }
-            }
-            if script == 3
-                && !interlude_b
-                && n >= 192
-                && (n - 192) % 5 == 0
-                && (n - 192) / 5 < 10
-                && let Some(pk) = player_k
-                && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == pk)
-            {
-                let k = (n - 192) / 5;
-                let steps = cx.table("hop_steps").to_vec();
-                let dx = steps.get(usize::try_from(k).unwrap_or(0)).map_or(0, |&v| if v >= 0x80 { v - 0x100 } else { v });
-                let dy = if k % 2 == 0 { 5 } else { -5 };
-                let mut pb = *pb;
-                pb.x = Fx::from_int((pb.x.floor() + dx) & 0xff);
-                pb.y = Fx::from_int(pb.y.floor() + dy);
-                cx.set_body(pid, pb);
-                // $5176, $5191: his head 16 above him (the model's
-                // scene end_hop_head).
-                cx.run_scene("end_hop_head");
-            }
+            // Script 3's hops ($50EF from 192, $51A9's moves at 194 and
+            // 196 and hops from 200) are the model's scene end_pose's.
             // The script's step returns to $5656 (the game back in state
             // 11, $231A): script 1 ($489A) after $5904's 21 waits of 2 and
             // $45E3's 12 of 1, 182 from the end's first; script 3 after
@@ -5830,7 +5789,7 @@ impl Ext for Bars {
                 // 1706, where the model kept his legs).
                 // $5F31: he and his parts emptied (the model's scene
                 // bartender_emptied).
-                cx.run_scene("bartender_emptied");
+                bartender_out(cx, 3, "bartender_emptied");
             }
             if (n == 56 || n == 109)
                 && let Some(pk) = player_k
@@ -5888,7 +5847,7 @@ impl Ext for Bars {
                     // too ($13A5 to $13B6).
                     b.y = Fx::from_int(tap_row_y(cx, pb.ext[0]));
                     cx.set_body(pid, b);
-                    run_end_pose(cx, [56, 0, 0, 0, 0]);
+                    cx.run_scene("end_pose_tap");
                 }
             }
             cx.set_body(fid, fb);
@@ -5981,7 +5940,7 @@ impl Ext for Bars {
                 }
                 // $5F31: he and his parts emptied (the model's scene
                 // bartender_emptied).
-                cx.run_scene("bartender_emptied");
+                bartender_out(cx, 3, "bartender_emptied");
             }
             if state == 2 {
                 const S: i64 = 0x5A64;
@@ -6741,7 +6700,7 @@ impl Ext for Bars {
                 cx.set_body(pid, pb);
                 // $1D15 to $1D3C: his hands to his head (the model's scene
                 // lost_pose_slide, at the bar just set).
-                cx.run_scene("lost_pose_slide");
+                bartender_out(cx, 2, "lost_pose_slide");
             }
             // $1CF7 to $1D13: each of the 16 customer slots from E262 takes
             // its record's +10 picture (from E4C2, its walk's first) and the

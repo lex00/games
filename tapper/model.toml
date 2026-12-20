@@ -5037,6 +5037,9 @@ description = "The frames since the attract mode began (its logo, $3D76), 0 out 
 [counters.attract_screen]
 description = "The attract mode's screen: 1 the logo's ($3D76), 2 the demo's ($4AAA) from attract_demo frames in, 3 the high scores after its demo game ($4A37), 0 out of the attract mode (E3BD not 1); tapper_flow sets it each frame from the attract's frames, and the looks pick the screen by it"
 
+[counters.bartender_out]
+description = "The scenes lost_pose_fall (1), lost_pose_slide (2) and bartender_emptied (3): the pose tapper_bars gives the bartender at an event on this frame, 0 on a step that gives none"
+
 [counters.bn_a]
 description = "The scenes bonus_pair_can and bonus_swap: a can, 0 to 5"
 
@@ -5660,6 +5663,12 @@ description = "The scene end_objects: a level's end's frame as tapper_bars count
 [counters.end_drop]
 description = "The scene end_pose: script 4's frame $4546 starts its drop, after $594D's lift, by the bartender's height (tapper_bartender)"
 
+[counters.end_hop]
+description = "The scene end_pose: script 3's hops taken (0 to 10)"
+
+[counters.end_hop_at]
+description = "The scene end_pose: the end's frame of script 3's next hop"
+
 [counters.end_i]
 description = "The scenes end_layers and end_bubbles: the object they are at"
 
@@ -5670,7 +5679,7 @@ description = "The scene end_pose: 1 when script 3's interlude is $51A9's (a dra
 description = "The scene end_pose: script 4's frame the drop lands, 4 a frame from 255 to within 5 of him (tapper_bartender)"
 
 [counters.end_n]
-description = "The scene end_pose: the level's end's frame as if $4742 ran once, which tapper_bartender counts (a second run of $4742, a draw, puts frames back)"
+description = "The scene end_pose: the level's end's frame as if $4742 ran once, which tapper_bartender counts (a second run of $4742, a draw, puts frames back), 0 out of the end; end_pose runs while it is 1 or more"
 
 [counters.end_script]
 description = "The scene end_pose: the level's end script $5623 picks by the levels cleared (0 to 4), which tapper_bartender reads from end_script_lists"
@@ -5910,6 +5919,9 @@ description = "The scene show_picture's object's y; 0 is no object"
 
 [counters.shown]
 description = "The bar shown, E3B8: 0 the saloon, 1 the sports bar, 2 the punk bar, 3 the space bar, set at each level's start from the levels cleared ($3C60 to $3C78)"
+
+[counters.slide_pose]
+description = "The scenes slide_pose_taken and slide_pose_turned: 1 while a customer's slide has the bartender taken ($1D72, the slide's frames 36 to 50), 2 turned ($1DF6, from 51 in the slide's first 4 phases), else 0 (tapper_bartender)"
 
 [counters.sound_queue]
 description = "The model's own: the sound queue's bytes 17 to 24 (E0F1 on), a byte each from the lowest, which tapper_sound keeps past the 16 the sound body's words hold. Not compared and not loaded (the queue never is): level 14's start with a mug sent asks for 17 at once (tapper.beer-drinks.008 frame 142, E114 $11)"

@@ -2588,6 +2588,14 @@ note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first 
 [[evidence."scenes.dancers_go".refs]]
 at = "ext/src/lib.rs:1"
 
+[evidence."scenes.end_arm_out"]
+source = "observed"
+confidence = 70
+note = "Split from end_pose (the same listing and slots): $4708's step at the end's frame 172 in scripts 0 and 3"
+
+[[evidence."scenes.end_arm_out".refs]]
+at = "clip:tapper.l1.001"
+
 [evidence."scenes.end_bubble_put"]
 source = "observed"
 confidence = 70
@@ -2625,17 +2633,6 @@ note = "The glass's object as $46E2 and the scripts' routines write it (y, flags
 
 [[evidence."scenes.end_glass_put".refs]]
 at = "clip:tapper.l1.001"
-
-[evidence."scenes.end_hop_head"]
-source = "observed"
-confidence = 70
-note = "gp code listing of $50EF and $51A9 on tapper.l10.001 and tapper.clear.004: after each hop's move of E2E6 the code puts E2FA at his x and $10 above him. The 16 is the hook's number it replaces. Written from tapper_bars' place_parts calls there, which it replaces"
-
-[[evidence."scenes.end_hop_head".refs]]
-at = "clip:tapper.l10.001"
-
-[[evidence."scenes.end_hop_head".refs]]
-at = "clip:tapper.clear.004"
 
 [evidence."scenes.end_layer_put"]
 source = "observed"
@@ -2688,6 +2685,14 @@ at = "clip:tapper.clear.004"
 
 [[evidence."scenes.end_pose".refs]]
 at = "clip:tapper.l7.001"
+
+[evidence."scenes.end_pose_tap"]
+source = "observed"
+confidence = 70
+note = "Split from end_pose (the same listing and slots): its frame 56 step, $466E's turn and $4742's $1351 at the tap with the handle down and the tap hidden ($1BD4), so end_pose calls it and tapper_bars runs it on the frame a second run of $4742 starts"
+
+[[evidence."scenes.end_pose_tap".refs]]
+at = "clip:tapper.l4.001"
 
 [evidence."scenes.instr"]
 source = "observed"
