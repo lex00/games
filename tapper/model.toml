@@ -7,7 +7,7 @@ source = "tapper"
 view = "side"
 frame_rate = "30"
 systems = ["rules", "entity_states", "counters", "spawn", "platformer.player", "platformer.enemies", "platformer.contact", "scenes", "exits", "camera"]
-events = ["flow.attract", "flow.game", "flow.over"]
+events = ["flow.attract", "flow.game", "flow.over", "instructions.start", "instructions.done"]
 
 [model.extensions]
 platformer = "0.4"
@@ -4803,6 +4803,32 @@ entity = "bars"
 x = 0
 y = 0
 
+[rules.attract_scene]
+description = "Whether the attract mode's instruction scene ($2EE0, which $3CD8 calls in state 6) is playing: tapper_bars fires instructions.start on the frame the board first shows it, and the scene's end (state 2), a coin's game or a game over ends it. It draws and stops nothing; the scene instr hangs on it"
+initial = "none"
+
+[rules.attract_scene.states.instructions]
+description = "The instruction scene plays"
+
+[[rules.attract_scene.states.instructions.transition]]
+to = "none"
+on = "instructions.done"
+
+[[rules.attract_scene.states.instructions.transition]]
+to = "none"
+on = "flow.game"
+
+[[rules.attract_scene.states.instructions.transition]]
+to = "none"
+on = "flow.over"
+
+[rules.attract_scene.states.none]
+description = "No instruction scene"
+
+[[rules.attract_scene.states.none.transition]]
+to = "instructions"
+on = "instructions.start"
+
 [rules.flow]
 description = "The game's mode as a machine: it follows E3BD (counter mode), which tapper_flow and tapper_bars set, each firing the event of the mode it sets. It draws and stops nothing; scenes and actions that need a rule state hang on it"
 initial = "game"
@@ -5126,6 +5152,34 @@ description = "The new entry's place in the high scores' table less 1 ($2C34): t
 
 [counters.initials_tap]
 description = "1 while the initials wait for the tapper's release ($2D20), the letter entered on the frame it is let go"
+
+[counters.instr_b]
+description = "The scene instr's B of a djnz loop, its turns left"
+
+[counters.instr_e727]
+description = "The scene instr's walk: E727, the frames to his next step's pictures"
+
+[counters.instr_e729]
+description = "The scene instr's walk: E729, his step (0 to 3) in $1AD5's table"
+
+[counters.instr_h]
+description = "The scene instr's picture of his switch between bars, up one a turn"
+
+[counters.instr_i]
+description = "The scene instr's bytes of the taps' objects copied ($2F13)"
+
+[counters.instr_key]
+description = "The object from E18E the scene instr_object makes and the scene instr writes: its place plus 1 (word 1)"
+
+[counters.instr_skip]
+description = "The frames of the instruction scene a start inside it has passed (tapper_bars sets it as it starts the scene there, from the flow's count): the scene's waits take them off, so its steps before run at once"
+min = 0
+
+[counters.instr_sx]
+description = "The scene instr's x for him at the pour's bar's tap ($C4A1 stand_x)"
+
+[counters.instr_t]
+description = "The scene instr's tap being copied, from 1 ($2F0D's E34A)"
 
 [counters.intro]
 description = "The level's intro ($5404), counted by tapper_bars from the setup: 1 on the setup's frame (2 in a game's first level and after a life lost, whose screen is cleared on the setup's frame), then the frames since plus 1 while the screen is cleared and its lines are up, one past its count on the frame the screen keeps it after the stage is drawn ($5DF6, counter stage_late), then 0"

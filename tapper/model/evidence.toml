@@ -2018,6 +2018,14 @@ note = "gp picture --shots on tapper.l1.001's last frame (the clear) and tapper.
 [[evidence."counters.cleared_shown.start".refs]]
 at = "clip:tapper.l1.001"
 
+[evidence."counters.instr_skip"]
+source = "observed"
+confidence = 90
+note = "A count of frames, never below 0: a wait takes off at most what is left"
+
+[[evidence."counters.instr_skip".refs]]
+at = "clip:tapper.coin-during-boot.004"
+
 [evidence."counters.lives_shown.start"]
 source = "observed"
 confidence = 70
@@ -2355,6 +2363,14 @@ note = "From the board, not this game: MAME 0.276's mcr.cpp: Midway MCR's screen
 [[evidence."present.screen".refs]]
 at = "mame-0.276:mcr.cpp"
 
+[evidence."rules.attract_scene"]
+source = "observed"
+confidence = 70
+note = "$3CD8 calls the instruction scene $2EE0 in state 6 (E3A8) and sets state 2 as it returns; tapper_bars fires instructions.start on the board's first frame of it (tapper.demo.001 frame 219)"
+
+[[evidence."rules.attract_scene".refs]]
+at = "clip:tapper.demo.001"
+
 [evidence."rules.flow"]
 source = "inferred"
 confidence = 60
@@ -2526,6 +2542,30 @@ note = "Out of the end's frames the original's objects from E18E are the play ro
 
 [[evidence."scenes.end_objects_go".refs]]
 at = "clip:tapper.l1.001"
+
+[evidence."scenes.instr"]
+source = "observed"
+confidence = 70
+note = "gp code listing over tapper.demo.001 (frames 219 to 935): $2EE0 to $3391 and its calls $1351, $2085, $1BD4, $0679, $60F6 and $232B; written from tapper_bars's demo_scene and place_cast. Not read from the code: the objects' places from E18E (1 to 6 at E18E, 13 and 14 at E1BE, 53 at E25E), the first tap (E34A), the mug's slot, the slides' dec counts (3, 2, 1, 3 above him), the layers 2 apart, the walk's step of 4 and 0 to 3, A's 1 after a wait (scene_a) and the tap's bit 4 ($2085)"
+
+[[evidence."scenes.instr".refs]]
+at = "clip:tapper.demo.001"
+
+[evidence."scenes.instr_mug"]
+source = "observed"
+confidence = 70
+note = "The mug the instruction scene slides and the customer sends back is E2FE, mug slot 0's object: a mug while its y isn't 0 ($3059 to $3071, $3097, $32E3 to $32FA, $330B)"
+
+[[evidence."scenes.instr_mug".refs]]
+at = "clip:tapper.demo.001"
+
+[evidence."scenes.instr_object"]
+source = "observed"
+confidence = 70
+note = "As tapper_bars's place_objects and place_cast made them: a body for an object of the instruction scene from the frame it shows"
+
+[[evidence."scenes.instr_object".refs]]
+at = "clip:tapper.demo.001"
 
 [evidence."scenes.intro_pose"]
 source = "observed"

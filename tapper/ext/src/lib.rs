@@ -898,8 +898,12 @@ impl Ext for Bartender {
         let mut spawned = 0;
         let x_before = cx.me.x.floor();
         cx.me.ext[3] &= !(BOARD_HIDDEN | END_TURNED);
-        Self::act(cx, &mut ev, &mut spawned);
-        draw_pose(cx, ev, x_before, spawned);
+        // In the attract mode's instruction scene the model's scene
+        // instr places him, his parts and the taps.
+        if !cx.state_at_start("attract_scene", "instructions") {
+            Self::act(cx, &mut ev, &mut spawned);
+            draw_pose(cx, ev, x_before, spawned);
+        }
         // This hook runs before tapper_bars: the bonus round's frame this
         // step reaches is the flow's count (sub 12) plus 1.
         let round = cx
@@ -1652,7 +1656,7 @@ impl Flow {
     /// and the frame is taken as the first of the waits after it ($3324's;
     /// $3342's, the frame after, has the same RAM but for the texts, and
     /// goes on a frame behind). The scene frame of the original's state is
-    /// the attract mode's less attract_demo less 1 (scene_ram_frame; the
+    /// the attract mode's less attract_demo less 1 (scene_frame's plus 1; the
     /// boot with a credit in: frame 147 is $2F45's wait, the scene's frame
     /// 0, and on 148 the wait of 60 at $2F4B has 59 left). The place is
     /// read once.
@@ -2916,300 +2920,32 @@ fn tap_entries(cx: &mut ExtCx<'_>) {
     }
 }
 
-/// A scene's mug or customer (place_cast): word 3's bit, which nothing in
-/// play reads, so the attract mode takes away only its own.
-const SCENE_CAST: i64 = 1 << 48;
-
-/// The instruction scene's objects (demo_scene's, None out of the scene)
-/// that are play's: the mugs from E2FE (8 bytes a slot) as bodies of kind
-/// mug, the customers from E262 (8 bytes a slot, its held mug the second
-/// four) as customer, the bartender E2E6 as the player and his five parts
-/// from E2EA as bartender_part, each in the words play keeps them in, so
-/// what draws them in play (a theme too) draws them here. They are at the
-/// scene's frame in RAM (`scene`, scene_ram_frame's), being compared;
-/// what is left of `drawn` (the beer's layers, the taps, the tip, at the
-/// same frame: the original changes them on the frame the bartender's pose
-/// changes, tapper.attract.001 frames 280 to 294) is returned, for
-/// bonus_object.
-fn place_cast(cx: &mut ExtCx<'_>, scene: Option<Vec<BonusObj>>, drawn: Vec<BonusObj>) -> Vec<BonusObj> {
-    use gp_sim::world::Body;
-    const MUGS: i64 = 0xE2FE;
-    const CUSTS: i64 = 0xE262;
-    const IX: i64 = 0xE2E6;
-    const TAPS: i64 = 0xE346;
-    let (Some(mk), Some(ck)) = (cx.kind("mug"), cx.kind("customer")) else { return drawn };
-    let on = scene.is_some();
-    let want = scene.unwrap_or_default();
-    let find = |at: i64| want.iter().find(|o| o.at == at).copied();
-    // The held mug's byte of word 2 by where it is from the customer, as
-    // play draws it (16 right, 16 left, and each 4 above): drawn with the
-    // customer's flags, so only one with the same flags is folded in.
-    let held_at = |c: &BonusObj, h: &BonusObj| -> Option<i64> {
-        if h.flags != c.flags {
-            return None;
-        }
-        let s = |v: i64| if v & 0x80 != 0 { v - 0x100 } else { v };
-        match (s((h.x - c.x) & 0xff), s((h.y - c.y) & 0xff)) {
-            (16, 0) => Some(32),
-            (-16, 0) => Some(40),
-            (16, -4) => Some(48),
-            (-16, -4) => Some(56),
-            _ => None,
-        }
-    };
-    let (pk, qk) = (cx.kind("player"), cx.kind("bartender_part"));
-    let player = pk.and_then(|pk| cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk).map(|(i, b)| (i, *b)));
-    let in_custs = |at: i64| (CUSTS..CUSTS + 16 * 8).contains(&at);
-    let is_mug = |at: i64| (MUGS..MUGS + 9 * 8).contains(&at) && (at - MUGS) % 8 == 0;
-    let is_cust = |at: i64| in_custs(at) && (at - CUSTS) % 8 == 0;
-    let is_his = |at: i64| player.is_some() && qk.is_some() && (IX..IX + 6 * 4).contains(&at);
-    let tk = cx.kind("tap");
-    let is_tap = |at: i64| on && tk.is_some() && (TAPS..TAPS + 4 * 4).contains(&at) && (at - TAPS) % 4 == 0;
-    // What of `drawn` the bodies draw: a held mug only if folded in.
-    let rest: Vec<BonusObj> = drawn
-        .iter()
-        .filter(|o| {
-            let o: &BonusObj = o;
-            let held = in_custs(o.at) && drawn.iter().find(|c| c.at == o.at - 4).is_some_and(|c| held_at(c, o).is_some());
-            !(is_mug(o.at) || is_cust(o.at) || is_his(o.at) || is_tap(o.at) || held)
-        })
-        .copied()
-        .collect();
-    // The taps' objects (E346 + 4 a bar) as the tap bodies, in the scene
-    // only: drawn as objects too, a scene's tap and its bar's tap body
-    // (hidden at y 0) wanted the same sprite RAM entry, and the body's
-    // took it, so the handle he pulls (E34A) went under the mug's froth
-    // (tapper.attract.001 frames 294 to 413). The next setup ($4D13) puts
-    // them back.
-    if let Some(tk) = tk.filter(|_| on) {
-        let taps: Vec<(usize, Body)> =
-            cx.world.bodies.iter().enumerate().filter(|(_, b)| b.kind == tk).map(|(i, b)| (i, *b)).collect();
-        for (bar, (id, b)) in taps.into_iter().take(4).enumerate() {
-            let at = TAPS + 4 * bar as i64;
-            let mut t = b;
-            match drawn.iter().find(|o| o.at == at) {
-                Some(o) => {
-                    t.x = Fx::from_int(o.x);
-                    t.y = Fx::from_int(o.y);
-                    t.facing_left = o.flags & 0x10 != 0;
-                    t.ext[2] = (t.ext[2] & !0xffff) | o.flags | (o.pic << 8);
-                }
-                None => t.y = Fx::from_int(0),
-            }
-            if t.x != b.x || t.y != b.y || t.facing_left != b.facing_left || t.ext != b.ext {
-                cx.set_body(id, t);
-            }
-        }
-    }
-    // (kind, key, body) of the mugs and customers wanted.
-    let mut cast: Vec<(usize, i64, Body)> = Vec::new();
-    for o in &want {
-        if is_mug(o.at) {
-            let n = (o.at - MUGS) / 8 + 1;
-            let mut b = gp_sim::systems::new_body(cx.spec, cx.world, mk, Fx::from_int(o.x), Fx::from_int(o.y), false);
-            b.ext[0] = o.flags | (o.pic << 8);
-            b.ext[2] = n;
-            b.ext[3] = SCENE_CAST;
-            cast.push((mk, n, b));
-        } else if is_cust(o.at) {
-            let slot = (o.at - CUSTS) / 8;
-            let left = o.flags & 0x10 != 0;
-            let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ck, Fx::from_int(o.x), Fx::from_int(o.y), left);
-            b.ext[0] = (i64::from(left) << 8) | (o.flags << 16) | (o.pic << 24);
-            if let Some(h) = find(o.at + 4)
-                && held_at(o, &h).is_some()
-            {
-                b.ext[2] = (h.pic << 16) | (h.y << 24);
-            }
-            b.ext[1] = slot + 1;
-            b.ext[3] = (slot << 16) | SCENE_CAST;
-            cast.push((ck, slot, b));
-        }
-    }
-    // In the scene every mug and customer is the cast's. A start loaded in
-    // it brings the scene's objects in as play's bodies (the mug the
-    // bartender slides and the customer sends back is at E2FE, mug slot
-    // 0's place), which nothing here moves (a start in $3077's or $32FD's
-    // loop, original frames 342 to 359 and 628 to 710 after a boot with a
-    // credit in): each becomes the next of the cast of its kind that no
-    // body is yet, and any left over goes.
-    let key = |b: &Body| if b.kind == mk { b.ext[2] } else { (b.ext[3] >> 16) & 0xf };
-    let mut adopted: Vec<(usize, i64)> = Vec::new();
-    if on {
-        let bodies: Vec<(usize, Body)> =
-            cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && (b.kind == mk || b.kind == ck)).map(|(i, b)| (i, *b)).collect();
-        for (id, b) in bodies.iter().filter(|(_, b)| b.ext[3] & SCENE_CAST == 0) {
-            let free = cast.iter().find(|(k, n, _)| {
-                *k == b.kind && !adopted.contains(&(*k, *n)) && !bodies.iter().any(|(_, h)| h.ext[3] & SCENE_CAST != 0 && h.kind == *k && key(h) == *n)
-            });
-            match free {
-                Some((k, n, w)) => {
-                    adopted.push((*k, *n));
-                    cx.set_body(*id, *w);
-                }
-                None => cx.remove(*id),
-            }
-        }
-    }
-    let have: Vec<(usize, Body)> = cx
-        .world
-        .bodies
-        .iter()
-        .enumerate()
-        .filter(|(_, b)| b.alive && (b.kind == mk || b.kind == ck) && b.ext[3] & SCENE_CAST != 0)
-        .map(|(i, b)| (i, *b))
-        .collect();
-    for (id, b) in &have {
-        match cast.iter().find(|(k, n, _)| *k == b.kind && *n == key(b)) {
-            Some((_, _, w)) => {
-                let mut b = *b;
-                b.x = w.x;
-                b.y = w.y;
-                b.facing_left = w.facing_left;
-                b.ext = w.ext;
-                cx.set_body(*id, b);
-            }
-            None => cx.remove(*id),
-        }
-    }
-    let spawned = |cx: &ExtCx<'_>| cx.requests().iter().filter(|r| matches!(r, gp_sim::ext::Request::Spawn { .. })).count();
-    for (k, n, b) in &cast {
-        if have.iter().any(|(_, h)| h.kind == *k && key(h) == *n) || adopted.contains(&(*k, *n)) {
-            continue;
-        }
-        let id = cx.world.bodies.len() + spawned(cx);
-        cx.spawn(*k, b.x, b.y, b.facing_left);
-        cx.set_body(id, *b);
-    }
-    // The bartender and his parts, in the scene only: out of it they stay
-    // as they are, as in play out of a game (his hook hides the parts).
-    if let (true, Some((pid, mut pb)), Some(qk)) = (on, player, qk) {
-        let me = find(IX).unwrap_or(BonusObj { at: IX, y: 0, flags: 0, pic: 0, x: 0 });
-        pb.x = Fx::from_int(me.x);
-        pb.y = Fx::from_int(me.y);
-        pb.ext[2] = (pb.ext[2] & !(0xffff << 16)) | ((me.flags & 0xff) << 16) | ((me.pic & 0xff) << 24);
-        cx.set_body(pid, pb);
-        let parts: Vec<(usize, Body)> =
-            cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == qk && (1..=5).contains(&b.ext[1])).map(|(i, b)| (i, *b)).collect();
-        for k in 0..5i64 {
-            let o = find(IX + 4 + 4 * k);
-            let (y, x, word) = o.map_or((0, 0, 0), |o| (o.y, o.x, o.flags | (o.pic << 8)));
-            match parts.iter().find(|(_, b)| b.ext[1] == k + 1) {
-                Some((id, b)) => {
-                    let mut b = *b;
-                    b.y = Fx::from_int(y);
-                    if o.is_some() {
-                        b.x = Fx::from_int(x);
-                        b.ext[0] = word;
-                    }
-                    cx.set_body(*id, b);
-                }
-                None if o.is_some() => {
-                    let mut b = gp_sim::systems::new_body(cx.spec, cx.world, qk, Fx::from_int(x), Fx::from_int(y), false);
-                    b.ext[0] = word;
-                    b.ext[1] = k + 1;
-                    let id = cx.world.bodies.len() + spawned(cx);
-                    cx.spawn(qk, b.x, b.y, false);
-                    cx.set_body(id, b);
-                }
-                None => {}
-            }
-        }
-    }
-    rest
-}
-
-/// The instruction scene's frame (demo_scene), 0 on its first, while the
-/// attract mode is in state 6 ($3CD8): from the flow's count of the
-/// attract mode, from the frame attract_demo names. The board shows a
-/// frame's objects the frame after the code wrote them, so this is the
-/// scene's frame before the one in RAM.
+/// The instruction scene's frame, 0 on the board's first frame of it (the
+/// one after the code first writes its objects), while the attract mode is
+/// in state 6 ($3CD8): from the flow's count of the attract mode, from the
+/// frame attract_demo names. tapper_bars starts the model's scene
+/// instructions on its 0.
 fn scene_frame(cx: &ExtCx<'_>) -> Option<i64> {
-    scene_frame_at(cx, 2)
-}
-
-/// The instruction scene's frame in RAM (scene_frame's next): the one the
-/// compared bodies place_cast makes are at.
-fn scene_ram_frame(cx: &ExtCx<'_>) -> Option<i64> {
-    scene_frame_at(cx, 1)
-}
-
-/// The instruction scene's objects left for the board (place_cast's rest)
-/// split by kind: the customer's two (the $33A3 copy's place, $2F38, and
-/// its length, $2F3E; E1BE is no customer slot, so place_cast leaves him)
-/// for scene_customer, so a theme dresses him as a customer, and the rest
-/// for bonus_object. Out of the scene (the bonus round, the pour's layers,
-/// the customers' bubbles) every object is a bonus_object; a game with no
-/// scene_customer kind keeps them all as bonus_object.
-fn place_scene(cx: &mut ExtCx<'_>, ok: usize, mut want: Vec<BonusObj>) {
-    let Some(sk) = cx.kind("scene_customer") else {
-        place_objects(cx, ok, &want);
-        return;
-    };
-    if scene_frame(cx).is_none() {
-        place_objects(cx, ok, &want);
-        place_objects(cx, sk, &[]);
-        return;
-    }
-    let d = |at: i64| imm(cx, "demo_screen", 0x2F37, at);
-    let from = d(0x2F38) | (d(0x2F39) << 8);
-    let to = from + d(0x2F3E);
-    let cust: Vec<BonusObj> = want.iter().copied().filter(|o| (from..to).contains(&o.at)).collect();
-    want.retain(|o| !(from..to).contains(&o.at));
-    place_objects(cx, ok, &want);
-    place_objects(cx, sk, &cust);
-}
-
-/// Whether this is state 2's frame of the attract mode, the one after the
-/// instruction scene ($3CD8 set it as the scene ended): the board shows
-/// none of the scene's objects, the bartender and the taps gone too
-/// (tapper.demo.001 frame 935), until the next setup's taps.
-fn scene_closed(cx: &ExtCx<'_>) -> bool {
-    cx.counter("mode") == Some(1)
-        && cx.kind("flow").and_then(|k| cx.world.bodies.iter().find(|b| b.alive && b.kind == k)).is_some_and(|fb| fb.ext[3] & 0xff == 2)
-}
-
-/// scene_frame, `back` frames from the flow's count.
-fn scene_frame_at(cx: &ExtCx<'_>, back: i64) -> Option<i64> {
     if cx.counter("mode") != Some(1) {
         return None;
     }
     let k = cx.kind("flow")?;
     let fb = cx.world.bodies.iter().find(|b| b.alive && b.kind == k)?;
     // State 2's frame ($3CD8 set it as the scene ended): the board shows
-    // none of the scene's objects (scene_closed).
-    if fb.ext[3] & 0xff == 2 {
-        return None;
-    }
+    // none of the scene's objects.
     if fb.ext[3] & 0xff != 6 || in_demo(cx) {
         return None;
     }
     let t = (fb.ext[2] & ATTRACT_MASK) >> ATTRACT_SHIFT;
-    Some(t - attract_at(cx, "attract_demo") - back).filter(|n| *n >= 0)
+    Some(t - attract_at(cx, "attract_demo") - 2).filter(|n| *n >= 0)
 }
 
-/// The attract mode's instruction scene ($2EE0, called by $3CD8 in state 6)
-/// on its frame `n` (0 the frame it starts, the texts' first): the objects
-/// it shows, from E18E on. The scene plays the game's own objects with no
-/// input and no draw: the bartender (E2E6, six parts) pours a mug at bar 1
-/// and slides it to a customer (E1BE, from $33A3), walks to bar 2 for a tip
-/// (E25E) and back, and the customer sends the empty mug (E2FE) back,
-/// between waits of $232B. Each number is read from the scene's code by its
-/// place (demo_screen_a, demo_screen), from the tables its calls read
-/// ($C4A1 stand_x, $0977 bar_ends, $1AD5 in bartender_walk_left, $4DCC
-/// bar_objects) and from the routines it calls ($1351 bartender_pour,
-/// $2085 bartender_wait). After a wait A is what the text routine left
-/// (scene_a, E39D: gp element inputs on tapper.demo.001 frames 414, 522
-/// and 656).
-fn demo_scene(cx: &ExtCx<'_>, n: i64) -> Vec<BonusObj> {
-    demo_scene_walk(cx, n, None)
-}
-
-/// One wait of the instruction scene (demo_scene): `call`, the n-th call
-/// of $232B (from 1) in the scene's code, or 0 for a frame's wait of its
-/// own ($60F6, frame_wait_call, which leaves state 6 and E3A9 as they
-/// were); `b`, B as $232B's $5FE6 keeps it (E39F) for a wait in a loop of
-/// B; `at`, the scene frame it is called on; `frames`, its DE.
+/// One wait of the instruction scene ($2EE0): `call`, the n-th call of
+/// $232B (from 1) in the scene's code, or 0 for a frame's wait of its own
+/// ($60F6, frame_wait_call, which leaves state 6 and E3A9 as they were);
+/// `b`, B as $232B's $5FE6 keeps it (E39F) for a wait in a loop of B; `at`,
+/// the scene frame it is called on (0 the code's first, the frame before
+/// the board shows it); `frames`, its DE.
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct SceneWait {
     call: usize,
@@ -3218,351 +2954,72 @@ struct SceneWait {
     frames: i64,
 }
 
-/// The instruction scene's waits in order, from its code as demo_scene
-/// walks it.
+/// The instruction scene's waits in order, from its code, for the flow's
+/// count on a start inside the scene (demo_resumed): each `ld de,NN` and
+/// call of $232B or $60F6, and the loops' counts of B. The objects the scene
+/// writes are the model's scene instr; a hook can't read that
+/// scene's place, so the flow keeps this list of its waits.
 fn demo_scene_waits(cx: &ExtCx<'_>) -> Vec<SceneWait> {
-    let mut waits = Vec::new();
-    demo_scene_walk(cx, i64::MAX, Some(&mut waits));
-    waits
-}
-
-/// demo_scene, and with `waits` each wait it passes.
-fn demo_scene_walk(cx: &ExtCx<'_>, n: i64, mut waits: Option<&mut Vec<SceneWait>>) -> Vec<BonusObj> {
-    const BASE: i64 = 0xE18E;
     let d = |at: i64| {
         if at < 0x2F37 { imm(cx, "demo_screen_a", 0x2EE0, at) } else { imm(cx, "demo_screen", 0x2F37, at) }
     };
-    // A ld de,NN before a call of the wait: its frames.
-    let w = |at: i64| d(at) | (d(at + 1) << 8);
-    let stand = |bar: i64| imm(cx, "stand_x", 0xC4A1, 0xC4A1 + bar);
-    let end = |bar: i64, k: i64| imm(cx, "bar_ends", 0x0977, 0x0977 + 4 * bar + k);
-    let pour = |at: i64| imm(cx, "bartender_pour", 0x1351, at);
-    let wait_pose = |at: i64| imm(cx, "bartender_wait", 0x2085, at);
-    let step = |k: i64| imm(cx, "bartender_walk_left", 0x19EF, 0x1AD5 + k);
-    let taps = |k: i64| imm(cx, "bar_objects", 0x4DCC, 0x4DCC + k);
-    // A's value is the bars' param, and only the pictures read it: the
-    // waits' walk (the flow's) leaves it 0.
-    let after_wait = if waits.is_some() { 0 } else { p(cx, "scene_a") };
-    let mut m = [0i64; 0x200];
-    let (mut e727, mut e729) = (0i64, 0i64);
-    let mut f = 0i64;
-    // The objects as they stand after the writes of frame n.
-    let shown = |m: &[i64; 0x200]| -> Vec<BonusObj> {
-        (0..0x80)
-            .filter(|k| m[4 * k] & 0xff != 0)
-            .map(|k| BonusObj { at: BASE + 4 * k as i64, y: m[4 * k] & 0xff, flags: m[4 * k + 1] & 0xff, pic: m[4 * k + 2] & 0xff, x: m[4 * k + 3] & 0xff })
-            .collect()
-    };
-    // The calls are asked for only by demo_scene_waits (the flow's hook
-    // lists them; the bars' draws of the scene never ask).
-    let (wait_call, frame_wait_call): (&[i64], &[i64]) =
-        if waits.is_some() { (cx.table("wait_call"), cx.table("frame_wait_call")) } else { (&[], &[]) };
+    let (wait_call, frame_wait_call) = (cx.table("wait_call"), cx.table("frame_wait_call"));
     let calls_at = |at: i64, call: &[i64]| call.len() == 3 && (0..3).all(|j| d(at + j) == call[j as usize]);
-    // The wait whose ld de,NN has its NN at `at`: the n-th call of $232B
-    // from the scene's start, the call that follows it ($2F48 ld de,$003C,
-    // $2F4B call $232B).
-    let call_n = |at: i64| -> usize {
-        if !calls_at(at + 2, wait_call) {
-            return 0;
+    let mut waits = Vec::new();
+    let mut f = 0i64;
+    // A frame's wait called at `at`; a wait of $232B whose ld de,NN has its
+    // NN at `at` (the n-th call of $232B from the scene's start), with B.
+    let frame = |waits: &mut Vec<SceneWait>, f: &mut i64, at: i64| {
+        if calls_at(at, frame_wait_call) {
+            waits.push(SceneWait { call: 0, b: None, at: *f, frames: 1 });
         }
-        (0x2EE0..=at + 2).filter(|&a| calls_at(a, wait_call)).count()
+        *f += 1;
     };
-    // `wait!(frame at A)`: the frame's wait ($60F6) called at A; `wait!(A)`
-    // and `wait!(A, b)`: $232B's wait of the ld de,NN whose NN is at A, in
-    // a loop with B at b.
-    macro_rules! wait {
-        (frame at $at:expr) => {
-            if let Some(ws) = waits.as_deref_mut()
-                && calls_at($at, frame_wait_call)
-            {
-                ws.push(SceneWait { call: 0, b: None, at: f, frames: 1 });
-            }
-            f += 1;
-            if f > n {
-                return shown(&m);
-            }
-        };
-        ($at:expr) => {
-            wait!($at, None)
-        };
-        ($at:expr, $b:expr) => {
-            let k = w($at);
-            if let Some(ws) = waits.as_deref_mut() {
-                ws.push(SceneWait { call: call_n($at), b: $b, at: f, frames: k });
-            }
-            f += k;
-            if f > n {
-                return shown(&m);
-            }
-        };
+    let de = |waits: &mut Vec<SceneWait>, f: &mut i64, at: i64, b: Option<i64>| {
+        let frames = d(at) | (d(at + 1) << 8);
+        let call = if calls_at(at + 2, wait_call) { (0x2EE0..=at + 2).filter(|&a| calls_at(a, wait_call)).count() } else { 0 };
+        waits.push(SceneWait { call, b, at: *f, frames });
+        *f += frames;
+    };
+    frame(&mut waits, &mut f, 0x2F45);
+    de(&mut waits, &mut f, 0x2F49, None);
+    de(&mut waits, &mut f, 0x2F72, None);
+    // The pour: a wait for each layer while one of the six objects is
+    // free, B the search's ($2F8D).
+    for k in 0..d(0x2F78).min(d(0x2F8E)) {
+        de(&mut waits, &mut f, 0x2FC5, Some(d(0x2F8E) - k));
     }
-    let at = |a: i64| (a - BASE) as usize;
-    const IX: i64 = 0xE2E6;
-    // The bartender at bar `bar`'s tap ($1351 with E3AF 0, so $0FFB's bit
-    // is clear): his parts by the tables at $C4A1 and $0977.
-    let pour_pose = |m: &mut [i64; 0x200], bar: i64| {
-        let o = at(IX);
-        let x = stand(bar);
-        m[o + 3] = x;
-        m[o + 2] = pour(0x136B);
-        for k in [1, 5, 9, 0x15] {
-            m[o + k] = pour(0x1371);
+    de(&mut waits, &mut f, 0x2FF2, None);
+    de(&mut waits, &mut f, 0x300A, None);
+    for (count, at) in [(0x3076, 0x3081), (0x3099, 0x30A7)] {
+        for i in 0..d(count) {
+            de(&mut waits, &mut f, at, Some(d(count) - i));
         }
-        m[o + 0x17] = x;
-        m[o + 7] = (x + pour(0x1394)) & 0xff;
-        m[o + 0xB] = m[o + 7];
-        m[o + 6] = pour(0x13A4);
-        let y = end(bar, 0);
-        m[o] = y;
-        m[o + 4] = y;
-        m[o + 0x14] = (y - pour(0x13BA)) & 0xff;
-        m[o + 8] = (m[o + 0x14] + pour(0x13BF)) & 0xff;
-        m[o + 0xA] = pour(0x13C6);
-        m[o + 0x16] = pour(0x13CA);
-    };
-    // $0679: the tap's handle back, from $4DCC by bar.
-    let handle_back = |m: &mut [i64; 0x200], bar: i64| m[at(0xE346) + 4 * bar as usize] = taps(4 * bar);
-    // The scene's first frame: its colour and lines (the board's texts),
-    // bar 1, the taps' objects from $4DD0, the bartender's first parts and
-    // the customer's two objects from $33A3.
-    let bar = d(0x2F00);
-    for k in 0..d(0x2F13) {
-        m[at(d(0x2F0D) | (d(0x2F0E) << 8)) + k as usize] = taps(4 + k);
     }
-    let o = at(IX);
-    m[o] = d(0x2F1A);
-    m[o + 1] = d(0x2F1E);
-    m[o + 3] = d(0x2F22);
-    m[o + 0x17] = d(0x2F26);
-    m[o + 0x14] = d(0x2F2A);
-    m[o + 0x15] = d(0x2F2E);
-    m[o + 0x16] = d(0x2F32);
-    m[o + 2] = d(0x2F36);
-    let cust = at(d(0x2F38) | (d(0x2F39) << 8));
-    for k in 0..d(0x2F3E) {
-        m[cust + k as usize] = d(0x33A3 + k);
+    for at in [0x30AF, 0x30C9, 0x30EF] {
+        de(&mut waits, &mut f, at, None);
     }
-    // $60F6's wait of a frame, then $232B's.
-    wait!(frame at 0x2F45);
-    wait!(0x2F49);
-    // The handle down ($1BD4) and the pour: he stands at the tap ($1351),
-    // his arm on the handle (+$10 to +$13), and every other frame of six
-    // the arm turns and the first free object of six from E18E takes a
-    // layer of beer, 2 above the last.
-    m[at(0xE346) + 4 * bar as usize] = 0;
-    pour_pose(&mut m, bar);
-    let hx = (stand(bar) + d(0x2F5F)) & 0xff;
-    m[o + 0x13] = hx;
-    m[o + 0x12] = d(0x2F66);
-    m[o + 0x11] = d(0x2F6A);
-    m[o + 0x10] = m[o + 4];
-    wait!(0x2F72);
-    for _ in 0..d(0x2F78) {
-        m[o + 0x11] ^= d(0x2F7E);
-        m[o + 0x10] = m[o + 4];
-        let free = (0..d(0x2F8E)).find(|k| m[at(d(0x2F89) | (d(0x2F8A) << 8)) + 4 * *k as usize] == 0);
-        let Some(k) = free else { continue };
-        let b = at(BASE) + 4 * k as usize;
-        m[b] = (m[o + 4] + 2 * k) & 0xff;
-        m[b + 1] = d(0x2FA5);
-        m[b + 2] = if k == 0 { d(0x2FB2) } else { d(0x2FAD) };
-        m[b + 3] = (stand(bar) + d(0x2FC2)) & 0xff;
-        // B is the search's ($2F8D), the loop's own pushed.
-        wait!(0x2FC5, Some(d(0x2F8E) - k));
-    }
-    // The full mug in his hand ($2085's pose at the tap) and the handle up.
-    m[o + 0xF] = (stand(bar) + d(0x2FD8)) & 0xff;
-    m[o + 0xC] = m[o + 4];
-    m[o + 0xE] = d(0x2FE3);
-    m[o + 0xD] = d(0x2FEA);
-    m[o + 2] = wait_pose(0x2088);
-    m[o + 6] = wait_pose(0x208C);
-    m[o + 5] = wait_pose(0x2090);
-    m[o + 0xA] = wait_pose(0x2094);
-    m[o + 9] = wait_pose(0x2098);
-    let tx = m[at(0xE349) + 4 * bar as usize];
-    if m[at(0xE347) + 4 * bar as usize] & 0x10 == 0 {
-        m[o + 3] = (tx - wait_pose(0x20AE)) & 0xff;
-        m[o + 7] = (m[o + 3] + wait_pose(0x20B3)) & 0xff;
-        m[o + 0xB] = m[o + 7];
-    } else {
-        m[o + 3] = (tx + wait_pose(0x20BD)) & 0xff;
-        m[o + 7] = (m[o + 3] - wait_pose(0x20C2)) & 0xff;
-        m[o + 5] = wait_pose(0x20C9);
-        m[o + 0xB] = m[o + 7];
-        m[o + 9] = wait_pose(0x20D0);
-    }
-    m[o + 8] = (m[o] + wait_pose(0x20D5)) & 0xff;
-    m[o + 0x10] = 0;
-    handle_back(&mut m, bar);
-    wait!(0x2FF2);
-    wait!(0x300A);
-    // The send: his parts as A left them, the throw's pose, the beer gone
-    // and the mug from his hand to the left, 3 a frame.
-    m[o + 8] = after_wait;
-    m[o + 0xC] = after_wait;
-    m[o + 0x10] = after_wait;
-    handle_back(&mut m, bar);
-    m[o + 3] = (stand(bar) + d(0x3026)) & 0xff;
-    m[o + 0x17] = (m[o + 3] + d(0x302B)) & 0xff;
-    m[o + 7] = (m[o + 0x17] + d(0x3030)) & 0xff;
-    m[o + 0x16] = d(0x3037);
-    m[o + 2] = d(0x3039);
-    m[o + 6] = d(0x303E);
-    for k in 0..d(0x3047) {
-        m[at(BASE) + 4 * k as usize] = 0;
-    }
-    let mug = at(0xE2FE);
-    m[mug] = (m[o] + d(0x3059)) & 0xff;
-    m[mug + 1] = d(0x3060);
-    m[mug + 2] = d(0x3062);
-    m[mug + 3] = (stand(bar) + d(0x3071)) & 0xff;
-    for i in 0..d(0x3076) {
-        // Three dec (ix+$03) a frame ($3077).
-        m[mug + 3] = (m[mug + 3] - 3) & 0xff;
-        wait!(0x3081, Some(d(0x3076) - i));
-    }
-    // The catch: the customer's arm and the mug gone, and both slide back
-    // 2 a frame.
-    m[cust + 6] = d(0x308F);
-    m[cust + 4] = d(0x3093);
-    m[mug] = d(0x3097);
-    for i in 0..d(0x3099) {
-        // Two dec a frame each ($309A, $30A0).
-        m[cust + 7] = (m[cust + 7] - 2) & 0xff;
-        m[cust + 3] = (m[cust + 3] - 2) & 0xff;
-        wait!(0x30A7, Some(d(0x3099) - i));
-    }
-    wait!(0x30AF);
-    wait!(0x30C9);
-    // To bar 2 for the tip: his switch's pictures, then he stands at its
-    // far end ($0977's +2).
-    let switch = |m: &mut [i64; 0x200], a: i64, p2: i64, p16: i64| {
-        for k in [4, 8, 0xC, 0x10] {
-            m[o + k] = a;
-        }
-        m[o + 2] = p2;
-        m[o + 3] = (m[o + 3] + d(0x30E3)) & 0xff;
-        m[o + 0x16] = p16;
-    };
-    switch(&mut m, after_wait, d(0x30E1), d(0x30ED));
-    wait!(0x30EF);
-    let bar2 = d(0x30F5);
-    let mut h = d(0x30FF);
-    m[o + 0x14] = 0;
     for i in 0..d(0x3105) {
-        m[o + 2] = h;
-        h += 1;
-        wait!(0x310B, Some(d(0x3105) - i));
+        de(&mut waits, &mut f, 0x310B, Some(d(0x3105) - i));
     }
-    let stand_far = |m: &mut [i64; 0x200], bar: i64, p2: i64, p16: i64, f1: i64, f15: i64, below: i64, add: i64| {
-        m[o + 2] = p2;
-        m[o + 0x16] = p16;
-        m[o + 1] = f1;
-        m[o + 0x15] = f15;
-        let y = end(bar, 0);
-        m[o] = y;
-        m[o + 0x14] = (y - below) & 0xff;
-        m[o + 3] = (end(bar, 2) + add) & 0xff;
-        m[o + 0x17] = m[o + 3];
-    };
-    stand_far(&mut m, bar2, d(0x3115), d(0x3119), d(0x311D), d(0x3121), d(0x3134), d(0x313C));
-    wait!(0x3144);
-    // The tip on bar 2.
-    let tip = at(d(0x315C) | (d(0x315D) << 8));
-    m[tip] = d(0x315F);
-    m[tip + 1] = 0;
-    m[tip + 2] = d(0x3165);
-    m[tip + 3] = d(0x3169);
-    wait!(0x316B);
-    // He walks left to it, 2 a frame, his step's pictures from $1AD5
-    // every third frame (E727, E729).
+    de(&mut waits, &mut f, 0x3144, None);
+    de(&mut waits, &mut f, 0x316B, None);
     for i in 0..d(0x3171) {
-        wait!(0x3173, Some(d(0x3171) - i));
-        if e727 != 0 {
-            e727 -= 1;
-        } else {
-            e729 = if e729 == 3 { 0 } else { e729 + 1 };
-            let k = 4 * e729;
-            m[o + 2] = step(k);
-            m[o + 1] |= d(0x31A2);
-            m[o + 6] = step(k + 1);
-            m[o + 5] = d(0x31AE);
-            m[o + 0x16] = step(k + 2);
-            m[o + 0x15] |= d(0x31B8);
-            let c = step(k + 3);
-            m[o] = (m[o] + c) & 0xff;
-            m[o + 4] = (m[o + 4] + c) & 0xff;
-            m[o + 0x14] = (m[o + 0x14] + c) & 0xff;
-            m[o + 4] = (m[o] + d(0x31D7)) & 0xff;
-            m[o + 7] = (m[o + 3] + d(0x31DF)) & 0xff;
-            e727 = d(0x31E4);
-        }
-        for k in [3, 7, 0x17] {
-            m[o + k] = (m[o + k] + d(0x31E9)) & 0xff;
+        de(&mut waits, &mut f, 0x3173, Some(d(0x3171) - i));
+    }
+    for at in [0x320A, 0x3222, 0x3244] {
+        de(&mut waits, &mut f, at, None);
+    }
+    for (count, at) in [(0x325A, 0x3260), (0x32C4, 0x32C6), (0x32FC, 0x3301)] {
+        for i in 0..d(count) {
+            de(&mut waits, &mut f, at, Some(d(count) - i));
         }
     }
-    m[tip] = d(0x3208);
-    wait!(0x320A);
-    wait!(0x3222);
-    // Back to bar 1.
-    for k in [4, 8, 0xC, 0x10] {
-        m[o + k] = after_wait;
-    }
-    m[o + 2] = d(0x3236);
-    m[o + 1] = d(0x323A);
-    m[o + 0x16] = d(0x323E);
-    m[o + 0x15] = d(0x3242);
-    wait!(0x3244);
-    let bar1 = d(0x324A);
-    let mut h = d(0x3254);
-    m[o + 0x14] = 0;
-    for i in 0..d(0x325A) {
-        m[o + 2] = h;
-        h += 1;
-        wait!(0x3260, Some(d(0x325A) - i));
-    }
-    stand_far(&mut m, bar1, d(0x326A), d(0x326E), d(0x3272), d(0x3276), d(0x3289), d(0x3291));
-    // The customer drinks: his pictures, and six bubbles from E18E above
-    // him, which go from the top every 4 frames.
-    m[cust + 2] = d(0x329D);
-    m[cust + 4] = m[cust];
-    m[cust + 6] = d(0x32A7);
-    let bub = at(d(0x32A9) | (d(0x32AA) << 8));
-    let mut y = m[cust];
-    for k in 0..d(0x32AC) as usize {
-        m[bub + 4 * k] = y & 0xff;
-        m[bub + 4 * k + 1] = d(0x32B9);
-        m[bub + 4 * k + 2] = d(0x32BC);
-        m[bub + 4 * k + 3] = (m[cust + 3] + d(0x32B1)) & 0xff;
-        y += 1;
-    }
-    let mut hl = bub + 4 * d(0x32AC) as usize;
-    for i in 0..d(0x32C4) {
-        wait!(0x32C6, Some(d(0x32C4) - i));
-        if hl < 0x200 {
-            m[hl] = 0;
-        }
-        hl = hl.saturating_sub(4);
-    }
-    // The empty mug back to the right, 1 a frame.
-    m[cust + 2] = d(0x32D8);
-    m[cust + 6] = d(0x32DC);
-    m[mug] = (m[cust + 4] - 3) & 0xff;
-    m[mug + 3] = m[cust + 7];
-    m[mug + 2] = d(0x32F6);
-    m[mug + 1] = d(0x32FA);
-    for i in 0..d(0x32FC) {
-        m[mug + 3] = (m[mug + 3] + 1) & 0xff;
-        wait!(0x3301, Some(d(0x32FC) - i));
-    }
-    m[mug] = d(0x330B);
-    wait!(0x330D);
-    // The last lines, the high scores' line and its wait, then state 2.
-    wait!(frame at 0x3324);
-    wait!(frame at 0x3342);
-    wait!(0x3391);
-    shown(&m)
+    de(&mut waits, &mut f, 0x330D, None);
+    frame(&mut waits, &mut f, 0x3324);
+    frame(&mut waits, &mut f, 0x3342);
+    de(&mut waits, &mut f, 0x3391, None);
+    waits
 }
 
 /// The instruction scene's frame (demo_scene's n) of a state loaded in
@@ -4509,8 +3966,7 @@ fn hide_play_objects(cx: &mut ExtCx<'_>) {
 /// ($5A64): the mugs, customers, tips, dancers and bars' ends go, the taps
 /// and the bartender's parts to y 0 (not drawn) where they are, the
 /// bartender to 0,0. GONE_NEXT goes off each kept one, so a hook that later
-/// copies it from the world (the instruction scene's place_cast) doesn't
-/// hide it.
+/// copies it from the world doesn't hide it.
 fn empty_play_objects(cx: &mut ExtCx<'_>) {
     for name in ["mug", "customer", "tip", "dancer"] {
         let Some(k) = cx.kind(name) else { continue };
@@ -5398,18 +4854,28 @@ impl Ext for Bars {
                     cx.set_counter(name, v);
                 }
             }
-            // The instruction scene's objects ($2EE0, state 6); none
-            // elsewhere in the attract mode.
-            if let Some(ok) = cx.kind("bonus_object") {
-                // From the board's first frame of the scene (scene_frame's
-                // 0), the frame after the code first writes them: on RAM
-                // frame 0 the board still shows none (tapper.demo.001
-                // frames 219 and 1709).
-                let n = scene_ram_frame(cx).filter(|_| scene_frame(cx).is_some());
-                let scene = if scene_closed(cx) { Some(Vec::new()) } else { n.map(|n| demo_scene(cx, n)) };
-                let drawn = scene.clone().unwrap_or_default();
-                let want = place_cast(cx, scene, drawn);
-                place_scene(cx, ok, want);
+            // The instruction scene ($2EE0, state 6) is the model's scene
+            // instructions, from the board's first frame of it
+            // (scene_frame's 0), the frame after the code first writes its
+            // objects: on that frame the board still shows none
+            // (tapper.demo.001 frames 219 and 1709). Out of it the attract
+            // mode shows none of the objects from E18E.
+            // A start loaded inside the scene (the flow's count from its
+            // waits, demo_resumed) starts it there: instr_skip, the frames
+            // passed, which the scene's waits take off.
+            match scene_frame(cx) {
+                Some(n) if !cx.state_at_start("attract_scene", "instructions") => {
+                    cx.set_counter("instr_skip", n);
+                    cx.fire_own("instructions.start");
+                }
+                Some(_) => {}
+                None => {
+                    for name in ["bonus_object", "scene_customer"] {
+                        if let Some(k) = cx.kind(name) {
+                            place_objects(cx, k, &[]);
+                        }
+                    }
+                }
             }
             game_over_text(cx);
             room_moments(cx);
@@ -8238,9 +7704,6 @@ impl Ext for Bars {
                 want.extend(end_objs);
                 layers_on = layers;
                 end_on = end;
-                if let Some(n) = scene_frame(cx) {
-                    want.extend(demo_scene(cx, n));
-                }
                 // $1CE1's $1D3C empties the bubbles as the slide starts, and
                 // the play routine, which makes them, doesn't run again
                 // before the setup empties the customers: none in the slide
@@ -8265,7 +7728,7 @@ impl Ext for Bars {
             // row ($28AD) is put there. As a bonus_object it wanted the
             // entry the player (at y 0 through the round) had, and was
             // drawn under the row before it, so the player draws it, as
-            // the instruction scene's bartender does (place_cast); the
+            // the instruction scene's bartender is; the
             // burst's 14th row went under its 13th (tapper.bonus.002
             // frames 973 to 1000).
             if in_round
@@ -8290,7 +7753,10 @@ impl Ext for Bars {
                 }
             }
             bar_ends_taken(cx, &want);
-            place_scene(cx, ok, want);
+            place_objects(cx, ok, &want);
+            if let Some(sk) = cx.kind("scene_customer") {
+                place_objects(cx, sk, &[]);
+            }
         }
         if sprites_gone_next {
             gone_next(cx, true);

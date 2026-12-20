@@ -2958,6 +2958,3466 @@ field = "word2"
 [scenes.end_objects_go.steps.clear.where.equals]
 value = 2
 
+[scenes.instr]
+description = "The attract mode's instruction scene ($2EE0, $3CD8's state 6) as its code writes the objects: the bartender (E2E6 and five parts) pours a mug at bar 1, slides it to a customer (E1BE, from $33A3, kind scene_customer), walks to bar 2 for a tip (E25E) and back, and the customer drinks and sends the mug (E2FE, mug slot 0) back. The layers and bubbles are the objects from E18E (bonus_object, word 1 the place plus 1), the taps' objects (E346 on) the taps. It starts on the board's first frame of it, a frame after the code's first, and its last steps empty the screen as state 2 does. A wait's pc is where the routine goes on after it. A start inside it starts it from its first step with instr_skip the frames passed, which the waits take off; the state mapping's [[scenes]] can't place it: $232B's frames left are in whichever timer entry holds $2346, and E3A9 keeps the scene's last place into the demo game"
+routine = "$2EE0"
+while = "attract_scene.instructions"
+then = "instructions.done"
+code = ["demo_screen_a", "demo_screen", "bartender_pour", "bartender_wait"]
+
+[scenes.instr.actors.cust1]
+entity = "scene_customer"
+
+[scenes.instr.actors.cust1.bind]
+make = true
+
+[scenes.instr.actors.cust1.bind.where]
+field = "word1"
+
+[scenes.instr.actors.cust1.bind.where.equals]
+value = 13
+
+[scenes.instr.actors.cust2]
+entity = "scene_customer"
+
+[scenes.instr.actors.cust2.bind]
+make = true
+
+[scenes.instr.actors.cust2.bind.where]
+field = "word1"
+
+[scenes.instr.actors.cust2.bind.where.equals]
+value = 14
+
+[scenes.instr.actors.me]
+entity = "player"
+
+[scenes.instr.actors.me.bind]
+
+[scenes.instr.actors.mug]
+entity = "mug"
+
+[scenes.instr.actors.mug.bind.where]
+field = "word2"
+
+[scenes.instr.actors.mug.bind.where.equals]
+value = 1
+
+[scenes.instr.actors.obj]
+entity = "bonus_object"
+
+[scenes.instr.actors.obj.bind.where]
+field = "word1"
+
+[scenes.instr.actors.obj.bind.where.equals]
+counter = "instr_key"
+
+[scenes.instr.actors.part1]
+entity = "bartender_part"
+
+[scenes.instr.actors.part1.bind]
+make = true
+
+[scenes.instr.actors.part1.bind.where]
+field = "word1"
+
+[scenes.instr.actors.part1.bind.where.equals]
+value = 1
+
+[scenes.instr.actors.part2]
+entity = "bartender_part"
+
+[scenes.instr.actors.part2.bind]
+make = true
+
+[scenes.instr.actors.part2.bind.where]
+field = "word1"
+
+[scenes.instr.actors.part2.bind.where.equals]
+value = 2
+
+[scenes.instr.actors.part3]
+entity = "bartender_part"
+
+[scenes.instr.actors.part3.bind]
+make = true
+
+[scenes.instr.actors.part3.bind.where]
+field = "word1"
+
+[scenes.instr.actors.part3.bind.where.equals]
+value = 3
+
+[scenes.instr.actors.part4]
+entity = "bartender_part"
+
+[scenes.instr.actors.part4.bind]
+make = true
+
+[scenes.instr.actors.part4.bind.where]
+field = "word1"
+
+[scenes.instr.actors.part4.bind.where.equals]
+value = 4
+
+[scenes.instr.actors.part5]
+entity = "bartender_part"
+
+[scenes.instr.actors.part5.bind]
+make = true
+
+[scenes.instr.actors.part5.bind.where]
+field = "word1"
+
+[scenes.instr.actors.part5.bind.where.equals]
+value = 5
+
+[scenes.instr.actors.parts]
+entity = "bartender_part"
+
+[scenes.instr.actors.parts.bind]
+
+[scenes.instr.actors.tap]
+entity = "tap"
+
+[scenes.instr.actors.tap.bind]
+
+[scenes.instr.actors.tip]
+entity = "bonus_object"
+
+[scenes.instr.actors.tip.bind.where]
+field = "word1"
+
+[scenes.instr.actors.tip.bind.where.equals]
+value = 53
+
+[[scenes.instr.steps]]
+pc = "$2EE0"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "y"
+all = true
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$2EE0"
+
+[scenes.instr.steps.set]
+actor = "parts"
+field = "y"
+all = true
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$2F0B"
+
+[scenes.instr.steps.set]
+counter = "instr_i"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$2F0B"
+
+[scenes.instr.steps.set]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+label = "taps"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.instr.steps.set.index]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from]
+table = "bar_objects"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_i"
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "word2.b0"
+
+[scenes.instr.steps.set.index]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from]
+table = "bar_objects"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_i"
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 5
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "word2.b1"
+
+[scenes.instr.steps.set.index]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from]
+table = "bar_objects"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_i"
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 6
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "x"
+
+[scenes.instr.steps.set.index]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from]
+table = "bar_objects"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_i"
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 7
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "facing"
+
+[scenes.instr.steps.set.index]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from]
+actor = "tap"
+field = "word2.b0"
+
+[scenes.instr.steps.set.from.index]
+counter = "instr_t"
+
+[scenes.instr.steps.set.from.and]
+value = 16
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.set]
+counter = "instr_i"
+
+[scenes.instr.steps.set.add]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.set]
+counter = "instr_t"
+
+[scenes.instr.steps.set.add]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$2F13"
+
+[scenes.instr.steps.goto]
+to = "taps"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_i"
+
+[scenes.instr.steps.goto.when.below]
+imm = "$2F13"
+
+[[scenes.instr.steps]]
+pc = "$2F1A"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.instr.steps.set.from]
+imm = "$2F1A"
+
+[[scenes.instr.steps]]
+pc = "$2F1E"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.from]
+imm = "$2F1E"
+
+[[scenes.instr.steps]]
+pc = "$2F22"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+imm = "$2F22"
+
+[[scenes.instr.steps]]
+pc = "$2F26"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "x"
+
+[scenes.instr.steps.set.from]
+imm = "$2F26"
+
+[[scenes.instr.steps]]
+pc = "$2F2A"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+imm = "$2F2A"
+
+[[scenes.instr.steps]]
+pc = "$2F2E"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$2F2E"
+
+[[scenes.instr.steps]]
+pc = "$2F32"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$2F32"
+
+[[scenes.instr.steps]]
+pc = "$2F36"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$2F36"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "y"
+
+[scenes.instr.steps.set.from]
+imm = "$33A3"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$33A4"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$33A5"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+imm = "$33A6"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+imm = "$33A7"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$33A8"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$33A9"
+
+[[scenes.instr.steps]]
+pc = "$2F40"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "x"
+
+[scenes.instr.steps.set.from]
+imm = "$33AA"
+
+[[scenes.instr.steps]]
+pc = "$2F4E"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$2F49"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$2F4E"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$2F49"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$2F4E"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.instr.steps.set.index]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+counter = "instr_sx"
+
+[scenes.instr.steps.set.from]
+table = "stand_x"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$2F00"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$136B"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.from]
+imm = "$1371"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$1371"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$1371"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$1371"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$1394"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "x"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$13A4"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.minus]]
+imm = "$13BA"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part5"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$13BF"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$13C6"
+
+[[scenes.instr.steps]]
+pc = "$2F51"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$13CA"
+
+[[scenes.instr.steps]]
+pc = "$2F5F"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$2F5F"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2F66"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$2F66"
+
+[[scenes.instr.steps]]
+pc = "$2F6A"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$2F6A"
+
+[[scenes.instr.steps]]
+pc = "$2F6E"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "y"
+
+[[scenes.instr.steps]]
+pc = "$2F77"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$2F72"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$2F77"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$2F72"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$2F77"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$2F78"
+
+[[scenes.instr.steps]]
+pc = "$2F7E"
+label = "pour"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "word0.b0"
+
+[scenes.instr.steps.set.xor]
+imm = "$2F7E"
+
+[[scenes.instr.steps]]
+pc = "$2F83"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "y"
+
+[[scenes.instr.steps]]
+pc = "$2F8D"
+
+[scenes.instr.steps.goto]
+to = "pour_next"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.below]
+imm = "$2F78"
+
+[[scenes.instr.steps.goto.when.below.plus]]
+value = 1
+
+[[scenes.instr.steps.goto.when.below.minus]]
+imm = "$2F8E"
+
+[[scenes.instr.steps]]
+pc = "$2F8D"
+
+[scenes.instr.steps.set]
+counter = "instr_key"
+
+[scenes.instr.steps.set.from]
+imm = "$2F78"
+
+[[scenes.instr.steps.set.from.plus]]
+value = 1
+
+[[scenes.instr.steps.set.from.minus]]
+counter = "instr_b"
+
+[[scenes.instr.steps]]
+pc = "$2F9F"
+
+[scenes.instr.steps.call]
+scene = "instr_object"
+
+[[scenes.instr.steps]]
+pc = "$2F9F"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+counter = "instr_key"
+
+[scenes.instr.steps.set.from.plus.times]
+value = 2
+
+[[scenes.instr.steps.set.from.minus]]
+value = 2
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2FA5"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$2FA5"
+
+[[scenes.instr.steps]]
+pc = "$2FAD"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$2FAD"
+
+[[scenes.instr.steps]]
+pc = "$2FB2"
+
+[scenes.instr.steps.when]
+counter = "instr_key"
+
+[scenes.instr.steps.when.equals]
+value = 1
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$2FB2"
+
+[[scenes.instr.steps]]
+pc = "$2FC2"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$2FC2"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2FCA"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$2FC5"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$2FCA"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$2FC5"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$2FCA"
+label = "pour_next"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$2FCA"
+
+[scenes.instr.steps.goto]
+to = "pour"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$2FD8"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$2FD8"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2FDC"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "y"
+
+[[scenes.instr.steps]]
+pc = "$2FE3"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$2FE3"
+
+[[scenes.instr.steps]]
+pc = "$2FEA"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$2FEA"
+
+[[scenes.instr.steps]]
+pc = "$2085"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$2088"
+
+[[scenes.instr.steps]]
+pc = "$2085"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$208C"
+
+[[scenes.instr.steps]]
+pc = "$2085"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$2090"
+
+[[scenes.instr.steps]]
+pc = "$2085"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$2094"
+
+[[scenes.instr.steps]]
+pc = "$2085"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$2098"
+
+[[scenes.instr.steps]]
+pc = "$20A8"
+
+[scenes.instr.steps.goto]
+to = "tap_left"
+
+[scenes.instr.steps.goto.when]
+actor = "tap"
+field = "word2.b0"
+bits = 16
+
+[scenes.instr.steps.goto.when.index]
+imm = "$2F00"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$20AE"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "tap"
+field = "x"
+
+[scenes.instr.steps.set.from.index]
+imm = "$2F00"
+
+[[scenes.instr.steps.set.from.minus]]
+imm = "$20AE"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$20B3"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$20B3"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$20B6"
+
+[scenes.instr.steps.goto]
+to = "tap_done"
+
+[[scenes.instr.steps]]
+pc = "$20BD"
+label = "tap_left"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "tap"
+field = "x"
+
+[scenes.instr.steps.set.from.index]
+imm = "$2F00"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$20BD"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$20C2"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps.set.from.minus]]
+imm = "$20C2"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$20C9"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$20C9"
+
+[[scenes.instr.steps]]
+pc = "$20D0"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$20D0"
+
+[[scenes.instr.steps]]
+pc = "$20D2"
+label = "tap_done"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "x"
+
+[[scenes.instr.steps]]
+pc = "$20D5"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$20D5"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$2FEE"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$0679"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.instr.steps.set.index]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from]
+table = "bar_objects"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$2FF7"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$2FF2"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$2FF7"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$2FF2"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$300F"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$300A"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$300F"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$300A"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3010"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3010"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3010"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$0679"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.instr.steps.set.index]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from]
+table = "bar_objects"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$2F00"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$3026"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$3026"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$302B"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$302B"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3030"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "part5"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$3030"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3037"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$3037"
+
+[[scenes.instr.steps]]
+pc = "$3039"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$3039"
+
+[[scenes.instr.steps]]
+pc = "$303E"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$303E"
+
+[[scenes.instr.steps]]
+pc = "$3047"
+
+[scenes.instr.steps.clear]
+entity = "bonus_object"
+
+[[scenes.instr.steps]]
+pc = "$3059"
+
+[scenes.instr.steps.call]
+scene = "instr_mug"
+
+[[scenes.instr.steps]]
+pc = "$3059"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$3059"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3060"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$3060"
+
+[[scenes.instr.steps]]
+pc = "$3062"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$3062"
+
+[[scenes.instr.steps]]
+pc = "$3071"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "x"
+
+[scenes.instr.steps.set.from]
+counter = "instr_sx"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$3071"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3076"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$3076"
+
+[[scenes.instr.steps]]
+pc = "$3077"
+label = "slide"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "mug"
+field = "x"
+
+[[scenes.instr.steps.set.from.minus]]
+value = 3
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3086"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3081"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3086"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3081"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3086"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3086"
+
+[scenes.instr.steps.goto]
+to = "slide"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$308F"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$308F"
+
+[[scenes.instr.steps]]
+pc = "$3093"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+imm = "$3093"
+
+[[scenes.instr.steps]]
+pc = "$3097"
+
+[scenes.instr.steps.clear]
+entity = "mug"
+
+[scenes.instr.steps.clear.where]
+field = "word2"
+
+[scenes.instr.steps.clear.where.equals]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3099"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$3099"
+
+[[scenes.instr.steps]]
+pc = "$309A"
+label = "catch"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "cust2"
+field = "x"
+
+[[scenes.instr.steps.set.from.minus]]
+value = 2
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$30A0"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "cust1"
+field = "x"
+
+[[scenes.instr.steps.set.from.minus]]
+value = 2
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$30AC"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$30A7"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$30AC"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$30A7"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$30AC"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$30AC"
+
+[scenes.instr.steps.goto]
+to = "catch"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$30B4"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$30AF"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$30B4"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$30AF"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$30CE"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$30C9"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$30CE"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$30C9"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$30D0"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$30D0"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$30D0"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$30D0"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$30E1"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$30E1"
+
+[[scenes.instr.steps]]
+pc = "$30E3"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$30E3"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$30ED"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$30ED"
+
+[[scenes.instr.steps]]
+pc = "$30F4"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$30EF"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$30F4"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$30EF"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$30FF"
+
+[scenes.instr.steps.set]
+counter = "instr_h"
+
+[scenes.instr.steps.set.from]
+imm = "$30FF"
+
+[[scenes.instr.steps]]
+pc = "$30FF"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3105"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$3105"
+
+[[scenes.instr.steps]]
+pc = "$3108"
+label = "up"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+counter = "instr_h"
+
+[[scenes.instr.steps]]
+pc = "$3108"
+
+[scenes.instr.steps.set]
+counter = "instr_h"
+
+[scenes.instr.steps.set.add]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3110"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$310B"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3110"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$310B"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3110"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3110"
+
+[scenes.instr.steps.goto]
+to = "up"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3115"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$3115"
+
+[[scenes.instr.steps]]
+pc = "$3119"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$3119"
+
+[[scenes.instr.steps]]
+pc = "$311D"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.from]
+imm = "$311D"
+
+[[scenes.instr.steps]]
+pc = "$3121"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$3121"
+
+[[scenes.instr.steps]]
+pc = "$3134"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$30F5"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$3134"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$30F5"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.minus]]
+imm = "$3134"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$313C"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$30F5"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$313C"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$313C"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps]]
+pc = "$3149"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3144"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3149"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3144"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$315F"
+
+[scenes.instr.steps.set]
+counter = "instr_key"
+
+[scenes.instr.steps.set.from]
+value = 53
+
+[[scenes.instr.steps]]
+pc = "$315F"
+
+[scenes.instr.steps.call]
+scene = "instr_object"
+
+[[scenes.instr.steps]]
+pc = "$315F"
+
+[scenes.instr.steps.set]
+actor = "tip"
+field = "y"
+
+[scenes.instr.steps.set.from]
+imm = "$315F"
+
+[[scenes.instr.steps]]
+pc = "$3163"
+
+[scenes.instr.steps.set]
+actor = "tip"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3165"
+
+[scenes.instr.steps.set]
+actor = "tip"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$3165"
+
+[[scenes.instr.steps]]
+pc = "$3169"
+
+[scenes.instr.steps.set]
+actor = "tip"
+field = "x"
+
+[scenes.instr.steps.set.from]
+imm = "$3169"
+
+[[scenes.instr.steps]]
+pc = "$3170"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$316B"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3170"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$316B"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3171"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$3171"
+
+[[scenes.instr.steps]]
+pc = "$3171"
+
+[scenes.instr.steps.set]
+counter = "instr_e727"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3171"
+
+[scenes.instr.steps.set]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3178"
+label = "walk"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3173"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3178"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3173"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3178"
+
+[scenes.instr.steps.goto]
+to = "walk_dec"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_e727"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3180"
+
+[scenes.instr.steps.set]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.add]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3180"
+
+[scenes.instr.steps.when]
+counter = "instr_e729"
+
+[scenes.instr.steps.when.equals]
+value = 4
+
+[scenes.instr.steps.set]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3190"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+table = "bartender_walk_left"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 230
+
+[[scenes.instr.steps]]
+pc = "$31A2"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.or]
+imm = "$31A2"
+
+[[scenes.instr.steps]]
+pc = "$31A6"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+table = "bartender_walk_left"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 231
+
+[[scenes.instr.steps]]
+pc = "$31AE"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$31AE"
+
+[[scenes.instr.steps]]
+pc = "$31B2"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+table = "bartender_walk_left"
+
+[scenes.instr.steps.set.from.row_from]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 232
+
+[[scenes.instr.steps]]
+pc = "$31B8"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b0"
+
+[scenes.instr.steps.set.or]
+imm = "$31B8"
+
+[[scenes.instr.steps]]
+pc = "$31C2"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+table = "bartender_walk_left"
+
+[scenes.instr.steps.set.from.plus.row_from]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from.plus.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.plus.row_from.plus]]
+value = 233
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31C2"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+table = "bartender_walk_left"
+
+[scenes.instr.steps.set.from.plus.row_from]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from.plus.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.plus.row_from.plus]]
+value = 233
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31C2"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "part5"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+table = "bartender_walk_left"
+
+[scenes.instr.steps.set.from.plus.row_from]
+counter = "instr_e729"
+
+[scenes.instr.steps.set.from.plus.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.plus.row_from.plus]]
+value = 233
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31D7"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$31D7"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31DF"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$31DF"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31E4"
+
+[scenes.instr.steps.set]
+counter = "instr_e727"
+
+[scenes.instr.steps.set.from]
+imm = "$31E4"
+
+[[scenes.instr.steps]]
+pc = "$31E4"
+
+[scenes.instr.steps.goto]
+to = "walk_x"
+
+[[scenes.instr.steps]]
+pc = "$3178"
+label = "walk_dec"
+
+[scenes.instr.steps.set]
+counter = "instr_e727"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$31E9"
+label = "walk_x"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$31E9"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31E9"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "part1"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$31E9"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31E9"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "part5"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$31E9"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$31F0"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$31F0"
+
+[scenes.instr.steps.goto]
+to = "walk"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3208"
+
+[scenes.instr.steps.clear]
+entity = "bonus_object"
+
+[scenes.instr.steps.clear.where]
+field = "word1"
+
+[scenes.instr.steps.clear.where.equals]
+value = 53
+
+[[scenes.instr.steps]]
+pc = "$320F"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$320A"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$320F"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$320A"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3227"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3222"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3227"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3222"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3228"
+
+[scenes.instr.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3228"
+
+[scenes.instr.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3228"
+
+[scenes.instr.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3228"
+
+[scenes.instr.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3236"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$3236"
+
+[[scenes.instr.steps]]
+pc = "$323A"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.from]
+imm = "$323A"
+
+[[scenes.instr.steps]]
+pc = "$323E"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$323E"
+
+[[scenes.instr.steps]]
+pc = "$3242"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$3242"
+
+[[scenes.instr.steps]]
+pc = "$3249"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3244"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3249"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3244"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3254"
+
+[scenes.instr.steps.set]
+counter = "instr_h"
+
+[scenes.instr.steps.set.from]
+imm = "$3254"
+
+[[scenes.instr.steps]]
+pc = "$3254"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$325A"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$325A"
+
+[[scenes.instr.steps]]
+pc = "$325D"
+label = "down"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+counter = "instr_h"
+
+[[scenes.instr.steps]]
+pc = "$325D"
+
+[scenes.instr.steps.set]
+counter = "instr_h"
+
+[scenes.instr.steps.set.add]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3265"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3260"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3265"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3260"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3265"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3265"
+
+[scenes.instr.steps.goto]
+to = "down"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$326A"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+imm = "$326A"
+
+[[scenes.instr.steps]]
+pc = "$326E"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$326E"
+
+[[scenes.instr.steps]]
+pc = "$3272"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.from]
+imm = "$3272"
+
+[[scenes.instr.steps]]
+pc = "$3276"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$3276"
+
+[[scenes.instr.steps]]
+pc = "$3289"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$324A"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps]]
+pc = "$3289"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "y"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$324A"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.minus]]
+imm = "$3289"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3291"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+table = "bar_ends"
+
+[scenes.instr.steps.set.from.row_from]
+imm = "$324A"
+
+[scenes.instr.steps.set.from.row_from.times]
+value = 4
+
+[[scenes.instr.steps.set.from.row_from.plus]]
+value = 2
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$3291"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3291"
+
+[scenes.instr.steps.set]
+actor = "part5"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.instr.steps]]
+pc = "$329D"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$329D"
+
+[[scenes.instr.steps]]
+pc = "$32A1"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "cust1"
+field = "y"
+
+[[scenes.instr.steps]]
+pc = "$32A7"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$32A7"
+
+[[scenes.instr.steps]]
+pc = "$32AC"
+
+[scenes.instr.steps.set]
+counter = "instr_key"
+
+[scenes.instr.steps.set.from]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$32B3"
+label = "bubble"
+
+[scenes.instr.steps.call]
+scene = "instr_object"
+
+[[scenes.instr.steps]]
+pc = "$32B3"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "cust1"
+field = "y"
+
+[[scenes.instr.steps.set.from.plus]]
+counter = "instr_key"
+
+[[scenes.instr.steps.set.from.minus]]
+value = 1
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$32B9"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$32B9"
+
+[[scenes.instr.steps]]
+pc = "$32BC"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$32BC"
+
+[[scenes.instr.steps]]
+pc = "$32B1"
+
+[scenes.instr.steps.set]
+actor = "obj"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "cust1"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+imm = "$32B1"
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$32C1"
+
+[scenes.instr.steps.set]
+counter = "instr_key"
+
+[scenes.instr.steps.set.add]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$32C1"
+
+[scenes.instr.steps.goto]
+to = "bubble"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_key"
+
+[scenes.instr.steps.goto.when.below]
+imm = "$32AC"
+
+[[scenes.instr.steps.goto.when.below.plus]]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$32C4"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$32C4"
+
+[[scenes.instr.steps]]
+pc = "$32CB"
+label = "pop"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$32C6"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$32CB"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$32C6"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$32CB"
+
+[scenes.instr.steps.clear]
+entity = "bonus_object"
+
+[scenes.instr.steps.clear.where]
+field = "word1"
+
+[scenes.instr.steps.clear.where.equals]
+counter = "instr_b"
+
+[[scenes.instr.steps.clear.where.equals.plus]]
+imm = "$32AC"
+
+[[scenes.instr.steps.clear.where.equals.plus]]
+value = 1
+
+[[scenes.instr.steps.clear.where.equals.minus]]
+imm = "$32C4"
+
+[[scenes.instr.steps]]
+pc = "$32CF"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$32CF"
+
+[scenes.instr.steps.goto]
+to = "pop"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$32D8"
+
+[scenes.instr.steps.set]
+actor = "cust1"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$32D8"
+
+[[scenes.instr.steps]]
+pc = "$32DC"
+
+[scenes.instr.steps.set]
+actor = "cust2"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$32DC"
+
+[[scenes.instr.steps]]
+pc = "$32E3"
+
+[scenes.instr.steps.call]
+scene = "instr_mug"
+
+[[scenes.instr.steps]]
+pc = "$32E3"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "y"
+
+[scenes.instr.steps.set.from]
+actor = "cust2"
+field = "y"
+
+[[scenes.instr.steps.set.from.minus]]
+value = 3
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$32EA"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "cust2"
+field = "x"
+
+[[scenes.instr.steps]]
+pc = "$32F6"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "word0.b1"
+
+[scenes.instr.steps.set.from]
+imm = "$32F6"
+
+[[scenes.instr.steps]]
+pc = "$32FA"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "word0.b0"
+
+[scenes.instr.steps.set.from]
+imm = "$32FA"
+
+[[scenes.instr.steps]]
+pc = "$32FC"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.from]
+imm = "$32FC"
+
+[[scenes.instr.steps]]
+pc = "$32FD"
+label = "back"
+
+[scenes.instr.steps.set]
+actor = "mug"
+field = "x"
+
+[scenes.instr.steps.set.from]
+actor = "mug"
+field = "x"
+
+[[scenes.instr.steps.set.from.plus]]
+value = 1
+
+[scenes.instr.steps.set.from.and]
+value = 255
+
+[[scenes.instr.steps]]
+pc = "$3306"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3301"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3306"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3301"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3306"
+
+[scenes.instr.steps.set]
+counter = "instr_b"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3306"
+
+[scenes.instr.steps.goto]
+to = "back"
+
+[scenes.instr.steps.goto.when]
+counter = "instr_b"
+
+[scenes.instr.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$330B"
+
+[scenes.instr.steps.clear]
+entity = "mug"
+
+[scenes.instr.steps.clear.where]
+field = "word2"
+
+[scenes.instr.steps.clear.where.equals]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3312"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$330D"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3312"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$330D"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3327"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+value = 1
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3327"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3345"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+value = 1
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3345"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.wait]
+same_frame = true
+
+[scenes.instr.steps.wait.frames]
+imm = "$3391"
+word = true
+
+[[scenes.instr.steps.wait.frames.minus]]
+counter = "instr_skip"
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+counter = "instr_skip"
+
+[scenes.instr.steps.set.sub]
+imm = "$3391"
+word = true
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+actor = "tap"
+field = "y"
+all = true
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.set]
+actor = "parts"
+field = "y"
+all = true
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.clear]
+entity = "mug"
+
+[scenes.instr.steps.clear.where]
+field = "word2"
+
+[scenes.instr.steps.clear.where.equals]
+value = 1
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.clear]
+entity = "bonus_object"
+
+[[scenes.instr.steps]]
+pc = "$3396"
+
+[scenes.instr.steps.clear]
+entity = "scene_customer"
+
+[scenes.instr_mug]
+description = "The instruction scene's mug (E2FE, mug slot 0's place) as a body of kind mug, made when there is none, on the frame it shows: word 2 its slot plus 1, so a start inside the scene takes the mug it loaded from E2FE for it. Play keeps no body for it while its y is 0"
+routine = "$2EE0"
+
+[scenes.instr_mug.actors.mug]
+entity = "mug"
+
+[scenes.instr_mug.actors.mug.bind]
+make = true
+
+[scenes.instr_mug.actors.mug.bind.where]
+field = "word2"
+
+[scenes.instr_mug.actors.mug.bind.where.equals]
+value = 1
+
+[[scenes.instr_mug.steps]]
+pc = "$3059"
+
+[scenes.instr_mug.steps.set]
+actor = "mug"
+field = "word2"
+
+[scenes.instr_mug.steps.set.from]
+value = 1
+
+[scenes.instr_object]
+description = "An object from E18E of the instruction scene (word 1 its place plus 1, instr_key) as a body of kind bonus_object, made when there is none, on the frame it first shows: play keeps no body for an object whose y is 0"
+routine = "$2EE0"
+
+[scenes.instr_object.actors.obj]
+entity = "bonus_object"
+
+[scenes.instr_object.actors.obj.bind]
+make = true
+
+[scenes.instr_object.actors.obj.bind.where]
+field = "word1"
+
+[scenes.instr_object.actors.obj.bind.where.equals]
+counter = "instr_key"
+
+[[scenes.instr_object.steps]]
+pc = "$2F9F"
+
+[scenes.instr_object.steps.set]
+actor = "obj"
+field = "word1"
+
+[scenes.instr_object.steps.set.from]
+counter = "instr_key"
+
 [scenes.intro_pose]
 description = "The bartender above GET READY TO SERVE ($5404, after its wait of 2): his pose at the tap as $543D sets it, his own object (the player's word 2 bytes 2 and 3 his flags and picture) and his parts 0, 1 and 4 (bartender_part, word 1 their place from E2EA plus 1), parts 2 and 3 hidden; a part with no body yet (a start inside the intro) is made. tapper_bars runs it 35 frames before the stage, last in its step"
 routine = "$543D"
