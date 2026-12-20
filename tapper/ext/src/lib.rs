@@ -270,37 +270,6 @@ fn let_go_pose(cx: &ExtCx<'_>, me: &mut Obj, parts: &mut [Obj; 5], tap_x: i64, t
     parts[3].y = 0;
 }
 
-/// A customer's slide ($1CE1) at its frame `n`: his pictures as he is
-/// taken ($1D72 to $1DD8) and 15 frames on ($1DF6 to $1E5F). tapper_bars,
-/// which moves him after this hook runs, places his arm and head
-/// (`place_parts`).
-fn slide_pose(cx: &ExtCx<'_>, me: &mut Obj, parts: &mut [Obj; 5], left: bool, n: i64, phase: i64) {
-    let c = |at: i64| imm(cx, "slide_pose", 0x1D72, at);
-    let along = if left { -0x10 } else { 0x10 };
-    // Set again while they aren't, so a start inside the slide's waits
-    // (tapper.die.001) has them too.
-    if (36..51).contains(&n) && me.pic != c(0x1D75) {
-        me.pic = c(0x1D75);
-        parts[4].pic = c(0x1D79);
-        parts[0].pic = c(0x1D7D);
-        let f = if left { c(0x1DD7) } else { c(0x1DBC) };
-        me.flags = f;
-        parts[4].flags = f;
-        parts[0].flags = if left { c(0x1DCE) } else { c(0x1D89) };
-        for k in 1..4 {
-            parts[k].y = 0;
-        }
-    } else if n >= 51 && phase < 4 && me.pic != c(0x1DFD) {
-        parts[0].y = 0;
-        me.pic = c(0x1DFD);
-        parts[4].pic = c(0x1E01);
-        let f = if left { c(0x1E5E) } else { c(0x1E42) };
-        me.flags = f;
-        parts[4].flags = f;
-    }
-    let _ = along;
-}
-
 /// A level's end script's pictures at its frame `n` (counted as tapper_bars
 /// counts it, as if $4742 ran once), set as the script sets them; between
 /// its steps his objects stay. tapper_bars moves him. In rbtapper the end
@@ -579,6 +548,7 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
     // $0679 puts the bar's tap back (its y from $4DCC), $1BD4 hides it
     // while he pours: his objects draw it then.
     let mut tap_y: Option<i64> = None;
+    let mut slide_scene: Option<&str> = None;
     let hide = out_of_play(cx) || me.y == 0;
     let hold = e714 & 2 != 0;
     e714 &= 1;
@@ -699,8 +669,17 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
                 // $2085: let go before the mug is full.
                 let_go_pose(cx, &mut me, &mut parts, tap_x, tap_left);
             }
+            // A customer's slide ($1CE1): his pictures as he is taken
+            // ($1D72) and 15 frames on ($1DF6), the model's scenes, run
+            // after his objects are written.
             Pose::Slide { n, phase } => {
-                slide_pose(cx, &mut me, &mut parts, tap_left, n, phase);
+                slide_scene = if (36..51).contains(&n) {
+                    Some("slide_pose_taken")
+                } else if n >= 51 && phase < 4 {
+                    Some("slide_pose_turned")
+                } else {
+                    None
+                };
             }
             Pose::End { n, script, interlude_b, drop, land } => {
                 end_script_pose(cx, &mut me, &mut parts, &mut tap_y, (tap_x, tap_left), (n, script, interlude_b, drop, land));
@@ -822,6 +801,9 @@ fn draw_pose(cx: &mut ExtCx<'_>, ev: Pose, x_before: i64, spawned: usize) {
             }
             None => {}
         }
+    }
+    if let Some(name) = slide_scene {
+        cx.run_scene(name);
     }
 }
 
@@ -2875,7 +2857,8 @@ struct BonusObj {
 /// The board's sprite objects from E18E that hooks place by address (the
 /// bonus round's, the pour's, the instruction scene's) as bodies of kind
 /// `ok`: one kept is the same body, one gone is removed, a new one spawned.
-/// The cheerleader's are the model's scene's ([`cheerleader`]).
+/// The cheerleader's are the model's scene's ([`cheerleader`]), and so are
+/// the level end's layers and bubbles ([`run_end_objects`]).
 fn place_objects(cx: &mut ExtCx<'_>, ok: usize, want: &[BonusObj]) {
     use gp_sim::world::Body;
     let have: Vec<(usize, Body)> = cx
@@ -2883,7 +2866,7 @@ fn place_objects(cx: &mut ExtCx<'_>, ok: usize, want: &[BonusObj]) {
         .bodies
         .iter()
         .enumerate()
-        .filter(|(_, b)| b.alive && b.kind == ok && !is_cheerleader(b))
+        .filter(|(_, b)| b.alive && b.kind == ok && !is_cheerleader(b) && b.ext[2] != END_OBJECT)
         .map(|(i, b)| (i, *b))
         .collect();
     // Word 1 is the object's place from E18E, plus 1: its sprite RAM
@@ -3616,10 +3599,12 @@ fn scene_resume(waits: &[SceneWait], state: i64, call: usize, b: i64, left: i64)
 /// The level's end pours its own mug the same way. `twice_now`: this
 /// step's end hook drew a second run of $4742 on the end's frame 109,
 /// which the flow's word read here does not hold yet. Gives the level's
-/// end's objects, and whether the play pour's layers show (the model's
-/// scene pour_layers places them, run_layers).
-fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool) {
-    let none = (Vec::new(), false);
+/// end's glass, whether the play pour's layers show (the model's scene
+/// pour_layers places them, run_layers) and the end's frame from 16 on
+/// (its layers and bubbles are the model's scenes end_layers and
+/// end_bubbles, run_end_objects).
+fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool, Option<i64>) {
+    let none = (Vec::new(), false, None);
     let Some(pk) = cx.kind("player") else { return none };
     let Some(me) = cx.world.bodies.iter().find(|b| b.alive && b.kind == pk) else { return none };
     if me.y.floor() == 0 || out_of_play(cx) {
@@ -3633,8 +3618,7 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool) {
     if cx.counter("intro").is_some_and(|i| i > 0) {
         return none;
     }
-    let Some((tap_x, tap_left)) = Bartender::tap(cx, me.ext[0] & 3) else { return none };
-    let y = me.y.floor();
+    let Some((_, tap_left)) = Bartender::tap(cx, me.ext[0] & 3) else { return none };
     // A level's end ($4742, from the end script's frame 56 as
     // Bartender::end_pose counts it): the handle down, then each 2 frames
     // ($477F, six times) a layer 2 above the last in the first free
@@ -3668,28 +3652,38 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool) {
         let w3 = fb.ext[3] | if twice_now { END_TWICE } else { 0 };
         let n = ((w3 >> 24) & 0xffff) + 1;
         let n = if n >= 109 && w3 & END_TWICE != 0 { n - 53 } else { n };
-        let b = |at: i64| imm(cx, "end_pose_b", 0x467B, at);
-        let x = (tap_x + if tap_left { b(0x47D4) } else { 0 }) & 0xff;
-        let mut objs: Vec<BonusObj> = (0..6)
-            .filter(|k| n >= 58 + 2 * k && n < 85)
-            .map(|k| BonusObj {
-                at: 0xE18E + 4 * k,
-                y: (y + 2 * k) & 0xff,
-                flags: b(0x47AB),
-                pic: if k == 0 { b(0x47B8) } else { b(0x47B3) },
-                x,
-            })
-            .collect();
-        objs.extend(kicked_glass(cx, me, n, tap_left, fb.ext[3]));
-        objs.extend(drink_bubbles(cx, me, n, tap_left));
+        let objs = kicked_glass(cx, me, n, tap_left, fb.ext[3]);
         // A pour the last serve cut short keeps its layers: the play
         // routine stops with E715 where it was, and the objects stay until
         // $4603, 15 frames in, empties them with the rest of his
         // (tapper.l14.001 frames 2967 to 2982).
-        return (objs, n < 16);
+        return (objs, n < 16, Some(n).filter(|&n| n >= 16));
     }
-    (Vec::new(), true)
+    (Vec::new(), true, None)
 }
+
+/// The level end's layers and bubbles: on its frame `end` (from 16, as
+/// pour_layers counts it) the model's scenes end_layers and end_bubbles
+/// with counter end_n at it; else end_objects_go when any is up. Run last
+/// in a step, after every spawn it asked for.
+fn run_end_objects(cx: &mut ExtCx<'_>, end: Option<i64>) {
+    match end {
+        Some(n) => {
+            cx.set_counter("end_n", n);
+            cx.run_scene("end_layers");
+            cx.run_scene("end_bubbles");
+        }
+        None => {
+            if cx.kind("bonus_object").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k && b.ext[2] == END_OBJECT)) {
+                cx.run_scene("end_objects_go");
+            }
+        }
+    }
+}
+
+/// Word 2 of the level end's layers and bubbles (bonus_object bodies the
+/// scenes end_layers and end_bubbles make): place_objects leaves them.
+const END_OBJECT: i64 = 2;
 
 /// The play pour's layers in the mug at the tap: the model's scene
 /// pour_layers on a frame they show (`on`, pour_layers), by E715 and E714
@@ -3717,29 +3711,6 @@ fn run_bubbles(cx: &mut ExtCx<'_>, on: bool, state: i64) {
     } else if cx.kind("bubble").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k)) {
         cx.run_scene("bubbles_go");
     }
-}
-
-/// The bubbles as he drinks at a level's end ($130C, called from $4869
-/// at frame 85): six objects from E1AE, each one line below the last from
-/// his y plus 1 ($1338 to $1343: state 11), 6 along from his x (11 back on
-/// a bar whose tap is on the left), picture $15; they go from the top, one
-/// each 4 frames, the last at frame 109 (tapper-m3-five's first level's
-/// end, frames 1301 to 1325).
-fn drink_bubbles(cx: &ExtCx<'_>, me: &gp_sim::world::Body, n: i64, left: bool) -> Vec<BonusObj> {
-    const T: i64 = 0x1206;
-    let b = |at: i64| imm(cx, "bartender_tap", T, at);
-    let count = b(0x1324);
-    let x = if left { me.x.floor() - b(0x1336) } else { me.x.floor() + b(0x1332) };
-    (0..count)
-        .filter(|i| n >= 85 && n < 109 - 4 * i)
-        .map(|i| BonusObj {
-            at: 0xE1AE + 4 * i,
-            y: (me.y.floor() + 1 + i) & 0xff,
-            flags: b(0x1346),
-            pic: b(0x1349),
-            x: x & 0xff,
-        })
-        .collect()
 }
 
 /// The glass of a level's end, after he drinks it ($4687 to $4707): from
@@ -4864,134 +4835,6 @@ fn bartender_objects(cx: &mut ExtCx<'_>, f: impl FnOnce(&ExtCx<'_>, &mut Obj, &m
     }
 }
 
-/// A life lost, as $1CE1 ($1D15 to $1D39) and $2389 ($23B5 to $23D9) both
-/// start it: his picture `pic`, his head's `head`, 16 above him (`up`, the
-/// `add a,$F0`'s byte) at his x, his other four objects hidden, and the
-/// tap of his bar put back ($0679). The pictures are the code's own
-/// immediates, read from `table` (lifted from `start`) at their places.
-/// His own object is `pb`, which the caller sets.
-fn lost_pose(cx: &mut ExtCx<'_>, pb: &mut gp_sim::world::Body, table: &str, start: i64, (pic, head, up): (i64, i64, i64)) {
-    let (pic, head, up) = (imm(cx, table, start, pic), imm(cx, table, start, head), imm(cx, table, start, up));
-    pb.ext[2] = (pb.ext[2] & !(0xff << 24)) | (pic << 24);
-    let (mx, my) = (pb.x.floor(), pb.y.floor());
-    if let Some(qk) = cx.kind("bartender_part") {
-        let found: Vec<(usize, gp_sim::world::Body)> =
-            cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == qk).map(|(i, b)| (i, *b)).collect();
-        for (id, mut q) in found {
-            if q.ext[1] == 5 {
-                q.y = Fx::from_int((my + up) & 0xff);
-                q.x = Fx::from_int(mx);
-                q.ext[0] = (q.ext[0] & 0xff) | (head << 8);
-            } else {
-                q.y = Fx::ZERO;
-            }
-            cx.set_body(id, q);
-        }
-    }
-    // $0679: the tap's y from its bar's row of $4DCC.
-    let bar = pb.ext[0] & 3;
-    if let Some(tk) = cx.kind("tap")
-        && let Some((id, t)) = cx.world.bodies.iter().enumerate().filter(|(_, b)| b.kind == tk).nth(usize::try_from(bar).unwrap_or(0))
-        && let Some(&y) = cx.table("bar_objects").get(usize::try_from(bar * 4).unwrap_or(0))
-        && t.y.floor() != y
-    {
-        let mut t = *t;
-        t.y = Fx::from_int(y);
-        cx.set_body(id, t);
-    }
-}
-
-/// The bartender above GET READY TO SERVE ($5404): `Some(false)` his
-/// pose at the tap as $543D sets it, `Some(true)` the one $5489 sets 30
-/// frames on, `None` all six objects emptied ($54DB's $5F31). The
-/// pictures, flags and places are the code's own immediates, read from
-/// the intro_pose rows (lifted from $543D) at their places. A part his
-/// hook hasn't made yet (a start inside the intro) is made here.
-fn intro_pose(cx: &mut ExtCx<'_>, pose: Option<bool>, spawn: &mut Vec<gp_sim::world::Body>) {
-    let c = |cx: &ExtCx<'_>, at: i64| imm(cx, "intro_pose", 0x543D, at);
-    // (y, x, flags, picture) of his own object and of parts 0, 1 and 4.
-    let objs: [(i64, i64, i64, i64); 4] = match pose {
-        Some(false) => {
-            let x = c(cx, 0x545A);
-            let x2 = x + c(cx, 0x546A);
-            let hy = c(cx, 0x5472);
-            let y = hy + c(cx, 0x5477);
-            let y1 = y + c(cx, 0x547F);
-            [
-                (y, x, c(cx, 0x5448), c(cx, 0x5444)),
-                (y, x2, c(cx, 0x5450), c(cx, 0x544C)),
-                (y1, x2, c(cx, 0x5458), c(cx, 0x5454)),
-                (hy, x, c(cx, 0x5468), c(cx, 0x5464)),
-            ]
-        }
-        Some(true) => {
-            let x = c(cx, 0x548E);
-            let x2 = x + c(cx, 0x54AA);
-            let y = c(cx, 0x54B6);
-            let hy = y - c(cx, 0x54BE);
-            let y1 = hy + c(cx, 0x54C3);
-            [
-                (y, x, c(cx, 0x5499), c(cx, 0x5495)),
-                (y, x2, c(cx, 0x549D), c(cx, 0x54B4)),
-                (y1, x2, c(cx, 0x54A1), c(cx, 0x54CA)),
-                (hy, x, c(cx, 0x54A5), c(cx, 0x54CE)),
-            ]
-        }
-        None => [(0, 0, 0, 0); 4],
-    };
-    if let Some(pk) = cx.kind("player")
-        && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk)
-    {
-        let mut pb = *pb;
-        if pose.is_some() {
-            let (y, x, f, p) = objs[0];
-            pb.y = Fx::from_int(y & 0xff);
-            pb.x = Fx::from_int(x & 0xff);
-            pb.ext[2] = (pb.ext[2] & !(0xffff << 16)) | ((f & 0xff) << 16) | ((p & 0xff) << 24);
-        } else {
-            pb.y = Fx::ZERO;
-        }
-        cx.set_body(pid, pb);
-    }
-    let Some(qk) = cx.kind("bartender_part") else { return };
-    let mut have = [false; 5];
-    let found: Vec<(usize, gp_sim::world::Body)> =
-        cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == qk).map(|(i, b)| (i, *b)).collect();
-    let of = |k: i64| match k {
-        0 => Some(objs[1]),
-        1 => Some(objs[2]),
-        4 => Some(objs[3]),
-        _ => None,
-    };
-    for (id, mut q) in found {
-        let k = q.ext[1] - 1;
-        if let Some(n) = usize::try_from(k).ok().filter(|&n| n < 5) {
-            have[n] = true;
-        }
-        match of(k).filter(|_| pose.is_some()) {
-            Some((y, x, f, p)) => {
-                q.y = Fx::from_int(y & 0xff);
-                q.x = Fx::from_int(x & 0xff);
-                q.ext[0] = (f & 0xff) | ((p & 0xff) << 8);
-            }
-            None => q.y = Fx::ZERO,
-        }
-        cx.set_body(id, q);
-    }
-    if pose.is_some() {
-        for k in [0i64, 1, 4] {
-            if have[k as usize] {
-                continue;
-            }
-            let Some((y, x, f, p)) = of(k) else { continue };
-            let mut b = gp_sim::systems::new_body(cx.spec, cx.world, qk, Fx::from_int(x & 0xff), Fx::from_int(y & 0xff), false);
-            b.ext[0] = (f & 0xff) | ((p & 0xff) << 8);
-            b.ext[1] = k + 1;
-            spawn.push(b);
-        }
-    }
-}
-
 impl Bars {
     /// The level's end script $5623 picks: the list by the tap's word 1
     /// (E3ED), the entry by the levels cleared mod 10 (end_script_lists).
@@ -5447,11 +5290,13 @@ impl Ext for Bars {
         // play pour's by the scene after the load's spawns); a layer
         // already loaded is kept, so a second load adds none.
         let mut layers_at = false;
+        let mut end_at = None;
         if let Some(ok) = cx.kind("bonus_object") {
             let key = |at: i64| (at - 0xE18E) / 4 + 1;
             let have: Vec<i64> = cx.world.bodies.iter().filter(|b| b.alive && b.kind == ok).map(|b| b.ext[1]).collect();
-            let (end_objs, layers) = pour_layers(cx, false);
+            let (end_objs, layers, end) = pour_layers(cx, false);
             layers_at = layers;
+            end_at = end;
             for o in end_objs.into_iter().filter(|o| !have.contains(&key(o.at))) {
                 let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ok, Fx::from_int(o.x), Fx::from_int(o.y), false);
                 b.ext[0] = o.flags | (o.pic << 8);
@@ -5467,6 +5312,9 @@ impl Ext for Bars {
         }
         if layers_at {
             run_layers(cx, true);
+        }
+        if end_at.is_some() {
+            run_end_objects(cx, end_at);
         }
         let level_timers = cx
             .kind("timer")
@@ -6203,15 +6051,9 @@ impl Ext for Bars {
                         cx.set_body(id, t);
                     }
                 }
-                if let Some(pk) = player_k
-                    && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == pk)
-                {
-                    let mut pb = *pb;
-                    pb.x = Fx::ZERO;
-                    pb.y = Fx::ZERO;
-                    cx.set_body(pid, pb);
-                }
-                place_parts(cx, &[0, 1, 2, 3, 4], false, |_, px, _| (px, 0));
+                // $5F31: he and his parts emptied (the model's scene
+                // bartender_emptied).
+                cx.run_scene("bartender_emptied");
                 bar_ends_go(cx);
             }
             state = 15;
@@ -6276,6 +6118,9 @@ impl Ext for Bars {
         // 3 ($2441): state 9, the level's setup again ($22F7, $4B3F), whose
         // $5F31 empties the objects on the next frame.
         let mut end_spawn: Vec<Body> = Vec::new();
+        // The level intro's bartender ($5404): the model's scenes
+        // intro_pose, intro_pose_late and intro_pose_go, run last.
+        let mut intro_scene: Option<&str> = None;
         // The intro's screen past the stage's draw (below, at the intro's
         // end): the screen shows the stage only from the next frame, the
         // one the setup places the bartender on (tapper.l1.001 and l5.001
@@ -6378,14 +6223,9 @@ impl Ext for Bars {
                     dancer_ops.push(DancerOp::Go);
                     e706 = 13;
                     next_sub = 1;
-                    // $23B5 to $23DC: his hands to his head.
-                    if let Some(pk) = player_k
-                        && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.alive && b.kind == pk)
-                    {
-                        let mut pb = *pb;
-                        lost_pose(cx, &mut pb, "lost_pose_fall", 0x23B5, (0x23BC, 0x23C0, 0x23C5));
-                        cx.set_body(pid, pb);
-                    }
+                    // $23B5 to $23DC: his hands to his head (the model's
+                    // scene lost_pose_fall).
+                    cx.run_scene("lost_pose_fall");
                     // $23B0 to $23E6: the fallen mug's picture, $10
                     // empty, $14 full (bit 0 of its +4).
                     let one = |n: &str| cx.table(n).first().copied().unwrap_or(0);
@@ -6504,16 +6344,9 @@ impl Ext for Bars {
                     cx.set_body(id, t);
                 }
             }
-            if let Some(pk) = player_k
-                && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == pk)
-            {
-                let mut pb = *pb;
-                pb.y = Fx::ZERO;
-                pb.x = Fx::ZERO;
-                cx.set_body(pid, pb);
-            }
-            // His other objects with him.
-            place_parts(cx, &[0, 1, 2, 3, 4], false, |_, px, _| (px, 0));
+            // $5F31: he and his parts emptied (the model's scene
+            // bartender_emptied).
+            cx.run_scene("bartender_emptied");
             let wait = 2 + 30 + 5 + if cleared == 0 { 100 } else { 0 };
             // $4B44's $3C48: the bar shown by the levels cleared, counted
             // in 13s ($3C55 to $3C76: 0 and 1 the saloon, 2 to 4 the sports
@@ -6605,14 +6438,12 @@ impl Ext for Bars {
                     cx.set_counter("iy_set", 1);
                 }
             }
-            if left == 35 || left == 5 || left <= 1 {
-                let pose = match left {
-                    35 => Some(false),
-                    5 => Some(true),
-                    _ => None,
-                };
-                intro_pose(cx, pose, &mut end_spawn);
-            }
+            intro_scene = match left {
+                35 => Some("intro_pose"),
+                5 => Some("intro_pose_late"),
+                l if l <= 1 => Some("intro_pose_go"),
+                _ => None,
+            };
             // The screen shows the objects as they stand a frame on: on the
             // stage's draw the original's shows the taps $4D13 puts up and
             // not the intro's bartender (tapper.start.001 frame 138,
@@ -7089,9 +6920,9 @@ impl Ext for Bars {
                     pb.x = Fx::from_int((pb.x.floor() + dx) & 0xff);
                     pb.y = Fx::from_int(pb.y.floor() + dy);
                     cx.set_body(pid, pb);
-                    // $5228, $5255, $5279: his head 16 above him.
-                    let (hx, hy) = (pb.x.floor(), pb.y.floor() - 0x10);
-                    place_parts(cx, &[4], false, |_, _, _| (hx, hy));
+                    // $5228, $5255, $5279: his head 16 above him (the model's
+                    // scene end_hop_head).
+                    cx.run_scene("end_hop_head");
                 }
             }
             if script == 3
@@ -7110,9 +6941,9 @@ impl Ext for Bars {
                 pb.x = Fx::from_int((pb.x.floor() + dx) & 0xff);
                 pb.y = Fx::from_int(pb.y.floor() + dy);
                 cx.set_body(pid, pb);
-                // $5176, $5191: his head 16 above him.
-                let (hx, hy) = (pb.x.floor(), pb.y.floor() - 0x10);
-                place_parts(cx, &[4], false, |_, _, _| (hx, hy));
+                // $5176, $5191: his head 16 above him (the model's
+                // scene end_hop_head).
+                cx.run_scene("end_hop_head");
             }
             // The script's step returns to $5656 (the game back in state
             // 11, $231A): script 1 ($489A) after $5904's 21 waits of 2 and
@@ -7198,18 +7029,12 @@ impl Ext for Bars {
                 for (id, _) in &bodies {
                     removed.push(*id);
                 }
-                if let Some(pk) = player_k
-                    && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == pk)
-                {
-                    let mut pb = *pb;
-                    pb.x = Fx::ZERO;
-                    pb.y = Fx::ZERO;
-                    cx.set_body(pid, pb);
-                }
                 // His parts go with him: the original's card shows none of
                 // them on the round's first frame (tapper.poweron.001 frame
                 // 1706, where the model kept his legs).
-                place_parts(cx, &[0, 1, 2, 3, 4], false, |_, px, _| (px, 0));
+                // $5F31: he and his parts emptied (the model's scene
+                // bartender_emptied).
+                cx.run_scene("bartender_emptied");
             }
             if (n == 56 || n == 109)
                 && let Some(pk) = player_k
@@ -7369,15 +7194,9 @@ impl Ext for Bars {
                         cx.set_body(id, t);
                     }
                 }
-                if let Some(pk) = player_k
-                    && let Some((pid, pb)) = cx.world.bodies.iter().enumerate().find(|(_, b)| b.kind == pk)
-                {
-                    let mut pb = *pb;
-                    pb.y = Fx::ZERO;
-                    pb.x = Fx::ZERO;
-                    cx.set_body(pid, pb);
-                }
-                place_parts(cx, &[0, 1, 2, 3, 4], false, |_, px, _| (px, 0));
+                // $5F31: he and his parts emptied (the model's scene
+                // bartender_emptied).
+                cx.run_scene("bartender_emptied");
             }
             if state == 2 {
                 const S: i64 = 0x5A64;
@@ -8134,9 +7953,10 @@ impl Ext for Bars {
             {
                 let mut pb = *pb;
                 pb.ext[0] = rbar;
-                // $1D15 to $1D3C: his hands to his head.
-                lost_pose(cx, &mut pb, "lost_pose_slide", 0x1D15, (0x1D1C, 0x1D20, 0x1D25));
                 cx.set_body(pid, pb);
+                // $1D15 to $1D3C: his hands to his head (the model's scene
+                // lost_pose_slide, at the bar just set).
+                cx.run_scene("lost_pose_slide");
             }
             // $1CF7 to $1D13: each of the 16 customer slots from E262 takes
             // its record's +10 picture (from E4C2, its walk's first) and the
@@ -8401,6 +8221,7 @@ impl Ext for Bars {
         // them on the frames the play routine makes them.
         let mut bubbles_on = false;
         let mut layers_on = false;
+        let mut end_on = None;
         if let Some(ok) = cx.kind("bonus_object") {
             let in_round = bonus_objs.is_some();
             let (mut want, mut text) = bonus_objs.unwrap_or_default();
@@ -8413,9 +8234,10 @@ impl Ext for Bars {
                 text = cx.counter("bonus_text").unwrap_or(0);
             }
             if !in_round {
-                let (end_objs, layers) = pour_layers(cx, end_twice_now);
+                let (end_objs, layers, end) = pour_layers(cx, end_twice_now);
                 want.extend(end_objs);
                 layers_on = layers;
+                end_on = end;
                 if let Some(n) = scene_frame(cx) {
                     want.extend(demo_scene(cx, n));
                 }
@@ -8480,7 +8302,11 @@ impl Ext for Bars {
         // scene makes take no id a request above counted on.
         run_bubbles(cx, bubbles_on, state);
         run_layers(cx, layers_on);
+        run_end_objects(cx, end_on);
         cheerleader(cx, cheering);
+        if let Some(name) = intro_scene {
+            cx.run_scene(name);
+        }
     }
 
     fn describe(&self) -> Vec<Record> {

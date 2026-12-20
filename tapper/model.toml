@@ -39586,6 +39586,12 @@ description = "E3C3: the place of the demo's next press in the list it picks ($5
 [counters.demo_press]
 description = "E38E: the presses the play routine reads, bit 0 right, 1 left, 2 down, 3 up and 4 the tap ($06FE): in a game the stick and the tap as $2B3A reads them, in the demo the byte $59DD picks"
 
+[counters.end_i]
+description = "The scenes end_layers and end_bubbles: the object they are at"
+
+[counters.end_n]
+description = "The scenes end_layers and end_bubbles: the level's end's frame as if $4742 ran once, which tapper_bars counts (a second run of $4742, a draw, puts frames back)"
+
 [counters.extra_every]
 description = "The extra life's every, as the instruction scene's close draws it ($3378 to $338E): E00F and E010, the defaults' 16th and 17th bytes that the boot copies ($0517), as two digits; tapper_bars sets it in the attract mode"
 
@@ -41141,6 +41147,51 @@ counter = "bo_far"
 [scenes.bar_tap.steps.set.from.and]
 value = 255
 
+[scenes.bartender_emptied]
+description = "The bartender's six objects emptied ($5F31, from a setup's $4B4D, a life lost's end, the bonus round's $2500 and the game's end): his own object (the player) at 0, 0 and his five parts (bartender_part) at y 0. tapper_bars runs it where those empty the objects from E18E"
+routine = "$5F31"
+
+[scenes.bartender_emptied.actors.me]
+entity = "player"
+
+[scenes.bartender_emptied.actors.me.bind]
+
+[scenes.bartender_emptied.actors.parts]
+entity = "bartender_part"
+
+[scenes.bartender_emptied.actors.parts.bind]
+
+[[scenes.bartender_emptied.steps]]
+pc = "$5F31"
+
+[scenes.bartender_emptied.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.bartender_emptied.steps.set.from]
+value = 0
+
+[[scenes.bartender_emptied.steps]]
+pc = "$5F31"
+
+[scenes.bartender_emptied.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.bartender_emptied.steps.set.from]
+value = 0
+
+[[scenes.bartender_emptied.steps]]
+pc = "$5F31"
+
+[scenes.bartender_emptied.steps.set]
+actor = "parts"
+field = "y"
+all = true
+
+[scenes.bartender_emptied.steps.set.from]
+value = 0
+
 [scenes.bubble_place]
 description = "Where the drinker in slot bub_s puts his bubbles ($1332 to $133C): 6 along from his x, 11 back when he faces the tap's way (his record's +0D), and a line lower in state 11"
 routine = "$130C"
@@ -42295,6 +42346,1492 @@ counter = "dancers_on"
 [scenes.dancers_go.steps.set.from]
 value = 0
 
+[scenes.end_bubble_put]
+description = "One bubble of the bartender's drink ($1332 to $1349 in state 11): the object end_i from E1AE, one line below the last from his y plus 1, $1332's along from his x ($1336's back on a bar whose tap is on the left), flags $1346's, picture $1349's"
+routine = "$130C"
+code = ["bartender_tap"]
+
+[scenes.end_bubble_put.actors.bub]
+entity = "bonus_object"
+
+[scenes.end_bubble_put.actors.bub.bind]
+make = true
+
+[scenes.end_bubble_put.actors.bub.bind.where]
+field = "word1"
+
+[scenes.end_bubble_put.actors.bub.bind.where.equals]
+counter = "end_i"
+
+[[scenes.end_bubble_put.actors.bub.bind.where.equals.plus]]
+value = 9
+
+[scenes.end_bubble_put.actors.me]
+entity = "player"
+
+[scenes.end_bubble_put.actors.me.bind]
+
+[scenes.end_bubble_put.actors.tap]
+entity = "tap"
+
+[scenes.end_bubble_put.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.end_bubble_put.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.end_bubble_put.steps]]
+pc = "$1332"
+
+[scenes.end_bubble_put.steps.set]
+actor = "bub"
+field = "x"
+
+[scenes.end_bubble_put.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_bubble_put.steps.set.from.plus]]
+imm = "$1332"
+
+[scenes.end_bubble_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_bubble_put.steps]]
+pc = "$1336"
+
+[scenes.end_bubble_put.steps.goto]
+to = "y"
+
+[scenes.end_bubble_put.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_bubble_put.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_bubble_put.steps]]
+pc = "$1336"
+
+[scenes.end_bubble_put.steps.set]
+actor = "bub"
+field = "x"
+
+[scenes.end_bubble_put.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_bubble_put.steps.set.from.minus]]
+imm = "$1336"
+
+[scenes.end_bubble_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_bubble_put.steps]]
+pc = "$1338"
+label = "y"
+
+[scenes.end_bubble_put.steps.set]
+actor = "bub"
+field = "y"
+
+[scenes.end_bubble_put.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_bubble_put.steps.set.from.plus]]
+value = 1
+
+[[scenes.end_bubble_put.steps.set.from.plus]]
+counter = "end_i"
+
+[scenes.end_bubble_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_bubble_put.steps]]
+pc = "$1349"
+
+[scenes.end_bubble_put.steps.set]
+actor = "bub"
+field = "word0"
+
+[scenes.end_bubble_put.steps.set.from]
+imm = "$1349"
+
+[scenes.end_bubble_put.steps.set.from.times]
+value = 256
+
+[[scenes.end_bubble_put.steps.set.from.plus]]
+imm = "$1346"
+
+[[scenes.end_bubble_put.steps]]
+pc = "$130C"
+
+[scenes.end_bubble_put.steps.set]
+actor = "bub"
+field = "word2"
+
+[scenes.end_bubble_put.steps.set.from]
+value = 2
+
+[scenes.end_bubbles]
+description = "The bubbles as the bartender drinks at a level's end ($130C, called from $4869 at the end's frame 85, counter end_n): $1324's objects from E1AE, going from the top one each 4 frames, the last at 109. Bodies of kind bonus_object, word 1 their place from E18E plus 1 (9 on), word 2 2 (the end's). tapper_bars runs it last in its step on each frame of the end from 16"
+routine = "$130C"
+code = ["bartender_tap"]
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+
+[scenes.end_bubbles.steps.set]
+counter = "end_i"
+
+[scenes.end_bubbles.steps.set.from]
+value = 0
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+label = "loop"
+
+[scenes.end_bubbles.steps.goto]
+to = "gone"
+
+[scenes.end_bubbles.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_bubbles.steps.goto.when.below]
+value = 85
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+
+[scenes.end_bubbles.steps.goto]
+to = "gone"
+
+[scenes.end_bubbles.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_bubbles.steps.goto.when.at_least]
+value = 109
+
+[[scenes.end_bubbles.steps.goto.when.at_least.minus]]
+counter = "end_i"
+
+[scenes.end_bubbles.steps.goto.when.at_least.minus.times]
+value = 4
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+
+[scenes.end_bubbles.steps.call]
+scene = "end_bubble_put"
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+
+[scenes.end_bubbles.steps.goto]
+to = "next"
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+label = "gone"
+
+[scenes.end_bubbles.steps.clear]
+entity = "bonus_object"
+
+[scenes.end_bubbles.steps.clear.where]
+field = "word1"
+
+[scenes.end_bubbles.steps.clear.where.equals]
+counter = "end_i"
+
+[[scenes.end_bubbles.steps.clear.where.equals.plus]]
+value = 9
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+label = "next"
+
+[scenes.end_bubbles.steps.set]
+counter = "end_i"
+
+[scenes.end_bubbles.steps.set.add]
+value = 1
+
+[[scenes.end_bubbles.steps]]
+pc = "$130C"
+
+[scenes.end_bubbles.steps.goto]
+to = "loop"
+
+[scenes.end_bubbles.steps.goto.when]
+counter = "end_i"
+
+[scenes.end_bubbles.steps.goto.when.below]
+imm = "$1324"
+
+[scenes.end_hop_head]
+description = "His head 16 above him as he hops in script 3's interlude ($5176 and $5191 in $50EF, $5228, $5255 and $5279 in $51A9): part 4 (bartender_part word 1 5), unless hidden, at his x and 16 above his y. tapper_bars runs it after each move it gives him there"
+routine = "$5176"
+
+[scenes.end_hop_head.actors.head]
+entity = "bartender_part"
+
+[scenes.end_hop_head.actors.head.bind.where]
+field = "word1"
+
+[scenes.end_hop_head.actors.head.bind.where.equals]
+value = 5
+
+[scenes.end_hop_head.actors.me]
+entity = "player"
+
+[scenes.end_hop_head.actors.me.bind]
+
+[[scenes.end_hop_head.steps]]
+pc = "$5176"
+
+[scenes.end_hop_head.steps.when]
+actor = "head"
+field = "y"
+
+[scenes.end_hop_head.steps.when.not_equals]
+value = 0
+
+[scenes.end_hop_head.steps.set]
+actor = "head"
+field = "x"
+
+[scenes.end_hop_head.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.end_hop_head.steps]]
+pc = "$5176"
+
+[scenes.end_hop_head.steps.when]
+actor = "head"
+field = "y"
+
+[scenes.end_hop_head.steps.when.not_equals]
+value = 0
+
+[scenes.end_hop_head.steps.set]
+actor = "head"
+field = "y"
+
+[scenes.end_hop_head.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.end_hop_head.steps.set.from.minus]]
+value = 16
+
+[scenes.end_hop_head.steps.set.from.and]
+value = 255
+
+[scenes.end_layer_put]
+description = "One layer of the end's pour ($477F to $47D4): the object end_i from E18E, at the bartender's y plus 2 for each layer before it, at his bar's tap's x ($47D4's further on a bar whose tap is on the left), flags $47AB's, picture $47B8's for the first and $47B3's above it"
+routine = "$477F"
+code = ["end_pose_b"]
+
+[scenes.end_layer_put.actors.layer]
+entity = "bonus_object"
+
+[scenes.end_layer_put.actors.layer.bind]
+make = true
+
+[scenes.end_layer_put.actors.layer.bind.where]
+field = "word1"
+
+[scenes.end_layer_put.actors.layer.bind.where.equals]
+counter = "end_i"
+
+[[scenes.end_layer_put.actors.layer.bind.where.equals.plus]]
+value = 1
+
+[scenes.end_layer_put.actors.me]
+entity = "player"
+
+[scenes.end_layer_put.actors.me.bind]
+
+[scenes.end_layer_put.actors.tap]
+entity = "tap"
+
+[scenes.end_layer_put.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.end_layer_put.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.end_layer_put.steps]]
+pc = "$47D4"
+
+[scenes.end_layer_put.steps.set]
+actor = "layer"
+field = "x"
+
+[scenes.end_layer_put.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.end_layer_put.steps]]
+pc = "$47D4"
+
+[scenes.end_layer_put.steps.goto]
+to = "y"
+
+[scenes.end_layer_put.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.end_layer_put.steps.goto.when.equals]
+value = 0
+
+[[scenes.end_layer_put.steps]]
+pc = "$47D4"
+
+[scenes.end_layer_put.steps.set]
+actor = "layer"
+field = "x"
+
+[scenes.end_layer_put.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.end_layer_put.steps.set.from.plus]]
+imm = "$47D4"
+
+[scenes.end_layer_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_layer_put.steps]]
+pc = "$477F"
+label = "y"
+
+[scenes.end_layer_put.steps.set]
+actor = "layer"
+field = "y"
+
+[scenes.end_layer_put.steps.set.from]
+counter = "end_i"
+
+[scenes.end_layer_put.steps.set.from.times]
+value = 2
+
+[[scenes.end_layer_put.steps.set.from.plus]]
+actor = "me"
+field = "y"
+
+[scenes.end_layer_put.steps.set.from.and]
+value = 255
+
+[[scenes.end_layer_put.steps]]
+pc = "$47B3"
+
+[scenes.end_layer_put.steps.set]
+actor = "layer"
+field = "word0"
+
+[scenes.end_layer_put.steps.set.from]
+imm = "$47B3"
+
+[scenes.end_layer_put.steps.set.from.times]
+value = 256
+
+[[scenes.end_layer_put.steps.set.from.plus]]
+imm = "$47AB"
+
+[[scenes.end_layer_put.steps]]
+pc = "$47B8"
+
+[scenes.end_layer_put.steps.when]
+counter = "end_i"
+
+[scenes.end_layer_put.steps.when.equals]
+value = 0
+
+[scenes.end_layer_put.steps.set]
+actor = "layer"
+field = "word0"
+
+[scenes.end_layer_put.steps.set.from]
+imm = "$47B8"
+
+[scenes.end_layer_put.steps.set.from.times]
+value = 256
+
+[[scenes.end_layer_put.steps.set.from.plus]]
+imm = "$47AB"
+
+[[scenes.end_layer_put.steps]]
+pc = "$477F"
+
+[scenes.end_layer_put.steps.set]
+actor = "layer"
+field = "word2"
+
+[scenes.end_layer_put.steps.set.from]
+value = 2
+
+[scenes.end_layers]
+description = "The beer in the mug a level's end pours ($4742, from $477F): from the end's frame 58 (counter end_n, as if $4742 ran once) a layer each 2 frames, six, in the objects from E18E, until $4852 empties them at 85, 15 frames after the full mug ($4815). Bodies of kind bonus_object, word 1 their place from E18E plus 1, word 2 2 (the end's; tapper_bars leaves them to the scenes). tapper_bars runs it last in its step on each frame of the end from 16"
+routine = "$477F"
+code = ["end_pose_b"]
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+
+[scenes.end_layers.steps.set]
+counter = "end_i"
+
+[scenes.end_layers.steps.set.from]
+value = 0
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+label = "loop"
+
+[scenes.end_layers.steps.goto]
+to = "gone"
+
+[scenes.end_layers.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_layers.steps.goto.when.below]
+value = 58
+
+[[scenes.end_layers.steps.goto.when.below.plus]]
+counter = "end_i"
+
+[scenes.end_layers.steps.goto.when.below.plus.times]
+value = 2
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+
+[scenes.end_layers.steps.goto]
+to = "gone"
+
+[scenes.end_layers.steps.goto.when]
+counter = "end_n"
+
+[scenes.end_layers.steps.goto.when.at_least]
+value = 85
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+
+[scenes.end_layers.steps.call]
+scene = "end_layer_put"
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+
+[scenes.end_layers.steps.goto]
+to = "next"
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+label = "gone"
+
+[scenes.end_layers.steps.clear]
+entity = "bonus_object"
+
+[scenes.end_layers.steps.clear.where]
+field = "word1"
+
+[scenes.end_layers.steps.clear.where.equals]
+counter = "end_i"
+
+[[scenes.end_layers.steps.clear.where.equals.plus]]
+value = 1
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+label = "next"
+
+[scenes.end_layers.steps.set]
+counter = "end_i"
+
+[scenes.end_layers.steps.set.add]
+value = 1
+
+[[scenes.end_layers.steps]]
+pc = "$477F"
+
+[scenes.end_layers.steps.goto]
+to = "loop"
+
+[scenes.end_layers.steps.goto.when]
+counter = "end_i"
+
+[scenes.end_layers.steps.goto.when.below]
+value = 6
+
+[scenes.end_objects_go]
+description = "The level end's layers and bubbles go (the bonus_object bodies whose word 2 is 2) when the end isn't running: a life lost, a setup or the end left"
+routine = "$4852"
+
+[[scenes.end_objects_go.steps]]
+pc = "$4852"
+
+[scenes.end_objects_go.steps.clear]
+entity = "bonus_object"
+
+[scenes.end_objects_go.steps.clear.where]
+field = "word2"
+
+[scenes.end_objects_go.steps.clear.where.equals]
+value = 2
+
+[scenes.intro_pose]
+description = "The bartender above GET READY TO SERVE ($5404, after its wait of 2): his pose at the tap as $543D sets it, his own object (the player's word 2 bytes 2 and 3 his flags and picture) and his parts 0, 1 and 4 (bartender_part, word 1 their place from E2EA plus 1), parts 2 and 3 hidden; a part with no body yet (a start inside the intro) is made. tapper_bars runs it 35 frames before the stage, last in its step"
+routine = "$543D"
+code = ["intro_pose"]
+
+[scenes.intro_pose.actors.me]
+entity = "player"
+
+[scenes.intro_pose.actors.me.bind]
+
+[scenes.intro_pose.actors.part0]
+entity = "bartender_part"
+
+[scenes.intro_pose.actors.part0.bind]
+make = true
+
+[scenes.intro_pose.actors.part0.bind.where]
+field = "word1"
+
+[scenes.intro_pose.actors.part0.bind.where.equals]
+value = 1
+
+[scenes.intro_pose.actors.part1]
+entity = "bartender_part"
+
+[scenes.intro_pose.actors.part1.bind]
+make = true
+
+[scenes.intro_pose.actors.part1.bind.where]
+field = "word1"
+
+[scenes.intro_pose.actors.part1.bind.where.equals]
+value = 2
+
+[scenes.intro_pose.actors.part2]
+entity = "bartender_part"
+
+[scenes.intro_pose.actors.part2.bind.where]
+field = "word1"
+
+[scenes.intro_pose.actors.part2.bind.where.equals]
+value = 3
+
+[scenes.intro_pose.actors.part3]
+entity = "bartender_part"
+
+[scenes.intro_pose.actors.part3.bind.where]
+field = "word1"
+
+[scenes.intro_pose.actors.part3.bind.where.equals]
+value = 4
+
+[scenes.intro_pose.actors.part4]
+entity = "bartender_part"
+
+[scenes.intro_pose.actors.part4.bind]
+make = true
+
+[scenes.intro_pose.actors.part4.bind.where]
+field = "word1"
+
+[scenes.intro_pose.actors.part4.bind.where.equals]
+value = 5
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5472"
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$5477"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$545A"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5448"
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5444"
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part0"
+field = "y"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5472"
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$5477"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part0"
+field = "x"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$545A"
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$546A"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part0"
+field = "word0"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$544C"
+
+[scenes.intro_pose.steps.set.from.times]
+value = 256
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$5450"
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5472"
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$5477"
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$547F"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$545A"
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$546A"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part1"
+field = "word0"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5454"
+
+[scenes.intro_pose.steps.set.from.times]
+value = 256
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$5458"
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5472"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part4"
+field = "x"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$545A"
+
+[scenes.intro_pose.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part4"
+field = "word0"
+
+[scenes.intro_pose.steps.set.from]
+imm = "$5464"
+
+[scenes.intro_pose.steps.set.from.times]
+value = 256
+
+[[scenes.intro_pose.steps.set.from.plus]]
+imm = "$5468"
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.intro_pose.steps.set.from]
+value = 0
+
+[[scenes.intro_pose.steps]]
+pc = "$543D"
+
+[scenes.intro_pose.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.intro_pose.steps.set.from]
+value = 0
+
+[scenes.intro_pose_go]
+description = "The intro's bartender emptied as the stage comes ($54DB's $5F31): his own object and every part at y 0. tapper_bars runs it on the intro's last frame and on the stage's draw, last in its step"
+routine = "$54DB"
+
+[scenes.intro_pose_go.actors.me]
+entity = "player"
+
+[scenes.intro_pose_go.actors.me.bind]
+
+[scenes.intro_pose_go.actors.parts]
+entity = "bartender_part"
+
+[scenes.intro_pose_go.actors.parts.bind]
+
+[[scenes.intro_pose_go.steps]]
+pc = "$54DB"
+
+[scenes.intro_pose_go.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.intro_pose_go.steps.set.from]
+value = 0
+
+[[scenes.intro_pose_go.steps]]
+pc = "$54DB"
+
+[scenes.intro_pose_go.steps.set]
+actor = "parts"
+field = "y"
+all = true
+
+[scenes.intro_pose_go.steps.set.from]
+value = 0
+
+[scenes.intro_pose_late]
+description = "The bartender above GET READY TO SERVE 30 frames on ($5489): the pour's last pose, his own object and his parts 0, 1 and 4 as $5489 sets them, parts 2 and 3 hidden, a part with no body made. tapper_bars runs it 5 frames before the stage, last in its step"
+routine = "$5489"
+code = ["intro_pose"]
+
+[scenes.intro_pose_late.actors.me]
+entity = "player"
+
+[scenes.intro_pose_late.actors.me.bind]
+
+[scenes.intro_pose_late.actors.part0]
+entity = "bartender_part"
+
+[scenes.intro_pose_late.actors.part0.bind]
+make = true
+
+[scenes.intro_pose_late.actors.part0.bind.where]
+field = "word1"
+
+[scenes.intro_pose_late.actors.part0.bind.where.equals]
+value = 1
+
+[scenes.intro_pose_late.actors.part1]
+entity = "bartender_part"
+
+[scenes.intro_pose_late.actors.part1.bind]
+make = true
+
+[scenes.intro_pose_late.actors.part1.bind.where]
+field = "word1"
+
+[scenes.intro_pose_late.actors.part1.bind.where.equals]
+value = 2
+
+[scenes.intro_pose_late.actors.part2]
+entity = "bartender_part"
+
+[scenes.intro_pose_late.actors.part2.bind.where]
+field = "word1"
+
+[scenes.intro_pose_late.actors.part2.bind.where.equals]
+value = 3
+
+[scenes.intro_pose_late.actors.part3]
+entity = "bartender_part"
+
+[scenes.intro_pose_late.actors.part3.bind.where]
+field = "word1"
+
+[scenes.intro_pose_late.actors.part3.bind.where.equals]
+value = 4
+
+[scenes.intro_pose_late.actors.part4]
+entity = "bartender_part"
+
+[scenes.intro_pose_late.actors.part4.bind]
+make = true
+
+[scenes.intro_pose_late.actors.part4.bind.where]
+field = "word1"
+
+[scenes.intro_pose_late.actors.part4.bind.where.equals]
+value = 5
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "me"
+field = "y"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54B6"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "me"
+field = "x"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$548E"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$5499"
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$5495"
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part0"
+field = "y"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54B6"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part0"
+field = "x"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$548E"
+
+[[scenes.intro_pose_late.steps.set.from.plus]]
+imm = "$54AA"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part0"
+field = "word0"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54B4"
+
+[scenes.intro_pose_late.steps.set.from.times]
+value = 256
+
+[[scenes.intro_pose_late.steps.set.from.plus]]
+imm = "$549D"
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54B6"
+
+[[scenes.intro_pose_late.steps.set.from.plus]]
+imm = "$54C3"
+
+[[scenes.intro_pose_late.steps.set.from.minus]]
+imm = "$54BE"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part1"
+field = "x"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$548E"
+
+[[scenes.intro_pose_late.steps.set.from.plus]]
+imm = "$54AA"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part1"
+field = "word0"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54CA"
+
+[scenes.intro_pose_late.steps.set.from.times]
+value = 256
+
+[[scenes.intro_pose_late.steps.set.from.plus]]
+imm = "$54A1"
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54B6"
+
+[[scenes.intro_pose_late.steps.set.from.minus]]
+imm = "$54BE"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part4"
+field = "x"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$548E"
+
+[scenes.intro_pose_late.steps.set.from.and]
+value = 255
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part4"
+field = "word0"
+
+[scenes.intro_pose_late.steps.set.from]
+imm = "$54CE"
+
+[scenes.intro_pose_late.steps.set.from.times]
+value = 256
+
+[[scenes.intro_pose_late.steps.set.from.plus]]
+imm = "$54A5"
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.intro_pose_late.steps.set.from]
+value = 0
+
+[[scenes.intro_pose_late.steps]]
+pc = "$5489"
+
+[scenes.intro_pose_late.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.intro_pose_late.steps.set.from]
+value = 0
+
+[scenes.lost_pose_fall]
+description = "A life lost to a fallen mug ($2389 from $23B5 to $23D9): his picture $23BC's (the player's word 2 byte 3), his head (bartender_part word 1 5) at his x and $23C5's above him (the add's byte) with $23C0's picture, his other four parts hidden, and the tap of his bar put back ($0679, its y from the bar's row of bar_objects). tapper_bars runs it on the state's first frame"
+routine = "$23B5"
+code = ["lost_pose_fall"]
+
+[scenes.lost_pose_fall.actors.head]
+entity = "bartender_part"
+
+[scenes.lost_pose_fall.actors.head.bind.where]
+field = "word1"
+
+[scenes.lost_pose_fall.actors.head.bind.where.equals]
+value = 5
+
+[scenes.lost_pose_fall.actors.me]
+entity = "player"
+
+[scenes.lost_pose_fall.actors.me.bind]
+
+[scenes.lost_pose_fall.actors.part1]
+entity = "bartender_part"
+
+[scenes.lost_pose_fall.actors.part1.bind.where]
+field = "word1"
+
+[scenes.lost_pose_fall.actors.part1.bind.where.equals]
+value = 1
+
+[scenes.lost_pose_fall.actors.part2]
+entity = "bartender_part"
+
+[scenes.lost_pose_fall.actors.part2.bind.where]
+field = "word1"
+
+[scenes.lost_pose_fall.actors.part2.bind.where.equals]
+value = 2
+
+[scenes.lost_pose_fall.actors.part3]
+entity = "bartender_part"
+
+[scenes.lost_pose_fall.actors.part3.bind.where]
+field = "word1"
+
+[scenes.lost_pose_fall.actors.part3.bind.where.equals]
+value = 3
+
+[scenes.lost_pose_fall.actors.part4]
+entity = "bartender_part"
+
+[scenes.lost_pose_fall.actors.part4.bind.where]
+field = "word1"
+
+[scenes.lost_pose_fall.actors.part4.bind.where.equals]
+value = 4
+
+[scenes.lost_pose_fall.actors.tap]
+entity = "tap"
+
+[scenes.lost_pose_fall.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.lost_pose_fall.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.lost_pose_fall.steps.set.from]
+imm = "$23BC"
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "head"
+field = "y"
+
+[scenes.lost_pose_fall.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.lost_pose_fall.steps.set.from.plus]]
+imm = "$23C5"
+
+[scenes.lost_pose_fall.steps.set.from.and]
+value = 255
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "head"
+field = "x"
+
+[scenes.lost_pose_fall.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "head"
+field = "word0"
+
+[scenes.lost_pose_fall.steps.set.and]
+value = 255
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "head"
+field = "word0.b1"
+
+[scenes.lost_pose_fall.steps.set.from]
+imm = "$23C0"
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.lost_pose_fall.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.lost_pose_fall.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.lost_pose_fall.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$23B5"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.lost_pose_fall.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_fall.steps]]
+pc = "$0679"
+
+[scenes.lost_pose_fall.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.lost_pose_fall.steps.set.from]
+table = "bar_objects"
+
+[scenes.lost_pose_fall.steps.set.from.row_from]
+actor = "me"
+field = "word0"
+
+[scenes.lost_pose_fall.steps.set.from.row_from.times]
+value = 4
+
+[scenes.lost_pose_fall.steps.set.from.row_from.and]
+value = 12
+
+[scenes.lost_pose_slide]
+description = "A customer's slide starts ($1CE1 from $1D15 to $1D39): his picture $1D1C's (the player's word 2 byte 3), his head (bartender_part word 1 5) at his x and $1D25's above him with $1D20's picture, his other four parts hidden, and the tap of his bar put back ($0679). tapper_bars runs it on the slide's first frame, after it puts him on the customer's bar"
+routine = "$1D15"
+code = ["lost_pose_slide"]
+
+[scenes.lost_pose_slide.actors.head]
+entity = "bartender_part"
+
+[scenes.lost_pose_slide.actors.head.bind.where]
+field = "word1"
+
+[scenes.lost_pose_slide.actors.head.bind.where.equals]
+value = 5
+
+[scenes.lost_pose_slide.actors.me]
+entity = "player"
+
+[scenes.lost_pose_slide.actors.me.bind]
+
+[scenes.lost_pose_slide.actors.part1]
+entity = "bartender_part"
+
+[scenes.lost_pose_slide.actors.part1.bind.where]
+field = "word1"
+
+[scenes.lost_pose_slide.actors.part1.bind.where.equals]
+value = 1
+
+[scenes.lost_pose_slide.actors.part2]
+entity = "bartender_part"
+
+[scenes.lost_pose_slide.actors.part2.bind.where]
+field = "word1"
+
+[scenes.lost_pose_slide.actors.part2.bind.where.equals]
+value = 2
+
+[scenes.lost_pose_slide.actors.part3]
+entity = "bartender_part"
+
+[scenes.lost_pose_slide.actors.part3.bind.where]
+field = "word1"
+
+[scenes.lost_pose_slide.actors.part3.bind.where.equals]
+value = 3
+
+[scenes.lost_pose_slide.actors.part4]
+entity = "bartender_part"
+
+[scenes.lost_pose_slide.actors.part4.bind.where]
+field = "word1"
+
+[scenes.lost_pose_slide.actors.part4.bind.where.equals]
+value = 4
+
+[scenes.lost_pose_slide.actors.tap]
+entity = "tap"
+
+[scenes.lost_pose_slide.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.lost_pose_slide.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.lost_pose_slide.steps.set.from]
+imm = "$1D1C"
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "head"
+field = "y"
+
+[scenes.lost_pose_slide.steps.set.from]
+actor = "me"
+field = "y"
+
+[[scenes.lost_pose_slide.steps.set.from.plus]]
+imm = "$1D25"
+
+[scenes.lost_pose_slide.steps.set.from.and]
+value = 255
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "head"
+field = "x"
+
+[scenes.lost_pose_slide.steps.set.from]
+actor = "me"
+field = "x"
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "head"
+field = "word0"
+
+[scenes.lost_pose_slide.steps.set.and]
+value = 255
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "head"
+field = "word0.b1"
+
+[scenes.lost_pose_slide.steps.set.from]
+imm = "$1D20"
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.lost_pose_slide.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.lost_pose_slide.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.lost_pose_slide.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$1D15"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "part4"
+field = "y"
+
+[scenes.lost_pose_slide.steps.set.from]
+value = 0
+
+[[scenes.lost_pose_slide.steps]]
+pc = "$0679"
+
+[scenes.lost_pose_slide.steps.set]
+actor = "tap"
+field = "y"
+
+[scenes.lost_pose_slide.steps.set.from]
+table = "bar_objects"
+
+[scenes.lost_pose_slide.steps.set.from.row_from]
+actor = "me"
+field = "word0"
+
+[scenes.lost_pose_slide.steps.set.from.row_from.times]
+value = 4
+
+[scenes.lost_pose_slide.steps.set.from.row_from.and]
+value = 12
+
 [scenes.pour_layer_put]
 description = "One layer ($12C4 to $12E8): the object pour_i from E18E, at the bartender's y plus 4 for each layer before it, at x pour_x, flags $12D1, picture $12E8 for the first and $12D9 above it"
 routine = "$129D"
@@ -43288,6 +44825,510 @@ counter = "dancers_on"
 
 [scenes.show_tip_dancer.steps.set.from]
 value = 1
+
+[scenes.slide_pose_taken]
+description = "A customer's slide ($1CE1) as he is taken ($1D72 to $1DD8): his picture $1D75's, his head's (part 4) $1D79's and his arm's (part 0) $1D7D's; his and his head's flags $1DBC's, or $1DD7's at a bar whose tap is on the left, his arm's $1D89's or $1DCE's; parts 1 to 3 hidden. Set while his picture isn't $1D75's, so a start inside the slide's waits has them too. The bartender's hook runs it on the slide's frames 36 to 50, after his own pose"
+routine = "$1D72"
+code = ["slide_pose"]
+
+[scenes.slide_pose_taken.actors.me]
+entity = "player"
+
+[scenes.slide_pose_taken.actors.me.bind]
+
+[scenes.slide_pose_taken.actors.part0]
+entity = "bartender_part"
+
+[scenes.slide_pose_taken.actors.part0.bind]
+make = true
+
+[scenes.slide_pose_taken.actors.part0.bind.where]
+field = "word1"
+
+[scenes.slide_pose_taken.actors.part0.bind.where.equals]
+value = 1
+
+[scenes.slide_pose_taken.actors.part1]
+entity = "bartender_part"
+
+[scenes.slide_pose_taken.actors.part1.bind.where]
+field = "word1"
+
+[scenes.slide_pose_taken.actors.part1.bind.where.equals]
+value = 2
+
+[scenes.slide_pose_taken.actors.part2]
+entity = "bartender_part"
+
+[scenes.slide_pose_taken.actors.part2.bind.where]
+field = "word1"
+
+[scenes.slide_pose_taken.actors.part2.bind.where.equals]
+value = 3
+
+[scenes.slide_pose_taken.actors.part3]
+entity = "bartender_part"
+
+[scenes.slide_pose_taken.actors.part3.bind.where]
+field = "word1"
+
+[scenes.slide_pose_taken.actors.part3.bind.where.equals]
+value = 4
+
+[scenes.slide_pose_taken.actors.part4]
+entity = "bartender_part"
+
+[scenes.slide_pose_taken.actors.part4.bind]
+make = true
+
+[scenes.slide_pose_taken.actors.part4.bind.where]
+field = "word1"
+
+[scenes.slide_pose_taken.actors.part4.bind.where.equals]
+value = 5
+
+[scenes.slide_pose_taken.actors.tap]
+entity = "tap"
+
+[scenes.slide_pose_taken.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.slide_pose_taken.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D72"
+
+[scenes.slide_pose_taken.steps.goto]
+to = "right"
+
+[scenes.slide_pose_taken.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.slide_pose_taken.steps.goto.when.equals]
+value = 0
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1DD7"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1DD7"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1DD7"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part4"
+field = "word0.b0"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1DD7"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1DCE"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part0"
+field = "word0.b0"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1DCE"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1DD7"
+
+[scenes.slide_pose_taken.steps.goto]
+to = "pictures"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1DBC"
+label = "right"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1DBC"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1DBC"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part4"
+field = "word0.b0"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1DBC"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D89"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part0"
+field = "word0.b0"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1D89"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D72"
+label = "pictures"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part1"
+field = "y"
+
+[scenes.slide_pose_taken.steps.set.from]
+value = 0
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D72"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part2"
+field = "y"
+
+[scenes.slide_pose_taken.steps.set.from]
+value = 0
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D72"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part3"
+field = "y"
+
+[scenes.slide_pose_taken.steps.set.from]
+value = 0
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D79"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part4"
+field = "word0.b1"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1D79"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D7D"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "part0"
+field = "word0.b1"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1D7D"
+
+[[scenes.slide_pose_taken.steps]]
+pc = "$1D75"
+
+[scenes.slide_pose_taken.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.when.not_equals]
+imm = "$1D75"
+
+[scenes.slide_pose_taken.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_taken.steps.set.from]
+imm = "$1D75"
+
+[scenes.slide_pose_turned]
+description = "A customer's slide ($1CE1) 15 frames on ($1DF6 to $1E5F): his arm (part 0) hidden, his picture $1DFD's and his head's $1E01's, their flags $1E42's, or $1E5E's at a bar whose tap is on the left. Set while his picture isn't $1DFD's. The bartender's hook runs it from the slide's frame 51 while the slide's phase is below 4, after his own pose"
+routine = "$1DF6"
+code = ["slide_pose"]
+
+[scenes.slide_pose_turned.actors.me]
+entity = "player"
+
+[scenes.slide_pose_turned.actors.me.bind]
+
+[scenes.slide_pose_turned.actors.part0]
+entity = "bartender_part"
+
+[scenes.slide_pose_turned.actors.part0.bind.where]
+field = "word1"
+
+[scenes.slide_pose_turned.actors.part0.bind.where.equals]
+value = 1
+
+[scenes.slide_pose_turned.actors.part1]
+entity = "bartender_part"
+
+[scenes.slide_pose_turned.actors.part1.bind.where]
+field = "word1"
+
+[scenes.slide_pose_turned.actors.part1.bind.where.equals]
+value = 2
+
+[scenes.slide_pose_turned.actors.part2]
+entity = "bartender_part"
+
+[scenes.slide_pose_turned.actors.part2.bind.where]
+field = "word1"
+
+[scenes.slide_pose_turned.actors.part2.bind.where.equals]
+value = 3
+
+[scenes.slide_pose_turned.actors.part3]
+entity = "bartender_part"
+
+[scenes.slide_pose_turned.actors.part3.bind.where]
+field = "word1"
+
+[scenes.slide_pose_turned.actors.part3.bind.where.equals]
+value = 4
+
+[scenes.slide_pose_turned.actors.part4]
+entity = "bartender_part"
+
+[scenes.slide_pose_turned.actors.part4.bind]
+make = true
+
+[scenes.slide_pose_turned.actors.part4.bind.where]
+field = "word1"
+
+[scenes.slide_pose_turned.actors.part4.bind.where.equals]
+value = 5
+
+[scenes.slide_pose_turned.actors.tap]
+entity = "tap"
+
+[scenes.slide_pose_turned.actors.tap.bind.nth]
+actor = "me"
+field = "word0"
+
+[scenes.slide_pose_turned.actors.tap.bind.nth.and]
+value = 3
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1DF6"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "part0"
+field = "y"
+
+[scenes.slide_pose_turned.steps.set.from]
+value = 0
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1DF6"
+
+[scenes.slide_pose_turned.steps.goto]
+to = "right"
+
+[scenes.slide_pose_turned.steps.goto.when]
+actor = "tap"
+field = "facing"
+
+[scenes.slide_pose_turned.steps.goto.when.equals]
+value = 0
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1E5E"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.slide_pose_turned.steps.set.from]
+imm = "$1E5E"
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1E5E"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "part4"
+field = "word0.b0"
+
+[scenes.slide_pose_turned.steps.set.from]
+imm = "$1E5E"
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1E5E"
+
+[scenes.slide_pose_turned.steps.goto]
+to = "pictures"
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1E42"
+label = "right"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "me"
+field = "word2.b2"
+
+[scenes.slide_pose_turned.steps.set.from]
+imm = "$1E42"
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1E42"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "part4"
+field = "word0.b0"
+
+[scenes.slide_pose_turned.steps.set.from]
+imm = "$1E42"
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1E01"
+label = "pictures"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "part4"
+field = "word0.b1"
+
+[scenes.slide_pose_turned.steps.set.from]
+imm = "$1E01"
+
+[[scenes.slide_pose_turned.steps]]
+pc = "$1DFD"
+
+[scenes.slide_pose_turned.steps.when]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.when.not_equals]
+imm = "$1DFD"
+
+[scenes.slide_pose_turned.steps.set]
+actor = "me"
+field = "word2.b3"
+
+[scenes.slide_pose_turned.steps.set.from]
+imm = "$1DFD"
 
 [present.screen]
 size = [512, 480]
@@ -45720,6 +47761,20 @@ note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from
 [[evidence."scenes.bar_tap".refs]]
 at = "ext/src/lib.rs:1"
 
+[evidence."scenes.bartender_emptied"]
+source = "observed"
+confidence = 70
+note = "$5F31 writes 0 over the objects from E18E, E2E6 to E2FD among them (gp code listing on tapper.l6.001's setup and tapper.l9.001's bonus round). Written from tapper_bars' place_parts calls that hid his parts with him, which it replaces"
+
+[[evidence."scenes.bartender_emptied".refs]]
+at = "clip:tapper.l6.001"
+
+[[evidence."scenes.bartender_emptied".refs]]
+at = "clip:tapper.l9.001"
+
+[[evidence."scenes.bartender_emptied".refs]]
+at = "clip:tapper.poweron.001"
+
 [evidence."scenes.bubble_place"]
 source = "observed"
 confidence = 70
@@ -45776,6 +47831,109 @@ note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first 
 [[evidence."scenes.dancers_go".refs]]
 at = "ext/src/lib.rs:1"
 
+[evidence."scenes.end_bubble_put"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $1332 to $1349 (state 11's line): x $1332's on (or $1336's back on a left-tap bar), y one line lower each from his y plus 1, flags $1346's and picture $1349's. The rows are the immediates' addresses in the bartender_tap slot. Written from tapper_bars' drink_bubbles, which it replaces"
+
+[[evidence."scenes.end_bubble_put".refs]]
+at = "clip:tapper.l1.001"
+
+[evidence."scenes.end_bubbles"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $130C called from $4869 (tapper-m3-five's first level's end, frames 1301 to 1325): $1324's bubbles from E1AE as he drinks from 85, one gone from the top each 4 frames, the last at 109. The frames are the end's as its waits add up, the hook's numbers it replaces. Written from tapper_bars' drink_bubbles, which it replaces"
+
+[[evidence."scenes.end_bubbles".refs]]
+at = "clip:tapper.l1.001"
+
+[evidence."scenes.end_hop_head"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $50EF and $51A9 on tapper.l10.001 and tapper.clear.004: after each hop's move of E2E6 the code puts E2FA at his x and $10 above him. The 16 is the hook's number it replaces. Written from tapper_bars' place_parts calls there, which it replaces"
+
+[[evidence."scenes.end_hop_head".refs]]
+at = "clip:tapper.l10.001"
+
+[[evidence."scenes.end_hop_head".refs]]
+at = "clip:tapper.clear.004"
+
+[evidence."scenes.end_layer_put"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $477F to $47D4 on tapper.l1.001: the layer's flags $47AB's, picture $47B8's then $47B3's, x the tap's ($47D4's on for a left tap), y 2 lower each. The rows are the immediates' addresses in the end_pose_b slot. Written from tapper_bars' pour_layers, which it replaces"
+
+[[evidence."scenes.end_layer_put".refs]]
+at = "clip:tapper.l1.001"
+
+[evidence."scenes.end_layers"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $4742 on tapper.l1.001 and l2.001: from $477F, each 2 frames six times, the first free object from E18E takes a layer; $4852 empties eight objects 15 frames after $4815's full mug. The frames 58 and 85 and the 2 a layer are the end's frames as the code's waits add up to them, the hook's numbers it replaces. Written from tapper_bars' pour_layers' end branch, which it replaces"
+
+[[evidence."scenes.end_layers".refs]]
+at = "clip:tapper.l1.001"
+
+[[evidence."scenes.end_layers".refs]]
+at = "clip:tapper.l2.001"
+
+[evidence."scenes.end_objects_go"]
+source = "observed"
+confidence = 70
+note = "Out of the end's frames the original's objects from E18E are the play routine's or emptied ($4852, a setup's $5F31). Written from tapper_bars' place_objects, which removed the end's objects it no longer wanted"
+
+[[evidence."scenes.end_objects_go".refs]]
+at = "clip:tapper.l1.001"
+
+[evidence."scenes.intro_pose"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $5404 to $54E0 on tapper.l5.001 (frames 5642 to 5677): $543D writes his object and those at +4, +8 and +$10 from E2E6, their pictures, flags and places the code's own immediates (y $5472's plus $5477's, the arm's $547F lower, x $545A's, the arm $546A's on). The rows are the immediates' addresses in the intro_pose slot (from $543D). Written from tapper_bars' intro_pose, which it replaces"
+
+[[evidence."scenes.intro_pose".refs]]
+at = "clip:tapper.l5.001"
+
+[[evidence."scenes.intro_pose".refs]]
+at = "clip:tapper.get-ready-screen.001"
+
+[evidence."scenes.intro_pose_go"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $54DB on tapper.l5.001 (frame 5677): $5F31 empties the six objects from E2E6. Written from tapper_bars' intro_pose, which it replaces"
+
+[[evidence."scenes.intro_pose_go".refs]]
+at = "clip:tapper.l5.001"
+
+[[evidence."scenes.intro_pose_go".refs]]
+at = "clip:tapper.start.001"
+
+[evidence."scenes.intro_pose_late"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $5404 to $54E0 on tapper.l5.001: $5489, 30 frames after $543D, writes the pour's last pose: x $548E's, y $54B6's, the head $54BE's above, the arm $54C3's below the head, the pictures and flags the code's immediates. Written from tapper_bars' intro_pose, which it replaces"
+
+[[evidence."scenes.intro_pose_late".refs]]
+at = "clip:tapper.l5.001"
+
+[evidence."scenes.lost_pose_fall"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $2389 to $23E6 on tapper.l6.001 (a mug's fall): $23B5 to $23D9 write his picture, his head's picture and place 16 above him and empty his other objects; $0679 puts the tap back. The rows are the immediates' addresses in the lost_pose_fall slot. Written from tapper_bars' lost_pose, which it replaces"
+
+[[evidence."scenes.lost_pose_fall".refs]]
+at = "clip:tapper.l6.001"
+
+[evidence."scenes.lost_pose_slide"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $1CE1 to $1D3C on tapper.die.001: $1D15 to $1D39 write his picture, his head's picture and place 16 above him and empty his other objects; $0679 puts the tap back. The rows are the immediates' addresses in the lost_pose_slide slot. Written from tapper_bars' lost_pose, which it replaces"
+
+[[evidence."scenes.lost_pose_slide".refs]]
+at = "clip:tapper.die.001"
+
+[[evidence."scenes.lost_pose_slide".refs]]
+at = "clip:tapper.slide.001"
+
 [evidence."scenes.pour_layer_put"]
 source = "observed"
 confidence = 70
@@ -45831,3 +47989,22 @@ note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first 
 
 [[evidence."scenes.show_tip_dancer".refs]]
 at = "ext/src/lib.rs:1"
+
+[evidence."scenes.slide_pose_taken"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $1CE1 on tapper.slide.001 and tapper.die.001: $1D72 to $1DD8 write his, his head's and his arm's pictures and flags (mirrored at a bar whose tap is on the left) and empty his other objects, after the slide's first waits. The rows are the immediates' addresses in the slide_pose slot (from $1D72). Written from tapper_bartender's slide_pose, which it replaces"
+
+[[evidence."scenes.slide_pose_taken".refs]]
+at = "clip:tapper.slide.001"
+
+[[evidence."scenes.slide_pose_taken".refs]]
+at = "clip:tapper.die.001"
+
+[evidence."scenes.slide_pose_turned"]
+source = "observed"
+confidence = 70
+note = "gp code listing of $1CE1 on tapper.slide.001: 15 frames after $1D72, $1DF6 to $1E5F empty his arm and write his and his head's pictures and flags (mirrored at a bar whose tap is on the left). The rows are the immediates' addresses in the slide_pose slot. Written from tapper_bartender's slide_pose, which it replaces"
+
+[[evidence."scenes.slide_pose_turned".refs]]
+at = "clip:tapper.slide.001"
