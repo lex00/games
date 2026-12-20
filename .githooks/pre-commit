@@ -158,8 +158,10 @@ fi
 # must be what `gp theme build GAME THEME` makes from them, and no
 # made-from.txt or frame-checks.txt is back. Each theme this commit touches
 # (GAME/themes/THEME or GAME/themes/THEME-src) is checked as staged. A theme
-# with no build plan passes. A gp without the command (the published one,
-# until it has it) skips the check and says so.
+# with no build plan passes. The game's data layer (GAME/data/, format v1)
+# is copied too: a plan that names one (`data` in [build]) reads it. A gp
+# without the command (the published one, until it has it) skips the check
+# and says so.
 themes="$(git diff --cached --name-only --no-renames | sed -n 's#^\([^/]*\)/themes/\([^/]*\)/.*#\1 \2#p' | sed 's#-src$##' | sort -u)"
 if [ -n "$themes" ]; then
   bgp="${GP:-}"
@@ -181,7 +183,7 @@ if [ -n "$themes" ]; then
     built="$(mktemp -d)"
     while read -r game theme; do
       [ -d "$game/themes/$theme/theme" ] || [ -n "$(git ls-files -- "$game/themes/$theme/theme")" ] || continue
-      git ls-files -z -- "$game/roms.toml" "$game/themes/$theme" "$game/themes/$theme-src" \
+      git ls-files -z -- "$game/roms.toml" "$game/data" "$game/themes/$theme" "$game/themes/$theme-src" \
         | git checkout-index -f -z --stdin --prefix="$built/"
       if ! out="$("$bgp" theme build "$game" "$theme" --check --games "$built" 2>&1)"; then
         printf '%s\n' "$out" >&2
