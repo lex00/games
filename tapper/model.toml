@@ -2713,6 +2713,44 @@ w = 1
 x = 0
 y = 0
 
+[entities.beer]
+description = "A layer of beer in the mug at the tap ($129D to $1308): each frame of the pour after its first, while E715 counts down, the first free object of six from E18E takes a layer, at the bartender's y plus 4 for each before it, at the tap's handle's x. Word 0 is the flags and 256 times the picture, word 1 the layer plus 1 (its sprite RAM entry), word 2 the scene's mark. Made, moved and taken away by the scenes pour_layers and pour_layers_go, which tapper_bars runs each frame. Drawn, never compared"
+ext = "tapper_bonus_object"
+no_slot = true
+role = "npc"
+size = [16, 16]
+
+[entities.beer.board_sprite]
+slot = "board_sprites"
+
+[entities.beer.board_sprite.flags]
+word = 0
+
+[entities.beer.board_sprite.gone_next]
+bit = 6
+byte = 7
+word = 3
+
+[entities.beer.board_sprite.picture]
+byte = 1
+word = 0
+
+[[entities.beer.board_sprite.poses]]
+column = 226
+name = "the beer's top layer as a mug fills"
+rows = "bartender_tap"
+
+[[entities.beer.board_sprite.poses]]
+column = 211
+name = "a layer of beer as a mug fills"
+rows = "bartender_tap"
+
+[entities.beer.hitbox]
+h = 1
+w = 1
+x = 0
+y = 0
+
 [entities.bonus_object]
 description = "A sprite object of the bonus round ($2500 to $296F): the cans, the bandit and his hand, the bartender and the opened can, 4 bytes each (y, flags, picture, x) from E226 to E35A. tapper_bars places and moves them as the round's code writes them, by place. Word 0 is the flags and 256 times the picture, word 1 the object's place from E18E plus 1, its sprite RAM entry as for the other kinds. Drawn, never compared"
 ext = "tapper_bonus_object"
@@ -2966,16 +3004,6 @@ name = "a drop from the spray"
 rows = "bonus_drop_pic"
 
 [[entities.bonus_object.board_sprite.poses]]
-column = 226
-name = "the beer's top layer as a mug fills"
-rows = "bartender_tap"
-
-[[entities.bonus_object.board_sprite.poses]]
-column = 211
-name = "a layer of beer as a mug fills"
-rows = "bartender_tap"
-
-[[entities.bonus_object.board_sprite.poses]]
 column = 323
 name = "a drinker's bubble"
 rows = "bartender_tap"
@@ -3125,6 +3153,39 @@ name = "how to play: a drinker's bubble"
 rows = "demo_screen"
 
 [entities.bonus_object.hitbox]
+h = 1
+w = 1
+x = 0
+y = 0
+
+[entities.bubble]
+description = "A drinking customer's bubble ($130C, called from $10A1 as he starts to drink): six blocks of six objects from E1AE (y, flags, picture, x), the drinker's block from the scene customer_bubbles, one bubble a gulp he has left. Word 0 is the flags and 256 times the picture, word 1 its place in the blocks plus 1 (its sprite RAM entry less 8), word 2 the scene's mark. Made, moved and taken away by the scenes customer_bubbles and bubbles_go, which tapper_bars runs each frame. Drawn, never compared"
+ext = "tapper_bonus_object"
+no_slot = true
+role = "npc"
+size = [16, 16]
+
+[entities.bubble.board_sprite]
+slot = "board_sprites"
+
+[entities.bubble.board_sprite.flags]
+word = 0
+
+[entities.bubble.board_sprite.gone_next]
+bit = 6
+byte = 7
+word = 3
+
+[entities.bubble.board_sprite.picture]
+byte = 1
+word = 0
+
+[[entities.bubble.board_sprite.poses]]
+column = 323
+name = "a drinker's bubble"
+rows = "bartender_tap"
+
+[entities.bubble.hitbox]
 h = 1
 w = 1
 x = 0
@@ -39056,8 +39117,18 @@ at = 88
 step = 1
 word = 1
 
+[levels.main.present.sprite_order.beer]
+at = 1
+step = 1
+word = 1
+
 [levels.main.present.sprite_order.bonus_object]
 at = 1
+step = 1
+word = 1
+
+[levels.main.present.sprite_order.bubble]
+at = 9
 step = 1
 word = 1
 
@@ -39235,6 +39306,132 @@ description = "Loaded at a clip's start only: the bonus round's win's blink coun
 description = "30 while the screen still shows the self-test's colour bars ($C64A in the boot), the rows of them drawn; 0 from the logo's first screen on. tapper_flow clears it on the logo's second frame, when the vblank's $5CED has copied the logo's screen ($3D76 sets E395 on the frame before)"
 start = 30
 
+[counters.bub_blk_0]
+description = "The scene customer_bubbles: the block of the drinker in slot 0, plus 1, or 0"
+
+[counters.bub_blk_1]
+description = "The scene customer_bubbles: the block of the drinker in slot 1, plus 1, or 0"
+
+[counters.bub_blk_10]
+description = "The scene customer_bubbles: the block of the drinker in slot 10, plus 1, or 0"
+
+[counters.bub_blk_11]
+description = "The scene customer_bubbles: the block of the drinker in slot 11, plus 1, or 0"
+
+[counters.bub_blk_12]
+description = "The scene customer_bubbles: the block of the drinker in slot 12, plus 1, or 0"
+
+[counters.bub_blk_13]
+description = "The scene customer_bubbles: the block of the drinker in slot 13, plus 1, or 0"
+
+[counters.bub_blk_14]
+description = "The scene customer_bubbles: the block of the drinker in slot 14, plus 1, or 0"
+
+[counters.bub_blk_15]
+description = "The scene customer_bubbles: the block of the drinker in slot 15, plus 1, or 0"
+
+[counters.bub_blk_2]
+description = "The scene customer_bubbles: the block of the drinker in slot 2, plus 1, or 0"
+
+[counters.bub_blk_3]
+description = "The scene customer_bubbles: the block of the drinker in slot 3, plus 1, or 0"
+
+[counters.bub_blk_4]
+description = "The scene customer_bubbles: the block of the drinker in slot 4, plus 1, or 0"
+
+[counters.bub_blk_5]
+description = "The scene customer_bubbles: the block of the drinker in slot 5, plus 1, or 0"
+
+[counters.bub_blk_6]
+description = "The scene customer_bubbles: the block of the drinker in slot 6, plus 1, or 0"
+
+[counters.bub_blk_7]
+description = "The scene customer_bubbles: the block of the drinker in slot 7, plus 1, or 0"
+
+[counters.bub_blk_8]
+description = "The scene customer_bubbles: the block of the drinker in slot 8, plus 1, or 0"
+
+[counters.bub_blk_9]
+description = "The scene customer_bubbles: the block of the drinker in slot 9, plus 1, or 0"
+
+[counters.bub_i]
+description = "The scenes customer_bubbles and bubble_put: the bubble, from 0"
+
+[counters.bub_k]
+description = "The scene customer_bubbles: the block, from 0"
+
+[counters.bub_key]
+description = "The scenes customer_bubbles and bubble_put: a bubble's word 1, its place in the blocks plus 1"
+
+[counters.bub_kstep]
+description = "The scene customer_bubbles: the objects in a block ($1319's bytes, 4 an object)"
+
+[counters.bub_n]
+description = "The scene customer_bubbles: the drinker's bubbles, the gulps he has left, at most $1324's"
+
+[counters.bub_own_0]
+description = "The scene customer_bubbles: block 0's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_1]
+description = "The scene customer_bubbles: block 1's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_10]
+description = "The scene customer_bubbles: block 10's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_11]
+description = "The scene customer_bubbles: block 11's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_12]
+description = "The scene customer_bubbles: block 12's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_13]
+description = "The scene customer_bubbles: block 13's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_14]
+description = "The scene customer_bubbles: block 14's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_15]
+description = "The scene customer_bubbles: block 15's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_2]
+description = "The scene customer_bubbles: block 2's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_3]
+description = "The scene customer_bubbles: block 3's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_4]
+description = "The scene customer_bubbles: block 4's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_5]
+description = "The scene customer_bubbles: block 5's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_6]
+description = "The scene customer_bubbles: block 6's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_7]
+description = "The scene customer_bubbles: block 7's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_8]
+description = "The scene customer_bubbles: block 8's drinker, his slot plus 1, or 0"
+
+[counters.bub_own_9]
+description = "The scene customer_bubbles: block 9's drinker, his slot plus 1, or 0"
+
+[counters.bub_px]
+description = "The scene bubble_place: the drinker's bubbles' x"
+
+[counters.bub_py]
+description = "The scene bubble_place: the drinker's first bubble's y"
+
+[counters.bub_s]
+description = "The scenes customer_bubbles and bubble_place: the customer's slot (its record's +0C), 0 to 15"
+
+[counters.bub_state]
+description = "The game's state E397 as the play routine reads it this frame, set by tapper_bars before it runs the scene customer_bubbles: in state 11 (a level's end, $133C) the bubbles are a line lower"
+
+[counters.bub_t]
+description = "The scene customer_bubbles: the bytes of a block counted, 4 an object"
+
 [counters.cleared]
 description = "Levels cleared, E4A8: 0 at a game's start, one more at each level's end ($5681), bonus rounds included"
 
@@ -39356,6 +39553,21 @@ description = "The mode as the screen shows it, which the board reads: E3BD, exc
 
 [counters.pen_63_dark]
 description = "1 from the first level's intro's $5489 (ld (iy+$00),$00) when IY was still $FFFF (counter iy_set 0: a game started from the logo or the boot before the attract's demo screen): the write lands on F87F's mirror, so colour $3F, white in the board's palette (the lives' mugs' foam, the customers' eyes), is dark red ($100) until the next $600F loads the palette again (the life lost's $24C6, the game over's $24E8, the setup's $4B5B). tapper_bars sets and clears it; the looks write the byte"
+
+[counters.pour_bar]
+description = "The scene pour_layers: the bartender's bar (E6F9), whose tap the mug is at"
+
+[counters.pour_i]
+description = "The scenes pour_layers and pour_layer_put: the layer, from 0"
+
+[counters.pour_key]
+description = "The scenes pour_layers and pour_layer_put: a layer's word 1, its place plus 1"
+
+[counters.pour_n]
+description = "The scene pour_layers: the layers up, by E715 and E714"
+
+[counters.pour_x]
+description = "The scene pour_layers: the layers' x, the tap's handle's"
 
 [counters.score]
 description = "The score, six decimal digits a byte at E3F5 to E3FA, most significant first; the points routine at $5EE7 adds an entry of the points rows from the last digit up, carrying (tapper_bars), only in a game (E3BD 0, $5EEB)"
@@ -40827,6 +41039,912 @@ counter = "bo_far"
 [scenes.bar_tap.steps.set.from.and]
 value = 255
 
+[scenes.bubble_place]
+description = "Where the drinker in slot bub_s puts his bubbles ($1332 to $133C): 6 along from his x, 11 back when he faces the tap's way (his record's +0D), and a line lower in state 11"
+routine = "$130C"
+code = ["bartender_tap"]
+
+[scenes.bubble_place.actors.cust]
+entity = "customer"
+
+[scenes.bubble_place.actors.cust.bind.where]
+field = "word3.b2"
+
+[scenes.bubble_place.actors.cust.bind.where.equals]
+counter = "bub_s"
+
+[[scenes.bubble_place.steps]]
+pc = "$130C"
+
+[scenes.bubble_place.steps.when]
+actor = "cust"
+field = "word0.b1"
+
+[scenes.bubble_place.steps.when.equals]
+value = 0
+
+[scenes.bubble_place.steps.set]
+counter = "bub_px"
+
+[scenes.bubble_place.steps.set.from]
+actor = "cust"
+field = "x"
+
+[[scenes.bubble_place.steps.set.from.plus]]
+imm = "$1332"
+
+[scenes.bubble_place.steps.set.from.and]
+value = 255
+
+[[scenes.bubble_place.steps]]
+pc = "$130C"
+
+[scenes.bubble_place.steps.when]
+actor = "cust"
+field = "word0.b1"
+
+[scenes.bubble_place.steps.when.not_equals]
+value = 0
+
+[scenes.bubble_place.steps.set]
+counter = "bub_px"
+
+[scenes.bubble_place.steps.set.from]
+actor = "cust"
+field = "x"
+
+[[scenes.bubble_place.steps.set.from.minus]]
+imm = "$1336"
+
+[scenes.bubble_place.steps.set.from.and]
+value = 255
+
+[[scenes.bubble_place.steps]]
+pc = "$130C"
+
+[scenes.bubble_place.steps.set]
+counter = "bub_py"
+
+[scenes.bubble_place.steps.set.from]
+actor = "cust"
+field = "y"
+
+[[scenes.bubble_place.steps]]
+pc = "$130C"
+
+[scenes.bubble_place.steps.when]
+counter = "bub_state"
+
+[scenes.bubble_place.steps.when.equals]
+imm = "$133C"
+
+[scenes.bubble_place.steps.set]
+counter = "bub_py"
+
+[scenes.bubble_place.steps.set.add]
+value = 1
+
+[[scenes.bubble_place.steps]]
+pc = "$130C"
+
+[scenes.bubble_place.steps.set]
+counter = "bub_py"
+
+[scenes.bubble_place.steps.set.and]
+value = 255
+
+[scenes.bubble_put]
+description = "One bubble ($1338 to $1349): the object bub_i of the block whose word 1 is bub_key, at the drinker's place, one line on for each before it, flags $1346 and picture $1349"
+routine = "$130C"
+code = ["bartender_tap"]
+
+[scenes.bubble_put.actors.bubble]
+entity = "bubble"
+
+[scenes.bubble_put.actors.bubble.bind]
+make = true
+
+[scenes.bubble_put.actors.bubble.bind.where]
+field = "word1"
+
+[scenes.bubble_put.actors.bubble.bind.where.equals]
+counter = "bub_key"
+
+[[scenes.bubble_put.steps]]
+pc = "$130C"
+
+[scenes.bubble_put.steps.set]
+actor = "bubble"
+field = "x"
+
+[scenes.bubble_put.steps.set.from]
+counter = "bub_px"
+
+[[scenes.bubble_put.steps]]
+pc = "$130C"
+
+[scenes.bubble_put.steps.set]
+actor = "bubble"
+field = "y"
+
+[scenes.bubble_put.steps.set.from]
+counter = "bub_py"
+
+[[scenes.bubble_put.steps.set.from.plus]]
+counter = "bub_i"
+
+[scenes.bubble_put.steps.set.from.and]
+value = 255
+
+[[scenes.bubble_put.steps]]
+pc = "$130C"
+
+[scenes.bubble_put.steps.set]
+actor = "bubble"
+field = "word0"
+
+[scenes.bubble_put.steps.set.from]
+imm = "$1349"
+
+[scenes.bubble_put.steps.set.from.times]
+value = 256
+
+[[scenes.bubble_put.steps.set.from.plus]]
+imm = "$1346"
+
+[[scenes.bubble_put.steps]]
+pc = "$130C"
+
+[scenes.bubble_put.steps.set]
+actor = "bubble"
+field = "word2"
+
+[scenes.bubble_put.steps.set.from]
+value = 1
+
+[scenes.bubbles_go]
+description = "Every drinker's bubbles go: out of the play routine, $1D3C's empty at a slide's start and the setup's $5F31"
+routine = "$130C"
+code = ["bartender_tap"]
+
+[[scenes.bubbles_go.steps]]
+pc = "$130C"
+
+[scenes.bubbles_go.steps.clear]
+entity = "bubble"
+
+[scenes.customer_bubbles]
+description = "The drinkers' bubbles ($130C, called from $10A1 as one starts to drink), run by tapper_bars each frame the play routine runs: each drinker (a customer in state 2 with gulps left, by his slot) keeps the block whose first object is at his place, a new one takes the first block with nothing in it, and shows a bubble a gulp left, at most $1324's. The original keeps six blocks ($1312); the model takes as many as there are drinkers, a block of $1319's bytes, 4 an object"
+routine = "$130C"
+code = ["bartender_tap"]
+
+[scenes.customer_bubbles.actors.cust]
+entity = "customer"
+
+[scenes.customer_bubbles.actors.cust.bind.where]
+field = "word3.b2"
+
+[scenes.customer_bubbles.actors.cust.bind.where.equals]
+counter = "bub_s"
+
+[scenes.customer_bubbles.actors.every]
+entity = "bubble"
+
+[scenes.customer_bubbles.actors.every.bind]
+
+[scenes.customer_bubbles.actors.head]
+entity = "bubble"
+
+[scenes.customer_bubbles.actors.head.bind.where]
+field = "word1"
+
+[scenes.customer_bubbles.actors.head.bind.where.equals]
+counter = "bub_key"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_t"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_kstep"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "ks"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ks_done"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_t"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+imm = "$1319"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_t"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 4
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_kstep"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ks"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "ks_done"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "r"
+
+[scenes.customer_bubbles.steps.goto]
+to = "r_done"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+value = 16
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_own_{}"
+
+[scenes.customer_bubbles.steps.set.index]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_blk_{}"
+
+[scenes.customer_bubbles.steps.set.index]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "r"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "r_done"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "a"
+
+[scenes.customer_bubbles.steps.goto]
+to = "a_done"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+value = 16
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "a_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "cust"
+field = "word0.b0"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+value = 2
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "a_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "cust"
+field = "word3.b1"
+
+[scenes.customer_bubbles.steps.goto.when.equals]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.call]
+scene = "bubble_place"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "ak"
+
+[scenes.customer_bubbles.steps.goto]
+to = "a_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+value = 16
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_key"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from.times]
+counter = "bub_kstep"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ak_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_own_{}"
+
+[scenes.customer_bubbles.steps.goto.when.index]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ak_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "head"
+field = "word1"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+counter = "bub_key"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ak_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "head"
+field = "x"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+counter = "bub_px"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ak_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "head"
+field = "y"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+counter = "bub_py"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_own_{}"
+
+[scenes.customer_bubbles.steps.set.index]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_s"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_blk_{}"
+
+[scenes.customer_bubbles.steps.set.index]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_k"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "a_next"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "ak_next"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ak"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "a_next"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "a"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "a_done"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "b"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b_done"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+value = 16
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "cust"
+field = "word0.b0"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+value = 2
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "cust"
+field = "word3.b1"
+
+[scenes.customer_bubbles.steps.goto.when.equals]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_blk_{}"
+
+[scenes.customer_bubbles.steps.goto.when.index]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "bk"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+value = 16
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_key"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from.times]
+counter = "bub_kstep"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "bk_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_own_{}"
+
+[scenes.customer_bubbles.steps.goto.when.index]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.goto.when.not_equals]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "bk_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+actor = "head"
+field = "word1"
+
+[scenes.customer_bubbles.steps.goto.when.equals]
+counter = "bub_key"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_own_{}"
+
+[scenes.customer_bubbles.steps.set.index]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_s"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_blk_{}"
+
+[scenes.customer_bubbles.steps.set.index]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_k"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b_next"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "bk_next"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_k"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "bk"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "b_next"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "b"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "b_done"
+
+[scenes.customer_bubbles.steps.set]
+actor = "every"
+field = "word2"
+all = true
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "c"
+
+[scenes.customer_bubbles.steps.goto]
+to = "c_done"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+value = 16
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "c_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_blk_{}"
+
+[scenes.customer_bubbles.steps.goto.when.index]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.goto.when.equals]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.call]
+scene = "bubble_place"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_n"
+
+[scenes.customer_bubbles.steps.set.from]
+actor = "cust"
+field = "word3.b1"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.when]
+counter = "bub_n"
+
+[scenes.customer_bubbles.steps.when.at_least]
+imm = "$1324"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_n"
+
+[scenes.customer_bubbles.steps.set.from]
+imm = "$1324"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_i"
+
+[scenes.customer_bubbles.steps.set.from]
+value = 0
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "ci"
+
+[scenes.customer_bubbles.steps.goto]
+to = "c_next"
+
+[scenes.customer_bubbles.steps.goto.when]
+counter = "bub_i"
+
+[scenes.customer_bubbles.steps.goto.when.at_least]
+counter = "bub_n"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_key"
+
+[scenes.customer_bubbles.steps.set.from]
+counter = "bub_blk_{}"
+
+[scenes.customer_bubbles.steps.set.from.index]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.from.times]
+counter = "bub_kstep"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+counter = "bub_i"
+
+[[scenes.customer_bubbles.steps.set.from.plus]]
+value = 1
+
+[[scenes.customer_bubbles.steps.set.from.minus]]
+counter = "bub_kstep"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.call]
+scene = "bubble_put"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_i"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "ci"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "c_next"
+
+[scenes.customer_bubbles.steps.set]
+counter = "bub_s"
+
+[scenes.customer_bubbles.steps.set.add]
+value = 1
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+
+[scenes.customer_bubbles.steps.goto]
+to = "c"
+
+[[scenes.customer_bubbles.steps]]
+pc = "$130C"
+label = "c_done"
+
+[scenes.customer_bubbles.steps.clear]
+entity = "bubble"
+
+[scenes.customer_bubbles.steps.clear.where]
+field = "word2"
+
+[scenes.customer_bubbles.steps.clear.where.equals]
+value = 0
+
 [scenes.dancers_go]
 description = "The dancers go: the show's end ($0C71 to $0C81), a level's end ($5604), a slide ($1CE9), a mug's fall ($238C) and a setup's $5F31 set the 9 objects from E23E to y 0"
 routine = "$0C25"
@@ -40845,6 +41963,357 @@ counter = "dancers_on"
 
 [scenes.dancers_go.steps.set.from]
 value = 0
+
+[scenes.pour_layer_put]
+description = "One layer ($12C4 to $12E8): the object pour_i from E18E, at the bartender's y plus 4 for each layer before it, at x pour_x, flags $12D1, picture $12E8 for the first and $12D9 above it"
+routine = "$129D"
+code = ["bartender_tap"]
+
+[scenes.pour_layer_put.actors.layer]
+entity = "beer"
+
+[scenes.pour_layer_put.actors.layer.bind]
+make = true
+
+[scenes.pour_layer_put.actors.layer.bind.where]
+field = "word1"
+
+[scenes.pour_layer_put.actors.layer.bind.where.equals]
+counter = "pour_key"
+
+[scenes.pour_layer_put.actors.me]
+entity = "player"
+
+[scenes.pour_layer_put.actors.me.bind]
+
+[[scenes.pour_layer_put.steps]]
+pc = "$129D"
+
+[scenes.pour_layer_put.steps.set]
+actor = "layer"
+field = "x"
+
+[scenes.pour_layer_put.steps.set.from]
+counter = "pour_x"
+
+[[scenes.pour_layer_put.steps]]
+pc = "$129D"
+
+[scenes.pour_layer_put.steps.set]
+actor = "layer"
+field = "y"
+
+[scenes.pour_layer_put.steps.set.from]
+counter = "pour_i"
+
+[scenes.pour_layer_put.steps.set.from.times]
+value = 4
+
+[[scenes.pour_layer_put.steps.set.from.plus]]
+actor = "me"
+field = "y"
+
+[scenes.pour_layer_put.steps.set.from.and]
+value = 255
+
+[[scenes.pour_layer_put.steps]]
+pc = "$129D"
+
+[scenes.pour_layer_put.steps.when]
+counter = "pour_i"
+
+[scenes.pour_layer_put.steps.when.equals]
+value = 0
+
+[scenes.pour_layer_put.steps.set]
+actor = "layer"
+field = "word0"
+
+[scenes.pour_layer_put.steps.set.from]
+imm = "$12E8"
+
+[scenes.pour_layer_put.steps.set.from.times]
+value = 256
+
+[[scenes.pour_layer_put.steps.set.from.plus]]
+imm = "$12D1"
+
+[[scenes.pour_layer_put.steps]]
+pc = "$129D"
+
+[scenes.pour_layer_put.steps.when]
+counter = "pour_i"
+
+[scenes.pour_layer_put.steps.when.not_equals]
+value = 0
+
+[scenes.pour_layer_put.steps.set]
+actor = "layer"
+field = "word0"
+
+[scenes.pour_layer_put.steps.set.from]
+imm = "$12D9"
+
+[scenes.pour_layer_put.steps.set.from.times]
+value = 256
+
+[[scenes.pour_layer_put.steps.set.from.plus]]
+imm = "$12D1"
+
+[[scenes.pour_layer_put.steps]]
+pc = "$129D"
+
+[scenes.pour_layer_put.steps.set]
+actor = "layer"
+field = "word2"
+
+[scenes.pour_layer_put.steps.set.from]
+value = 1
+
+[scenes.pour_layers]
+description = "The beer in the mug at the tap ($129D to $1308), run by tapper_bars on each frame the pour's objects show: a layer shows on the frame E715 counts down to its number (E715 3, 2, 1 show 1, 2, 3), and three while E715 is 0 with E714 set ($125E, the mug full); at the tap's x, $1304 further on a bar whose tap is on the left"
+routine = "$129D"
+code = ["bartender_tap"]
+
+[scenes.pour_layers.actors.every]
+entity = "beer"
+
+[scenes.pour_layers.actors.every.bind]
+
+[scenes.pour_layers.actors.me]
+entity = "player"
+
+[scenes.pour_layers.actors.me.bind]
+
+[scenes.pour_layers.actors.tap]
+entity = "tap"
+
+[scenes.pour_layers.actors.tap.bind.nth]
+counter = "pour_bar"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_bar"
+
+[scenes.pour_layers.steps.set.from]
+actor = "me"
+field = "word0"
+
+[scenes.pour_layers.steps.set.from.and]
+value = 3
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.goto]
+to = "full"
+
+[scenes.pour_layers.steps.goto.when]
+actor = "me"
+field = "word2.b5"
+
+[scenes.pour_layers.steps.goto.when.equals]
+value = 0
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.goto]
+to = "none"
+
+[scenes.pour_layers.steps.goto.when]
+actor = "me"
+field = "word2.b5"
+
+[scenes.pour_layers.steps.goto.when.at_least]
+value = 4
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_n"
+
+[scenes.pour_layers.steps.set.from]
+value = 4
+
+[[scenes.pour_layers.steps.set.from.minus]]
+actor = "me"
+field = "word2.b5"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.goto]
+to = "put"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+label = "full"
+
+[scenes.pour_layers.steps.goto]
+to = "none"
+
+[scenes.pour_layers.steps.goto.when]
+actor = "me"
+field = "word2.b6"
+bits = 1
+
+[scenes.pour_layers.steps.goto.when.equals]
+value = 0
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_n"
+
+[scenes.pour_layers.steps.set.from]
+value = 3
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.goto]
+to = "put"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+label = "none"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_n"
+
+[scenes.pour_layers.steps.set.from]
+value = 0
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+label = "put"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_x"
+
+[scenes.pour_layers.steps.set.from]
+actor = "tap"
+field = "x"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.when]
+actor = "tap"
+field = "facing"
+
+[scenes.pour_layers.steps.when.not_equals]
+value = 0
+
+[scenes.pour_layers.steps.set]
+counter = "pour_x"
+
+[scenes.pour_layers.steps.set.add]
+imm = "$1304"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_x"
+
+[scenes.pour_layers.steps.set.and]
+value = 255
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+actor = "every"
+field = "word2"
+all = true
+
+[scenes.pour_layers.steps.set.from]
+value = 0
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_i"
+
+[scenes.pour_layers.steps.set.from]
+value = 0
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+label = "each"
+
+[scenes.pour_layers.steps.goto]
+to = "done"
+
+[scenes.pour_layers.steps.goto.when]
+counter = "pour_i"
+
+[scenes.pour_layers.steps.goto.when.at_least]
+counter = "pour_n"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_key"
+
+[scenes.pour_layers.steps.set.from]
+counter = "pour_i"
+
+[[scenes.pour_layers.steps.set.from.plus]]
+value = 1
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.call]
+scene = "pour_layer_put"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.set]
+counter = "pour_i"
+
+[scenes.pour_layers.steps.set.add]
+value = 1
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+
+[scenes.pour_layers.steps.goto]
+to = "each"
+
+[[scenes.pour_layers.steps]]
+pc = "$129D"
+label = "done"
+
+[scenes.pour_layers.steps.clear]
+entity = "beer"
+
+[scenes.pour_layers.steps.clear.where]
+field = "word2"
+
+[scenes.pour_layers.steps.clear.where.equals]
+value = 0
+
+[scenes.pour_layers_go]
+description = "The mug's layers go: a send ($13CC), a move ($214B) or a walk empties E715 and E714, a life lost or a setup the objects"
+routine = "$129D"
+code = ["bartender_tap"]
+
+[[scenes.pour_layers_go.steps]]
+pc = "$129D"
+
+[scenes.pour_layers_go.steps.clear]
+entity = "beer"
 
 [scenes.show_dancer]
 description = "One object of the show's picture (show_slot, its y show_y, not 0) as the dancer whose word 0 is its slot plus 1, made when none is: its flags in word 1, its picture in word 2"
@@ -43583,6 +45052,14 @@ note = "The objects from E2EA, 4 bytes each, gp query on tapper-poweron-proof (f
 [[evidence."entities.bartender_part".refs]]
 at = "clip:tapper.poweron.001"
 
+[evidence."entities.beer"]
+source = "observed"
+confidence = 70
+note = "$129D to $1308 (gp code listing on tapper.l2.001, frames 21 to 23: $7F with E715 at 3, then a $21 each frame): each frame of the pour after its first ($121D set E715 to 4), while E715 counts down, the first free object of six from E18E takes a layer, at the bartender's y plus 4 for each before it, flags $12D1, picture $12E8 for the first and $12D9 above it, at the tap's x ($1304 on for a tap on the left); three layers fill the mug (E715 1, then 0 with E714 1, $125E). Written from tapper_bars' play_layers, which it replaces; the numbers 3, 4 and the bar's mask 3 are the hook's"
+
+[[evidence."entities.beer".refs]]
+at = "clip:tapper.l2.001"
+
 [evidence."entities.bonus_object"]
 source = "observed"
 confidence = 70
@@ -43590,6 +45067,14 @@ note = "The bonus round's objects from E226 to E35A, 4 bytes each, gp-arcade's w
 
 [[evidence."entities.bonus_object".refs]]
 at = "clip:tapper.bonus.001"
+
+[evidence."entities.bubble"]
+source = "observed"
+confidence = 70
+note = "$130C (called from $10A1 as a customer starts to drink) puts the drinker's bubbles in the first block of six objects from E1AE whose first object is empty ($130D, $1312, $1319), each at his y plus 0 to 5 ($1338; 1 more in state 11, $133C), 6 along from his x or 11 back when he faces the tap's way ($1332, $1336, his record's +0D), flags $1346 and picture $1349; each gulp ($1B83 from $10BA) empties the highest of his block, so he shows the gulps he has left (word 3 byte 1, at most $1324). Written from tapper_bars' customer_bubbles, which it replaces; the numbers 2 (the drinking state), 4 (an object's bytes) and 16 (the customer slots) are the hook's. The model takes as many blocks as there are drinkers (the owner's choice, 2026-11-19)"
+
+[[evidence."entities.bubble".refs]]
+at = "clip:tapper.beer-drinks.008"
 
 [evidence."entities.customer"]
 source = "observed"
@@ -43896,6 +45381,38 @@ note = "gp code listing: $4D13 copies each bar's tap, end piece and far end from
 [[evidence."scenes.bar_tap".refs]]
 at = "ext/src/lib.rs:1"
 
+[evidence."scenes.bubble_place"]
+source = "observed"
+confidence = 70
+note = "$130C (called from $10A1 as a customer starts to drink) puts the drinker's bubbles in the first block of six objects from E1AE whose first object is empty ($130D, $1312, $1319), each at his y plus 0 to 5 ($1338; 1 more in state 11, $133C), 6 along from his x or 11 back when he faces the tap's way ($1332, $1336, his record's +0D), flags $1346 and picture $1349; each gulp ($1B83 from $10BA) empties the highest of his block, so he shows the gulps he has left (word 3 byte 1, at most $1324). Written from tapper_bars' customer_bubbles, which it replaces; the numbers 2 (the drinking state), 4 (an object's bytes) and 16 (the customer slots) are the hook's. The model takes as many blocks as there are drinkers (the owner's choice, 2026-11-19)"
+
+[[evidence."scenes.bubble_place".refs]]
+at = "clip:tapper.beer-drinks.008"
+
+[evidence."scenes.bubble_put"]
+source = "observed"
+confidence = 70
+note = "$130C (called from $10A1 as a customer starts to drink) puts the drinker's bubbles in the first block of six objects from E1AE whose first object is empty ($130D, $1312, $1319), each at his y plus 0 to 5 ($1338; 1 more in state 11, $133C), 6 along from his x or 11 back when he faces the tap's way ($1332, $1336, his record's +0D), flags $1346 and picture $1349; each gulp ($1B83 from $10BA) empties the highest of his block, so he shows the gulps he has left (word 3 byte 1, at most $1324). Written from tapper_bars' customer_bubbles, which it replaces; the numbers 2 (the drinking state), 4 (an object's bytes) and 16 (the customer slots) are the hook's. The model takes as many blocks as there are drinkers (the owner's choice, 2026-11-19)"
+
+[[evidence."scenes.bubble_put".refs]]
+at = "clip:tapper.beer-drinks.008"
+
+[evidence."scenes.bubbles_go"]
+source = "observed"
+confidence = 70
+note = "$130C (called from $10A1 as a customer starts to drink) puts the drinker's bubbles in the first block of six objects from E1AE whose first object is empty ($130D, $1312, $1319), each at his y plus 0 to 5 ($1338; 1 more in state 11, $133C), 6 along from his x or 11 back when he faces the tap's way ($1332, $1336, his record's +0D), flags $1346 and picture $1349; each gulp ($1B83 from $10BA) empties the highest of his block, so he shows the gulps he has left (word 3 byte 1, at most $1324). Written from tapper_bars' customer_bubbles, which it replaces; the numbers 2 (the drinking state), 4 (an object's bytes) and 16 (the customer slots) are the hook's. The model takes as many blocks as there are drinkers (the owner's choice, 2026-11-19)"
+
+[[evidence."scenes.bubbles_go".refs]]
+at = "clip:tapper.beer-drinks.008"
+
+[evidence."scenes.customer_bubbles"]
+source = "observed"
+confidence = 70
+note = "$130C (called from $10A1 as a customer starts to drink) puts the drinker's bubbles in the first block of six objects from E1AE whose first object is empty ($130D, $1312, $1319), each at his y plus 0 to 5 ($1338; 1 more in state 11, $133C), 6 along from his x or 11 back when he faces the tap's way ($1332, $1336, his record's +0D), flags $1346 and picture $1349; each gulp ($1B83 from $10BA) empties the highest of his block, so he shows the gulps he has left (word 3 byte 1, at most $1324). Written from tapper_bars' customer_bubbles, which it replaces; the numbers 2 (the drinking state), 4 (an object's bytes) and 16 (the customer slots) are the hook's. The model takes as many blocks as there are drinkers (the owner's choice, 2026-11-19)"
+
+[[evidence."scenes.customer_bubbles".refs]]
+at = "clip:tapper.beer-drinks.008"
+
 [evidence."scenes.dancers_go"]
 source = "observed"
 confidence = 70
@@ -43903,6 +45420,30 @@ note = "gp code listing: the pickup's show ($14E7) copies the bar shown's first 
 
 [[evidence."scenes.dancers_go".refs]]
 at = "ext/src/lib.rs:1"
+
+[evidence."scenes.pour_layer_put"]
+source = "observed"
+confidence = 70
+note = "$129D to $1308 (gp code listing on tapper.l2.001, frames 21 to 23: $7F with E715 at 3, then a $21 each frame): each frame of the pour after its first ($121D set E715 to 4), while E715 counts down, the first free object of six from E18E takes a layer, at the bartender's y plus 4 for each before it, flags $12D1, picture $12E8 for the first and $12D9 above it, at the tap's x ($1304 on for a tap on the left); three layers fill the mug (E715 1, then 0 with E714 1, $125E). Written from tapper_bars' play_layers, which it replaces; the numbers 3, 4 and the bar's mask 3 are the hook's"
+
+[[evidence."scenes.pour_layer_put".refs]]
+at = "clip:tapper.l2.001"
+
+[evidence."scenes.pour_layers"]
+source = "observed"
+confidence = 70
+note = "$129D to $1308 (gp code listing on tapper.l2.001, frames 21 to 23: $7F with E715 at 3, then a $21 each frame): each frame of the pour after its first ($121D set E715 to 4), while E715 counts down, the first free object of six from E18E takes a layer, at the bartender's y plus 4 for each before it, flags $12D1, picture $12E8 for the first and $12D9 above it, at the tap's x ($1304 on for a tap on the left); three layers fill the mug (E715 1, then 0 with E714 1, $125E). Written from tapper_bars' play_layers, which it replaces; the numbers 3, 4 and the bar's mask 3 are the hook's"
+
+[[evidence."scenes.pour_layers".refs]]
+at = "clip:tapper.l2.001"
+
+[evidence."scenes.pour_layers_go"]
+source = "observed"
+confidence = 70
+note = "$129D to $1308 (gp code listing on tapper.l2.001, frames 21 to 23: $7F with E715 at 3, then a $21 each frame): each frame of the pour after its first ($121D set E715 to 4), while E715 counts down, the first free object of six from E18E takes a layer, at the bartender's y plus 4 for each before it, flags $12D1, picture $12E8 for the first and $12D9 above it, at the tap's x ($1304 on for a tap on the left); three layers fill the mug (E715 1, then 0 with E714 1, $125E). Written from tapper_bars' play_layers, which it replaces; the numbers 3, 4 and the bar's mask 3 are the hook's"
+
+[[evidence."scenes.pour_layers_go".refs]]
+at = "clip:tapper.l2.001"
 
 [evidence."scenes.show_dancer"]
 source = "observed"

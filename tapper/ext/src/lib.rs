@@ -118,7 +118,7 @@ const END_TURNED: i64 = 1 << 33;
 const GONE_NEXT: i64 = 1 << 62;
 
 /// The kinds GONE_NEXT hides by their ext[3] (the tap by its ext[2]).
-const GONE_NEXT_KINDS: [&str; 9] = ["player", "bartender_part", "tap", "customer", "mug", "tip", "dancer", "bar_end", "bonus_object"];
+const GONE_NEXT_KINDS: [&str; 11] = ["player", "bartender_part", "tap", "customer", "mug", "tip", "dancer", "bar_end", "bonus_object", "bubble", "beer"];
 
 /// The word GONE_NEXT is in for a body of kind `name`.
 fn gone_next_word(name: &str) -> usize {
@@ -3608,12 +3608,15 @@ fn scene_resume(waits: &[SceneWait], state: i64, call: usize, b: i64, left: i64)
 /// a move ($214B) or a walk empties both counts, and the layers with them.
 /// The level's end pours its own mug the same way. `twice_now`: this
 /// step's end hook drew a second run of $4742 on the end's frame 109,
-/// which the flow's word read here does not hold yet.
-fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> Vec<BonusObj> {
-    let Some(pk) = cx.kind("player") else { return Vec::new() };
-    let Some(me) = cx.world.bodies.iter().find(|b| b.alive && b.kind == pk) else { return Vec::new() };
+/// which the flow's word read here does not hold yet. Gives the level's
+/// end's objects, and whether the play pour's layers show (the model's
+/// scene pour_layers places them, run_layers).
+fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> (Vec<BonusObj>, bool) {
+    let none = (Vec::new(), false);
+    let Some(pk) = cx.kind("player") else { return none };
+    let Some(me) = cx.world.bodies.iter().find(|b| b.alive && b.kind == pk) else { return none };
     if me.y.floor() == 0 || out_of_play(cx) {
-        return Vec::new();
+        return none;
     }
     // A setup empties the objects ($4B4D's $5F31) and its RAM clear takes
     // E715 and E714 with it: a pour a lost life cut short shows through the
@@ -3621,9 +3624,9 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> Vec<BonusObj> {
     // (tapper.l13.001: the life lost on 219, the layers up to 260, the
     // setup on 261).
     if cx.counter("intro").is_some_and(|i| i > 0) {
-        return Vec::new();
+        return none;
     }
-    let Some((tap_x, tap_left)) = Bartender::tap(cx, me.ext[0] & 3) else { return Vec::new() };
+    let Some((tap_x, tap_left)) = Bartender::tap(cx, me.ext[0] & 3) else { return none };
     let y = me.y.floor();
     // A level's end ($4742, from the end script's frame 56 as
     // Bartender::end_pose counts it): the handle down, then each 2 frames
@@ -3644,7 +3647,7 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> Vec<BonusObj> {
     if let Some(fb) = flow {
         let (state, sub) = (fb.ext[3] & 0xff, (fb.ext[3] >> 16) & 0xff);
         if [9, 12].contains(&state) || ([13, 15].contains(&state) && [1, 10, 11].contains(&sub)) || ([15, 16].contains(&state) && sub == 5) {
-            return Vec::new();
+            return none;
         }
     }
     if let Some(fb) = flow
@@ -3670,45 +3673,27 @@ fn pour_layers(cx: &ExtCx<'_>, twice_now: bool) -> Vec<BonusObj> {
                 x,
             })
             .collect();
+        objs.extend(kicked_glass(cx, me, n, tap_left, fb.ext[3]));
+        objs.extend(drink_bubbles(cx, me, n, tap_left));
         // A pour the last serve cut short keeps its layers: the play
         // routine stops with E715 where it was, and the objects stay until
         // $4603, 15 frames in, empties them with the rest of his
         // (tapper.l14.001 frames 2967 to 2982).
-        if n < 16 {
-            objs.extend(play_layers(cx, me, tap_x, tap_left));
-        }
-        objs.extend(kicked_glass(cx, me, n, tap_left, fb.ext[3]));
-        objs.extend(drink_bubbles(cx, me, n, tap_left));
-        return objs;
+        return (objs, n < 16);
     }
-    play_layers(cx, me, tap_x, tap_left)
+    (Vec::new(), true)
 }
 
-/// The play pour's layers in the mug at the tap, by E715 and E714 (see
-/// pour_layers).
-fn play_layers(cx: &ExtCx<'_>, me: &gp_sim::world::Body, tap_x: i64, tap_left: bool) -> Vec<BonusObj> {
-    const T: i64 = 0x1206;
-    let y = me.y.floor();
-    let w = me.ext[2];
-    let (e715, e714) = ((w >> 40) & 0xff, (w >> 48) & 1);
-    // A layer shows on the frame E715 counts down to its number
-    // (tapper.l2.001, frames 21 to 23: $7F with E715 at 3, then a $21
-    // each frame).
-    let n = match e715 {
-        1..=3 => 4 - e715,
-        0 if e714 != 0 => 3,
-        _ => 0,
-    };
-    let x = (tap_x + if tap_left { imm(cx, "bartender_tap", T, 0x1304) } else { 0 }) & 0xff;
-    (0..n)
-        .map(|i| BonusObj {
-            at: 0xE18E + 4 * i,
-            y: (y + 4 * i) & 0xff,
-            flags: imm(cx, "bartender_tap", T, 0x12D1),
-            pic: if i == 0 { imm(cx, "bartender_tap", T, 0x12E8) } else { imm(cx, "bartender_tap", T, 0x12D9) },
-            x,
-        })
-        .collect()
+/// The play pour's layers in the mug at the tap: the model's scene
+/// pour_layers on a frame they show (`on`, pour_layers), by E715 and E714
+/// and the tap of his bar, else pour_layers_go. Run last in a step, after
+/// every spawn it asked for.
+fn run_layers(cx: &mut ExtCx<'_>, on: bool) {
+    if on {
+        cx.run_scene("pour_layers");
+    } else if cx.kind("beer").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k)) {
+        cx.run_scene("pour_layers_go");
+    }
 }
 
 /// A customer's word 2 with its held mug as drawn: its picture (byte 2)
@@ -3726,99 +3711,20 @@ fn held_mug_drawn(c: &gp_sim::world::Body) -> i64 {
     (c.ext[2] & 0xffff_ffff) | (held << at)
 }
 
-/// A drinking customer's bubbles ($130C, called from $10A1 as he starts
-/// to drink): six blocks of six objects from E1AE (more in the model, which
-/// has no limit), the first block whose first object is empty his; its objects at his y plus 0 to 5 (1 more in
-/// a level's end, E397 $0B), flags 3, picture $15, 6 along from his x (11
-/// back when he faces the tap's way, his record's +0D bit 0). Each gulp
-/// ($1B83, from $10BA) empties the highest of his block, so he shows as
-/// many as the gulps he has left (word 3 from bit 8). A drinker keeps the
-/// block his bubbles are in: they are read back from the objects placed
-/// on the frame before.
-fn customer_bubbles(
-    cx: &ExtCx<'_>,
-    bodies: &[(usize, gp_sim::world::Body)],
-    cust_k: usize,
-    ok: usize,
-    state: i64,
-) -> Vec<BonusObj> {
-    const T: i64 = 0x1206;
-    let b = |at: i64| imm(cx, "bartender_tap", T, at);
-    let base = b(0x130D) | (b(0x130E) << 8);
-    let count = b(0x1324);
-    let len = b(0x1319);
-    let blocks = b(0x1312);
-    if count <= 0 || len <= 0 || blocks <= 0 {
-        return Vec::new();
-    }
-    let up = i64::from(state == b(0x133C));
-    // The objects placed before, by their address.
-    let placed: Vec<(i64, i64, i64)> = cx
-        .world
-        .bodies
-        .iter()
-        .filter(|o| o.alive && o.kind == ok)
-        .map(|o| (0xE18E + 4 * (o.ext[1] - 1), o.x.floor(), o.y.floor()))
-        .collect();
-    let mut drinkers: Vec<&gp_sim::world::Body> = bodies
-        .iter()
-        .map(|(_, c)| c)
-        .filter(|c| c.alive && c.kind == cust_k && c.ext[0] & 0xff == 2 && (c.ext[3] >> 8) & 0xff > 0)
-        .collect();
-    drinkers.sort_by_key(|c| (c.ext[3] >> 16) & 0xff);
-    let place = |c: &gp_sim::world::Body| {
-        let x = if (c.ext[0] >> 8) & 1 == 0 { c.x.floor() + b(0x1332) } else { c.x.floor() - b(0x1336) };
-        (x & 0xff, (c.y.floor() + up) & 0xff)
-    };
-    // The original keeps six blocks (`blocks`), so a seventh drinker at
-    // once shows none; the model has no such limit (its owner's choice,
-    // 2026-11-19): a drinker past the six takes a block after them, every
-    // other rule as the original's.
-    let room = usize::try_from(blocks).unwrap_or(0).max(drinkers.len());
-    let mut owner: Vec<Option<usize>> = vec![None; room];
-    let mut block_of: Vec<Option<usize>> = vec![None; drinkers.len()];
-    // Those whose bubbles are up keep their block.
-    for (n, c) in drinkers.iter().enumerate() {
-        let (x, y) = place(c);
-        for (k, o) in owner.iter_mut().enumerate() {
-            let at = base + len * k as i64;
-            if o.is_none() && placed.iter().any(|&(a, px, py)| a == at && px == x && py == y) {
-                *o = Some(n);
-                block_of[n] = Some(k);
-                break;
-            }
+/// The drinkers' bubbles ($130C): the model's scene customer_bubbles on a
+/// frame the play routine makes them (`on`), with the game's state as it
+/// read it (counter bub_state: one line lower in state 11), and else
+/// bubbles_go, as $1D3C, the setup's $5F31 and the routines out of play
+/// leave none. Run last in a step, after every spawn it asked for.
+fn run_bubbles(cx: &mut ExtCx<'_>, on: bool, state: i64) {
+    if on {
+        if cx.counter("bub_state") != Some(state) {
+            cx.set_counter("bub_state", state);
         }
+        cx.run_scene("customer_bubbles");
+    } else if cx.kind("bubble").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k)) {
+        cx.run_scene("bubbles_go");
     }
-    // A new drinker takes the first block with nothing in it.
-    for n in 0..drinkers.len() {
-        if block_of[n].is_some() {
-            continue;
-        }
-        let free = (0..owner.len()).find(|&k| {
-            let at = base + len * k as i64;
-            owner[k].is_none() && !placed.iter().any(|&(a, _, _)| a == at)
-        });
-        if let Some(k) = free {
-            owner[k] = Some(n);
-            block_of[n] = Some(k);
-        }
-    }
-    let mut out = Vec::new();
-    for (n, c) in drinkers.iter().enumerate() {
-        let Some(k) = block_of[n] else { continue };
-        let (x, y) = place(c);
-        let left = ((c.ext[3] >> 8) & 0xff).min(count);
-        for i in 0..left {
-            out.push(BonusObj {
-                at: base + len * k as i64 + 4 * i,
-                y: (y + i) & 0xff,
-                flags: b(0x1346),
-                pic: b(0x1349),
-                x,
-            });
-        }
-    }
-    out
 }
 
 /// The bubbles as he drinks at a level's end ($130C, called from $4869
@@ -4610,7 +4516,7 @@ fn high_score_table(cx: &mut ExtCx<'_>, phase: i64, letters: [i64; 3], at: i64, 
 /// this step's last word on each body: one removed this step stays removed.
 fn hide_play_objects(cx: &mut ExtCx<'_>) {
     let ends_going = bar_ends_going(cx);
-    for name in GONE_NEXT_KINDS.into_iter().filter(|n| *n != "bonus_object" && !(*n == "bar_end" && ends_going)) {
+    for name in GONE_NEXT_KINDS.into_iter().filter(|n| !["bonus_object", "bubble", "beer"].contains(n) && !(*n == "bar_end" && ends_going)) {
         let Some(k) = cx.kind(name) else { continue };
         let w = gone_next_word(name);
         let ids: Vec<usize> = cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == k).map(|(i, _)| i).collect();
@@ -5259,6 +5165,9 @@ impl Ext for Bars {
         // loaded one from the loaded bodies, which showed neither
         // (tapper.beer-drinks.008 frame 1: the bubbles at 302,262 to 272,
         // the mugs held at 230 and 292).
+        // The game's state the bubbles are placed in, once the load's
+        // other bodies are asked for (run_bubbles).
+        let mut bubbles_at = None;
         if let Some(ck) = cx.kind("customer") {
             let custs: Vec<(usize, gp_sim::world::Body)> =
                 cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == ck).map(|(i, b)| (i, *b)).collect();
@@ -5280,18 +5189,16 @@ impl Ext for Bars {
                 .kind("player")
                 .and_then(|pk| cx.world.bodies.iter().find(|b| b.alive && b.kind == pk))
                 .is_none_or(|b| b.y.floor() == 0);
-            if let Some(ok) = cx.kind("bonus_object")
-                && !cx.world.bodies.iter().any(|b| b.alive && b.kind == ok)
+            let none_up = |k: Option<usize>| k.is_none_or(|k| !cx.world.bodies.iter().any(|b| b.alive && b.kind == k));
+            if none_up(cx.kind("bonus_object"))
+                && none_up(cx.kind("bubble"))
                 && scene_frame(cx).is_none()
                 && cx.counter("bonus") != Some(1)
                 && state != 13
                 && !sliding
                 && !off_bar
             {
-                let bubbles = customer_bubbles(cx, &custs, ck, ok, state);
-                if !bubbles.is_empty() {
-                    place_objects(cx, ok, &bubbles);
-                }
+                bubbles_at = Some(state);
             }
         }
         // A start on the frame after a punk bar's setup (the mapping's
@@ -5549,12 +5456,16 @@ impl Ext for Bars {
         // E715 and E714, so the loaded frame would show the tap with no mug
         // until then (tapper.drink-far-end.001 frames 0 and 1: E715 0 and
         // E714 1, the full mug's three layers at 380,178 to 380,194). Placed
-        // here as `step` places them; a layer already loaded is kept, so a
-        // second load adds none.
+        // here as `step` places them (the level's end's objects here, the
+        // play pour's by the scene after the load's spawns); a layer
+        // already loaded is kept, so a second load adds none.
+        let mut layers_at = false;
         if let Some(ok) = cx.kind("bonus_object") {
             let key = |at: i64| (at - 0xE18E) / 4 + 1;
             let have: Vec<i64> = cx.world.bodies.iter().filter(|b| b.alive && b.kind == ok).map(|b| b.ext[1]).collect();
-            for o in pour_layers(cx, false).into_iter().filter(|o| !have.contains(&key(o.at))) {
+            let (end_objs, layers) = pour_layers(cx, false);
+            layers_at = layers;
+            for o in end_objs.into_iter().filter(|o| !have.contains(&key(o.at))) {
                 let mut b = gp_sim::systems::new_body(cx.spec, cx.world, ok, Fx::from_int(o.x), Fx::from_int(o.y), false);
                 b.ext[0] = o.flags | (o.pic << 8);
                 b.ext[1] = key(o.at);
@@ -5563,6 +5474,12 @@ impl Ext for Bars {
                 cx.spawn(ok, b.x, b.y, false);
                 cx.set_body(id, b);
             }
+        }
+        if let Some(state) = bubbles_at {
+            run_bubbles(cx, true, state);
+        }
+        if layers_at {
+            run_layers(cx, true);
         }
         let level_timers = cx
             .kind("timer")
@@ -8499,6 +8416,10 @@ impl Ext for Bars {
         let cheerleader = initials_screen(cx);
         // The bonus round's objects, by address: one kept is the same
         // body, one gone (y 0, or out of the round) is removed.
+        // The drinkers' bubbles: the model's scene customer_bubbles places
+        // them on the frames the play routine makes them.
+        let mut bubbles_on = false;
+        let mut layers_on = false;
         if let Some(ok) = cx.kind("bonus_object") {
             let in_round = bonus_objs.is_some();
             let (mut want, mut text) = bonus_objs.unwrap_or_default();
@@ -8512,11 +8433,12 @@ impl Ext for Bars {
                 text = cx.counter("bonus_text").unwrap_or(0);
             }
             if !in_round {
-                want.extend(pour_layers(cx, end_twice_now));
+                let (end_objs, layers) = pour_layers(cx, end_twice_now);
+                want.extend(end_objs);
+                layers_on = layers;
                 if let Some(n) = scene_frame(cx) {
                     want.extend(demo_scene(cx, n));
                 }
-                let taken: Vec<i64> = want.iter().map(|o| o.at).collect();
                 // $1CE1's $1D3C empties the bubbles as the slide starts, and
                 // the play routine, which makes them, doesn't run again
                 // before the setup empties the customers: none in the slide
@@ -8531,9 +8453,7 @@ impl Ext for Bars {
                 let off_bar = player_k
                     .and_then(|pk| cx.world.bodies.iter().find(|b| b.alive && b.kind == pk))
                     .is_some_and(|b| b.y.floor() == 0);
-                if !(bubbles_gone || set_up || sliding || off_bar) {
-                    want.extend(customer_bubbles(cx, &bodies, cust_k, ok, state).into_iter().filter(|o| !taken.contains(&o.at)));
-                }
+                bubbles_on = !(bubbles_gone || set_up || sliding || off_bar);
             }
             if cx.counter("bonus_text") != Some(text) {
                 cx.set_counter("bonus_text", text);
@@ -8576,6 +8496,10 @@ impl Ext for Bars {
         // The dancers last, after every body this step spawns and over
         // GONE_NEXT, so the ids counted above hold.
         run_dancer_ops(cx, &dancer_ops, tip_kept);
+        // Last, after every spawn this step asked for, so the bodies the
+        // scene makes take no id a request above counted on.
+        run_bubbles(cx, bubbles_on, state);
+        run_layers(cx, layers_on);
     }
 
     fn describe(&self) -> Vec<Record> {
