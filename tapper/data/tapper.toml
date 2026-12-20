@@ -9709,3 +9709,2273 @@ tiles = ["0-1023"]
 [[room.cells]]
 name = "logo_at"
 tiles = ["358"]
+
+[[room]]
+name = "screen_saloon"
+screen = "screen_saloon"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "t007"
+tiles = ["0x007"]
+
+[[room.cells]]
+name = "t008"
+tiles = ["0x008", "0x016", "0x01c", "0x090"]
+
+[[room.cells]]
+name = "t015"
+tiles = ["0x015"]
+
+[[room.cells]]
+name = "t004"
+tiles = ["0x004"]
+
+[[room.cells]]
+name = "t001"
+tiles = ["0x001"]
+
+[[room.cells]]
+name = "t01b"
+tiles = ["0x01b"]
+
+[[room.cells]]
+name = "t01a"
+tiles = ["0x01a"]
+
+[[room.cells]]
+name = "t017"
+tiles = ["0x017"]
+
+[[room.cells]]
+name = "t018"
+tiles = ["0x018"]
+
+[[room.cells]]
+name = "t019"
+tiles = ["0x019"]
+
+[[room.cells]]
+name = "t011"
+tiles = ["0x011"]
+
+[[room.cells]]
+name = "t012"
+tiles = ["0x012"]
+
+[[room.cells]]
+name = "t013"
+tiles = ["0x013"]
+
+[[room.cells]]
+name = "t014"
+tiles = ["0x014"]
+
+[[room.cells]]
+name = "door"
+tiles = ["0x025-0x02e", "0x05c-0x063"]
+
+[[room.cells]]
+name = "door_floor"
+tiles = ["0x025-0x02e", "0x05c-0x063"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_ctop"
+tiles = ["0x02b", "0x05e"]
+
+[[room.cells]]
+name = "door_cfront"
+tiles = ["0x02c", "0x05f"]
+
+[[room.cells]]
+name = "door_cfoot"
+tiles = ["0x02d", "0x060"]
+
+[[room.cells]]
+name = "door_top"
+tiles = ["0x028"]
+
+[[room.cells]]
+name = "b02b"
+tiles = ["0x02b"]
+
+[[room.cells]]
+name = "b02c"
+tiles = ["0x02c"]
+
+[[room.cells]]
+name = "b02d"
+tiles = ["0x02d"]
+
+[[room.cells]]
+name = "fl027"
+tiles = ["0x027"]
+
+[[room.cells]]
+name = "fl05c"
+tiles = ["0x05c"]
+
+[[room.cells]]
+name = "door_grey"
+tiles = ["0x025-0x026", "0x028-0x02e", "0x05e-0x063"]
+
+[[room.cells]]
+name = "fl05d"
+tiles = ["0x05d"]
+
+[[room.cells]]
+name = "fl062"
+tiles = ["0x062"]
+
+[[room.cells]]
+name = "fl063"
+tiles = ["0x063"]
+
+[[room.cells]]
+name = "fl02e"
+tiles = ["0x02e"]
+
+[[room.cells]]
+name = "top_leaf"
+tiles = ["0x01c"]
+
+[[room.cells]]
+name = "cask"
+tiles = ["0x01d-0x01f", "0x021-0x024"]
+
+[[room.cells]]
+name = "cask_top"
+tiles = ["0x01d"]
+
+[[room.cells]]
+name = "cask_corner"
+tiles = ["0x024"]
+
+[[room.cells]]
+name = "cask_edge"
+tiles = ["0x01d-0x01f", "0x021-0x023"]
+
+[[room.cells]]
+name = "sign"
+tiles = ["0x064-0x08f", "0x00e"]
+
+[[room.cells]]
+name = "sign_at"
+tiles = ["0x064"]
+
+[[room.cells]]
+name = "picture"
+tiles = ["0x094-0x0b6"]
+
+[[room.cells]]
+name = "picture_top"
+tiles = ["0x09b"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.cells]]
+name = "front-1"
+cols = ["0-5"]
+rows = ["4-9"]
+
+[[room.cells]]
+name = "front-2"
+cols = ["0-3"]
+rows = ["10-15"]
+
+[[room.cells]]
+name = "front-3"
+cols = ["4-4"]
+rows = ["10-11"]
+
+[[room.cells]]
+name = "front-4"
+cols = ["0-1"]
+rows = ["16-21"]
+
+[[room.cells]]
+name = "front-5"
+cols = ["2-2"]
+rows = ["16-17"]
+
+[[room.cells]]
+name = "front-6"
+cols = ["0-0"]
+rows = ["22-23"]
+
+[[room.mask]]
+name = "t004"
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+
+[[room]]
+name = "screen_saloon"
+screen = "screen_saloon"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "t007__x1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+
+[[room.cells]]
+name = "t007"
+tiles = ["7"]
+not = ["t007__x1"]
+
+[[room.cells]]
+name = "t008__x1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "t008__x2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "t008__x3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "t008__x4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "t008__x5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "t008__x6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "t008__x7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "t008__x8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "t008__x9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t008__x10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t008__x11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t008__x12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t008__x13"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "t008"
+tiles = ["8-17", "98", "104-109", "115", "140-141"]
+not = ["t008__x1", "t008__x2", "t008__x3", "t008__x4", "t008__x5", "t008__x6", "t008__x7", "t008__x8", "t008__x9", "t008__x10", "t008__x11", "t008__x12", "t008__x13"]
+
+[[room.cells]]
+name = "t015"
+tiles = ["23"]
+
+[[room.cells]]
+name = "t004"
+tiles = ["4"]
+
+[[room.cells]]
+name = "t001"
+tiles = ["2"]
+
+[[room.cells]]
+name = "t01b"
+tiles = ["26"]
+
+[[room.cells]]
+name = "t01a"
+tiles = ["28"]
+
+[[room.cells]]
+name = "t017"
+tiles = ["24"]
+
+[[room.cells]]
+name = "t018"
+tiles = ["25"]
+
+[[room.cells]]
+name = "t019"
+tiles = ["27"]
+
+[[room.cells]]
+name = "t011"
+tiles = ["22"]
+
+[[room.cells]]
+name = "t012"
+tiles = ["21"]
+
+[[room.cells]]
+name = "t013"
+tiles = ["20"]
+
+[[room.cells]]
+name = "t014"
+tiles = ["19"]
+
+[[room.cells]]
+name = "door"
+tiles = ["38-97", "99-100"]
+
+[[room.cells]]
+name = "door__1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+
+[[room.cells]]
+name = "door_floor"
+tiles = ["38-97", "99-100"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_floor__1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_ctop"
+tiles = ["44", "95"]
+
+[[room.cells]]
+name = "door_cfront"
+tiles = ["45", "96"]
+
+[[room.cells]]
+name = "door_cfoot"
+tiles = ["46", "97"]
+
+[[room.cells]]
+name = "door_top"
+tiles = ["41"]
+
+[[room.cells]]
+name = "b02b"
+tiles = ["44"]
+
+[[room.cells]]
+name = "b02c"
+tiles = ["45"]
+
+[[room.cells]]
+name = "b02d"
+tiles = ["46"]
+
+[[room.cells]]
+name = "fl027"
+tiles = ["40", "92"]
+
+[[room.cells]]
+name = "fl05c"
+tiles = ["93"]
+
+[[room.cells]]
+name = "door_grey"
+tiles = ["38-39", "41-91", "95-97", "99-100"]
+
+[[room.cells]]
+name = "door_grey__1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+
+[[room.cells]]
+name = "fl05d"
+tiles = ["94"]
+
+[[room.cells]]
+name = "fl062"
+tiles = ["99"]
+
+[[room.cells]]
+name = "fl063"
+tiles = ["100"]
+
+[[room.cells]]
+name = "fl02e"
+tiles = ["47"]
+
+[[room.cells]]
+name = "top_leaf"
+tiles = ["98"]
+
+[[room.cells]]
+name = "cask"
+tiles = ["30-37"]
+
+[[room.cells]]
+name = "cask_top"
+tiles = ["30"]
+
+[[room.cells]]
+name = "cask_corner"
+tiles = ["37"]
+
+[[room.cells]]
+name = "cask_edge"
+tiles = ["30-36"]
+
+[[room.cells]]
+name = "sign"
+tiles = ["110-114", "116-139", "142", "1015-1017"]
+
+[[room.cells]]
+name = "sign__1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__13"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "sign_at"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "picture"
+tiles = ["143-177"]
+
+[[room.cells]]
+name = "picture_top"
+tiles = ["143"]
+
+[[room.cells]]
+name = "t001__n"
+not = ["t001"]
+
+[[room.cells]]
+name = "t001__m1"
+tiles = ["2"]
+cols = ["9-19"]
+rows = ["7"]
+
+[[room.cells]]
+name = "t001__m2"
+tiles = ["2"]
+cols = ["7-21"]
+rows = ["13"]
+
+[[room.cells]]
+name = "t001__m3"
+tiles = ["2"]
+cols = ["5-23"]
+rows = ["19"]
+
+[[room.cells]]
+name = "t001__m4"
+tiles = ["2"]
+cols = ["3-25"]
+rows = ["25"]
+
+[[room.cells]]
+name = "t001__s"
+not = ["t001__n", "t001__m1", "t001__m2", "t001__m3", "t001__m4"]
+
+[[room.cells]]
+name = "t001__d"
+not = ["t001__n", "t001__s"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.cells]]
+name = "front-1"
+cols = ["0-5"]
+rows = ["4-9"]
+
+[[room.cells]]
+name = "front-2"
+cols = ["0-3"]
+rows = ["10-15"]
+
+[[room.cells]]
+name = "front-3"
+cols = ["4-4"]
+rows = ["10-11"]
+
+[[room.cells]]
+name = "front-4"
+cols = ["0-1"]
+rows = ["16-21"]
+
+[[room.cells]]
+name = "front-5"
+cols = ["2-2"]
+rows = ["16-17"]
+
+[[room.cells]]
+name = "front-6"
+cols = ["0-0"]
+rows = ["22-23"]
+
+[[room.mask]]
+name = "t004"
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+
+[[room]]
+name = "screen_a5a1"
+screen = "screen_a5a1"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "t007"
+tiles = ["0x007"]
+
+[[room.cells]]
+name = "t008"
+tiles = ["0x008", "0x016", "0x01c", "0x090"]
+
+[[room.cells]]
+name = "t015"
+tiles = ["0x015"]
+
+[[room.cells]]
+name = "t004"
+tiles = ["0x004"]
+
+[[room.cells]]
+name = "t001"
+tiles = ["0x001"]
+
+[[room.cells]]
+name = "t01b"
+tiles = ["0x01b"]
+
+[[room.cells]]
+name = "t01a"
+tiles = ["0x01a"]
+
+[[room.cells]]
+name = "t017"
+tiles = ["0x017"]
+
+[[room.cells]]
+name = "t018"
+tiles = ["0x018"]
+
+[[room.cells]]
+name = "t019"
+tiles = ["0x019"]
+
+[[room.cells]]
+name = "t011"
+tiles = ["0x011"]
+
+[[room.cells]]
+name = "t012"
+tiles = ["0x012"]
+
+[[room.cells]]
+name = "t013"
+tiles = ["0x013"]
+
+[[room.cells]]
+name = "t014"
+tiles = ["0x014"]
+
+[[room.cells]]
+name = "door"
+tiles = ["0x025-0x02e", "0x05c-0x063"]
+
+[[room.cells]]
+name = "door_floor"
+tiles = ["0x025-0x02e", "0x05c-0x063"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_ctop"
+tiles = ["0x02b", "0x05e"]
+
+[[room.cells]]
+name = "door_cfront"
+tiles = ["0x02c", "0x05f"]
+
+[[room.cells]]
+name = "door_cfoot"
+tiles = ["0x02d", "0x060"]
+
+[[room.cells]]
+name = "door_top"
+tiles = ["0x028"]
+
+[[room.cells]]
+name = "b02b"
+tiles = ["0x02b"]
+
+[[room.cells]]
+name = "b02c"
+tiles = ["0x02c"]
+
+[[room.cells]]
+name = "b02d"
+tiles = ["0x02d"]
+
+[[room.cells]]
+name = "fl027"
+tiles = ["0x027"]
+
+[[room.cells]]
+name = "fl05c"
+tiles = ["0x05c"]
+
+[[room.cells]]
+name = "door_grey"
+tiles = ["0x025-0x026", "0x028-0x02e", "0x05e-0x063"]
+
+[[room.cells]]
+name = "fl05d"
+tiles = ["0x05d"]
+
+[[room.cells]]
+name = "fl062"
+tiles = ["0x062"]
+
+[[room.cells]]
+name = "fl063"
+tiles = ["0x063"]
+
+[[room.cells]]
+name = "fl02e"
+tiles = ["0x02e"]
+
+[[room.cells]]
+name = "top_leaf"
+tiles = ["0x01c"]
+
+[[room.cells]]
+name = "cask"
+tiles = ["0x01d-0x01f", "0x021-0x024"]
+
+[[room.cells]]
+name = "cask_top"
+tiles = ["0x01d"]
+
+[[room.cells]]
+name = "cask_corner"
+tiles = ["0x024"]
+
+[[room.cells]]
+name = "cask_edge"
+tiles = ["0x01d-0x01f", "0x021-0x023"]
+
+[[room.cells]]
+name = "sign"
+tiles = ["0x064-0x08f", "0x00e"]
+
+[[room.cells]]
+name = "sign_at"
+tiles = ["0x064"]
+
+[[room.cells]]
+name = "picture"
+tiles = ["0x094-0x0b6"]
+
+[[room.cells]]
+name = "picture_top"
+tiles = ["0x09b"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.cells]]
+name = "front-1"
+cols = ["0-5"]
+rows = ["4-9"]
+
+[[room.cells]]
+name = "front-2"
+cols = ["0-3"]
+rows = ["10-15"]
+
+[[room.cells]]
+name = "front-3"
+cols = ["4-4"]
+rows = ["10-11"]
+
+[[room.cells]]
+name = "front-4"
+cols = ["0-1"]
+rows = ["16-21"]
+
+[[room.cells]]
+name = "front-5"
+cols = ["2-2"]
+rows = ["16-17"]
+
+[[room.cells]]
+name = "front-6"
+cols = ["0-0"]
+rows = ["22-23"]
+
+[[room.mask]]
+name = "t004"
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+
+[[room]]
+name = "screen_a5a1"
+screen = "screen_a5a1"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "t007__x1"
+tiles = ["7"]
+cols = ["26"]
+rows = ["12"]
+
+[[room.cells]]
+name = "t007"
+tiles = ["7"]
+not = ["t007__x1"]
+
+[[room.cells]]
+name = "t008__x1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "t008__x2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "t008__x3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "t008__x4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "t008__x5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "t008__x6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "t008__x7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "t008__x8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "t008__x9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t008__x10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t008__x11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t008__x12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t008__x13"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "t008"
+tiles = ["8-17", "98", "104-109", "115", "140-141"]
+not = ["t008__x1", "t008__x2", "t008__x3", "t008__x4", "t008__x5", "t008__x6", "t008__x7", "t008__x8", "t008__x9", "t008__x10", "t008__x11", "t008__x12", "t008__x13"]
+
+[[room.cells]]
+name = "t015"
+tiles = ["23"]
+
+[[room.cells]]
+name = "t004"
+tiles = ["4"]
+
+[[room.cells]]
+name = "t001"
+tiles = ["2"]
+
+[[room.cells]]
+name = "t01b"
+tiles = ["26"]
+
+[[room.cells]]
+name = "t01a"
+tiles = ["28"]
+
+[[room.cells]]
+name = "t017"
+tiles = ["24"]
+
+[[room.cells]]
+name = "t018"
+tiles = ["25"]
+
+[[room.cells]]
+name = "t019"
+tiles = ["27"]
+
+[[room.cells]]
+name = "t011"
+tiles = ["22"]
+
+[[room.cells]]
+name = "t012"
+tiles = ["21"]
+
+[[room.cells]]
+name = "t013"
+tiles = ["20"]
+
+[[room.cells]]
+name = "t014"
+tiles = ["19"]
+
+[[room.cells]]
+name = "door"
+tiles = ["38-97", "99-100"]
+
+[[room.cells]]
+name = "door__1"
+tiles = ["7"]
+cols = ["26"]
+rows = ["12"]
+
+[[room.cells]]
+name = "door_floor"
+tiles = ["38-97", "99-100"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_floor__1"
+tiles = ["7"]
+cols = ["26"]
+rows = ["12"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_ctop"
+tiles = ["44", "95"]
+
+[[room.cells]]
+name = "door_cfront"
+tiles = ["45", "96"]
+
+[[room.cells]]
+name = "door_cfoot"
+tiles = ["46", "97"]
+
+[[room.cells]]
+name = "door_top"
+tiles = ["41"]
+
+[[room.cells]]
+name = "b02b"
+tiles = ["44"]
+
+[[room.cells]]
+name = "b02c"
+tiles = ["45"]
+
+[[room.cells]]
+name = "b02d"
+tiles = ["46"]
+
+[[room.cells]]
+name = "fl027"
+tiles = ["40"]
+
+[[room.cells]]
+name = "fl027__1"
+tiles = ["39"]
+cols = ["6"]
+rows = ["10"]
+
+[[room.cells]]
+name = "fl027__2"
+tiles = ["39"]
+cols = ["26"]
+rows = ["16"]
+
+[[room.cells]]
+name = "fl027__3"
+tiles = ["39"]
+cols = ["2"]
+rows = ["22"]
+
+[[room.cells]]
+name = "fl05c"
+tiles = ["93"]
+
+[[room.cells]]
+name = "door_grey__x1"
+tiles = ["39"]
+cols = ["6"]
+rows = ["10"]
+
+[[room.cells]]
+name = "door_grey__x2"
+tiles = ["39"]
+cols = ["26"]
+rows = ["16"]
+
+[[room.cells]]
+name = "door_grey__x3"
+tiles = ["39"]
+cols = ["2"]
+rows = ["22"]
+
+[[room.cells]]
+name = "door_grey"
+tiles = ["38-39", "41-47", "95-97", "99-100"]
+not = ["door_grey__x1", "door_grey__x2", "door_grey__x3"]
+
+[[room.cells]]
+name = "door_grey__1"
+tiles = ["7"]
+cols = ["26"]
+rows = ["12"]
+not = ["door_grey__x1", "door_grey__x2", "door_grey__x3"]
+
+[[room.cells]]
+name = "fl05d"
+tiles = ["94"]
+
+[[room.cells]]
+name = "fl062"
+tiles = ["99"]
+
+[[room.cells]]
+name = "fl063"
+tiles = ["100"]
+
+[[room.cells]]
+name = "fl02e"
+tiles = ["47"]
+
+[[room.cells]]
+name = "top_leaf"
+tiles = ["98"]
+
+[[room.cells]]
+name = "cask"
+tiles = ["30-37"]
+
+[[room.cells]]
+name = "cask_top"
+tiles = ["30"]
+
+[[room.cells]]
+name = "cask_corner"
+tiles = ["37"]
+
+[[room.cells]]
+name = "cask_edge"
+tiles = ["30-36"]
+
+[[room.cells]]
+name = "sign"
+tiles = ["110-114", "116-139", "142", "1015-1017"]
+
+[[room.cells]]
+name = "sign__1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__13"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "sign_at"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "picture"
+tiles = ["143-177"]
+
+[[room.cells]]
+name = "picture_top"
+tiles = ["143"]
+
+[[room.cells]]
+name = "t004__n"
+not = ["t004"]
+
+[[room.cells]]
+name = "t004__m1"
+tiles = ["4"]
+cols = ["21"]
+rows = ["7"]
+
+[[room.cells]]
+name = "t004__m2"
+tiles = ["4"]
+cols = ["21-22"]
+rows = ["8"]
+
+[[room.cells]]
+name = "t004__m3"
+tiles = ["4"]
+cols = ["21-22"]
+rows = ["9"]
+
+[[room.cells]]
+name = "t004__m4"
+tiles = ["4"]
+cols = ["6-24"]
+rows = ["16"]
+
+[[room.cells]]
+name = "t004__m5"
+tiles = ["4"]
+cols = ["6-25"]
+rows = ["17"]
+
+[[room.cells]]
+name = "t004__m6"
+tiles = ["4"]
+cols = ["6-25"]
+rows = ["18"]
+
+[[room.cells]]
+name = "t004__m7"
+tiles = ["4"]
+cols = ["25"]
+rows = ["19"]
+
+[[room.cells]]
+name = "t004__m8"
+tiles = ["4"]
+cols = ["25-26"]
+rows = ["20"]
+
+[[room.cells]]
+name = "t004__m9"
+tiles = ["4"]
+cols = ["25-26"]
+rows = ["21"]
+
+[[room.cells]]
+name = "t004__s"
+not = ["t004__n", "t004__m1", "t004__m2", "t004__m3", "t004__m4", "t004__m5", "t004__m6", "t004__m7", "t004__m8", "t004__m9"]
+
+[[room.cells]]
+name = "t004__d"
+not = ["t004__n", "t004__s"]
+
+[[room.cells]]
+name = "t001__n"
+not = ["t001"]
+
+[[room.cells]]
+name = "t001__m1"
+tiles = ["2"]
+cols = ["9-19"]
+rows = ["7"]
+
+[[room.cells]]
+name = "t001__m2"
+tiles = ["2"]
+cols = ["5-23"]
+rows = ["19"]
+
+[[room.cells]]
+name = "t001__s"
+not = ["t001__n", "t001__m1", "t001__m2"]
+
+[[room.cells]]
+name = "t001__d"
+not = ["t001__n", "t001__s"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.cells]]
+name = "front-1"
+cols = ["0-5"]
+rows = ["4-9"]
+
+[[room.cells]]
+name = "front-2"
+cols = ["0-3"]
+rows = ["10-15"]
+
+[[room.cells]]
+name = "front-3"
+cols = ["4-4"]
+rows = ["10-11"]
+
+[[room.cells]]
+name = "front-4"
+cols = ["0-1"]
+rows = ["16-21"]
+
+[[room.cells]]
+name = "front-5"
+cols = ["2-2"]
+rows = ["16-17"]
+
+[[room.cells]]
+name = "front-6"
+cols = ["0-0"]
+rows = ["22-23"]
+
+[[room.mask]]
+name = "t004"
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+
+[[room]]
+name = "screen_9e21"
+screen = "screen_9e21"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "t007"
+tiles = ["0x007"]
+
+[[room.cells]]
+name = "t008"
+tiles = ["0x008", "0x016", "0x01c", "0x090"]
+
+[[room.cells]]
+name = "t015"
+tiles = ["0x015"]
+
+[[room.cells]]
+name = "t004"
+tiles = ["0x004"]
+
+[[room.cells]]
+name = "t001"
+tiles = ["0x001"]
+
+[[room.cells]]
+name = "t01b"
+tiles = ["0x01b"]
+
+[[room.cells]]
+name = "t01a"
+tiles = ["0x01a"]
+
+[[room.cells]]
+name = "t017"
+tiles = ["0x017"]
+
+[[room.cells]]
+name = "t018"
+tiles = ["0x018"]
+
+[[room.cells]]
+name = "t019"
+tiles = ["0x019"]
+
+[[room.cells]]
+name = "t011"
+tiles = ["0x011"]
+
+[[room.cells]]
+name = "t012"
+tiles = ["0x012"]
+
+[[room.cells]]
+name = "t013"
+tiles = ["0x013"]
+
+[[room.cells]]
+name = "t014"
+tiles = ["0x014"]
+
+[[room.cells]]
+name = "door"
+tiles = ["0x025-0x02e", "0x05c-0x063"]
+
+[[room.cells]]
+name = "door_floor"
+tiles = ["0x025-0x02e", "0x05c-0x063"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_ctop"
+tiles = ["0x02b", "0x05e"]
+
+[[room.cells]]
+name = "door_cfront"
+tiles = ["0x02c", "0x05f"]
+
+[[room.cells]]
+name = "door_cfoot"
+tiles = ["0x02d", "0x060"]
+
+[[room.cells]]
+name = "door_top"
+tiles = ["0x028"]
+
+[[room.cells]]
+name = "b02b"
+tiles = ["0x02b"]
+
+[[room.cells]]
+name = "b02c"
+tiles = ["0x02c"]
+
+[[room.cells]]
+name = "b02d"
+tiles = ["0x02d"]
+
+[[room.cells]]
+name = "fl027"
+tiles = ["0x027"]
+
+[[room.cells]]
+name = "fl05c"
+tiles = ["0x05c"]
+
+[[room.cells]]
+name = "door_grey"
+tiles = ["0x025-0x026", "0x028-0x02e", "0x05e-0x063"]
+
+[[room.cells]]
+name = "fl05d"
+tiles = ["0x05d"]
+
+[[room.cells]]
+name = "fl062"
+tiles = ["0x062"]
+
+[[room.cells]]
+name = "fl063"
+tiles = ["0x063"]
+
+[[room.cells]]
+name = "fl02e"
+tiles = ["0x02e"]
+
+[[room.cells]]
+name = "top_leaf"
+tiles = ["0x01c"]
+
+[[room.cells]]
+name = "cask"
+tiles = ["0x01d-0x01f", "0x021-0x024"]
+
+[[room.cells]]
+name = "cask_top"
+tiles = ["0x01d"]
+
+[[room.cells]]
+name = "cask_corner"
+tiles = ["0x024"]
+
+[[room.cells]]
+name = "cask_edge"
+tiles = ["0x01d-0x01f", "0x021-0x023"]
+
+[[room.cells]]
+name = "sign"
+tiles = ["0x064-0x08f", "0x00e"]
+
+[[room.cells]]
+name = "sign_at"
+tiles = ["0x064"]
+
+[[room.cells]]
+name = "picture"
+tiles = ["0x094-0x0b6"]
+
+[[room.cells]]
+name = "picture_top"
+tiles = ["0x09b"]
+
+[[room.cells]]
+name = "figure"
+tiles = ["0x251-0x260"]
+
+[[room.cells]]
+name = "figure_top"
+tiles = ["0x256"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.cells]]
+name = "front-1"
+cols = ["25-25"]
+rows = ["4-9"]
+
+[[room.cells]]
+name = "front-2"
+cols = ["24-24"]
+rows = ["4-5"]
+
+[[room.cells]]
+name = "front-3"
+cols = ["0-4"]
+rows = ["10-11"]
+
+[[room.cells]]
+name = "front-4"
+cols = ["0-3"]
+rows = ["12-15"]
+
+[[room.cells]]
+name = "front-5"
+cols = ["28-31"]
+rows = ["16-17"]
+
+[[room.cells]]
+name = "front-6"
+cols = ["29-31"]
+rows = ["18-21"]
+
+[[room.mask]]
+name = "t004"
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+
+[[room]]
+name = "screen_9e21"
+screen = "screen_9e21"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "t007__x1"
+tiles = ["7"]
+cols = ["26"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t007__x2"
+tiles = ["7"]
+cols = ["27"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t007__x3"
+tiles = ["7"]
+cols = ["28"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t007__x4"
+tiles = ["7"]
+cols = ["29"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t007__x5"
+tiles = ["7"]
+cols = ["30"]
+rows = ["6"]
+
+[[room.cells]]
+name = "t007__x6"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+
+[[room.cells]]
+name = "t007"
+tiles = ["7", "713", "718-721"]
+not = ["t007__x1", "t007__x2", "t007__x3", "t007__x4", "t007__x5", "t007__x6"]
+
+[[room.cells]]
+name = "t008__x1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "t008__x2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "t008__x3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "t008__x4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "t008__x5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "t008__x6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "t008__x7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "t008__x8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "t008__x9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t008__x10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "t008__x11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t008__x12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "t008__x13"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "t008"
+tiles = ["8-17", "98", "104-109", "115", "140-141"]
+not = ["t008__x1", "t008__x2", "t008__x3", "t008__x4", "t008__x5", "t008__x6", "t008__x7", "t008__x8", "t008__x9", "t008__x10", "t008__x11", "t008__x12", "t008__x13"]
+
+[[room.cells]]
+name = "t015"
+tiles = ["23"]
+
+[[room.cells]]
+name = "t004"
+tiles = ["4"]
+
+[[room.cells]]
+name = "t001"
+tiles = ["2"]
+
+[[room.cells]]
+name = "t01b"
+tiles = ["26"]
+
+[[room.cells]]
+name = "t01a"
+tiles = ["28"]
+
+[[room.cells]]
+name = "t017"
+tiles = ["24"]
+
+[[room.cells]]
+name = "t018"
+tiles = ["25"]
+
+[[room.cells]]
+name = "t019"
+tiles = ["27"]
+
+[[room.cells]]
+name = "t011"
+tiles = ["22"]
+
+[[room.cells]]
+name = "t012"
+tiles = ["21"]
+
+[[room.cells]]
+name = "t013"
+tiles = ["20"]
+
+[[room.cells]]
+name = "t014"
+tiles = ["19"]
+
+[[room.cells]]
+name = "door"
+tiles = ["38-97", "99-100"]
+
+[[room.cells]]
+name = "door__1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+
+[[room.cells]]
+name = "door_floor"
+tiles = ["38-97", "99-100"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_floor__1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]
+share = 25
+
+[[room.cells]]
+name = "door_ctop"
+tiles = ["44", "95"]
+
+[[room.cells]]
+name = "door_cfront"
+tiles = ["45", "96"]
+
+[[room.cells]]
+name = "door_cfoot"
+tiles = ["46", "97"]
+
+[[room.cells]]
+name = "door_top"
+tiles = ["41"]
+
+[[room.cells]]
+name = "b02b"
+tiles = ["44"]
+
+[[room.cells]]
+name = "b02c"
+tiles = ["45"]
+
+[[room.cells]]
+name = "b02d"
+tiles = ["46"]
+
+[[room.cells]]
+name = "fl027"
+tiles = ["40"]
+
+[[room.cells]]
+name = "fl027__1"
+tiles = ["39"]
+cols = ["24"]
+rows = ["10"]
+
+[[room.cells]]
+name = "fl027__2"
+tiles = ["39"]
+cols = ["4"]
+rows = ["16"]
+
+[[room.cells]]
+name = "fl027__3"
+tiles = ["39"]
+cols = ["28"]
+rows = ["22"]
+
+[[room.cells]]
+name = "fl05c"
+tiles = ["93"]
+
+[[room.cells]]
+name = "door_grey__x1"
+tiles = ["39"]
+cols = ["24"]
+rows = ["10"]
+
+[[room.cells]]
+name = "door_grey__x2"
+tiles = ["39"]
+cols = ["4"]
+rows = ["16"]
+
+[[room.cells]]
+name = "door_grey__x3"
+tiles = ["39"]
+cols = ["28"]
+rows = ["22"]
+
+[[room.cells]]
+name = "door_grey"
+tiles = ["38-39", "41-47", "95-97", "99-100"]
+not = ["door_grey__x1", "door_grey__x2", "door_grey__x3"]
+
+[[room.cells]]
+name = "door_grey__1"
+tiles = ["7"]
+cols = ["4"]
+rows = ["12"]
+not = ["door_grey__x1", "door_grey__x2", "door_grey__x3"]
+
+[[room.cells]]
+name = "fl05d"
+tiles = ["94"]
+
+[[room.cells]]
+name = "fl062"
+tiles = ["99"]
+
+[[room.cells]]
+name = "fl063"
+tiles = ["100"]
+
+[[room.cells]]
+name = "fl02e"
+tiles = ["47"]
+
+[[room.cells]]
+name = "top_leaf"
+tiles = ["98"]
+
+[[room.cells]]
+name = "cask"
+tiles = ["30-37"]
+
+[[room.cells]]
+name = "cask_top"
+tiles = ["30"]
+
+[[room.cells]]
+name = "cask_corner"
+tiles = ["37"]
+
+[[room.cells]]
+name = "cask_edge"
+tiles = ["30-36"]
+
+[[room.cells]]
+name = "sign"
+tiles = ["110-114", "116-139", "142", "1015-1017"]
+
+[[room.cells]]
+name = "sign__1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__2"
+tiles = ["8"]
+cols = ["11"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__3"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__4"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__5"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__6"
+tiles = ["8"]
+cols = ["11"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__7"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__8"
+tiles = ["8"]
+cols = ["11"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__9"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__10"
+tiles = ["8"]
+cols = ["11"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__11"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__12"
+tiles = ["8"]
+cols = ["11"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__13"
+tiles = ["8"]
+cols = ["18"]
+rows = ["6"]
+
+[[room.cells]]
+name = "sign_at"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "picture"
+tiles = ["143-177"]
+
+[[room.cells]]
+name = "picture_top"
+tiles = ["143"]
+
+[[room.cells]]
+name = "figure"
+tiles = ["677-712", "714-717"]
+
+[[room.cells]]
+name = "figure__1"
+tiles = ["7"]
+cols = ["26"]
+rows = ["4"]
+
+[[room.cells]]
+name = "figure__2"
+tiles = ["7"]
+cols = ["27"]
+rows = ["4"]
+
+[[room.cells]]
+name = "figure__3"
+tiles = ["7"]
+cols = ["28"]
+rows = ["5"]
+
+[[room.cells]]
+name = "figure__4"
+tiles = ["7"]
+cols = ["29"]
+rows = ["5"]
+
+[[room.cells]]
+name = "figure__5"
+tiles = ["7"]
+cols = ["30"]
+rows = ["6"]
+
+[[room.cells]]
+name = "figure_top"
+tiles = ["711"]
+
+[[room.cells]]
+name = "t008__n"
+not = ["t008"]
+
+[[room.cells]]
+name = "t008__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["6"]
+
+[[room.cells]]
+name = "t008__s"
+not = ["t008__n", "t008__m1"]
+
+[[room.cells]]
+name = "t008__d"
+not = ["t008__n", "t008__s"]
+
+[[room.cells]]
+name = "t004__n"
+not = ["t004"]
+
+[[room.cells]]
+name = "t004__m1"
+tiles = ["4"]
+cols = ["9"]
+rows = ["7"]
+
+[[room.cells]]
+name = "t004__m2"
+tiles = ["4"]
+cols = ["8-9"]
+rows = ["8"]
+
+[[room.cells]]
+name = "t004__m3"
+tiles = ["4"]
+cols = ["8-9"]
+rows = ["9"]
+
+[[room.cells]]
+name = "t004__m4"
+tiles = ["4"]
+cols = ["6-24"]
+rows = ["16"]
+
+[[room.cells]]
+name = "t004__m5"
+tiles = ["4"]
+cols = ["6-24"]
+rows = ["17"]
+
+[[room.cells]]
+name = "t004__m6"
+tiles = ["4"]
+cols = ["6-24"]
+rows = ["18"]
+
+[[room.cells]]
+name = "t004__m7"
+tiles = ["4"]
+cols = ["5"]
+rows = ["19"]
+
+[[room.cells]]
+name = "t004__m8"
+tiles = ["4"]
+cols = ["4-5"]
+rows = ["20"]
+
+[[room.cells]]
+name = "t004__m9"
+tiles = ["4"]
+cols = ["4-5"]
+rows = ["21"]
+
+[[room.cells]]
+name = "t004__s"
+not = ["t004__n", "t004__m1", "t004__m2", "t004__m3", "t004__m4", "t004__m5", "t004__m6", "t004__m7", "t004__m8", "t004__m9"]
+
+[[room.cells]]
+name = "t004__d"
+not = ["t004__n", "t004__s"]
+
+[[room.cells]]
+name = "t001__n"
+not = ["t001"]
+
+[[room.cells]]
+name = "t001__m1"
+tiles = ["2"]
+cols = ["7-21"]
+rows = ["13"]
+
+[[room.cells]]
+name = "t001__m2"
+tiles = ["2"]
+cols = ["3-25"]
+rows = ["25"]
+
+[[room.cells]]
+name = "t001__s"
+not = ["t001__n", "t001__m1", "t001__m2"]
+
+[[room.cells]]
+name = "t001__d"
+not = ["t001__n", "t001__s"]
+
+[[room.cells]]
+name = "sign__1__n"
+not = ["sign__1"]
+
+[[room.cells]]
+name = "sign__1__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["0"]
+
+[[room.cells]]
+name = "sign__1__s"
+not = ["sign__1__n", "sign__1__m1"]
+
+[[room.cells]]
+name = "sign__1__d"
+not = ["sign__1__n", "sign__1__s"]
+
+[[room.cells]]
+name = "sign__3__n"
+not = ["sign__3"]
+
+[[room.cells]]
+name = "sign__3__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign__3__s"
+not = ["sign__3__n", "sign__3__m1"]
+
+[[room.cells]]
+name = "sign__3__d"
+not = ["sign__3__n", "sign__3__s"]
+
+[[room.cells]]
+name = "sign__5__n"
+not = ["sign__5"]
+
+[[room.cells]]
+name = "sign__5__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["2"]
+
+[[room.cells]]
+name = "sign__5__s"
+not = ["sign__5__n", "sign__5__m1"]
+
+[[room.cells]]
+name = "sign__5__d"
+not = ["sign__5__n", "sign__5__s"]
+
+[[room.cells]]
+name = "sign__7__n"
+not = ["sign__7"]
+
+[[room.cells]]
+name = "sign__7__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["3"]
+
+[[room.cells]]
+name = "sign__7__s"
+not = ["sign__7__n", "sign__7__m1"]
+
+[[room.cells]]
+name = "sign__7__d"
+not = ["sign__7__n", "sign__7__s"]
+
+[[room.cells]]
+name = "sign__9__n"
+not = ["sign__9"]
+
+[[room.cells]]
+name = "sign__9__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["4"]
+
+[[room.cells]]
+name = "sign__9__s"
+not = ["sign__9__n", "sign__9__m1"]
+
+[[room.cells]]
+name = "sign__9__d"
+not = ["sign__9__n", "sign__9__s"]
+
+[[room.cells]]
+name = "sign__11__n"
+not = ["sign__11"]
+
+[[room.cells]]
+name = "sign__11__m1"
+tiles = ["8"]
+cols = ["10"]
+rows = ["5"]
+
+[[room.cells]]
+name = "sign__11__s"
+not = ["sign__11__n", "sign__11__m1"]
+
+[[room.cells]]
+name = "sign__11__d"
+not = ["sign__11__n", "sign__11__s"]
+
+[[room.cells]]
+name = "sign_at__at1_wallpic00"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign_at__at1_walllamp_l"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "sign_at__at1_walllamp_r"
+tiles = ["8"]
+cols = ["11"]
+rows = ["1"]
+
+[[room.cells]]
+name = "bar_ends_cells"
+
+[[room.cells]]
+name = "front-1"
+cols = ["25-25"]
+rows = ["4-9"]
+
+[[room.cells]]
+name = "front-2"
+cols = ["24-24"]
+rows = ["4-5"]
+
+[[room.cells]]
+name = "front-3"
+cols = ["0-4"]
+rows = ["10-11"]
+
+[[room.cells]]
+name = "front-4"
+cols = ["0-3"]
+rows = ["12-15"]
+
+[[room.cells]]
+name = "front-5"
+cols = ["28-31"]
+rows = ["16-17"]
+
+[[room.cells]]
+name = "front-6"
+cols = ["29-31"]
+rows = ["18-21"]
+
+[[room.mask]]
+name = "t004"
+colors = ["min>0+50", "r>b-20", "b>r-20", "r>g-20"]

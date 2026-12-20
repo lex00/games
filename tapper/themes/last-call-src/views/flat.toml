@@ -1,4 +1,9 @@
 format = "gp-view 1"
 name = "flat"
 kind = "flat"
-note = "The view the rooms in pieces need. No lane yet: no actor has a place, so every body is drawn in its turn, as before."
+note = "The view the rooms in pieces need. Its one lane is where the walls beside the saloon doorways stand, nearest of all. No actor has a place, so every body is drawn in its turn, as before."
+
+[[lane]]
+lane = 0
+origin = [0, 0]
+along = [1, 0]
