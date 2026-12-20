@@ -5063,20 +5063,6 @@ fn lost_pose(cx: &mut ExtCx<'_>, pb: &mut gp_sim::world::Body, table: &str, star
     }
 }
 
-/// $5512, a game's first level: the six sprites $5567 copies into the
-/// customer slots from $55DC (y, flags, picture, x each), as bodies of
-/// kind legend. tapper_bars' own table instr_objects holds them.
-fn legend_spawn(cx: &ExtCx<'_>, spawn: &mut Vec<gp_sim::world::Body>) {
-    let Some(lk) = cx.kind("legend") else { return };
-    let objs = cx.table("instr_objects").to_vec();
-    for o in objs.chunks(4).filter(|o| o.len() == 4 && o[0] != 0) {
-        let mut b = gp_sim::systems::new_body(cx.spec, cx.world, lk, Fx::from_int(o[3]), Fx::from_int(o[0]), false);
-        b.ext[1] = o[1];
-        b.ext[2] = o[2];
-        spawn.push(b);
-    }
-}
-
 /// The bartender above GET READY TO SERVE ($5404): `Some(false)` his
 /// pose at the tap as $543D sets it, `Some(true)` the one $5489 sets 30
 /// frames on, `None` all six objects emptied ($54DB's $5F31). The
@@ -6773,13 +6759,6 @@ impl Ext for Bars {
             // (tapper.poweron.001 frames 1340 and 1341, 2769 and 2770, 3270
             // and 3271).
             cx.set_counter("intro", 2);
-            // $5512's six sprites ($5567, on the intro's frame 2): the
-            // screen shows objects a frame on, so they are made here to be
-            // seen on that frame (tapper.start.001 frame 2, tapper.die.001
-            // 133).
-            if cleared == 0 {
-                legend_spawn(cx, &mut end_spawn);
-            }
             let at = if cleared < 26 { cleared } else { in13 + 13 };
             let layouts = flow_table(cx, "layouts");
             if let Some(&l) = layouts.get(usize::try_from(at).unwrap_or(0)) {
@@ -6815,24 +6794,6 @@ impl Ext for Bars {
             }
             if cx.counter("intro") != Some(shown) {
                 cx.set_counter("intro", shown);
-            }
-            // $5512, a game's first level: on the intro's frame 2 it copies
-            // six sprites into the customer slots ($5567, from $55DC: y,
-            // flags, picture, x each; made on the setup's frame, above),
-            // and 100 frames on ($5575) $5F31 empties them. The screen
-            // shows objects a frame on, and the original's is without them
-            // 100 frames after the setup's (tapper.start.001 frame 101), so
-            // they go on the frame before, the count 101 (a frame ahead).
-            if cleared == 0
-                && let Some(lk) = cx.kind("legend")
-            {
-                if intro == 101 || intro == 0 {
-                    let ids: Vec<usize> =
-                        cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == lk).map(|(i, _)| i).collect();
-                    for id in ids {
-                        cx.remove(id);
-                    }
-                }
             }
             // $5404's bartender at the tap above GET READY TO SERVE: 35
             // frames before the stage ($543D, after its wait of 2), the

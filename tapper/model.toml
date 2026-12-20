@@ -3729,7 +3729,7 @@ x = 0
 y = 0
 
 [entities.legend]
-description = "A sprite of the first level's instructions ($5512): the six objects it copies into the customer slots from $55DC (y, flags, picture, x), shown for its 100 frames until $5F31 empties them. Word 1 is the flags, word 2 the picture; tapper_bars puts them in and takes them away. Drawn, never compared"
+description = "A sprite of the first level's instructions ($5512): the six objects it copies into the customer slots from $55DC (y, flags, picture, x), shown for its 100 frames until $5F31 empties them. No body: present.board.groups draws the six from the table while the counter intro says so, named as this entity's sprites"
 role = "npc"
 size = [16, 16]
 
@@ -39537,6 +39537,29 @@ description = "1 once this game over's score is in the high scores' table ($2C1A
 [present.screen]
 size = [512, 480]
 
+[present.board]
+sprites_lag = 1
+
+[[present.board.groups]]
+entity = "legend"
+count = 6
+rows = "instr_objects"
+
+[[present.board.groups.while]]
+counter = "cleared"
+cmp = "=="
+value = 0
+
+[[present.board.groups.while]]
+counter = "intro"
+cmp = ">="
+value = 3
+
+[[present.board.groups.while]]
+counter = "intro"
+cmp = "<="
+value = 101
+
 [evidence."assets.arrivals"]
 source = "observed"
 confidence = 80
@@ -41853,6 +41876,14 @@ note = "A placeholder from gp game new: nothing here is measured yet"
 source = "inferred"
 confidence = 0
 note = "A placeholder from gp game new: nothing here is measured yet"
+
+[evidence."present.board"]
+source = "observed"
+confidence = 70
+note = "$5512 ($541D, E4A8 0): $5567 copies the six sprites of $55DC into sprite RAM on the intro's frame 2 and $5F31 empties them 100 frames on ($5575). The screen shows them a frame on: the frames the counter intro is 3 to 101 (tapper.start.001 frames 2 to 100, without them on 101)"
+
+[[evidence."present.board".refs]]
+at = "clip:tapper.start.001"
 
 [evidence."present.screen"]
 source = "inferred"
