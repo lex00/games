@@ -1080,12 +1080,22 @@ pic sprite-player-35 art/sprite-player-35.png 32 32 0 0
 #+ sprite_slot server-drink glass server-glass
 #+ sprite_slot server-drink beer server-beer frame age 4
 # The drink's bands, which the board stacks in the mug and takes away as he drinks: our amber.
+pic sprite-bubble-15 art/drink/band.png 32 32 0 0
 pic sprite-bonus_object-15 art/drink/band.png 32 32 0 0
 # Where he drinks at a keg at a bar's left end he faces left, and the board puts the bands at the glass's left end: every
 # keg in the ballpark and the sports bar, and the left-hand kegs (x=0-255, the screen's left half) in the loud club, the
 # second and third saloons and the space bar, whose bars alternate sides too (owner, 2026-12-08: at the first space level's
 # lower left keg the bottom half of his glass was empty).
+#+ on screen_69a1 screen_7121 screen_78a1 screen_9e21 screen_a5a1 screen_8021 screen_87a1 screen_8f21 screen_96a1 x=0-255 pic sprite-bubble-15 art/drink/band-left.png 32 32 0 0
 #+ on screen_69a1 screen_7121 screen_78a1 screen_9e21 screen_a5a1 screen_8021 screen_87a1 screen_8f21 screen_96a1 x=0-255 pic sprite-bonus_object-15 art/drink/band-left.png 32 32 0 0
+# A guest's own bands stay at his glass's right end wherever he drinks: the left-end bands above are the bartender's
+# at a keg, and on the second and third saloons they took a guest's bands in the screen's left half out of his glass
+# (level 14, the grey hat by the door). A band 12 right of a guest's drinking picture (every guest's drink in the clips,
+# gp theme look where) with his glass 20 right of the band is his, whoever stands nearer.
+# The space bar's three guests (e3, ed, f7) are in the list since 2026-12-09: the space bar's screens joined the left-end line above on 2026-12-08, and it took their bands in the screen's left half out of the glass's far end (the owner: 'the bottom of his mug is missing beer while he drinks').
+#+ with sprite-customer-1f*1-12&sprite-customer-24*1+20 sprite-customer-1f*1-12&sprite-customer-24@0*1+20 sprite-customer-1f*1-12&sprite-customer-24@1*1+20 sprite-customer-1f*1-12&sprite-customer-24@2*1+20 sprite-customer-1f*1-12&sprite-customer-24@3*1+20 sprite-customer-1f@0*1-12&sprite-customer-24*1+20 sprite-customer-1f@0*1-12&sprite-customer-24@0*1+20 sprite-customer-1f@0*1-12&sprite-customer-24@1*1+20 sprite-customer-1f@0*1-12&sprite-customer-24@2*1+20 sprite-customer-1f@0*1-12&sprite-customer-24@3*1+20 sprite-customer-1f@1*1-12&sprite-customer-24*1+20 sprite-customer-1f@1*1-12&sprite-customer-24@0*1+20 sprite-customer-1f@1*1-12&sprite-customer-24@1*1+20 sprite-customer-1f@1*1-12&sprite-customer-24@2*1+20 sprite-customer-1f@1*1-12&sprite-customer-24@3*1+20 sprite-customer-1f@2*1-12&sprite-customer-24*1+20 sprite-customer-1f@2*1-12&sprite-customer-24@0*1+20 sprite-customer-1f@2*1-12&sprite-customer-24@1*1+20 sprite-customer-1f@2*1-12&sprite-customer-24@2*1+20 sprite-customer-1f@2*1-12&sprite-customer-24@3*1+20 sprite-customer-1f@3*1-12&sprite-customer-24*1+20 sprite-customer-1f@3*1-12&sprite-customer-24@0*1+20 sprite-customer-1f@3*1-12&sprite-customer-24@1*1+20 sprite-customer-1f@3*1-12&sprite-customer-24@2*1+20 sprite-customer-1f@3*1-12&sprite-customer-24@3*1+20 sprite-customer-31*1-12&sprite-customer-24*1+20 sprite-customer-31*1-12&sprite-customer-24@0*1+20 sprite-customer-31*1-12&sprite-customer-24@1*1+20 sprite-customer-31*1-12&sprite-customer-24@2*1+20 sprite-customer-31*1-12&sprite-customer-24@3*1+20 sprite-customer-31@0*1-12&sprite-customer-24*1+20 sprite-customer-31@0*1-12&sprite-customer-24@0*1+20 sprite-customer-31@0*1-12&sprite-customer-24@1*1+20 sprite-customer-31@0*1-12&sprite-customer-24@2*1+20 sprite-customer-31@0*1-12&sprite-customer-24@3*1+20 sprite-customer-31@1*1-12&sprite-customer-24*1+20 sprite-customer-31@1*1-12&sprite-customer-24@0*1+20 sprite-customer-31@1*1-12&sprite-customer-24@1*1+20 sprite-customer-31@1*1-12&sprite-customer-24@2*1+20 sprite-customer-31@1*1-12&sprite-customer-24@3*1+20 sprite-customer-31@2*1-12&sprite-customer-24*1+20 sprite-customer-31@2*1-12&sprite-customer-24@0*1+20 sprite-customer-31@2*1-12&sprite-customer-24@1*1+20 sprite-customer-31@2*1-12&sprite-customer-24@2*1+20 sprite-customer-31@2*1-12&sprite-customer-24@3*1+20 sprite-customer-31@3*1-12&sprite-customer-24*1+20 sprite-customer-31@3*1-12&sprite-customer-24@0*1+20 sprite-customer-31@3*1-12&sprite-customer-24@1*1+20 sprite-customer-31@3*1-12&sprite-customer-24@2*1+20 sprite-customer-31@3*1-12&sprite-customer-24@3*1+20 sprite-customer-3d*1-12&sprite-customer-24*1+20 sprite-customer-3d*1-12&sprite-customer-24@0*1+20 sprite-customer-3d*1-12&sprite-customer-24@1*1+20 sprite-customer-3d*1-12&sprite-customer-24@2*1+20 sprite-customer-3d*1-12&sprite-customer-24@3*1+20 sprite-customer-3d@0*1-12&sprite-customer-24*1+20 sprite-customer-3d@0*1-12&sprite-customer-24@0*1+20 sprite-customer-3d@0*1-12&sprite-customer-24@1*1+20 sprite-customer-3d@0*1-12&sprite-customer-24@2*1+20 sprite-customer-3d@0*1-12&sprite-customer-24@3*1+20 sprite-customer-3d@1*1-12&sprite-customer-24*1+20 sprite-customer-3d@1*1-12&sprite-customer-24@0*1+20 sprite-customer-3d@1*1-12&sprite-customer-24@1*1+20 sprite-customer-3d@1*1-12&sprite-customer-24@2*1+20 sprite-customer-3d@1*1-12&sprite-customer-24@3*1+20 sprite-customer-3d@2*1-12&sprite-customer-24*1+20 sprite-customer-3d@2*1-12&sprite-customer-24@0*1+20 sprite-customer-3d@2*1-12&sprite-customer-24@1*1+20 sprite-customer-3d@2*1-12&sprite-customer-24@2*1+20 sprite-customer-3d@2*1-12&sprite-customer-24@3*1+20 sprite-customer-3d@3*1-12&sprite-customer-24*1+20 sprite-customer-3d@3*1-12&sprite-customer-24@0*1+20 sprite-customer-3d@3*1-12&sprite-customer-24@1*1+20 sprite-customer-3d@3*1-12&sprite-customer-24@2*1+20 sprite-customer-3d@3*1-12&sprite-customer-24@3*1+20 sprite-customer-7e*1-12&sprite-customer-24*1+20 sprite-customer-7e*1-12&sprite-customer-24@0*1+20 sprite-customer-7e*1-12&sprite-customer-24@1*1+20 sprite-customer-7e*1-12&sprite-customer-24@2*1+20 sprite-customer-7e*1-12&sprite-customer-24@3*1+20 sprite-customer-7e@0*1-12&sprite-customer-24*1+20 sprite-customer-7e@0*1-12&sprite-customer-24@0*1+20 sprite-customer-7e@0*1-12&sprite-customer-24@1*1+20 sprite-customer-7e@0*1-12&sprite-customer-24@2*1+20 sprite-customer-7e@0*1-12&sprite-customer-24@3*1+20 sprite-customer-7e@1*1-12&sprite-customer-24*1+20 sprite-customer-7e@1*1-12&sprite-customer-24@0*1+20 sprite-customer-7e@1*1-12&sprite-customer-24@1*1+20 sprite-customer-7e@1*1-12&sprite-customer-24@2*1+20 sprite-customer-7e@1*1-12&sprite-customer-24@3*1+20 sprite-customer-7e@2*1-12&sprite-customer-24*1+20 sprite-customer-7e@2*1-12&sprite-customer-24@0*1+20 sprite-customer-7e@2*1-12&sprite-customer-24@1*1+20 sprite-customer-7e@2*1-12&sprite-customer-24@2*1+20 sprite-customer-7e@2*1-12&sprite-customer-24@3*1+20 sprite-customer-7e@3*1-12&sprite-customer-24*1+20 sprite-customer-7e@3*1-12&sprite-customer-24@0*1+20 sprite-customer-7e@3*1-12&sprite-customer-24@1*1+20 sprite-customer-7e@3*1-12&sprite-customer-24@2*1+20 sprite-customer-7e@3*1-12&sprite-customer-24@3*1+20 sprite-customer-85*1-12&sprite-customer-24*1+20 sprite-customer-85*1-12&sprite-customer-24@0*1+20 sprite-customer-85*1-12&sprite-customer-24@1*1+20 sprite-customer-85*1-12&sprite-customer-24@2*1+20 sprite-customer-85*1-12&sprite-customer-24@3*1+20 sprite-customer-85@0*1-12&sprite-customer-24*1+20 sprite-customer-85@0*1-12&sprite-customer-24@0*1+20 sprite-customer-85@0*1-12&sprite-customer-24@1*1+20 sprite-customer-85@0*1-12&sprite-customer-24@2*1+20 sprite-customer-85@0*1-12&sprite-customer-24@3*1+20 sprite-customer-85@1*1-12&sprite-customer-24*1+20 sprite-customer-85@1*1-12&sprite-customer-24@0*1+20 sprite-customer-85@1*1-12&sprite-customer-24@1*1+20 sprite-customer-85@1*1-12&sprite-customer-24@2*1+20 sprite-customer-85@1*1-12&sprite-customer-24@3*1+20 sprite-customer-85@2*1-12&sprite-customer-24*1+20 sprite-customer-85@2*1-12&sprite-customer-24@0*1+20 sprite-customer-85@2*1-12&sprite-customer-24@1*1+20 sprite-customer-85@2*1-12&sprite-customer-24@2*1+20 sprite-customer-85@2*1-12&sprite-customer-24@3*1+20 sprite-customer-85@3*1-12&sprite-customer-24*1+20 sprite-customer-85@3*1-12&sprite-customer-24@0*1+20 sprite-customer-85@3*1-12&sprite-customer-24@1*1+20 sprite-customer-85@3*1-12&sprite-customer-24@2*1+20 sprite-customer-85@3*1-12&sprite-customer-24@3*1+20 sprite-customer-8d*1-12&sprite-customer-24*1+20 sprite-customer-8d*1-12&sprite-customer-24@0*1+20 sprite-customer-8d*1-12&sprite-customer-24@1*1+20 sprite-customer-8d*1-12&sprite-customer-24@2*1+20 sprite-customer-8d*1-12&sprite-customer-24@3*1+20 sprite-customer-8d@0*1-12&sprite-customer-24*1+20 sprite-customer-8d@0*1-12&sprite-customer-24@0*1+20 sprite-customer-8d@0*1-12&sprite-customer-24@1*1+20 sprite-customer-8d@0*1-12&sprite-customer-24@2*1+20 sprite-customer-8d@0*1-12&sprite-customer-24@3*1+20 sprite-customer-8d@1*1-12&sprite-customer-24*1+20 sprite-customer-8d@1*1-12&sprite-customer-24@0*1+20 sprite-customer-8d@1*1-12&sprite-customer-24@1*1+20 sprite-customer-8d@1*1-12&sprite-customer-24@2*1+20 sprite-customer-8d@1*1-12&sprite-customer-24@3*1+20 sprite-customer-8d@2*1-12&sprite-customer-24*1+20 sprite-customer-8d@2*1-12&sprite-customer-24@0*1+20 sprite-customer-8d@2*1-12&sprite-customer-24@1*1+20 sprite-customer-8d@2*1-12&sprite-customer-24@2*1+20 sprite-customer-8d@2*1-12&sprite-customer-24@3*1+20 sprite-customer-8d@3*1-12&sprite-customer-24*1+20 sprite-customer-8d@3*1-12&sprite-customer-24@0*1+20 sprite-customer-8d@3*1-12&sprite-customer-24@1*1+20 sprite-customer-8d@3*1-12&sprite-customer-24@2*1+20 sprite-customer-8d@3*1-12&sprite-customer-24@3*1+20 sprite-customer-95*1-12&sprite-customer-24*1+20 sprite-customer-95*1-12&sprite-customer-24@0*1+20 sprite-customer-95*1-12&sprite-customer-24@1*1+20 sprite-customer-95*1-12&sprite-customer-24@2*1+20 sprite-customer-95*1-12&sprite-customer-24@3*1+20 sprite-customer-95@0*1-12&sprite-customer-24*1+20 sprite-customer-95@0*1-12&sprite-customer-24@0*1+20 sprite-customer-95@0*1-12&sprite-customer-24@1*1+20 sprite-customer-95@0*1-12&sprite-customer-24@2*1+20 sprite-customer-95@0*1-12&sprite-customer-24@3*1+20 sprite-customer-95@1*1-12&sprite-customer-24*1+20 sprite-customer-95@1*1-12&sprite-customer-24@0*1+20 sprite-customer-95@1*1-12&sprite-customer-24@1*1+20 sprite-customer-95@1*1-12&sprite-customer-24@2*1+20 sprite-customer-95@1*1-12&sprite-customer-24@3*1+20 sprite-customer-95@2*1-12&sprite-customer-24*1+20 sprite-customer-95@2*1-12&sprite-customer-24@0*1+20 sprite-customer-95@2*1-12&sprite-customer-24@1*1+20 sprite-customer-95@2*1-12&sprite-customer-24@2*1+20 sprite-customer-95@2*1-12&sprite-customer-24@3*1+20 sprite-customer-95@3*1-12&sprite-customer-24*1+20 sprite-customer-95@3*1-12&sprite-customer-24@0*1+20 sprite-customer-95@3*1-12&sprite-customer-24@1*1+20 sprite-customer-95@3*1-12&sprite-customer-24@2*1+20 sprite-customer-95@3*1-12&sprite-customer-24@3*1+20 sprite-customer-9d*1-12&sprite-customer-24*1+20 sprite-customer-9d*1-12&sprite-customer-24@0*1+20 sprite-customer-9d*1-12&sprite-customer-24@1*1+20 sprite-customer-9d*1-12&sprite-customer-24@2*1+20 sprite-customer-9d*1-12&sprite-customer-24@3*1+20 sprite-customer-9d@0*1-12&sprite-customer-24*1+20 sprite-customer-9d@0*1-12&sprite-customer-24@0*1+20 sprite-customer-9d@0*1-12&sprite-customer-24@1*1+20 sprite-customer-9d@0*1-12&sprite-customer-24@2*1+20 sprite-customer-9d@0*1-12&sprite-customer-24@3*1+20 sprite-customer-9d@1*1-12&sprite-customer-24*1+20 sprite-customer-9d@1*1-12&sprite-customer-24@0*1+20 sprite-customer-9d@1*1-12&sprite-customer-24@1*1+20 sprite-customer-9d@1*1-12&sprite-customer-24@2*1+20 sprite-customer-9d@1*1-12&sprite-customer-24@3*1+20 sprite-customer-9d@2*1-12&sprite-customer-24*1+20 sprite-customer-9d@2*1-12&sprite-customer-24@0*1+20 sprite-customer-9d@2*1-12&sprite-customer-24@1*1+20 sprite-customer-9d@2*1-12&sprite-customer-24@2*1+20 sprite-customer-9d@2*1-12&sprite-customer-24@3*1+20 sprite-customer-9d@3*1-12&sprite-customer-24*1+20 sprite-customer-9d@3*1-12&sprite-customer-24@0*1+20 sprite-customer-9d@3*1-12&sprite-customer-24@1*1+20 sprite-customer-9d@3*1-12&sprite-customer-24@2*1+20 sprite-customer-9d@3*1-12&sprite-customer-24@3*1+20 sprite-customer-b9*1-12&sprite-customer-24*1+20 sprite-customer-b9*1-12&sprite-customer-24@0*1+20 sprite-customer-b9*1-12&sprite-customer-24@1*1+20 sprite-customer-b9*1-12&sprite-customer-24@2*1+20 sprite-customer-b9*1-12&sprite-customer-24@3*1+20 sprite-customer-b9@0*1-12&sprite-customer-24*1+20 sprite-customer-b9@0*1-12&sprite-customer-24@0*1+20 sprite-customer-b9@0*1-12&sprite-customer-24@1*1+20 sprite-customer-b9@0*1-12&sprite-customer-24@2*1+20 sprite-customer-b9@0*1-12&sprite-customer-24@3*1+20 sprite-customer-b9@1*1-12&sprite-customer-24*1+20 sprite-customer-b9@1*1-12&sprite-customer-24@0*1+20 sprite-customer-b9@1*1-12&sprite-customer-24@1*1+20 sprite-customer-b9@1*1-12&sprite-customer-24@2*1+20 sprite-customer-b9@1*1-12&sprite-customer-24@3*1+20 sprite-customer-b9@2*1-12&sprite-customer-24*1+20 sprite-customer-b9@2*1-12&sprite-customer-24@0*1+20 sprite-customer-b9@2*1-12&sprite-customer-24@1*1+20 sprite-customer-b9@2*1-12&sprite-customer-24@2*1+20 sprite-customer-b9@2*1-12&sprite-customer-24@3*1+20 sprite-customer-b9@3*1-12&sprite-customer-24*1+20 sprite-customer-b9@3*1-12&sprite-customer-24@0*1+20 sprite-customer-b9@3*1-12&sprite-customer-24@1*1+20 sprite-customer-b9@3*1-12&sprite-customer-24@2*1+20 sprite-customer-b9@3*1-12&sprite-customer-24@3*1+20 sprite-customer-d9*1-12&sprite-customer-24*1+20 sprite-customer-d9*1-12&sprite-customer-24@0*1+20 sprite-customer-d9*1-12&sprite-customer-24@1*1+20 sprite-customer-d9*1-12&sprite-customer-24@2*1+20 sprite-customer-d9*1-12&sprite-customer-24@3*1+20 sprite-customer-d9@0*1-12&sprite-customer-24*1+20 sprite-customer-d9@0*1-12&sprite-customer-24@0*1+20 sprite-customer-d9@0*1-12&sprite-customer-24@1*1+20 sprite-customer-d9@0*1-12&sprite-customer-24@2*1+20 sprite-customer-d9@0*1-12&sprite-customer-24@3*1+20 sprite-customer-d9@1*1-12&sprite-customer-24*1+20 sprite-customer-d9@1*1-12&sprite-customer-24@0*1+20 sprite-customer-d9@1*1-12&sprite-customer-24@1*1+20 sprite-customer-d9@1*1-12&sprite-customer-24@2*1+20 sprite-customer-d9@1*1-12&sprite-customer-24@3*1+20 sprite-customer-d9@2*1-12&sprite-customer-24*1+20 sprite-customer-d9@2*1-12&sprite-customer-24@0*1+20 sprite-customer-d9@2*1-12&sprite-customer-24@1*1+20 sprite-customer-d9@2*1-12&sprite-customer-24@2*1+20 sprite-customer-d9@2*1-12&sprite-customer-24@3*1+20 sprite-customer-d9@3*1-12&sprite-customer-24*1+20 sprite-customer-d9@3*1-12&sprite-customer-24@0*1+20 sprite-customer-d9@3*1-12&sprite-customer-24@1*1+20 sprite-customer-d9@3*1-12&sprite-customer-24@2*1+20 sprite-customer-d9@3*1-12&sprite-customer-24@3*1+20 sprite-customer-e3*1-12&sprite-customer-24*1+20 sprite-customer-e3*1-12&sprite-customer-24@0*1+20 sprite-customer-e3*1-12&sprite-customer-24@1*1+20 sprite-customer-e3*1-12&sprite-customer-24@2*1+20 sprite-customer-e3*1-12&sprite-customer-24@3*1+20 sprite-customer-e3@0*1-12&sprite-customer-24*1+20 sprite-customer-e3@0*1-12&sprite-customer-24@0*1+20 sprite-customer-e3@0*1-12&sprite-customer-24@1*1+20 sprite-customer-e3@0*1-12&sprite-customer-24@2*1+20 sprite-customer-e3@0*1-12&sprite-customer-24@3*1+20 sprite-customer-e3@1*1-12&sprite-customer-24*1+20 sprite-customer-e3@1*1-12&sprite-customer-24@0*1+20 sprite-customer-e3@1*1-12&sprite-customer-24@1*1+20 sprite-customer-e3@1*1-12&sprite-customer-24@2*1+20 sprite-customer-e3@1*1-12&sprite-customer-24@3*1+20 sprite-customer-e3@2*1-12&sprite-customer-24*1+20 sprite-customer-e3@2*1-12&sprite-customer-24@0*1+20 sprite-customer-e3@2*1-12&sprite-customer-24@1*1+20 sprite-customer-e3@2*1-12&sprite-customer-24@2*1+20 sprite-customer-e3@2*1-12&sprite-customer-24@3*1+20 sprite-customer-e3@3*1-12&sprite-customer-24*1+20 sprite-customer-e3@3*1-12&sprite-customer-24@0*1+20 sprite-customer-e3@3*1-12&sprite-customer-24@1*1+20 sprite-customer-e3@3*1-12&sprite-customer-24@2*1+20 sprite-customer-e3@3*1-12&sprite-customer-24@3*1+20 sprite-customer-ed*1-12&sprite-customer-24*1+20 sprite-customer-ed*1-12&sprite-customer-24@0*1+20 sprite-customer-ed*1-12&sprite-customer-24@1*1+20 sprite-customer-ed*1-12&sprite-customer-24@2*1+20 sprite-customer-ed*1-12&sprite-customer-24@3*1+20 sprite-customer-ed@0*1-12&sprite-customer-24*1+20 sprite-customer-ed@0*1-12&sprite-customer-24@0*1+20 sprite-customer-ed@0*1-12&sprite-customer-24@1*1+20 sprite-customer-ed@0*1-12&sprite-customer-24@2*1+20 sprite-customer-ed@0*1-12&sprite-customer-24@3*1+20 sprite-customer-ed@1*1-12&sprite-customer-24*1+20 sprite-customer-ed@1*1-12&sprite-customer-24@0*1+20 sprite-customer-ed@1*1-12&sprite-customer-24@1*1+20 sprite-customer-ed@1*1-12&sprite-customer-24@2*1+20 sprite-customer-ed@1*1-12&sprite-customer-24@3*1+20 sprite-customer-ed@2*1-12&sprite-customer-24*1+20 sprite-customer-ed@2*1-12&sprite-customer-24@0*1+20 sprite-customer-ed@2*1-12&sprite-customer-24@1*1+20 sprite-customer-ed@2*1-12&sprite-customer-24@2*1+20 sprite-customer-ed@2*1-12&sprite-customer-24@3*1+20 sprite-customer-ed@3*1-12&sprite-customer-24*1+20 sprite-customer-ed@3*1-12&sprite-customer-24@0*1+20 sprite-customer-ed@3*1-12&sprite-customer-24@1*1+20 sprite-customer-ed@3*1-12&sprite-customer-24@2*1+20 sprite-customer-ed@3*1-12&sprite-customer-24@3*1+20 sprite-customer-f7*1-12&sprite-customer-24*1+20 sprite-customer-f7*1-12&sprite-customer-24@0*1+20 sprite-customer-f7*1-12&sprite-customer-24@1*1+20 sprite-customer-f7*1-12&sprite-customer-24@2*1+20 sprite-customer-f7*1-12&sprite-customer-24@3*1+20 sprite-customer-f7@0*1-12&sprite-customer-24*1+20 sprite-customer-f7@0*1-12&sprite-customer-24@0*1+20 sprite-customer-f7@0*1-12&sprite-customer-24@1*1+20 sprite-customer-f7@0*1-12&sprite-customer-24@2*1+20 sprite-customer-f7@0*1-12&sprite-customer-24@3*1+20 sprite-customer-f7@1*1-12&sprite-customer-24*1+20 sprite-customer-f7@1*1-12&sprite-customer-24@0*1+20 sprite-customer-f7@1*1-12&sprite-customer-24@1*1+20 sprite-customer-f7@1*1-12&sprite-customer-24@2*1+20 sprite-customer-f7@1*1-12&sprite-customer-24@3*1+20 sprite-customer-f7@2*1-12&sprite-customer-24*1+20 sprite-customer-f7@2*1-12&sprite-customer-24@0*1+20 sprite-customer-f7@2*1-12&sprite-customer-24@1*1+20 sprite-customer-f7@2*1-12&sprite-customer-24@2*1+20 sprite-customer-f7@2*1-12&sprite-customer-24@3*1+20 sprite-customer-f7@3*1-12&sprite-customer-24*1+20 sprite-customer-f7@3*1-12&sprite-customer-24@0*1+20 sprite-customer-f7@3*1-12&sprite-customer-24@1*1+20 sprite-customer-f7@3*1-12&sprite-customer-24@2*1+20 sprite-customer-f7@3*1-12&sprite-customer-24@3*1+20 pic sprite-bubble-15 art/drink/band.png 32 32 0 0
+# Facing left (the second and third saloons), a guest's bands are 22 left of him, his glass 10 left of them, and stand where band-left's do.
+#+ with sprite-customer-1f*1+22&sprite-customer-24*1-10 sprite-customer-1f*1+22&sprite-customer-24@0*1-10 sprite-customer-1f*1+22&sprite-customer-24@1*1-10 sprite-customer-1f*1+22&sprite-customer-24@2*1-10 sprite-customer-1f*1+22&sprite-customer-24@3*1-10 sprite-customer-1f@0*1+22&sprite-customer-24*1-10 sprite-customer-1f@0*1+22&sprite-customer-24@0*1-10 sprite-customer-1f@0*1+22&sprite-customer-24@1*1-10 sprite-customer-1f@0*1+22&sprite-customer-24@2*1-10 sprite-customer-1f@0*1+22&sprite-customer-24@3*1-10 sprite-customer-1f@1*1+22&sprite-customer-24*1-10 sprite-customer-1f@1*1+22&sprite-customer-24@0*1-10 sprite-customer-1f@1*1+22&sprite-customer-24@1*1-10 sprite-customer-1f@1*1+22&sprite-customer-24@2*1-10 sprite-customer-1f@1*1+22&sprite-customer-24@3*1-10 sprite-customer-1f@2*1+22&sprite-customer-24*1-10 sprite-customer-1f@2*1+22&sprite-customer-24@0*1-10 sprite-customer-1f@2*1+22&sprite-customer-24@1*1-10 sprite-customer-1f@2*1+22&sprite-customer-24@2*1-10 sprite-customer-1f@2*1+22&sprite-customer-24@3*1-10 sprite-customer-1f@3*1+22&sprite-customer-24*1-10 sprite-customer-1f@3*1+22&sprite-customer-24@0*1-10 sprite-customer-1f@3*1+22&sprite-customer-24@1*1-10 sprite-customer-1f@3*1+22&sprite-customer-24@2*1-10 sprite-customer-1f@3*1+22&sprite-customer-24@3*1-10 sprite-customer-31*1+22&sprite-customer-24*1-10 sprite-customer-31*1+22&sprite-customer-24@0*1-10 sprite-customer-31*1+22&sprite-customer-24@1*1-10 sprite-customer-31*1+22&sprite-customer-24@2*1-10 sprite-customer-31*1+22&sprite-customer-24@3*1-10 sprite-customer-31@0*1+22&sprite-customer-24*1-10 sprite-customer-31@0*1+22&sprite-customer-24@0*1-10 sprite-customer-31@0*1+22&sprite-customer-24@1*1-10 sprite-customer-31@0*1+22&sprite-customer-24@2*1-10 sprite-customer-31@0*1+22&sprite-customer-24@3*1-10 sprite-customer-31@1*1+22&sprite-customer-24*1-10 sprite-customer-31@1*1+22&sprite-customer-24@0*1-10 sprite-customer-31@1*1+22&sprite-customer-24@1*1-10 sprite-customer-31@1*1+22&sprite-customer-24@2*1-10 sprite-customer-31@1*1+22&sprite-customer-24@3*1-10 sprite-customer-31@2*1+22&sprite-customer-24*1-10 sprite-customer-31@2*1+22&sprite-customer-24@0*1-10 sprite-customer-31@2*1+22&sprite-customer-24@1*1-10 sprite-customer-31@2*1+22&sprite-customer-24@2*1-10 sprite-customer-31@2*1+22&sprite-customer-24@3*1-10 sprite-customer-31@3*1+22&sprite-customer-24*1-10 sprite-customer-31@3*1+22&sprite-customer-24@0*1-10 sprite-customer-31@3*1+22&sprite-customer-24@1*1-10 sprite-customer-31@3*1+22&sprite-customer-24@2*1-10 sprite-customer-31@3*1+22&sprite-customer-24@3*1-10 sprite-customer-3d*1+22&sprite-customer-24*1-10 sprite-customer-3d*1+22&sprite-customer-24@0*1-10 sprite-customer-3d*1+22&sprite-customer-24@1*1-10 sprite-customer-3d*1+22&sprite-customer-24@2*1-10 sprite-customer-3d*1+22&sprite-customer-24@3*1-10 sprite-customer-3d@0*1+22&sprite-customer-24*1-10 sprite-customer-3d@0*1+22&sprite-customer-24@0*1-10 sprite-customer-3d@0*1+22&sprite-customer-24@1*1-10 sprite-customer-3d@0*1+22&sprite-customer-24@2*1-10 sprite-customer-3d@0*1+22&sprite-customer-24@3*1-10 sprite-customer-3d@1*1+22&sprite-customer-24*1-10 sprite-customer-3d@1*1+22&sprite-customer-24@0*1-10 sprite-customer-3d@1*1+22&sprite-customer-24@1*1-10 sprite-customer-3d@1*1+22&sprite-customer-24@2*1-10 sprite-customer-3d@1*1+22&sprite-customer-24@3*1-10 sprite-customer-3d@2*1+22&sprite-customer-24*1-10 sprite-customer-3d@2*1+22&sprite-customer-24@0*1-10 sprite-customer-3d@2*1+22&sprite-customer-24@1*1-10 sprite-customer-3d@2*1+22&sprite-customer-24@2*1-10 sprite-customer-3d@2*1+22&sprite-customer-24@3*1-10 sprite-customer-3d@3*1+22&sprite-customer-24*1-10 sprite-customer-3d@3*1+22&sprite-customer-24@0*1-10 sprite-customer-3d@3*1+22&sprite-customer-24@1*1-10 sprite-customer-3d@3*1+22&sprite-customer-24@2*1-10 sprite-customer-3d@3*1+22&sprite-customer-24@3*1-10 sprite-customer-7e*1+22&sprite-customer-24*1-10 sprite-customer-7e*1+22&sprite-customer-24@0*1-10 sprite-customer-7e*1+22&sprite-customer-24@1*1-10 sprite-customer-7e*1+22&sprite-customer-24@2*1-10 sprite-customer-7e*1+22&sprite-customer-24@3*1-10 sprite-customer-7e@0*1+22&sprite-customer-24*1-10 sprite-customer-7e@0*1+22&sprite-customer-24@0*1-10 sprite-customer-7e@0*1+22&sprite-customer-24@1*1-10 sprite-customer-7e@0*1+22&sprite-customer-24@2*1-10 sprite-customer-7e@0*1+22&sprite-customer-24@3*1-10 sprite-customer-7e@1*1+22&sprite-customer-24*1-10 sprite-customer-7e@1*1+22&sprite-customer-24@0*1-10 sprite-customer-7e@1*1+22&sprite-customer-24@1*1-10 sprite-customer-7e@1*1+22&sprite-customer-24@2*1-10 sprite-customer-7e@1*1+22&sprite-customer-24@3*1-10 sprite-customer-7e@2*1+22&sprite-customer-24*1-10 sprite-customer-7e@2*1+22&sprite-customer-24@0*1-10 sprite-customer-7e@2*1+22&sprite-customer-24@1*1-10 sprite-customer-7e@2*1+22&sprite-customer-24@2*1-10 sprite-customer-7e@2*1+22&sprite-customer-24@3*1-10 sprite-customer-7e@3*1+22&sprite-customer-24*1-10 sprite-customer-7e@3*1+22&sprite-customer-24@0*1-10 sprite-customer-7e@3*1+22&sprite-customer-24@1*1-10 sprite-customer-7e@3*1+22&sprite-customer-24@2*1-10 sprite-customer-7e@3*1+22&sprite-customer-24@3*1-10 sprite-customer-85*1+22&sprite-customer-24*1-10 sprite-customer-85*1+22&sprite-customer-24@0*1-10 sprite-customer-85*1+22&sprite-customer-24@1*1-10 sprite-customer-85*1+22&sprite-customer-24@2*1-10 sprite-customer-85*1+22&sprite-customer-24@3*1-10 sprite-customer-85@0*1+22&sprite-customer-24*1-10 sprite-customer-85@0*1+22&sprite-customer-24@0*1-10 sprite-customer-85@0*1+22&sprite-customer-24@1*1-10 sprite-customer-85@0*1+22&sprite-customer-24@2*1-10 sprite-customer-85@0*1+22&sprite-customer-24@3*1-10 sprite-customer-85@1*1+22&sprite-customer-24*1-10 sprite-customer-85@1*1+22&sprite-customer-24@0*1-10 sprite-customer-85@1*1+22&sprite-customer-24@1*1-10 sprite-customer-85@1*1+22&sprite-customer-24@2*1-10 sprite-customer-85@1*1+22&sprite-customer-24@3*1-10 sprite-customer-85@2*1+22&sprite-customer-24*1-10 sprite-customer-85@2*1+22&sprite-customer-24@0*1-10 sprite-customer-85@2*1+22&sprite-customer-24@1*1-10 sprite-customer-85@2*1+22&sprite-customer-24@2*1-10 sprite-customer-85@2*1+22&sprite-customer-24@3*1-10 sprite-customer-85@3*1+22&sprite-customer-24*1-10 sprite-customer-85@3*1+22&sprite-customer-24@0*1-10 sprite-customer-85@3*1+22&sprite-customer-24@1*1-10 sprite-customer-85@3*1+22&sprite-customer-24@2*1-10 sprite-customer-85@3*1+22&sprite-customer-24@3*1-10 sprite-customer-8d*1+22&sprite-customer-24*1-10 sprite-customer-8d*1+22&sprite-customer-24@0*1-10 sprite-customer-8d*1+22&sprite-customer-24@1*1-10 sprite-customer-8d*1+22&sprite-customer-24@2*1-10 sprite-customer-8d*1+22&sprite-customer-24@3*1-10 sprite-customer-8d@0*1+22&sprite-customer-24*1-10 sprite-customer-8d@0*1+22&sprite-customer-24@0*1-10 sprite-customer-8d@0*1+22&sprite-customer-24@1*1-10 sprite-customer-8d@0*1+22&sprite-customer-24@2*1-10 sprite-customer-8d@0*1+22&sprite-customer-24@3*1-10 sprite-customer-8d@1*1+22&sprite-customer-24*1-10 sprite-customer-8d@1*1+22&sprite-customer-24@0*1-10 sprite-customer-8d@1*1+22&sprite-customer-24@1*1-10 sprite-customer-8d@1*1+22&sprite-customer-24@2*1-10 sprite-customer-8d@1*1+22&sprite-customer-24@3*1-10 sprite-customer-8d@2*1+22&sprite-customer-24*1-10 sprite-customer-8d@2*1+22&sprite-customer-24@0*1-10 sprite-customer-8d@2*1+22&sprite-customer-24@1*1-10 sprite-customer-8d@2*1+22&sprite-customer-24@2*1-10 sprite-customer-8d@2*1+22&sprite-customer-24@3*1-10 sprite-customer-8d@3*1+22&sprite-customer-24*1-10 sprite-customer-8d@3*1+22&sprite-customer-24@0*1-10 sprite-customer-8d@3*1+22&sprite-customer-24@1*1-10 sprite-customer-8d@3*1+22&sprite-customer-24@2*1-10 sprite-customer-8d@3*1+22&sprite-customer-24@3*1-10 sprite-customer-95*1+22&sprite-customer-24*1-10 sprite-customer-95*1+22&sprite-customer-24@0*1-10 sprite-customer-95*1+22&sprite-customer-24@1*1-10 sprite-customer-95*1+22&sprite-customer-24@2*1-10 sprite-customer-95*1+22&sprite-customer-24@3*1-10 sprite-customer-95@0*1+22&sprite-customer-24*1-10 sprite-customer-95@0*1+22&sprite-customer-24@0*1-10 sprite-customer-95@0*1+22&sprite-customer-24@1*1-10 sprite-customer-95@0*1+22&sprite-customer-24@2*1-10 sprite-customer-95@0*1+22&sprite-customer-24@3*1-10 sprite-customer-95@1*1+22&sprite-customer-24*1-10 sprite-customer-95@1*1+22&sprite-customer-24@0*1-10 sprite-customer-95@1*1+22&sprite-customer-24@1*1-10 sprite-customer-95@1*1+22&sprite-customer-24@2*1-10 sprite-customer-95@1*1+22&sprite-customer-24@3*1-10 sprite-customer-95@2*1+22&sprite-customer-24*1-10 sprite-customer-95@2*1+22&sprite-customer-24@0*1-10 sprite-customer-95@2*1+22&sprite-customer-24@1*1-10 sprite-customer-95@2*1+22&sprite-customer-24@2*1-10 sprite-customer-95@2*1+22&sprite-customer-24@3*1-10 sprite-customer-95@3*1+22&sprite-customer-24*1-10 sprite-customer-95@3*1+22&sprite-customer-24@0*1-10 sprite-customer-95@3*1+22&sprite-customer-24@1*1-10 sprite-customer-95@3*1+22&sprite-customer-24@2*1-10 sprite-customer-95@3*1+22&sprite-customer-24@3*1-10 sprite-customer-9d*1+22&sprite-customer-24*1-10 sprite-customer-9d*1+22&sprite-customer-24@0*1-10 sprite-customer-9d*1+22&sprite-customer-24@1*1-10 sprite-customer-9d*1+22&sprite-customer-24@2*1-10 sprite-customer-9d*1+22&sprite-customer-24@3*1-10 sprite-customer-9d@0*1+22&sprite-customer-24*1-10 sprite-customer-9d@0*1+22&sprite-customer-24@0*1-10 sprite-customer-9d@0*1+22&sprite-customer-24@1*1-10 sprite-customer-9d@0*1+22&sprite-customer-24@2*1-10 sprite-customer-9d@0*1+22&sprite-customer-24@3*1-10 sprite-customer-9d@1*1+22&sprite-customer-24*1-10 sprite-customer-9d@1*1+22&sprite-customer-24@0*1-10 sprite-customer-9d@1*1+22&sprite-customer-24@1*1-10 sprite-customer-9d@1*1+22&sprite-customer-24@2*1-10 sprite-customer-9d@1*1+22&sprite-customer-24@3*1-10 sprite-customer-9d@2*1+22&sprite-customer-24*1-10 sprite-customer-9d@2*1+22&sprite-customer-24@0*1-10 sprite-customer-9d@2*1+22&sprite-customer-24@1*1-10 sprite-customer-9d@2*1+22&sprite-customer-24@2*1-10 sprite-customer-9d@2*1+22&sprite-customer-24@3*1-10 sprite-customer-9d@3*1+22&sprite-customer-24*1-10 sprite-customer-9d@3*1+22&sprite-customer-24@0*1-10 sprite-customer-9d@3*1+22&sprite-customer-24@1*1-10 sprite-customer-9d@3*1+22&sprite-customer-24@2*1-10 sprite-customer-9d@3*1+22&sprite-customer-24@3*1-10 sprite-customer-b9*1+22&sprite-customer-24*1-10 sprite-customer-b9*1+22&sprite-customer-24@0*1-10 sprite-customer-b9*1+22&sprite-customer-24@1*1-10 sprite-customer-b9*1+22&sprite-customer-24@2*1-10 sprite-customer-b9*1+22&sprite-customer-24@3*1-10 sprite-customer-b9@0*1+22&sprite-customer-24*1-10 sprite-customer-b9@0*1+22&sprite-customer-24@0*1-10 sprite-customer-b9@0*1+22&sprite-customer-24@1*1-10 sprite-customer-b9@0*1+22&sprite-customer-24@2*1-10 sprite-customer-b9@0*1+22&sprite-customer-24@3*1-10 sprite-customer-b9@1*1+22&sprite-customer-24*1-10 sprite-customer-b9@1*1+22&sprite-customer-24@0*1-10 sprite-customer-b9@1*1+22&sprite-customer-24@1*1-10 sprite-customer-b9@1*1+22&sprite-customer-24@2*1-10 sprite-customer-b9@1*1+22&sprite-customer-24@3*1-10 sprite-customer-b9@2*1+22&sprite-customer-24*1-10 sprite-customer-b9@2*1+22&sprite-customer-24@0*1-10 sprite-customer-b9@2*1+22&sprite-customer-24@1*1-10 sprite-customer-b9@2*1+22&sprite-customer-24@2*1-10 sprite-customer-b9@2*1+22&sprite-customer-24@3*1-10 sprite-customer-b9@3*1+22&sprite-customer-24*1-10 sprite-customer-b9@3*1+22&sprite-customer-24@0*1-10 sprite-customer-b9@3*1+22&sprite-customer-24@1*1-10 sprite-customer-b9@3*1+22&sprite-customer-24@2*1-10 sprite-customer-b9@3*1+22&sprite-customer-24@3*1-10 sprite-customer-d9*1+22&sprite-customer-24*1-10 sprite-customer-d9*1+22&sprite-customer-24@0*1-10 sprite-customer-d9*1+22&sprite-customer-24@1*1-10 sprite-customer-d9*1+22&sprite-customer-24@2*1-10 sprite-customer-d9*1+22&sprite-customer-24@3*1-10 sprite-customer-d9@0*1+22&sprite-customer-24*1-10 sprite-customer-d9@0*1+22&sprite-customer-24@0*1-10 sprite-customer-d9@0*1+22&sprite-customer-24@1*1-10 sprite-customer-d9@0*1+22&sprite-customer-24@2*1-10 sprite-customer-d9@0*1+22&sprite-customer-24@3*1-10 sprite-customer-d9@1*1+22&sprite-customer-24*1-10 sprite-customer-d9@1*1+22&sprite-customer-24@0*1-10 sprite-customer-d9@1*1+22&sprite-customer-24@1*1-10 sprite-customer-d9@1*1+22&sprite-customer-24@2*1-10 sprite-customer-d9@1*1+22&sprite-customer-24@3*1-10 sprite-customer-d9@2*1+22&sprite-customer-24*1-10 sprite-customer-d9@2*1+22&sprite-customer-24@0*1-10 sprite-customer-d9@2*1+22&sprite-customer-24@1*1-10 sprite-customer-d9@2*1+22&sprite-customer-24@2*1-10 sprite-customer-d9@2*1+22&sprite-customer-24@3*1-10 sprite-customer-d9@3*1+22&sprite-customer-24*1-10 sprite-customer-d9@3*1+22&sprite-customer-24@0*1-10 sprite-customer-d9@3*1+22&sprite-customer-24@1*1-10 sprite-customer-d9@3*1+22&sprite-customer-24@2*1-10 sprite-customer-d9@3*1+22&sprite-customer-24@3*1-10 sprite-customer-e3*1+22&sprite-customer-24*1-10 sprite-customer-e3*1+22&sprite-customer-24@0*1-10 sprite-customer-e3*1+22&sprite-customer-24@1*1-10 sprite-customer-e3*1+22&sprite-customer-24@2*1-10 sprite-customer-e3*1+22&sprite-customer-24@3*1-10 sprite-customer-e3@0*1+22&sprite-customer-24*1-10 sprite-customer-e3@0*1+22&sprite-customer-24@0*1-10 sprite-customer-e3@0*1+22&sprite-customer-24@1*1-10 sprite-customer-e3@0*1+22&sprite-customer-24@2*1-10 sprite-customer-e3@0*1+22&sprite-customer-24@3*1-10 sprite-customer-e3@1*1+22&sprite-customer-24*1-10 sprite-customer-e3@1*1+22&sprite-customer-24@0*1-10 sprite-customer-e3@1*1+22&sprite-customer-24@1*1-10 sprite-customer-e3@1*1+22&sprite-customer-24@2*1-10 sprite-customer-e3@1*1+22&sprite-customer-24@3*1-10 sprite-customer-e3@2*1+22&sprite-customer-24*1-10 sprite-customer-e3@2*1+22&sprite-customer-24@0*1-10 sprite-customer-e3@2*1+22&sprite-customer-24@1*1-10 sprite-customer-e3@2*1+22&sprite-customer-24@2*1-10 sprite-customer-e3@2*1+22&sprite-customer-24@3*1-10 sprite-customer-e3@3*1+22&sprite-customer-24*1-10 sprite-customer-e3@3*1+22&sprite-customer-24@0*1-10 sprite-customer-e3@3*1+22&sprite-customer-24@1*1-10 sprite-customer-e3@3*1+22&sprite-customer-24@2*1-10 sprite-customer-e3@3*1+22&sprite-customer-24@3*1-10 sprite-customer-ed*1+22&sprite-customer-24*1-10 sprite-customer-ed*1+22&sprite-customer-24@0*1-10 sprite-customer-ed*1+22&sprite-customer-24@1*1-10 sprite-customer-ed*1+22&sprite-customer-24@2*1-10 sprite-customer-ed*1+22&sprite-customer-24@3*1-10 sprite-customer-ed@0*1+22&sprite-customer-24*1-10 sprite-customer-ed@0*1+22&sprite-customer-24@0*1-10 sprite-customer-ed@0*1+22&sprite-customer-24@1*1-10 sprite-customer-ed@0*1+22&sprite-customer-24@2*1-10 sprite-customer-ed@0*1+22&sprite-customer-24@3*1-10 sprite-customer-ed@1*1+22&sprite-customer-24*1-10 sprite-customer-ed@1*1+22&sprite-customer-24@0*1-10 sprite-customer-ed@1*1+22&sprite-customer-24@1*1-10 sprite-customer-ed@1*1+22&sprite-customer-24@2*1-10 sprite-customer-ed@1*1+22&sprite-customer-24@3*1-10 sprite-customer-ed@2*1+22&sprite-customer-24*1-10 sprite-customer-ed@2*1+22&sprite-customer-24@0*1-10 sprite-customer-ed@2*1+22&sprite-customer-24@1*1-10 sprite-customer-ed@2*1+22&sprite-customer-24@2*1-10 sprite-customer-ed@2*1+22&sprite-customer-24@3*1-10 sprite-customer-ed@3*1+22&sprite-customer-24*1-10 sprite-customer-ed@3*1+22&sprite-customer-24@0*1-10 sprite-customer-ed@3*1+22&sprite-customer-24@1*1-10 sprite-customer-ed@3*1+22&sprite-customer-24@2*1-10 sprite-customer-ed@3*1+22&sprite-customer-24@3*1-10 sprite-customer-f7*1+22&sprite-customer-24*1-10 sprite-customer-f7*1+22&sprite-customer-24@0*1-10 sprite-customer-f7*1+22&sprite-customer-24@1*1-10 sprite-customer-f7*1+22&sprite-customer-24@2*1-10 sprite-customer-f7*1+22&sprite-customer-24@3*1-10 sprite-customer-f7@0*1+22&sprite-customer-24*1-10 sprite-customer-f7@0*1+22&sprite-customer-24@0*1-10 sprite-customer-f7@0*1+22&sprite-customer-24@1*1-10 sprite-customer-f7@0*1+22&sprite-customer-24@2*1-10 sprite-customer-f7@0*1+22&sprite-customer-24@3*1-10 sprite-customer-f7@1*1+22&sprite-customer-24*1-10 sprite-customer-f7@1*1+22&sprite-customer-24@0*1-10 sprite-customer-f7@1*1+22&sprite-customer-24@1*1-10 sprite-customer-f7@1*1+22&sprite-customer-24@2*1-10 sprite-customer-f7@1*1+22&sprite-customer-24@3*1-10 sprite-customer-f7@2*1+22&sprite-customer-24*1-10 sprite-customer-f7@2*1+22&sprite-customer-24@0*1-10 sprite-customer-f7@2*1+22&sprite-customer-24@1*1-10 sprite-customer-f7@2*1+22&sprite-customer-24@2*1-10 sprite-customer-f7@2*1+22&sprite-customer-24@3*1-10 sprite-customer-f7@3*1+22&sprite-customer-24*1-10 sprite-customer-f7@3*1+22&sprite-customer-24@0*1-10 sprite-customer-f7@3*1+22&sprite-customer-24@1*1-10 sprite-customer-f7@3*1+22&sprite-customer-24@2*1-10 sprite-customer-f7@3*1+22&sprite-customer-24@3*1-10 pic sprite-bubble-15 art/drink/band-left.png 32 32 0 0
 # A guest's own bands stay at his glass's right end wherever he drinks: the left-end bands above are the bartender's
 # at a keg, and on the second and third saloons they took a guest's bands in the screen's left half out of his glass
 # (level 14, the grey hat by the door). A band 12 right of a guest's drinking picture (every guest's drink in the clips,
@@ -1401,7 +1411,9 @@ pic counter-lives_shown art/font/glass.png 16 16 0 0
 # The self-test's colour bars at power-on are left off: the game boots from black to the logo.
 #+ counter_off boot_bars
 #+ counter_off score_2 when score_2 == 0
+pic sprite-beer-7f art/obj/beer-7f.png 32 32 0 0
 pic sprite-bonus_object-7f art/obj/beer-7f.png 32 32 0 0
+pic sprite-beer-21 art/obj/beer-21.png 32 32 0 0
 pic sprite-bonus_object-21 art/obj/beer-21.png 32 32 0 0
 pic sprite-bonus_object-0b art/obj/beer-0b.png 32 32 0 0
 pic sprite-bonus_object-0c art/obj/beer-0c.png 32 32 0 0
@@ -1896,9 +1908,9 @@ pic sprite-player-00 art/obj/blank.png 32 32 0 0
 pic sprite-tap-00 art/obj/blank.png 32 32 0 0
 # The pour (runway/samples/pour16.png): a twisted rope of beer into ornate foam curls, the curls at the beer's level
 # as the mug fills, counted from the board's beer pieces stacked on the stream's own place.
-#+ with sprite-bonus_object-21*2+0 pic sprite-bartender_part-0a art/obj/pour-3.png 32 32 0 0
-#+ with sprite-bonus_object-21*1+0 pic sprite-bartender_part-0a art/obj/pour-2.png 32 32 0 0
-#+ with sprite-bonus_object-7f*1+0 pic sprite-bartender_part-0a art/obj/pour-1.png 32 32 0 0
+#+ with sprite-beer-21*2+0 sprite-bonus_object-21*2+0 pic sprite-bartender_part-0a art/obj/pour-3.png 32 32 0 0
+#+ with sprite-beer-21*1+0 sprite-bonus_object-21*1+0 pic sprite-bartender_part-0a art/obj/pour-2.png 32 32 0 0
+#+ with sprite-beer-7f*1+0 sprite-bonus_object-7f*1+0 pic sprite-bartender_part-0a art/obj/pour-1.png 32 32 0 0
 pic sprite-bartender_part-0a art/obj/pour-0.png 32 32 0 0
 # --- end objects ---
 limit off
@@ -2423,14 +2435,14 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 #+ sprite guest-drink-31-bank0 depth 1
 #+ sprite_anchor guest-drink-31-bank0 sprite-customer-31@0
 #+ sprite_input guest-drink-31-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-31-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-31-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-31-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-31-bank0/mug beer beer-guest-bank0 under at -32 0 frame bands
 #+ sprite_slot guest-drink-31-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
 #+ sprite guest-drink-1f-bank3 depth 1
 #+ sprite_anchor guest-drink-1f-bank3 sprite-customer-1f@3
 #+ sprite_input guest-drink-1f-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-1f-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-1f-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-1f-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-1f-bank3/mug beer beer-guest-bank3 under at -32 0 frame bands
 #+ sprite_slot guest-drink-1f-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -2462,7 +2474,7 @@ pic sprite-customer-3d@1 art/sprite-customer-3d-bank1.png 32 32 0 0
 #+ sprite guest-drink-3d-bank1 depth 1
 #+ sprite_anchor guest-drink-3d-bank1 sprite-customer-3d@1
 #+ sprite_input guest-drink-3d-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-3d-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-3d-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-3d-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-3d-bank1/mug beer beer-scowler under at -32 0 frame bands
 #+ sprite_slot guest-drink-3d-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -2491,7 +2503,7 @@ pic sprite-customer-7c@0 art/sprite-customer-7c-bank0.png 32 32 0 0
 #+ sprite guest-drink-7e-bank0 depth 1
 #+ sprite_anchor guest-drink-7e-bank0 sprite-customer-7e@0
 #+ sprite_input guest-drink-7e-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-7e-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-7e-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-7e-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-7e-bank0/mug beer beer-rosehat under at -32 0 frame bands
 #+ sprite_slot guest-drink-7e-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
@@ -2521,7 +2533,7 @@ pic sprite-customer-6f@1 art/sprite-customer-6f-bank1.png 32 32 0 0
 #+ sprite guest-drink-31-bank1 depth 1
 #+ sprite_anchor guest-drink-31-bank1 sprite-customer-31@1
 #+ sprite_input guest-drink-31-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-31-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-31-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-31-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-31-bank1/mug beer beer-greyhat under at -32 0 frame bands
 #+ sprite_slot guest-drink-31-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -2551,7 +2563,7 @@ pic sprite-customer-6f@3 art/sprite-customer-6f-bank3.png 32 32 0 0
 #+ sprite guest-drink-31-bank3 depth 1
 #+ sprite_anchor guest-drink-31-bank3 sprite-customer-31@3
 #+ sprite_input guest-drink-31-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-31-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-31-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-31-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-31-bank3/mug beer beer-bluehat under at -32 0 frame bands
 #+ sprite_slot guest-drink-31-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -2629,7 +2641,7 @@ pic sprite-customer-6e@0 art/sprite-customer-6e-bank0.png 32 32 0 0
 #+ sprite guest-drink-1f-bank0 depth 1
 #+ sprite_anchor guest-drink-1f-bank0 sprite-customer-1f@0
 #+ sprite_input guest-drink-1f-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-1f-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-1f-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-1f-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-1f-bank0/mug beer beer-rusthat under at -32 0 frame bands
 #+ sprite_slot guest-drink-1f-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
@@ -2702,7 +2714,7 @@ pic sprite-customer-6e@1 art/sprite-customer-6e-bank1.png 32 32 0 0
 #+ sprite guest-drink-1f-bank1 depth 1
 #+ sprite_anchor guest-drink-1f-bank1 sprite-customer-1f@1
 #+ sprite_input guest-drink-1f-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-1f-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-1f-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-1f-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-1f-bank1/mug beer beer-orangehat under at -32 0 frame bands
 #+ sprite_slot guest-drink-1f-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -2732,21 +2744,21 @@ pic sprite-customer-70@0 art/sprite-customer-70-bank0.png 32 32 0 0
 #+ sprite guest-drink-3d-bank0 depth 1
 #+ sprite_anchor guest-drink-3d-bank0 sprite-customer-3d@0
 #+ sprite_input guest-drink-3d-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-3d-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-3d-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-3d-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-3d-bank0/mug beer beer-redhat under at -32 0 frame bands
 #+ sprite_slot guest-drink-3d-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
 #+ sprite guest-drink-3d-bank3 depth 1
 #+ sprite_anchor guest-drink-3d-bank3 sprite-customer-3d@3
 #+ sprite_input guest-drink-3d-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-3d-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-3d-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-3d-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-3d-bank3/mug beer beer-purplehat under at -32 0 frame bands
 #+ sprite_slot guest-drink-3d-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
 #+ sprite guest-drink-7e-bank1 depth 1
 #+ sprite_anchor guest-drink-7e-bank1 sprite-customer-7e@1
 #+ sprite_input guest-drink-7e-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-7e-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-7e-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-7e-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-7e-bank1/mug beer beer-navyhat under at -32 0 frame bands
 #+ sprite_slot guest-drink-7e-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -2777,7 +2789,7 @@ pic sprite-customer-7d@3 art/sprite-customer-7d-bank3.png 32 32 0 0
 #+ sprite guest-drink-7e-bank3 depth 1
 #+ sprite_anchor guest-drink-7e-bank3 sprite-customer-7e@3
 #+ sprite_input guest-drink-7e-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-7e-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-7e-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-7e-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-7e-bank3/mug beer beer-scarlethat under at -32 0 frame bands
 #+ sprite_slot guest-drink-7e-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -2833,7 +2845,7 @@ pic sprite-customer-e5@3 art/sprite-customer-e5-bank3.png 32 32 0 0
 #+ sprite guest-drink-e3-bank3 depth 1
 #+ sprite_anchor guest-drink-e3-bank3 sprite-customer-e3@3
 #+ sprite_input guest-drink-e3-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-e3-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-e3-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-e3-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-e3-bank3/mug beer beer-redfin under at -32 0 frame bands
 #+ sprite_slot guest-drink-e3-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -2841,7 +2853,7 @@ pic sprite-customer-e5@3 art/sprite-customer-e5-bank3.png 32 32 0 0
 #+ sprite guest-drink-85-bank0 depth 1
 #+ sprite_anchor guest-drink-85-bank0 sprite-customer-85@0
 #+ sprite_input guest-drink-85-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-85-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-85-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-85-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-85-bank0/mug beer beer-flattop under at -32 0 frame bands
 #+ sprite_slot guest-drink-85-bank0/mug arm arm-sprite-customer-24-with-85-bank0 under at 0 0
@@ -2877,7 +2889,7 @@ pic sprite-legend-89@1 art/sprite-legend-89-bank1.png 32 32 0 0
 #+ sprite guest-drink-8d-bank3 depth 1
 #+ sprite_anchor guest-drink-8d-bank3 sprite-customer-8d@3
 #+ sprite_input guest-drink-8d-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-8d-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-8d-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-8d-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-8d-bank3/mug beer beer-safetypin under at -32 0 frame bands
 #+ sprite_slot guest-drink-8d-bank3/mug arm arm-sprite-customer-24-with-8d-bank3 under at 0 0
@@ -2909,14 +2921,14 @@ pic sprite-customer-97@0 art/sprite-customer-97-bank0.png 32 32 0 0
 #+ sprite guest-drink-95-bank0 depth 1
 #+ sprite_anchor guest-drink-95-bank0 sprite-customer-95@0
 #+ sprite_input guest-drink-95-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-95-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-95-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-95-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-95-bank0/mug beer beer-spikes under at -32 0 frame bands
 #+ sprite_slot guest-drink-95-bank0/mug arm arm-sprite-customer-24-with-95-bank0 under at 0 0
 #+ sprite guest-drink-9d-bank1 depth 1
 #+ sprite_anchor guest-drink-9d-bank1 sprite-customer-9d@1
 #+ sprite_input guest-drink-9d-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-9d-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-9d-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-9d-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-9d-bank1/mug beer beer-mop under at -32 0 frame bands
 #+ sprite_slot guest-drink-9d-bank1/mug arm arm-sprite-customer-24-with-9d-bank1 under at 0 0
@@ -2983,14 +2995,14 @@ pic sprite-customer-db@3 art/sprite-customer-db-bank3.png 32 32 0 0
 #+ sprite guest-drink-d9-bank3 depth 1
 #+ sprite_anchor guest-drink-d9-bank3 sprite-customer-d9@3
 #+ sprite_input guest-drink-d9-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-d9-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-d9-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-d9-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-d9-bank3/mug beer beer-stalkeye under at -32 0 frame bands
 #+ sprite_slot guest-drink-d9-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
 #+ sprite guest-drink-ed-bank3 depth 1
 #+ sprite_anchor guest-drink-ed-bank3 sprite-customer-ed@3
 #+ sprite_input guest-drink-ed-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-ed-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-ed-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-ed-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-ed-bank3/mug beer beer-bigmouth under at -32 0 frame bands
 #+ sprite_slot guest-drink-ed-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -3028,14 +3040,14 @@ pic sprite-customer-f7@1 art/sprite-customer-f7-bank1.png 32 32 0 0
 #+ sprite guest-drink-f7-bank1 depth 1
 #+ sprite_anchor guest-drink-f7-bank1 sprite-customer-f7@1
 #+ sprite_input guest-drink-f7-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-f7-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-f7-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-f7-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-f7-bank1/mug beer beer-crested under at -32 0 frame bands
 #+ sprite_slot guest-drink-f7-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
 #+ sprite guest-drink-b1-bank1 depth 1
 #+ sprite_anchor guest-drink-b1-bank1 sprite-customer-b1@1
 #+ sprite_input guest-drink-b1-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-b1-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-b1-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-b1-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-b1-bank1/mug beer beer-batter-bank1 under at -32 0 frame bands
 #+ sprite_slot guest-drink-b1-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -3067,7 +3079,7 @@ pic sprite-customer-b2@3 art/sprite-customer-b2-bank3.png 32 32 0 0
 #+ sprite guest-drink-b1-bank3 depth 1
 #+ sprite_anchor guest-drink-b1-bank3 sprite-customer-b1@3
 #+ sprite_input guest-drink-b1-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-b1-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-b1-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-b1-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-b1-bank3/mug beer beer-batter-bank3 under at -32 0 frame bands
 #+ sprite_slot guest-drink-b1-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -3097,14 +3109,14 @@ pic sprite-customer-bb@0 art/sprite-customer-bb-bank0.png 32 32 0 0
 #+ sprite guest-drink-b9-bank0 depth 1
 #+ sprite_anchor guest-drink-b9-bank0 sprite-customer-b9@0
 #+ sprite_input guest-drink-b9-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-b9-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-b9-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-b9-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-b9-bank0/mug beer beer-helmet-bank0 under at -32 0 frame bands
 #+ sprite_slot guest-drink-b9-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
 #+ sprite guest-drink-b9-bank1 depth 1
 #+ sprite_anchor guest-drink-b9-bank1 sprite-customer-b9@1
 #+ sprite_input guest-drink-b9-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-b9-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-b9-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-b9-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-b9-bank1/mug beer beer-helmet-bank1 under at -32 0 frame bands
 #+ sprite_slot guest-drink-b9-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -3136,14 +3148,14 @@ pic sprite-customer-bb@3 art/sprite-customer-bb-bank3.png 32 32 0 0
 #+ sprite guest-drink-b9-bank3 depth 1
 #+ sprite_anchor guest-drink-b9-bank3 sprite-customer-b9@3
 #+ sprite_input guest-drink-b9-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-b9-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-b9-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-b9-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-b9-bank3/mug beer beer-helmet-bank3 under at -32 0 frame bands
 #+ sprite_slot guest-drink-b9-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
 #+ sprite guest-drink-c1-bank1 depth 1
 #+ sprite_anchor guest-drink-c1-bank1 sprite-customer-c1@1
 #+ sprite_input guest-drink-c1-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-c1-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-c1-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-c1-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-c1-bank1/mug beer beer-thinplayer-bank1 under at -32 0 frame bands
 #+ sprite_slot guest-drink-c1-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -3174,7 +3186,7 @@ pic sprite-customer-c2@3 art/sprite-customer-c2-bank3.png 32 32 0 0
 #+ sprite guest-drink-c1-bank3 depth 1
 #+ sprite_anchor guest-drink-c1-bank3 sprite-customer-c1@3
 #+ sprite_input guest-drink-c1-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-c1-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-c1-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-c1-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-c1-bank3/mug beer beer-thinplayer-bank3 under at -32 0 frame bands
 #+ sprite_slot guest-drink-c1-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -3204,14 +3216,14 @@ pic sprite-customer-cb@1 art/sprite-customer-cb-bank1.png 32 32 0 0
 #+ sprite guest-drink-c9-bank1 depth 1
 #+ sprite_anchor guest-drink-c9-bank1 sprite-customer-c9@1
 #+ sprite_input guest-drink-c9-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-c9-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-c9-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-c9-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-c9-bank1/mug beer beer-racket-bank1 under at -32 0 frame bands
 #+ sprite_slot guest-drink-c9-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
 #+ sprite guest-drink-c9-bank3 depth 1
 #+ sprite_anchor guest-drink-c9-bank3 sprite-customer-c9@3
 #+ sprite_input guest-drink-c9-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-c9-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-c9-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-c9-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-c9-bank3/mug beer beer-racket-bank3 under at -32 0 frame bands
 #+ sprite_slot guest-drink-c9-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
@@ -3386,77 +3398,77 @@ pic sprite-legend-f5@3 art/sprite-legend-f5-bank3.png 32 32 0 0
 #+ sprite guest-drink-85-bank1 depth 1
 #+ sprite_anchor guest-drink-85-bank1 sprite-customer-85@1
 #+ sprite_input guest-drink-85-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-85-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-85-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-85-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-85-bank1/mug beer beer-flattop under at -32 0 frame bands
 #+ sprite_slot guest-drink-85-bank1/mug arm arm-sprite-customer-24-with-85-bank1 under at 0 0
 #+ sprite guest-drink-85-bank3 depth 1
 #+ sprite_anchor guest-drink-85-bank3 sprite-customer-85@3
 #+ sprite_input guest-drink-85-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-85-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-85-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-85-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-85-bank3/mug beer beer-flattop under at -32 0 frame bands
 #+ sprite_slot guest-drink-85-bank3/mug arm arm-sprite-customer-24-with-85-bank3 under at 0 0
 #+ sprite guest-drink-8d-bank0 depth 1
 #+ sprite_anchor guest-drink-8d-bank0 sprite-customer-8d@0
 #+ sprite_input guest-drink-8d-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-8d-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-8d-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-8d-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-8d-bank0/mug beer beer-safetypin under at -32 0 frame bands
 #+ sprite_slot guest-drink-8d-bank0/mug arm arm-sprite-customer-24-with-8d-bank0 under at 0 0
 #+ sprite guest-drink-8d-bank1 depth 1
 #+ sprite_anchor guest-drink-8d-bank1 sprite-customer-8d@1
 #+ sprite_input guest-drink-8d-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-8d-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-8d-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-8d-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-8d-bank1/mug beer beer-safetypin under at -32 0 frame bands
 #+ sprite_slot guest-drink-8d-bank1/mug arm arm-sprite-customer-24-with-8d-bank1 under at 0 0
 #+ sprite guest-drink-95-bank1 depth 1
 #+ sprite_anchor guest-drink-95-bank1 sprite-customer-95@1
 #+ sprite_input guest-drink-95-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-95-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-95-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-95-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-95-bank1/mug beer beer-spikes under at -32 0 frame bands
 #+ sprite_slot guest-drink-95-bank1/mug arm arm-sprite-customer-24-with-95-bank1 under at 0 0
 #+ sprite guest-drink-95-bank3 depth 1
 #+ sprite_anchor guest-drink-95-bank3 sprite-customer-95@3
 #+ sprite_input guest-drink-95-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-95-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-95-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-95-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-95-bank3/mug beer beer-spikes under at -32 0 frame bands
 #+ sprite_slot guest-drink-95-bank3/mug arm arm-sprite-customer-24-with-95-bank3 under at 0 0
 #+ sprite guest-drink-9d-bank0 depth 1
 #+ sprite_anchor guest-drink-9d-bank0 sprite-customer-9d@0
 #+ sprite_input guest-drink-9d-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-9d-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-9d-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-9d-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-9d-bank0/mug beer beer-mop under at -32 0 frame bands
 #+ sprite_slot guest-drink-9d-bank0/mug arm arm-sprite-customer-24-with-9d-bank0 under at 0 0
 #+ sprite guest-drink-9d-bank3 depth 1
 #+ sprite_anchor guest-drink-9d-bank3 sprite-customer-9d@3
 #+ sprite_input guest-drink-9d-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-9d-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-9d-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-9d-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-9d-bank3/mug beer beer-mop under at -32 0 frame bands
 #+ sprite_slot guest-drink-9d-bank3/mug arm arm-sprite-customer-24-with-9d-bank3 under at 0 0
 #+ sprite guest-drink-d9-bank0 depth 1
 #+ sprite_anchor guest-drink-d9-bank0 sprite-customer-d9@0
 #+ sprite_input guest-drink-d9-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-d9-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-d9-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-d9-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-d9-bank0/mug beer beer-stalkeye under at -32 0 frame bands
 #+ sprite_slot guest-drink-d9-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
 #+ sprite guest-drink-d9-bank1 depth 1
 #+ sprite_anchor guest-drink-d9-bank1 sprite-customer-d9@1
 #+ sprite_input guest-drink-d9-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-d9-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-d9-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-d9-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-d9-bank1/mug beer beer-stalkeye under at -32 0 frame bands
 #+ sprite_slot guest-drink-d9-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
 #+ sprite guest-drink-e3-bank0 depth 1
 #+ sprite_anchor guest-drink-e3-bank0 sprite-customer-e3@0
 #+ sprite_input guest-drink-e3-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-e3-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-e3-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-e3-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-e3-bank0/mug beer beer-redfin under at -32 0 frame bands
 #+ sprite_slot guest-drink-e3-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
@@ -3464,7 +3476,7 @@ pic sprite-legend-f5@3 art/sprite-legend-f5-bank3.png 32 32 0 0
 #+ sprite guest-drink-e3-bank1 depth 1
 #+ sprite_anchor guest-drink-e3-bank1 sprite-customer-e3@1
 #+ sprite_input guest-drink-e3-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-e3-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-e3-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-e3-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-e3-bank1/mug beer beer-redfin under at -32 0 frame bands
 #+ sprite_slot guest-drink-e3-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
@@ -3472,28 +3484,28 @@ pic sprite-legend-f5@3 art/sprite-legend-f5-bank3.png 32 32 0 0
 #+ sprite guest-drink-ed-bank0 depth 1
 #+ sprite_anchor guest-drink-ed-bank0 sprite-customer-ed@0
 #+ sprite_input guest-drink-ed-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-ed-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-ed-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-ed-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-ed-bank0/mug beer beer-bigmouth under at -32 0 frame bands
 #+ sprite_slot guest-drink-ed-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
 #+ sprite guest-drink-ed-bank1 depth 1
 #+ sprite_anchor guest-drink-ed-bank1 sprite-customer-ed@1
 #+ sprite_input guest-drink-ed-bank1 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-ed-bank1 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-ed-bank1 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-ed-bank1 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-ed-bank1/mug beer beer-bigmouth under at -32 0 frame bands
 #+ sprite_slot guest-drink-ed-bank1/mug arm arm-sprite-customer-24-bank1 under at 0 0
 #+ sprite guest-drink-f7-bank0 depth 1
 #+ sprite_anchor guest-drink-f7-bank0 sprite-customer-f7@0
 #+ sprite_input guest-drink-f7-bank0 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-f7-bank0 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-f7-bank0 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-f7-bank0 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-f7-bank0/mug beer beer-crested under at -32 0 frame bands
 #+ sprite_slot guest-drink-f7-bank0/mug arm arm-sprite-customer-24-bank0 under at 0 0
 #+ sprite guest-drink-f7-bank3 depth 1
 #+ sprite_anchor guest-drink-f7-bank3 sprite-customer-f7@3
 #+ sprite_input guest-drink-f7-bank3 glass claim sprite-customer-24 at 32 0..0 left -32
-#+ sprite_input guest-drink-f7-bank3 bands count sprite-bonus_object-15 at 12 -16..0 left -22
+#+ sprite_input guest-drink-f7-bank3 bands count sprite-bubble-15 at 12 -16..0 left -22
 #+ sprite_slot guest-drink-f7-bank3 mug guest-glass at 32 0 on glass
 #+ sprite_slot guest-drink-f7-bank3/mug beer beer-crested under at -32 0 frame bands
 #+ sprite_slot guest-drink-f7-bank3/mug arm arm-sprite-customer-24-bank3 under at 0 0
