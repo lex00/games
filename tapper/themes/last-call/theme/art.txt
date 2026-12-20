@@ -3788,12 +3788,10 @@ stage_piece idle_tap pieces/saloon/idle_tap.png 256 256
 #+ room_react_stagger 31
 #+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
 #+ room_react_stagger 43
-# The bonus round's card: a navy card with the Last Call sign in its middle, where the board shows its logo.
-#+ room screen_bonus_card sets=tapper,tapperg,tappera
-#+ room_cells call tile=0x000-0x3ff
-#+ room_cells card_at tile=0x179
-#+ room_fill call cardnavy
-#+ room_at card_at sign 32 16
+#+ room screen_attract_logo sets=tapper,tapperg,tappera
+#+ room_cells lnight tile=0x000-0x3ff
+#+ room_cells logo_at tile=0x18f
+#+ room_fill lnight logoblack
 # The title card: the Last Call sign on black, where the board draws its logo (cells 3 to 28 across, 7 to 16 down),
 # placed by the logo's top left letter cell (tile 0x18f, once on the screen). Its letters fill with drink one stage at
 # a time as the board lights its own logo's letters: the stage changes on the attract counter's frames where the
@@ -3813,10 +3811,6 @@ stage_piece logo11 pieces/logo/fill-11.png 3328 1280
 stage_piece logo12 pieces/logo/fill-12.png 3328 1280
 stage_piece logo13 pieces/logo/fill-13.png 3328 1280
 stage_piece logo14 pieces/logo/fill-14.png 3328 1280
-#+ room screen_attract_logo sets=tapper,tapperg,tappera
-#+ room_cells lnight tile=0x000-0x3ff
-#+ room_cells logo_at tile=0x18f
-#+ room_fill lnight logoblack
 #+ room_react logo_at -16 -16 logo14:1
 #+ room_react_when logo01 attract_frames < 17
 #+ room_react_when logo02 attract_frames < 23
@@ -6189,11 +6183,6 @@ stage_piece t015__mx pieces/rootbeer/t015-mx.png 128 128
 #+ room_react_stagger 31
 #+ room_react skeg_right -2 -26 hoverkeg1:9 hoverkeg2:12 hoverkeg1:8 hoverkeg0:13 hoverkeg1:10 hoverkeg2:7 hoverkeg1:11 hoverkeg0:9
 #+ room_react_stagger 43
-#+ room screen_bonus_card sets=rbtapper
-#+ room_cells call tile=0-1023
-#+ room_cells card_at tile=0 col=9 row=9
-#+ room_fill call cardnavy
-#+ room_at card_at sign 32 16
 #+ room screen_attract_logo sets=rbtapper
 #+ room_cells lnight tile=0-1023
 #+ room_cells logo_at tile=358
@@ -7832,3 +7821,16 @@ pic sprite-player-68 art/obj/blank.png 32 32 0 0
 # 2026-12-09, of the approved drops W06 drawn over him: 'the 2nd phase still shows the old sprite dripping on him ...
 # we could replace it or remove it'.
 pic sprite-bonus_object-6d art/obj/blank.png 32 32 0 0
+# The view the rooms in pieces need. No lane yet: no actor has a place, so every body is drawn in its turn, as before.
+#+ view flat
+#+ view_cuts screen_69a1 screen_7121 screen_78a1 screen_8021 screen_87a1 screen_8f21 screen_96a1 screen_9e21 screen_a5a1 screen_attract_demo screen_attract_logo screen_bonus screen_saloon
+#+ room screen_bonus_card sets=tapper,tapperg,tappera
+#+ room_cells call tile=0x000-0x3ff
+#+ room_cells card_at tile=0x179
+#+ room_fill call cardnavy
+#+ room_at card_at sign 32 16
+#+ room screen_bonus_card sets=rbtapper
+#+ room_cells call tile=0-1023
+#+ room_cells card_at tile=0 col=9 row=9
+#+ room_fill call cardnavy
+#+ room_at card_at sign 32 16

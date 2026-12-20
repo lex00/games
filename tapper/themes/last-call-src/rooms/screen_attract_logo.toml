@@ -7,6 +7,25 @@ lines = """
 #+ room_cells lnight tile=0x000-0x3ff
 #+ room_cells logo_at tile=0x18f
 #+ room_fill lnight logoblack
+# The title card: the Last Call sign on black, where the board draws its logo (cells 3 to 28 across, 7 to 16 down),
+# placed by the logo's top left letter cell (tile 0x18f, once on the screen). Its letters fill with drink one stage at
+# a time as the board lights its own logo's letters: the stage changes on the attract counter's frames where the
+# board's looks change (17, 23, ... 89), and from 89 on the sign is full.
+stage_piece logoblack pieces/logo/black.png 128 128
+stage_piece logo01 pieces/logo/fill-01.png 3328 1280
+stage_piece logo02 pieces/logo/fill-02.png 3328 1280
+stage_piece logo03 pieces/logo/fill-03.png 3328 1280
+stage_piece logo04 pieces/logo/fill-04.png 3328 1280
+stage_piece logo05 pieces/logo/fill-05.png 3328 1280
+stage_piece logo06 pieces/logo/fill-06.png 3328 1280
+stage_piece logo07 pieces/logo/fill-07.png 3328 1280
+stage_piece logo08 pieces/logo/fill-08.png 3328 1280
+stage_piece logo09 pieces/logo/fill-09.png 3328 1280
+stage_piece logo10 pieces/logo/fill-10.png 3328 1280
+stage_piece logo11 pieces/logo/fill-11.png 3328 1280
+stage_piece logo12 pieces/logo/fill-12.png 3328 1280
+stage_piece logo13 pieces/logo/fill-13.png 3328 1280
+stage_piece logo14 pieces/logo/fill-14.png 3328 1280
 #+ room_react logo_at -16 -16 logo14:1
 #+ room_react_when logo01 attract_frames < 17
 #+ room_react_when logo02 attract_frames < 23

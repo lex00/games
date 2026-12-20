@@ -4022,3 +4022,31 @@ builds = ["sprite-dancer-55"]
 [[body.pose]]
 name = "dancer-56"
 builds = ["sprite-dancer-56"]
+
+[[room]]
+name = "screen_bonus_card"
+screen = "screen_bonus_card"
+sets = ["tapper", "tapperg", "tappera"]
+
+[[room.cells]]
+name = "call"
+tiles = ["0x000-0x3ff"]
+
+[[room.cells]]
+name = "card_at"
+tiles = ["0x179"]
+
+[[room]]
+name = "screen_bonus_card"
+screen = "screen_bonus_card"
+sets = ["rbtapper"]
+
+[[room.cells]]
+name = "call"
+tiles = ["0-1023"]
+
+[[room.cells]]
+name = "card_at"
+tiles = ["0"]
+cols = ["9"]
+rows = ["9"]
