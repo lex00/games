@@ -3209,6 +3209,11 @@ byte = 3
 word = 0
 
 [[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 8
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
 equals = 6
 word = 0
 
@@ -3224,6 +3229,11 @@ every = 1
 
 [entities.customer.board_sprite.clips.frames.picture]
 byte = 3
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 8
 word = 0
 
 [[entities.customer.board_sprite.clips.when.bytes]]
@@ -3246,8 +3256,857 @@ byte = 3
 word = 0
 
 [[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 8
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
 equals = 6
 word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+byte = 3
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 8
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 252
+byte = 3
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 3
+mask = 4
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+flip = true
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 27
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 252
+byte = 3
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 27
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 3
+mask = 4
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+flip = true
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 27
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 21
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 2
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 20
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 1
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 22
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 18
+slot = "record_blocks"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 2
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 252
+byte = 3
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 3
+mask = 4
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+flip = true
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 27
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 252
+byte = 3
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 27
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 3
+mask = 4
+word = 3
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+flip = true
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 27
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 6
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 21
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 2
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 20
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 1
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+below = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 22
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 4
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 18
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+byte = 4
+mask = 2
+word = 0
+
+[[entities.customer.board_sprite.clips]]
+every = 1
+
+[[entities.customer.board_sprite.clips.frames]]
+
+[entities.customer.board_sprite.clips.frames.picture]
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.clips.frames.picture.row_from]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.clips.frames.picture.xor]
+and = 1
+byte = 4
+word = 0
+
+[[entities.customer.board_sprite.clips.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
 
 [[entities.customer.board_sprite.extra]]
 offset = [16, 0]
@@ -3261,12 +4120,13 @@ byte = 2
 word = 2
 
 [[entities.customer.board_sprite.extra.when.bytes]]
-byte = 1
-equals = 0
+byte = 4
+clear = 8
 word = 0
 
 [[entities.customer.board_sprite.extra.when.bytes]]
-at_least = 2
+byte = 1
+equals = 0
 word = 0
 
 [entities.customer.board_sprite.extra.y]
@@ -3285,17 +4145,79 @@ byte = 2
 word = 2
 
 [[entities.customer.board_sprite.extra.when.bytes]]
-byte = 1
-equals = 1
+byte = 4
+clear = 8
 word = 0
 
 [[entities.customer.board_sprite.extra.when.bytes]]
-at_least = 2
+byte = 1
+equals = 1
 word = 0
 
 [entities.customer.board_sprite.extra.y]
 byte = 3
 word = 2
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+column = 16
+equals = 222
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.when.bytes.row_from.plus]
+byte = 2
+word = 3
 
 [[entities.customer.board_sprite.extra]]
 offset = [16, -4]
@@ -3305,8 +4227,24 @@ byte = 2
 word = 0
 
 [entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
 byte = 2
-word = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
 
 [[entities.customer.board_sprite.extra.when.bytes]]
 byte = 1
@@ -3314,12 +4252,247 @@ equals = 0
 word = 0
 
 [[entities.customer.board_sprite.extra.when.bytes]]
-below = 2
+byte = 4
+mask = 8
 word = 0
 
-[entities.customer.board_sprite.extra.y]
-byte = 3
-word = 2
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 222
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.when.bytes.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, -4]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 223
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.when.bytes.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 26
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 2
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 24
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 3
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+column = 16
+equals = 222
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.when.bytes.row_from.plus]
+byte = 2
+word = 3
 
 [[entities.customer.board_sprite.extra]]
 offset = [-16, -4]
@@ -3329,8 +4502,24 @@ byte = 2
 word = 0
 
 [entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
 byte = 2
-word = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
 
 [[entities.customer.board_sprite.extra.when.bytes]]
 byte = 1
@@ -3338,12 +4527,640 @@ equals = 1
 word = 0
 
 [[entities.customer.board_sprite.extra.when.bytes]]
-below = 2
+byte = 4
+mask = 8
 word = 0
 
-[entities.customer.board_sprite.extra.y]
-byte = 3
-word = 2
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 222
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.when.bytes.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, -4]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 223
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.when.bytes.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 26
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 2
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 24
+slot = "record_blocks"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.extra.picture.row_from.plus]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 3
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+column = 16
+equals = 222
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, -4]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 222
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, -4]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 223
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 26
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 2
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 24
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 0
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 3
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+column = 16
+equals = 222
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, -4]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+below = 222
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, -4]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 25
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 223
+column = 16
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.when.bytes.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 26
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 2
+word = 0
+
+[[entities.customer.board_sprite.extra]]
+offset = [-16, 0]
+
+[entities.customer.board_sprite.extra.flags]
+byte = 2
+word = 0
+
+[entities.customer.board_sprite.extra.picture]
+column = 24
+slot = "demo_records"
+
+[entities.customer.board_sprite.extra.picture.row_from]
+byte = 2
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+at_least = 4
+byte = 1
+entity = "flow"
+word = 3
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 1
+equals = 1
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+mask = 8
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+byte = 4
+clear = 4
+word = 0
+
+[[entities.customer.board_sprite.extra.when.bytes]]
+equals = 3
+word = 0
 
 [[entities.customer.board_sprite.figures]]
 name = "drinking"
@@ -3385,7 +5202,22 @@ byte = 7
 word = 3
 
 [entities.customer.board_sprite.picture]
-byte = 3
+column = 16
+slot = "record_blocks"
+
+[entities.customer.board_sprite.picture.row_from]
+byte = 1
+entity = "flow"
+times = 16
+word = 3
+
+[entities.customer.board_sprite.picture.row_from.plus]
+byte = 2
+word = 3
+
+[entities.customer.board_sprite.picture.xor]
+and = 1
+byte = 4
 word = 0
 
 [[entities.customer.board_sprite.poses]]
@@ -4114,6 +5946,67 @@ entity = "flow"
 equals = 2
 word = 3
 
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+row = 10
+slot = "fall_crash_pictures"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+mask = 32
+word = 3
+
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+slot = "mug_picture_empty"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+mask = 64
+word = 3
+
+[[entities.mug.board_sprite.clips]]
+every = 1
+
+[entities.mug.board_sprite.clips.count_from]
+byte = 2
+word = 1
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+byte = 1
+word = 0
+
+[[entities.mug.board_sprite.clips.frames]]
+
+[entities.mug.board_sprite.clips.frames.picture]
+byte = 1
+word = 0
+
+[entities.mug.board_sprite.clips.frames.picture.xor]
+slot = "mug_picture_full"
+
+[entities.mug.board_sprite.clips.frames.picture.xor.xor]
+slot = "mug_picture_slosh"
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+clear = 1
+word = 3
+
+[[entities.mug.board_sprite.clips.when.bytes]]
+byte = 1
+clear = 30
+word = 3
+
 [entities.mug.board_sprite.flags]
 word = 0
 
@@ -4140,6 +6033,104 @@ size = [16, 16]
 
 [entities.player.board_sprite]
 slot = "board_sprites"
+
+[[entities.player.board_sprite.clips]]
+every = 1
+
+[[entities.player.board_sprite.clips.frames]]
+
+[entities.player.board_sprite.clips.frames.picture]
+code = ["lost_pose_slide"]
+imm = "$1D51"
+plus = 2
+
+[[entities.player.board_sprite.clips.when.bytes]]
+at_least = 15
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+below = 17
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+byte = 2
+entity = "flow"
+equals = 10
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+at_least = 34
+below = 36
+byte = 3
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips]]
+every = 1
+
+[[entities.player.board_sprite.clips.frames]]
+
+[entities.player.board_sprite.clips.frames.picture]
+code = ["lost_pose_slide"]
+imm = "$1D51"
+plus = 1
+
+[[entities.player.board_sprite.clips.when.bytes]]
+at_least = 15
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+below = 17
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+byte = 2
+entity = "flow"
+equals = 10
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+at_least = 32
+below = 34
+byte = 3
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips]]
+every = 1
+
+[[entities.player.board_sprite.clips.frames]]
+
+[entities.player.board_sprite.clips.frames.picture]
+code = ["lost_pose_slide"]
+imm = "$1D51"
+
+[[entities.player.board_sprite.clips.when.bytes]]
+at_least = 15
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+below = 17
+entity = "flow"
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+byte = 2
+entity = "flow"
+equals = 10
+word = 3
+
+[[entities.player.board_sprite.clips.when.bytes]]
+at_least = 30
+below = 32
+byte = 3
+entity = "flow"
+word = 3
 
 [[entities.player.board_sprite.figures]]
 name = "standing, first of two"

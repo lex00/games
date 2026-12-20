@@ -2046,6 +2046,79 @@ fn set_cust_timer(c: &mut gp_sim::world::Body, t: i64) {
     c.ext[3] = (c.ext[3] & !(0xff << 24)) | ((t & 0xff) << 24);
 }
 
+/// A customer's picture is the model's (its board sprite's clips): its
+/// record's byte for its state ($1016 to $11EA), with bit 0 flipped while
+/// byte 4 of its `ext[0]` has this bit. The walk's and the wait's turns
+/// flip it, as their count (the record's +0E) runs out, and so does a
+/// slide's ($1F0D, $1FE6); every new state starts it clear.
+const CUST_TURNED: i64 = 1 << 32;
+/// The customer has left the wait it arrived in: waiting again it shows
+/// its record's +12, and before that the +10 its arrival gave ($161B).
+const CUST_WALKED: i64 = 1 << 33;
+/// A slide ($1CE1) has given it its record's +10 ($1CF7 to $1D13) and
+/// hidden the mug it holds.
+const CUST_SLID: i64 = 1 << 34;
+/// The hooks have given it the bits above. A customer without it (the
+/// frame before a clip's start, as the board draws a loaded frame) is
+/// drawn with the picture it loaded.
+const CUST_SEEN: i64 = 1 << 35;
+
+/// The bits of byte 4 of each customer's `ext[0]` ([`CUST_TURNED`],
+/// [`CUST_WALKED`], [`CUST_SLID`]), which nothing loads: read from the
+/// picture and the held mug's y a start loaded, so the model draws what
+/// the start has from there.
+fn cust_bits_loaded(cx: &mut ExtCx<'_>) {
+    let Some(ck) = cx.kind("customer") else {
+        return;
+    };
+    let shown = cx
+        .kind("flow")
+        .and_then(|k| cx.world.bodies.iter().find(|b| b.kind == k))
+        .map_or(0, |b| (b.ext[3] >> 8) & 0xff);
+    let block = record_block(cx, shown);
+    let ids: Vec<usize> =
+        cx.world.bodies.iter().enumerate().filter(|(_, b)| b.alive && b.kind == ck).map(|(i, _)| i).collect();
+    for id in ids {
+        let mut c = cx.world.bodies[id];
+        let slot = usize::try_from((c.ext[3] >> 16) & 0xff).unwrap_or(0);
+        let Some(rec) = block.get(slot * 32..slot * 32 + 32) else {
+            continue;
+        };
+        let state = c.ext[0] & 0xff;
+        let pic = (c.ext[0] >> 24) & 0xff;
+        let held_gone = (1..=3).contains(&state) && (c.ext[2] >> 24) & 0xff == 0;
+        let own = |walked: bool| match state {
+            1 | 3 => 0x14,
+            2 => 0x15,
+            4 => 0x16,
+            6 => 0x1B,
+            0 if walked => 0x12,
+            _ => 0x10,
+        };
+        let tries = [(own(true), CUST_WALKED), (own(false), 0), (0x10, CUST_WALKED | CUST_SLID)];
+        let tries = if held_gone { &tries[2..] } else { &tries[..] };
+        let bits = tries.iter().find(|(col, _)| (rec[*col] ^ pic) & !1 == 0).map_or(CUST_WALKED, |&(col, bits)| {
+            bits | if (rec[col] ^ pic) & 1 != 0 { CUST_TURNED } else { 0 }
+        });
+        c.ext[0] = (c.ext[0] & !(CUST_TURNED | CUST_WALKED | CUST_SLID)) | bits | CUST_SEEN;
+        cx.set_body(id, c);
+    }
+}
+
+/// A customer's state (its record's +0), as the play routine sets it: a
+/// new state clears its turn ([`CUST_TURNED`]) and marks a customer that
+/// leaves its first wait ([`CUST_WALKED`]).
+fn set_cust_state(c: &mut gp_sim::world::Body, state: i64) {
+    let was = c.ext[0] & 0xff;
+    if was != state {
+        c.ext[0] &= !CUST_TURNED;
+        if was == 0 {
+            c.ext[0] |= CUST_WALKED;
+        }
+    }
+    c.ext[0] = (c.ext[0] & !0xff) | state;
+}
+
 const BARS_PARAMS: &[Param] = &[
     Param::new("line", "fixed", "px"),
     Param::new("line_step", "fixed", "px"),
@@ -3838,6 +3911,7 @@ impl Ext for Bars {
         // the loaded frame's list.
         let t = table_read(cx);
         table_places(cx, &t);
+        cust_bits_loaded(cx);
         // A drinker's bubbles ($130C's objects from E1AE, bonus_object,
         // which the mapping loads only in the bonus round): nothing loads
         // them, and the step derives them from what is loaded, so they are
@@ -5081,14 +5155,15 @@ impl Ext for Bars {
                 2 => {
                     e706 = 1;
                     e709 = (e709 - 1) & 0xff;
+                    // Its last picture, kept from here on, is the model's
+                    // too: the mug's board sprite's clip by its flags' bit
+                    // 13, the crash ended. A start after the crash keeps
+                    // the picture it loaded, no such bit
+                    // (tapper.gameover-high-score-table.002 frame 0).
                     if e709 == 0 {
                         next_sub = 3;
-                        // Its last picture stays in its object from here on
-                        // (the model's clips draw E6FF 1 and 2 only).
-                        if let Some(&pic) = cx.table("fall_crash_pictures").get(10) {
-                            for (_, b) in bodies.iter_mut().filter(|(_, b)| b.kind == mug_k && b.ext[3] & 0x100 != 0) {
-                                b.ext[0] = (b.ext[0] & !0xff00) | (pic << 8);
-                            }
+                        for (_, b) in bodies.iter_mut().filter(|(_, b)| b.kind == mug_k && b.ext[3] & 0x100 != 0) {
+                            b.ext[3] |= 0x2000;
                         }
                     }
                 }
@@ -5344,13 +5419,11 @@ impl Ext for Bars {
                         .position(|(_, b)| b.kind == cust_k && (b.ext[3] >> 16) & 0xf == rslot);
                     let mut knock_at: Option<i64> = None;
                     // $1D50: after the wait of 30 his head goes and he
-                    // turns, a picture each 2 frames from $28 (inc h).
-                    if [30, 32, 34].contains(&n) {
-                        let pic = imm(cx, "lost_pose_slide", 0x1D15, 0x1D51) + (n - 30) / 2;
-                        pb.ext[2] = (pb.ext[2] & !(0xff << 24)) | ((pic & 0xff) << 24);
-                        if n == 30 {
-                            place_parts(cx, &[4], false, |_, px, _| (px, 0));
-                        }
+                    // turns, a picture each 2 frames from $28 (inc h): his
+                    // pictures are the model's, the player's board sprite's
+                    // clips by the flow's count.
+                    if n == 30 {
+                        place_parts(cx, &[4], false, |_, px, _| (px, 0));
                     }
                     // $1D4B: $0D after the wait of 30; $1DF1: $18 as he
                     // is lowered (51).
@@ -5404,7 +5477,7 @@ impl Ext for Bars {
                             for (_, c) in bodies.iter_mut().filter(|(_, b)| b.kind == cust_k) {
                                 let cx0 = c.x.floor();
                                 if if left { cx0 < nx } else { cx0 >= nx } {
-                                    c.ext[0] ^= 1 << 24;
+                                    c.ext[0] ^= CUST_TURNED;
                                     if left {
                                         c.ext[0] &= !m;
                                     } else {
@@ -5454,7 +5527,7 @@ impl Ext for Bars {
                     // frames apart (tapper.l6.001: 1518 to 1554).
                     if (8..=44).contains(&phase_before) && (phase_before - 8) % 4 == 0 {
                         for (_, c) in bodies.iter_mut().filter(|(_, b)| b.kind == cust_k) {
-                            c.ext[0] ^= 1 << 24;
+                            c.ext[0] ^= CUST_TURNED;
                         }
                     }
                     // Each step of the slide ($1E68 to $1EBB) knocks over
@@ -6175,7 +6248,7 @@ impl Ext for Bars {
                     }) {
                         let c = &mut bodies[j].1;
                         if !matches!(c.ext[0] & 0xff, 1..=3) {
-                            c.ext[0] = (c.ext[0] & !0xff) | 6;
+                            set_cust_state(c, 6);
                             set_cust_timer(c, 0xFF);
                         }
                     }
@@ -6215,19 +6288,15 @@ impl Ext for Bars {
             let bar = (b.ext[3] >> 4) & 3;
             let left_tap = b.ext[3] & 8 != 0;
             let empty = b.ext[3] & 1 != 0;
+            // $07B1 to $07C7: a full mug's count (+5) to its next picture,
+            // and at 0 its turn ($07BE): byte 2 of word 1 flips, and the
+            // picture it shows is the model's, the mug's board sprite's
+            // clip counted from that byte.
             if !empty {
                 let left = ((b.ext[1] >> 8) - 1) & 0xff;
-                let left = if left == 0 {
-                    let one = |n: &str| cx.table(n).first().copied().unwrap_or(0);
-                    let full = one("mug_picture_full");
-                    let pic = (b.ext[0] >> 8) & 0xff;
-                    let next = if pic == full { one("mug_picture_slosh") } else { full };
-                    b.ext[0] = (b.ext[0] & 0xff) | (next << 8);
-                    one("mug_flip_frames")
-                } else {
-                    left
-                };
-                b.ext[1] = (b.ext[1] & 0xff) | (left << 8);
+                let (left, turn) =
+                    if left == 0 { (cx.table("mug_flip_frames").first().copied().unwrap_or(0), 1) } else { (left, 0) };
+                b.ext[1] = (b.ext[1] & 0xff) | (left << 8) | ((((b.ext[1] >> 16) ^ turn) & 1) << 16);
             }
             let x16 = b.x.floor() * 256 + (b.ext[1] & 0xff);
             // A profile can slow the empty mugs, as a percent of the
@@ -6282,25 +6351,11 @@ impl Ext for Bars {
                     continue;
                 }
                 // $09C7: pushed back, for 14 frames plus a draw of 0 to 20.
+                // Its picture ($09E5, the record's +14) and the mug it
+                // caught ($09ED to $0A1F) are the model's, by its state.
                 let r = draw_at_most(cx, "customer_wait_start", bp(cx, "pushed_spread"));
-                c.ext[0] = (c.ext[0] & !0xff) | 1;
+                set_cust_state(&mut c, 1);
                 set_cust_timer(&mut c, bp(cx, "pushed_base") + r);
-                // $09E5: pushed back, the record's +14 picture.
-                let slot = (c.ext[3] >> 16) & 0xff;
-                let block = record_block(cx, flow.map_or(0, |(_, b)| (b.ext[3] >> 8) & 0xff));
-                if let Some(p) = usize::try_from(slot).ok().and_then(|k| block.get(k * 32 + 0x14).copied()) {
-                    c.ext[0] = (c.ext[0] & !(0xff << 24)) | (p << 24);
-                }
-                // $09ED to $0A1F: the mug it caught, its second sprite:
-                // the record's +19 picture, 4 above it ($DE's level with
-                // it, its picture set +10), 16 toward the tap.
-                if let Some(base) = usize::try_from(slot).ok().map(|k| k * 32) {
-                    let rows = &block;
-                    let pic2 = rows.get(base + 0x19).copied().unwrap_or(0);
-                    let tall = rows.get(base + 0x10).copied() == Some(0xDE);
-                    let y2 = (c.y.floor() - if tall { 0 } else { 4 }) & 0xff;
-                    c.ext[2] = (c.ext[2] & 0xffff) | (pic2 << 16) | (y2 << 24);
-                }
                 bodies[j].1 = c;
                 removed.push(id);
                 break;
@@ -6337,13 +6392,13 @@ impl Ext for Bars {
             match state {
                 0 => {
                     if t == 0 {
-                        c.ext[0] = (c.ext[0] & !0xff) | 5;
+                        set_cust_state(&mut c, 5);
                         set_cust_timer(&mut c, bp(cx, "walk_frames"));
                     }
                 }
                 5 => {
                     if t == 0 {
-                        c.ext[0] &= !0xff;
+                        set_cust_state(&mut c, 0);
                         // A customer stands for its wait between two walks.
                         // A profile can make that wait longer, as a percent
                         // of the program's own (customer_wait_percent, 0 in
@@ -6359,7 +6414,7 @@ impl Ext for Bars {
                     if t == 0 {
                         // $106B: a draw of 0 to 6, then drinking.
                         let _ = cx.draw("pushed_drink");
-                        c.ext[0] = (c.ext[0] & !0xff) | 2;
+                        set_cust_state(&mut c, 2);
                         set_cust_timer(&mut c, drink);
                         c.ext[3] = (c.ext[3] & !0xffff) | drink | (bp(cx, "drink_turns") << 8);
                     } else {
@@ -6383,7 +6438,7 @@ impl Ext for Bars {
                             // $10C0: the empty mug, 3 above the line where
                             // the customer holds it, 16 toward the tap.
                             let r = draw_at_most(cx, "throw_wait", bp(cx, "throw_spread"));
-                            c.ext[0] = (c.ext[0] & !0xff) | 3;
+                            set_cust_state(&mut c, 3);
                             set_cust_timer(&mut c, r + bp(cx, "throw_base"));
                             let hx = c.x.floor() + if facing == 1 { -16 } else { 16 };
                             // $10E2: the first of the 9 mug slots from E2FE
@@ -6398,12 +6453,14 @@ impl Ext for Bars {
                             // $1108 to $1123: its flags, the record's bar
                             // above, empty, and moving left on a bar whose
                             // tap is on the left.
-                            let flags = (rec_bar << 4) | 1 | if facing == 1 { 8 } else { 0 };
-                            // $1100 to $111F: its sprite's picture and
-                            // flags ($13 moving left).
+                            // Bit 14: thrown here, so its picture ($1100) is
+                            // the model's, the mug's board sprite's clip by
+                            // this bit (a start's empty mug keeps the one it
+                            // loaded). $1104 to $111F: its sprite's flags
+                            // ($13 moving left).
+                            let flags = (rec_bar << 4) | 1 | if facing == 1 { 8 } else { 0 } | 0x4000;
                             let one = |n: &str| cx.table(n).first().copied().unwrap_or(0);
-                            let sprite = if facing == 1 { one("mug_flags_left") } else { one("mug_flags") }
-                                | (one("mug_picture_empty") << 8);
+                            let sprite = if facing == 1 { one("mug_flags_left") } else { one("mug_flags") };
                             if let Some(n) = (0..9).find(|&n| !held(n)) {
                                 let (x, y) = (Fx::from_int(hx & 0xff), Fx::from_int(c.y.floor() - 3));
                                 if let Some(j) = bodies.iter().position(|(id, b)| {
@@ -6430,7 +6487,7 @@ impl Ext for Bars {
                 }
                 3 => {
                     if t == 0 {
-                        c.ext[0] = (c.ext[0] & !0xff) | 4;
+                        set_cust_state(&mut c, 4);
                         set_cust_timer(&mut c, bp(cx, "after_throw"));
                         // $20DE, called at $1142: while the level has tips
                         // left (E72F), each throw counts E72E down; at 0 a
@@ -6490,7 +6547,7 @@ impl Ext for Bars {
                 }
                 4 => {
                     if t == 0 {
-                        c.ext[0] &= !0xff;
+                        set_cust_state(&mut c, 0);
                         set_cust_timer(&mut c, wait);
                     }
                 }
@@ -6501,65 +6558,36 @@ impl Ext for Bars {
                 // board sprite's clips, by its state and timer.
                 6 => {
                     if t == 0 {
-                        c.ext[0] &= !0xff;
+                        set_cust_state(&mut c, 0);
                         set_cust_timer(&mut c, wait);
                     }
                 }
                 _ => {}
             }
-            // The picture ($1016 to $11EA): each state's from the
-            // record's bytes as it starts; while waiting (bit 0 flipped
-            // every +0A frames) and walking (+0F), counted in the record's
-            // +0E, which the record keeps while its customer is away.
+            // The picture ($1016 to $11EA) is the model's, by its state;
+            // while waiting (bit 0 flipped every +0A frames) and walking
+            // (+0F) its turns are counted here, in the record's +0E, which
+            // the record keeps while its customer is away. The mug it
+            // holds (+4 to +7: $106B, $10C0, $1130) is the model's too.
             if let Some(b) = block_of(slot) {
                 let ns = c.ext[0] & 0xff;
-                let mut pic = (c.ext[0] >> 24) & 0xff;
                 let n = rec_of(&recs, slot);
                 let mut ctr = n.map_or(0, |n| (recs[n].1.ext[1] >> 16) & 0xff);
                 match (state, ns) {
-                    (0, 5) => {
-                        pic = b[0x10];
-                        ctr = b[0x0F];
-                    }
-                    (5 | 4 | 6, 0) => {
-                        pic = b[0x12];
-                        ctr = b[0x0A];
-                    }
-                    // Watching the show: its record's +1B ($154F's caller,
-                    // the picture it takes as it turns to watch).
-                    (_, 6) => pic = b[0x1B],
-                    (1, 2) => pic = b[0x15],
-                    (2, 3) => pic = b[0x14],
-                    (3, 4) => pic = b[0x16],
+                    (0, 5) => ctr = b[0x0F],
+                    (5 | 4 | 6, 0) => ctr = b[0x0A],
                     (0, 0) | (5, 5) => {
                         ctr = (ctr - 1) & 0xff;
                         if ctr == 0 {
-                            pic ^= 1;
+                            c.ext[0] ^= CUST_TURNED;
                             ctr = if state == 0 { b[0x0A] } else { b[0x0F] };
                         }
                     }
                     _ => {}
                 }
-                c.ext[0] = (c.ext[0] & !(0xff << 24)) | (pic << 24);
                 if let Some(n) = n {
                     recs[n].1.ext[1] = (recs[n].1.ext[1] & !(0xff << 16)) | (ctr << 16);
                 }
-                // Its second sprite, the mug it holds (+4 to +7): $106B
-                // shows it as it starts drinking, the record's +1A at its
-                // y (+4) and 16 toward the tap (+7); $10C0 changes it to
-                // +18 as it throws; $1130 hides it (+4 to 0). Word 2 keeps
-                // its picture (byte 2) and y (byte 3, 0 hidden).
-                let (mut pic2, mut y2) = ((c.ext[2] >> 16) & 0xff, (c.ext[2] >> 24) & 0xff);
-                match (state, ns) {
-                    (1, 2) => {
-                        pic2 = b[0x1A];
-                        y2 = c.y.floor() & 0xff;
-                    }
-                    (2, 3) => pic2 = b[0x18],
-                    (3, 4) => y2 = 0,
-                    _ => {}
-                }
-                c.ext[2] = (c.ext[2] & 0xffff) | (pic2 << 16) | (y2 << 24);
             }
             bodies[k].1 = c;
         }
@@ -6704,21 +6732,15 @@ impl Ext for Bars {
             }
             // $1CF7 to $1D13: each of the 16 customer slots from E262 takes
             // its record's +10 picture (from E4C2, its walk's first) and the
-            // mug it holds goes (its second sprite's y, +4, 0); $1D3C
-            // empties the 0x8C bytes from E18E, the drinkers' bubbles with
-            // them (tapper.l6.001 frame 1395: 9B to 98, 8C to 88).
+            // mug it holds goes (its second sprite's y, +4, 0), the model's
+            // by CUST_SLID; $1D3C empties the 0x8C bytes from E18E, the
+            // drinkers' bubbles with them (tapper.l6.001 frame 1395: 9B to
+            // 98, 8C to 88).
             for (id, c) in bodies.iter_mut() {
                 if c.kind != cust_k || removed.contains(id) {
                     continue;
                 }
-                let slot = (c.ext[3] >> 16) & 0xff;
-                let pic = rec_of(&recs, slot)
-                    .map(|n| recs[n].1.ext[3] & 0xff)
-                    .or_else(|| block_of(slot).and_then(|b| b.get(0x10).copied()));
-                if let Some(pic) = pic {
-                    c.ext[0] = (c.ext[0] & !(0xff << 24)) | (pic << 24);
-                }
-                c.ext[2] &= 0x00ff_ffff;
+                c.ext[0] = (c.ext[0] & !CUST_TURNED) | CUST_SLID;
             }
             bubbles_gone = true;
         }
@@ -6767,24 +6789,18 @@ impl Ext for Bars {
                 let mut c = gp_sim::systems::new_body(cx.spec, cx.world, cust_k, Fx::from_int(x), Fx::from_int(y), left);
                 // $1B58: waiting, for 16 frames and a draw of 0 to 16.
                 let r = draw_at_most(cx, "arrival_wait", 16);
-                // Its object's flags and picture as the start row has them
-                // (+1, +2, copied in by the arrival), mirrored on a bar
-                // whose tap is on the left (bit 4), in bytes 2 and 3 for
-                // its board sprite; how a customer's picture changes as it
-                // walks and drinks isn't modelled.
-                // $1B58: its flags' low nibble is its record's +07 (its
-                // colours), over the start row's, mirrored ($190F).
+                // Its object's flags as the start row has them (+1, copied
+                // in by the arrival), mirrored on a bar whose tap is on the
+                // left (bit 4), in byte 2 for its board sprite; $1B58: their
+                // low nibble is its record's +07 (its colours), over the
+                // start row's, mirrored ($190F). Its picture ($161B, its
+                // record's +10, not the start row's) and the mug it holds
+                // are the model's, by its state.
                 let block = record_block(cx, flow.map_or(0, |(_, b)| (b.ext[3] >> 8) & 0xff));
                 let rec7 = block.get(k * 32 + 7).copied().unwrap_or(row[1] & 0xf);
                 let flags = ((row[1] | if left { 0x10 } else { 0 }) & 0xf0) | rec7;
-                // $161B: its picture is its record's +10, not the start
-                // row's.
-                let pic = block.get(k * 32 + 0x10).copied().unwrap_or(row[2]);
-                c.ext[0] = (i64::from(left) << 8) | (flags << 16) | (pic << 24);
+                c.ext[0] = (i64::from(left) << 8) | (flags << 16);
                 c.ext[1] = k as i64 + 1;
-                // The start row's second sprite (+4 to +7), copied in with
-                // the first ($160D): its picture and y, the held mug.
-                c.ext[2] = (row[6] << 16) | (row[4] << 24);
                 c.ext[3] = (k as i64) << 16;
                 set_cust_timer(&mut c, r + 16);
                 bodies.push((next_id, c));
@@ -6891,6 +6907,7 @@ impl Ext for Bars {
         for (_, b) in &mut bodies {
             if b.kind == cust_k {
                 b.ext[1] = ((b.ext[3] >> 16) & 0xff) + 1;
+                b.ext[0] |= CUST_SEEN;
             }
         }
         for (id, b) in &bodies {

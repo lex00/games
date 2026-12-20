@@ -2109,7 +2109,7 @@ at = "clip:tapper.l8.001"
 [evidence."entities.customer.board_sprite"]
 source = "observed"
 confidence = 70
-note = "The mug a customer holds is its object's second sprite (+4 to +7): its picture (+6) and its own y (+4, 0 hidden), 16 toward the tap ($1098 facing right, $109C facing left), which the board draws as the extra sprites do: word 2's bytes 2 and 3 as loaded and as tapper_bars keeps them, the side by the record's +0D (word 0's byte 1). Two of the four extras serve the customer's states 0 and 1 (pushed back, the mug just caught 4 above unless its picture set is $DE) and two the later ones, so the poses keep their extras. Watching the show ($11AA, state 6) the customer is mirrored while bit 2 of its timer (+4, word 3's byte 3) is 0 and the timer is below 252 ($11B2 to $11C5): the clips, the first that holds drawing. tapper.l8.001, beer-drinks.008, demo.001, tip.001 to tip.003 hold every sprite frame they held; with the flip left out tip.001 and tip.002 fall"
+note = "A customer's picture is its record's byte for its state, as $1016 to $11EA write it into its object as each state starts: waiting +12 (+10 before its first walk, the arrival's, $161B), walking +10, pushed back and about to throw +14 ($09E5, $10C0), drinking +15 ($106B), after the throw +16, watching the show +1B; while waiting and walking its bit 0 flips each time the record's +0E runs out (every +0A and +0F frames). The record is the bar shown's (record_blocks, row 16 times the flow's word 3 byte 1 plus the slot, word 3 byte 2; out of a game the bar shown is 4 and the records are demo_records by the slot). tapper_bars keeps in word 0's byte 4 the flip (bit 0), whether it has walked (bit 1), a slide's (bit 2: $1CF7 gives every customer its +10 and hides its mug, and $1F0D and $1FE6 flip bit 0) and bit 3 once it has set them; a body without bit 3 (the frame before a start, as the board draws a loaded frame) is drawn with the picture and the held mug it loaded, and the hooks read the bits from those as a start loads. The mug a customer holds is its object's second sprite (+4 to +7), 16 toward the tap by the record's +0D (word 0's byte 1): pushed back, the record's +19 4 above it unless its +10 is $DE ($09ED to $0A1F); drinking +1A at its y ($106B); about to throw +18 ($10C0); none after ($1130) or in a slide. Watching the show ($11AA, state 6) the customer is mirrored while bit 2 of its timer (+4, word 3's byte 3) is 0 and the timer is below 252 ($11B2 to $11C5): the clips, the first that holds drawing. tapper.l8.001, beer-drinks.008, demo.001, tip.001 to tip.003, slide.001 and l6.001 hold every sprite frame they held"
 
 [[evidence."entities.customer.board_sprite".refs]]
 at = "clip:tapper.tip.002"
@@ -2155,10 +2155,13 @@ at = "clip:tapper.l1.001"
 [evidence."entities.mug.board_sprite"]
 source = "observed"
 confidence = 70
-note = "A mug's picture and flags by its flags (+4, word 3) and the game's state, as the program writes them into its object and the board copies them: a mug a customer's slide knocks over (word 3 bit 9) is the broken glass ($1EB2); a mug that fell (word 3 bit 8) keeps its picture on the frame it falls (state 12, E6FF 0), is drawn empty or full as it rises ($23B0 to $23E6, E6FF 1), then the crash after its rise ($2407) and a picture a frame from the table at $24F4 by E709 (the flow's word 2 byte 1) counting 11 down ($242A, E6FF 2), its last, which tapper_bars leaves in word 0 as E709 reaches 0, kept after: a start after the crash keeps the picture it loaded (tapper.gameover-high-score-table.002 frame 0). The throw's picture and flags ($1100 to $111F) and a full mug's picture, which the move flips every few frames ($07BE), stay the word 0 tapper_bars keeps. The clips read the flow's state (word 3 byte 0) and E6FF (byte 2)"
+note = "A mug's picture and flags by its flags (+4, word 3) and the game's state, as the program writes them into its object and the board copies them: a mug a customer's slide knocks over (word 3 bit 9) is the broken glass ($1EB2); a mug that fell (word 3 bit 8) keeps its picture on the frame it falls (state 12, E6FF 0), is drawn empty or full as it rises ($23B0 to $23E6, E6FF 1), then the crash after its rise ($2407) and a picture a frame from the table at $24F4 by E709 (the flow's word 2 byte 1) counting 11 down ($242A, E6FF 2), and its last from E709's 0 on (word 3 bit 13, which tapper_bars sets there): a start after the crash keeps the picture it loaded (tapper.gameover-high-score-table.002 frame 0). An empty mug a customer threw (word 3 bit 14) is $1100's picture; its flags ($1104 to $111F) stay word 0's, which the fall's clips draw with. A full mug turns between the send's picture and $07BE's each time its count (+5, word 1 byte 1) runs out: tapper_bars flips word 1's byte 2 there, and the clip counted from it shows word 0's picture or the other (a start keeps the picture it loaded as the first). A clip on the turns of +5 (sprite.board.clips.turns) drew each turn a frame early: the board draws a frame's sprites from the frame before's bodies but counts turns on the frame's own (tapper.l1.001, drink.001 fell). The clips read the flow's state (word 3 byte 0) and E6FF (byte 2)"
 
 [[evidence."entities.mug.board_sprite".refs]]
 at = "clip:tapper.l6.001"
+
+[[evidence."entities.mug.board_sprite".refs]]
+at = "clip:tapper.drink.001"
 
 [evidence."entities.player"]
 source = "observed"
@@ -2170,6 +2173,14 @@ at = "clip:tapper.score.001"
 
 [[evidence."entities.player".refs]]
 at = "clip:tapper.l1.001"
+
+[evidence."entities.player.board_sprite.clips"]
+source = "observed"
+confidence = 70
+note = "In a customer's slide ($1CE1, the flow's state 15 or 16 with sub 10), after its wait of 30 he turns, a picture each 2 frames from the byte of $1D51 ($1D50, inc h): the clips by the flow's count (word 3 byte 3) 30 and 31, 32 and 33, 34 and 35, until the scene slide_pose_taken gives his next from 36. tapper.slide.001, l6.001, die.001 to die.003 hold every sprite frame they held"
+
+[[evidence."entities.player.board_sprite.clips".refs]]
+at = "clip:tapper.slide.001"
 
 [evidence."entities.player.ext_params.bob_frames"]
 source = "observed"
