@@ -1,0 +1,25 @@
+format = "gp-element 2"
+id = "rootbeer-t004-mx"
+note = "A room piece for Root Beer Tapper's set, which mirrors this cell where the other sets do not: pieces/saloon/t004.png (the element saloon-tiles's) turned left to right and nothing else, by gp's own flip. scripts/rootbeer-rooms/rootbeer_rooms.py wrote it with no record from 2026-12-09 (games commit f5704f27)."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[source.input]]
+name = "piece"
+sha256 = "6370cc69a3aa97153101caa7fc057ab0761227d47b18c8288cd6dc117f49e370"
+from = "element:saloon-tiles#pieces/saloon/t004.png"
+
+[[step]]
+op = "flip"
+on = "piece"
+as = "mirrored"
+across = "x"
+
+[[output]]
+file = "pieces/rootbeer/t004-mx.png"
+from = "mirrored"
+size = [128, 128]
+sha256 = "9183e5d3b436e98d132e8ed4fe18fd1070d843cc40a0844baf1ac4092c922edf"
+feeds = ["stage_piece t004__mx"]

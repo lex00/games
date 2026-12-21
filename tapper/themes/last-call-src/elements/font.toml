@@ -132,6 +132,10 @@ name = "letter-P"
 file = "theme/art/font/letter-P.png"
 
 [[step.outputs]]
+name = "letter-Q"
+file = "theme/art/font/letter-Q.png"
+
+[[step.outputs]]
 name = "letter-R"
 file = "theme/art/font/letter-R.png"
 
@@ -362,6 +366,13 @@ from = "letter-P"
 size = [128, 128]
 sha256 = "ff93066cb1ee8bc74e10a680d4d1b68ec08336730533a6bd6f81b07d192f2d7a"
 feeds = ["pic letter-P"]
+
+[[output]]
+file = "art/font/letter-Q.png"
+from = "letter-Q"
+size = [128, 128]
+sha256 = "cf97700ca02eca6906dff24814f014b63bcfa25cf00b75a5a52b3e2b0ee126f5"
+feeds = ["pic letter-Q"]
 
 [[output]]
 file = "art/font/letter-R.png"

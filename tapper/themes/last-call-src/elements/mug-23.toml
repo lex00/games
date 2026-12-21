@@ -1,0 +1,31 @@
+format = "gp-element 2"
+id = "mug-23"
+note = "A guest's full mug, its foam spilling: the full mug cut from samples/objects.png by runway/objects.py's own lines, cut to its box and fitted into 24 by 32 game pixels on the bottom row, then its handle's hole cleared by scripts/mug_handle.py's own code (the owner, 2026-12-10: 'yes on mug pictures'). scripts/scale/unrecorded.py and mug_handle.py made it with no record until 2026-12-21; the wrapper's output is the theme's file byte for byte. The element mug-held reads it. From the original: measure (the box of sprite 0e, in scripts/adopted/_mugs.py)."
+class = "item"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/adopted/mug-23.py"]
+script_sha256 = "b376455ffadcb5e72bb5951add034385cd6ab7d804d0b6f117d6bd4a5e409e10"
+
+[step.env]
+THEME_SCALE = "8"
+
+[[step.inputs]]
+name = "objects.png"
+from = "file:runway/samples/objects.png"
+sha256 = "6c2f0cedd1898d674bf36f9ff26cd37ef3b647a5c48e87b4b310017871ebd68c"
+
+[[step.outputs]]
+name = "mug-23"
+file = "theme/art/obj/mug-23.png"
+
+[[output]]
+file = "art/obj/mug-23.png"
+from = "mug-23"
+size = [256, 256]
+sha256 = "77a972595cf5106944e837f48992463a9968f55937078b522ee7a513bb52e5d3"
+feeds = ["also sprite-customer-e7@1", "also sprite-customer-e7@3", "also sprite-customer-e7@0"]
