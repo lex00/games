@@ -1,7 +1,7 @@
 format = "gp-theme 1"
 [build]
 art_order = """
-theme
+head
 room text
 poses mug-full
 poses mug-clear
@@ -39,7 +39,7 @@ poses trickster
 poses bonus-cans
 poses bonus-spray
 poses tap-pour-stream
-theme
+limit
 room stage
 poses guest-glass
 figure guest-glass
@@ -179,7 +179,7 @@ poses reddancer
 poses greendancer
 poses greenslugger
 room text
-theme
+scenes
 poses redmop
 poses plummop
 poses swoosh
@@ -187,7 +187,7 @@ poses spray
 poses drops
 """
 made_from_order = """
-theme
+head
 room screen_attract_logo
 poses mug-full
 poses tip
@@ -198,9 +198,7 @@ poses mug-clear
 poses break-shatter
 poses cowboy
 poses bartender
-theme
 poses trickster
-theme
 poses bluehoop
 poses bigmouth
 poses crested
@@ -265,7 +263,7 @@ poses spray
 poses drops
 """
 frame_checks_order = """
-theme
+head
 poses bartender
 poses trickster
 poses drops
@@ -334,56 +332,50 @@ poses tap
 data = "tapper"
 view = "flat"
 
-[[build.art]]
-lines = """
-gp-art 1
-# Last Call: the rules for a large-art theme of Tapper (site docs, themes.md, lists every rule).
-# Each picture the game's theme kit lists is below, marked TO DRAW. Draw it into art/,
-# then write its `pic` lines (`gp theme look check` names the game's pictures for each pose).
-scale 8
-# Drawn at 4 when no scale is picked; 8x is a pick on the settings screen's Scale line, for full
-# screen (the owner, 2026-12-07: '4x default and 8x available for full screen').
-#+ draw_scale 4"""
+[build.head]
+note = """
+Last Call: the rules for a large-art theme of Tapper (site docs, themes.md, lists every rule).
+Each picture the game's theme kit lists is below, marked TO DRAW. Draw it into art/,
+then write its `pic` lines (`gp theme look check` names the game's pictures for each pose)."""
+scale = 8
+draw_scale = 4
+draw_scale_note = """
+Drawn at 4 when no scale is picked; 8x is a pick on the settings screen's Scale line, for full
+screen (the owner, 2026-12-07: '4x default and 8x available for full screen')."""
 
-[[build.art]]
-lines = """
-# --- end objects ---
-limit off"""
+[build.limit]
+on = false
+note = "--- end objects ---"
 
-[[build.art]]
-lines = """
-# The scene: after the space port's bonus round ends: on the frame bonus goes back to 0 when the bar
-# shown had already gone back to 0 the frame before, which holds only after the fourth round (after rounds 1
-# to 3 the bar shown is 1, 2 or 3 by then). The game changes the bar shown 36 frames before it ends the round,
-# and from the settings screen's Credits line.
-#+ scene credits scenes/credits.txt settings Credits
-# It holds whether the round was won, lost by a wrong can or lost by the time, and for every start (a settings start
-# on level 10 comes to the round with the counters of a played one), so it plays every time, with no `once`.
-#+ scene_when credits after bonus == 1 shown == 0 then bonus == 0
-# And at the end of each attract cycle, nobody playing: as the high scores (attract screen 3) give way to the logo
-# (1) again, every 50 s or so. A coin or a start pressed in them ends them and counts.
-#+ scene_when credits after attract_screen == 3 mode == 1 then attract_screen == 1 mode == 1"""
+[[build.scene]]
+name = "credits"
+file = "scenes/credits.txt"
+settings = "Credits"
+note = """
+The scene: after the space port's bonus round ends: on the frame bonus goes back to 0 when the bar
+shown had already gone back to 0 the frame before, which holds only after the fourth round (after rounds 1
+to 3 the bar shown is 1, 2 or 3 by then). The game changes the bar shown 36 frames before it ends the round,
+and from the settings screen's Credits line."""
 
-[[build.made_from]]
-lines = """
-gp-made-from 1
-# Where each picture of this theme came from (`gp theme look check` reads it): a cell of
-# the sheets `gp theme sheet` wrote, and the game pictures it was fitted to by
-# `gp theme fit --large`; `placed NAME...` for a picture made for those another way;
-# `fit model|outline NAME...` how fit fitted each (--fit).
-sheets $GP_HOME/work/theme-runs/tapper/last-call/sheets/sheets.json
-made-with Runway gen4_image gen4_image_turbo gpt_image_2 seedream5.5"""
+[[build.scene.when]]
+after = [{ counter = "bonus", cmp = "==", value = 1 }, { counter = "shown", cmp = "==", value = 0 }]
+then = [{ counter = "bonus", cmp = "==", value = 0 }]
+note = """
+It holds whether the round was won, lost by a wrong can or lost by the time, and for every start (a settings start
+on level 10 comes to the round with the counters of a played one), so it plays every time, with no `once`."""
 
-[[build.made_from]]
-lines = """
-placed break-shatter
-placed break-burst
-placed break-fall
-placed break-fall-flipped"""
+[[build.scene.when]]
+after = [{ counter = "attract_screen", cmp = "==", value = 3 }, { counter = "mode", cmp = "==", value = 1 }]
+then = [{ counter = "attract_screen", cmp = "==", value = 1 }, { counter = "mode", cmp = "==", value = 1 }]
+note = """
+And at the end of each attract cycle, nobody playing: as the high scores (attract screen 3) give way to the logo
+(1) again, every 50 s or so. A coin or a start pressed in them ends them and counts."""
 
-[[build.made_from]]
-lines = """
-placed with"""
-
-[[build.frame_checks]]
-lines = "gp-frame-checks 1"
+[build.made]
+note = """
+Where each picture of this theme came from (`gp theme look check` reads it): a cell of
+the sheets `gp theme sheet` wrote, and the game pictures it was fitted to by
+`gp theme fit --large`; `placed NAME...` for a picture made for those another way;
+`fit model|outline NAME...` how fit fitted each (--fit)."""
+sheets = "$GP_HOME/work/theme-runs/tapper/last-call/sheets/sheets.json"
+made_with = ["Runway", "gen4_image", "gen4_image_turbo", "gpt_image_2", "seedream5.5"]
