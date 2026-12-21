@@ -1,0 +1,93 @@
+format = "gp-element 2"
+id = "punk-bar-ends"
+note = "The punk club's smoothed bar ends, the overlays that round each bar's free end. Made by three kept scripts in the order they were run, with no record until 2026-12-21: the bars' painting before its kick (runway/pbar.py), the overlays of scale 2 drawn again from the paintings at the theme's scale (scripts/scale/bar_ends_at_scale.py; the script that made them at scale 2, runway/bar_ends.py, read pictures that are gone, so the overlays of scale 2 are kept inputs), and the kick moved up two board rows (scripts/punk_bar_kick.py; the owner, 2026-12-11: 'punk bar changes approved'). The wrapper's two pictures are the theme's files pixel for pixel. No picture of the game is read."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[step]]
+op = "script"
+run = ["python3", "scripts/runway-step/punk-bar-ends.py"]
+script_sha256 = "c4fc9d603bd90970fc8cde5b0918e99cfb36847ea63d138020eb6b81d3f24046"
+timeout_s = 300
+
+[step.env]
+THEME_SCALE = "8"
+
+[[step.inputs]]
+name = "t2-bar.png"
+from = "file:lost-inputs/scale2/pieces/punk/bar.png"
+sha256 = "71f44d25c7a6c9331d32e54f57025df7e136df715199373efe61ac667cb3f15f"
+
+[[step.inputs]]
+name = "t2-bar_ends_7121.png"
+from = "file:lost-inputs/scale2/pieces/punk/bar_ends_7121.png"
+sha256 = "bb5e2f16944910da77ec1900b524f45f68e8c6f8c3bcde04c249b320d5346984"
+
+[[step.inputs]]
+name = "t2-bar_ends_78a1.png"
+from = "file:lost-inputs/scale2/pieces/punk/bar_ends_78a1.png"
+sha256 = "8bc6131ba6eb46754c892fdceee3f21ba2ab45a7726c5fdcd292d69e3a2cc741"
+
+[[step.inputs]]
+name = "t2-blocks.png"
+from = "file:lost-inputs/scale2/pieces/punk/blocks.png"
+sha256 = "ace3e8a693aa1cf7ad1c05fffd93951f4341fb6176051a0eb2ba6b87e486708b"
+
+[[step.inputs]]
+name = "t2-blocks_shade.png"
+from = "file:lost-inputs/scale2/pieces/punk/blocks_shade.png"
+sha256 = "a789067641b149e40f9472d2dda9aa059608048fce6879e514f54f5089e60622"
+
+[[step.inputs]]
+name = "t2-floor.png"
+from = "file:lost-inputs/scale2/pieces/punk/floor.png"
+sha256 = "cc992650d699f5d15cf0ea5c73c4217c9d09d43a542c0d9e70999fe98915e21e"
+
+[[step.inputs]]
+name = "t2-steel.png"
+from = "file:lost-inputs/scale2/pieces/punk/steel.png"
+sha256 = "21a36097c895aa6eedcc9bc8562e5a71f88e6c0d602bb89d4bfaa48480f132f8"
+
+[[step.inputs]]
+name = "t2-steel_shade.png"
+from = "file:lost-inputs/scale2/pieces/punk/steel_shade.png"
+sha256 = "52c60f57017a3049cf26f277159589360c3a40bc5af985c5dd968d0e74ab8bad"
+
+[[step.inputs]]
+name = "floor.png"
+from = "theme:pieces/punk/floor.png"
+sha256 = "f3857571a4e93a91a099525959a1ab8b9f8dd49869dafc7a645b512d89ec9494"
+
+[[step.inputs]]
+name = "steel.png"
+from = "theme:pieces/punk/steel.png"
+sha256 = "832c5b3a89a785a09e8ea6b72b61558c610fed9bcdf351b395f625cedc0bba23"
+
+[[step.inputs]]
+name = "blocks.png"
+from = "theme:pieces/punk/blocks.png"
+sha256 = "a1073a3d58480872f887401bcf9d001de9aae006ecafe886573185a2159845a0"
+
+[[step.outputs]]
+name = "bar_ends_7121"
+file = "theme/pieces/punk/bar_ends_7121.png"
+
+[[step.outputs]]
+name = "bar_ends_78a1"
+file = "theme/pieces/punk/bar_ends_78a1.png"
+
+[[output]]
+file = "pieces/punk/bar_ends_7121.png"
+from = "bar_ends_7121"
+size = [4096, 3840]
+sha256 = "5c1c39af90bf04d1eccde9400614becbffde082328b2e46eeebe784325b041da"
+feeds = ["stage_piece bar_ends_7121"]
+
+[[output]]
+file = "pieces/punk/bar_ends_78a1.png"
+from = "bar_ends_78a1"
+size = [4096, 3840]
+sha256 = "9aea1a8949135afdb27c59a3c71d3d28af73558604f323708fed30c0ccfc3c12"
+feeds = ["stage_piece bar_ends_78a1"]
