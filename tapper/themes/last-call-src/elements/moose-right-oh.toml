@@ -1,0 +1,25 @@
+format = "gp-element 2"
+id = "moose-right-oh"
+note = "The moose trophy on the right wall: pieces/saloon/moose_oh.png (the element trophies-fright's) turned left to right and nothing else, which is all scripts/saloon-moose-right.py does: gp's own flip, no script. That script made it with no record until 2026-12-21."
+class = "block"
+
+[source]
+kind = "derived"
+
+[[source.input]]
+name = "left"
+sha256 = "52d65012286c957e4e1ebe50818c109968cb0435847daa733c67e63386429acd"
+from = "element:trophies-fright#pieces/saloon/moose_oh.png"
+
+[[step]]
+op = "flip"
+on = "left"
+as = "right"
+across = "x"
+
+[[output]]
+file = "pieces/saloon/moose_right_oh.png"
+from = "right"
+size = [600, 664]
+sha256 = "74cf0f4ad88a6421fce435e7bd64246c2a9acf6a669a4475ccadfd0a89927a50"
+feeds = ["stage_piece moose_right_oh"]

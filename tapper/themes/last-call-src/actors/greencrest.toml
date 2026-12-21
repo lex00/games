@@ -110,13 +110,15 @@ says = "ok"
 name = "customer-fa-bank0"
 art = "art/sprite-customer-fa-bank0.png"
 size = [32, 32]
-placed = true
+picture = "ED03"
+fit = "model"
 
 [[pose]]
 name = "customer-f6-bank0"
 art = "art/sprite-customer-f6-bank0.png"
 size = [32, 32]
-placed = true
+picture = "ED02"
+fit = "model"
 
 [[pose.kept]]
 why = "ED02's; ED03 shares it"
@@ -125,12 +127,15 @@ why = "ED02's; ED03 shares it"
 name = "customer-fb-bank0"
 art = "art/sprite-customer-fb-bank0.png"
 size = [32, 32]
-placed = true
+picture = "ED02"
+fit = "model"
 
 [[pose]]
 name = "customer-f7-bank0"
 art = "art/sprite-customer-f7-bank0.png"
 size = [32, 32]
+picture = "ED01"
+fit = "model"
 
 [[pose]]
 name = "customer-f9-bank0"
