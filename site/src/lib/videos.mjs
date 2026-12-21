@@ -4,7 +4,7 @@
 // page. A game with no entry shows no video.
 // `look` is the theme the video shows; every card says the same words of it.
 export const VIDEOS = {
-	'lex00/tapper': { id: 'PIKpRCtSEK8', look: 'Last Call' },
+	'lex00/tapper': { id: '6uU1UppP-gg', look: 'Last Call' },
 	'lex00/donkey-kong': { id: '9nsA4A4e_x8', look: 'Turnips' },
 };
 
