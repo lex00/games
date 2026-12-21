@@ -1,0 +1,19 @@
+format = "gp-element 2"
+id = "bar-end-4e"
+note = "The bar end's sprite 4e: nothing is shown and the room draws what is there (pose T01's words: 'nothing shown, left as the room draws it'). A clear picture, 64 by 64 as the theme has had it since scale 2; a clear picture reads the same at any scale. Until 2026-12-21 the trickster's actor record called it a fit's copy, which it is not: no pose was ever made for it."
+class = "block"
+
+[source]
+kind = "drawn"
+canvas = [64, 64]
+
+[[source.draw]]
+shape = "fill"
+color = "00000000"
+
+[[output]]
+file = "art/sprite-bar_end-4e.png"
+from = "source"
+size = [64, 64]
+sha256 = "826b2d9797c1418afe3de141c39925fabdbe806688d1099880e96e9ee49635cb"
+feeds = ["pic sprite-bar_end-4e"]
