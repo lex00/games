@@ -2018,6 +2018,17 @@ note = "gp picture --shots on tapper.l1.001's last frame (the clear) and tapper.
 [[evidence."counters.cleared_shown.start".refs]]
 at = "clip:tapper.l1.001"
 
+[evidence."counters.instr_kept"]
+source = "observed"
+confidence = 90
+note = "A start in $32FD's loop loads the mug the customer sends back as mug slot 0's body: it is the scene's second mug and goes on as that body. A start in $3172's loop loads none"
+
+[[evidence."counters.instr_kept".refs]]
+at = "clip:tapper.coin-during-boot.005"
+
+[[evidence."counters.instr_kept".refs]]
+at = "clip:tapper.coin-during-boot.004"
+
 [evidence."counters.instr_skip"]
 source = "observed"
 confidence = 90

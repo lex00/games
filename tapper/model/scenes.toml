@@ -13127,6 +13127,27 @@ imm = "$3093"
 [[scenes.instr.steps]]
 pc = "$3097"
 
+[scenes.instr.steps.when]
+counter = "instr_skip"
+
+[scenes.instr.steps.when.equals]
+value = 0
+
+[scenes.instr.steps.set]
+counter = "instr_kept"
+
+[scenes.instr.steps.set.from]
+value = 0
+
+[[scenes.instr.steps]]
+pc = "$3097"
+
+[scenes.instr.steps.when]
+counter = "instr_kept"
+
+[scenes.instr.steps.when.equals]
+value = 0
+
 [scenes.instr.steps.clear]
 entity = "mug"
 

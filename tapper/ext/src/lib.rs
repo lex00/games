@@ -4344,6 +4344,11 @@ impl Ext for Bars {
             match scene_frame(cx) {
                 Some(n) if !cx.state_at_start("attract_scene", "instructions") => {
                     cx.set_counter("instr_skip", n);
+                    // A mug a start inside the scene loaded (E2FE, slot 0)
+                    // is the scene's: instr_kept keeps the steps before the
+                    // start from taking it away.
+                    let kept = cx.kind("mug").is_some_and(|k| cx.world.bodies.iter().any(|b| b.alive && b.kind == k && b.ext[2] == 1));
+                    cx.set_counter("instr_kept", i64::from(n > 0 && kept));
                     cx.fire_own("instructions.start");
                 }
                 Some(_) => {}

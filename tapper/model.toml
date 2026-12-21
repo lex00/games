@@ -7795,6 +7795,10 @@ description = "The scene instr's bytes of the taps' objects copied ($2F13)"
 [counters.instr_key]
 description = "The object from E18E the scene instr_object makes and the scene instr writes: its place plus 1 (word 1)"
 
+[counters.instr_kept]
+description = "1 while the instruction scene's mug (E2FE, word 2 its slot plus 1) is one a start inside the scene loaded (tapper_bars sets it as it starts the scene there): the scene's steps before the start, run at once, don't take that mug away ($3097), so the loaded mug stays the scene's. 0 from the first $3097 the scene reaches in its own time"
+min = 0
+
 [counters.instr_skip]
 description = "The frames of the instruction scene a start inside it has passed (tapper_bars sets it as it starts the scene there, from the flow's count): the scene's waits take them off, so its steps before run at once"
 min = 0
