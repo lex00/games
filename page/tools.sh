@@ -27,3 +27,14 @@ if [ -z "$tools" ] || [ ! -f "$tools/scripts/web/build-page.sh" ]; then
 fi
 tools="$(cd "$tools" && pwd)"
 export GP="$gp"
+# The page's PostHog project key (gameprinter docs/web.md, "Analytics"):
+# GP_PAGE_POSTHOG_KEY when set, else the first phc_ key in
+# GP_PAGE_POSTHOG_KEY_FILE (default ~/.posthog/gameprinter.txt) when that
+# file is there. With neither the page is built recording no visits.
+if [ -z "${GP_PAGE_POSTHOG_KEY:-}" ]; then
+  _page_key_file="${GP_PAGE_POSTHOG_KEY_FILE:-$HOME/.posthog/gameprinter.txt}"
+  if [ -f "$_page_key_file" ]; then
+    GP_PAGE_POSTHOG_KEY="$(grep -o 'phc_[A-Za-z0-9]*' "$_page_key_file" | head -1)"
+    [ -n "$GP_PAGE_POSTHOG_KEY" ] && export GP_PAGE_POSTHOG_KEY
+  fi
+fi
