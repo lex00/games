@@ -433,6 +433,41 @@ page-live only="":
     export GP={{quote(gp)}}
     if [ -n {{quote(only)}} ]; then page/live.sh {{quote(only)}}; else page/live.sh; fi
 
+# Publishing a game and its themes (page/publish-game.sh). With nothing
+# after the game it writes nothing: it lists everything in the way (an
+# uncommitted change, a theme failing its look check, play files that
+# don't build, a missing or stale score record, ROM bytes) and what would
+# go. `go` publishes the themes, then the game, lists them and waits for
+# the registry's raw address. A version the registry lists is left alone.
+#   just game-publish tapper        just game-publish tapper go
+game-publish game go="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case {{quote(go)}} in "") flag="" ;; go) flag="--go" ;; *) echo "game-publish: give the game, then nothing or go" >&2; exit 2 ;; esac
+    GP={{quote(gp)}} page/publish-game.sh {{quote(game)}} $flag
+
+# Builds a game's play files and scores every clip through the module the
+# package ships, writing the score record an arcade game's publish needs.
+# Commit the record, then `just game-publish GAME`.
+game-score game:
+    GP={{quote(gp)}} page/publish-game.sh {{quote(game)}} --score
+
+# The whole way out for a game: what `just game-publish` checks plus what
+# the page's deploy needs (wrangler logged in, GP_PAGE_POSTHOG_KEY when the
+# live page records visits). `go` publishes, then runs the page's deploy
+# (release check, upload, preview check, the worker's name typed by you)
+# and the live page check. After a gp release, run it with that gp.
+#   just ship tapper        just ship tapper go
+ship game go="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case {{quote(go)}} in "") flag="" ;; go) flag="--go" ;; *) echo "ship: give the game, then nothing or go" >&2; exit 2 ;; esac
+    export GP={{quote(gp)}}
+    . page/tools.sh
+    WEB_TOOLS=$("$tools/scripts/web/fetch-tools.sh" "${GP_HOME:-$HOME/.gameprinter}")
+    export WEB_TOOLS
+    page/publish-game.sh {{quote(game)}} --ship $flag
+
 # deploy.sh's flags and guards and deploy-old.sh's dry run against a
 # wrangler stand-in: nothing uploaded, no account.
 page-test-deploy:
